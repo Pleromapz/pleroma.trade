@@ -58,7 +58,7 @@ fr:{
  'cases.c2d':'Le prix est resté contenu entre les deux zones toute la séance. Testé à 15h, le support a servi de point de départ à une impulsion haussière d’environ 190 points.',
  'cases.c3t':'Livre sterling — rejet sur zone d’offre','cases.c3type':'Zone d’offre',
  'cases.c3d':'Zone d’offre retestée à 9h : rejet immédiat, puis baisse d’environ 25 pips sur le reste de la séance.',
- 'nav.home':'Accueil','nav.how':'Méthode','common.back':'Accueil','home.explore':'Explorer','tab.stats':'Stats','tab.community':'Réseaux','next.proofs':'Voir les preuves',
+ 'nav.home':'Accueil','nav.how':'Méthode','common.back':'Accueil','home.explore':'Explorer','home.more':'Continuer la visite','tab.stats':'Stats','tab.community':'Réseaux','next.proofs':'Voir les preuves',
  'tile.how':'Comment les zones sont annoncées, suivies et évaluées.','tile.proofs':'Exemples réels et historique complet des zones.','tile.stats':'Winrate, performance et probabilités.','tile.offers':'Accès gratuit et formules à venir.','tile.community':'Discord, YouTube, TikTok et Instagram.','tile.team':'Notre mission et les personnes derrière Pleroma.','tile.faq':'Les réponses aux questions fréquentes.',
  'nav.proofs':'Preuves','nav.stats':'Statistiques','nav.offers':'Offres','nav.community':'Communauté','nav.team':'Équipe','nav.cta':'Rejoindre le Discord',
  'hero.pillTag':'GRATUIT','hero.pill':'Analyses offertes jusqu’au 31/12/2026',
@@ -125,7 +125,7 @@ en:{
  'cases.c2d':'Price stayed contained between both zones all session. Tested at 15:00, support became the launch point for a bullish move of roughly 190 points.',
  'cases.c3t':'British pound — supply zone rejection','cases.c3type':'Supply zone',
  'cases.c3d':'Supply zone retested at 09:00: immediate rejection, followed by a drop of roughly 25 pips through the rest of the session.',
- 'nav.home':'Home','nav.how':'Method','common.back':'Home','home.explore':'Explore','tab.stats':'Stats','tab.community':'Social','next.proofs':'See the track record',
+ 'nav.home':'Home','nav.how':'Method','common.back':'Home','home.explore':'Explore','home.more':'Keep exploring','tab.stats':'Stats','tab.community':'Social','next.proofs':'See the track record',
  'tile.how':'How zones are announced, tracked and assessed.','tile.proofs':'Real examples and the full zone history.','tile.stats':'Win rate, performance and probabilities.','tile.offers':'Free access and upcoming plans.','tile.community':'Discord, YouTube, TikTok and Instagram.','tile.team':'Our mission and the people behind Pleroma.','tile.faq':'Answers to common questions.',
  'nav.proofs':'Track record','nav.stats':'Statistics','nav.offers':'Plans','nav.community':'Community','nav.team':'Team','nav.cta':'Join the Discord',
  'hero.pillTag':'FREE','hero.pill':'Analyses free until 12/31/2026',
@@ -306,6 +306,17 @@ function route(){
 window.addEventListener('hashchange',route);
 document.querySelectorAll('a[href="#"]:not(.discord-link):not(.lnk-yt2):not(.lnk-tt2):not(.lnk-ig2):not([id^="lnk-"])').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash){history.pushState('',document.title,location.pathname+location.search);}route();}));
 window.addEventListener('popstate',route);
+
+/* ========= Explorer en bas de chaque page ========= */
+const tilesTpl=document.querySelector('#p-home .tiles');
+document.querySelectorAll('section.page').forEach(p=>{
+  p.querySelectorAll('.next').forEach(n=>n.remove());
+  const box=document.createElement('div');box.className='more';
+  box.innerHTML='<div class="eyebrow" data-i18n="home.more"></div>';
+  const t=tilesTpl.cloneNode(true);t.classList.add('tiles-more');
+  t.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#'+p.dataset.page)a.remove();});
+  box.appendChild(t);p.querySelector('.wrap').appendChild(box);
+});
 
 apply();
 route();
