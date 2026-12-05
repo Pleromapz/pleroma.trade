@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pleroma — Analyses des marchés financiers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0a0b10; --bg2:#0d0f15; --surface:#12141c; --surface2:#171a24;
+  --line:#1f2230; --line2:#2a2e3e;
+  --text:#e8e8ec; --muted:#8a8d99; --dim:#5d6070;
+  --violet:#9446e0; --violet-2:#b07cf0; --violet-soft:rgba(148,70,224,.12);
+  --up:#4cc38a; --down:#e0645c; --wait:#c9a54a;
+  --sans:'Inter',system-ui,sans-serif; --display:'Jost',sans-serif; --mono:'IBM Plex Mono',monospace;
+  --r:10px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+section{padding:110px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--violet-2);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--violet)}
+h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:.01em}
+h2{font-size:clamp(30px,3.6vw,42px);line-height:1.15;margin-bottom:16px}
+.lead{color:var(--muted);font-size:16.5px;max-width:620px}
+.head{margin-bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;padding:13px 22px;border-radius:8px;border:1px solid var(--line2);transition:.2s;cursor:pointer;background:none;color:var(--text);font-family:var(--sans)}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn.primary:hover{background:#a259ec;border-color:#a259ec}
+.btn svg{width:16px;height:16px}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(10,11,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:68px;gap:34px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg.mark{width:38px;height:38px}
+.brand svg.wm{height:15px;width:auto;aspect-ratio:692/102}
+.wordmark{font-family:var(--display);font-weight:300;letter-spacing:.42em;font-size:15px}
+.wordmark b{font-weight:300;color:var(--violet-2)}
+.links{display:flex;gap:26px;margin-left:auto;font-size:13.5px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden;font-family:var(--mono);font-size:12px}
+.lang button{background:none;border:0;color:var(--muted);padding:7px 11px;cursor:pointer;font:inherit;letter-spacing:.08em}
+.lang button.on{background:var(--violet-soft);color:var(--text)}
+nav .btn{padding:9px 16px;font-size:13px}
+.burger{display:none;background:none;border:0;color:var(--text);cursor:pointer}
+
+/* Hero */
+.hero{padding:96px 0 90px;border-top:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-180px;top:-120px;width:720px;height:720px;background:radial-gradient(circle,rgba(148,70,224,.14),transparent 62%);pointer-events:none}
+.hero .wrap:first-child{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:999px;padding:6px 14px 6px 8px;font-size:12.5px;color:var(--muted);margin-bottom:28px}
+.pill i{font-style:normal;background:var(--violet-soft);color:var(--violet-2);border-radius:999px;padding:2px 9px;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.06;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--violet-2)}
+.hero .lead{margin-bottom:22px}
+.compat{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:36px;font-size:12.5px;color:var(--dim)}
+.compat span{font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;font-size:11px;margin-right:4px}
+.compat i{font-style:normal;border:1px solid var(--line2);border-radius:6px;padding:4px 10px;color:var(--muted)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-mark{display:flex;justify-content:center}
+.hero-mark svg{width:min(400px,100%);height:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.kpi{padding:26px 28px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi .v{font-family:var(--display);font-weight:300;font-size:36px;line-height:1}
+.kpi .v small{font-size:18px;color:var(--muted)}
+.kpi .l{color:var(--muted);font-size:12.5px;margin-top:10px}
+.note{font-size:11.5px;color:var(--dim);margin-top:12px;font-family:var(--mono)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--bg2)}
+.step .n{font-family:var(--mono);color:var(--violet-2);font-size:12px;margin-bottom:26px;letter-spacing:.1em}
+.step h3{font-size:21px;margin-bottom:10px}
+.step p{color:var(--muted);font-size:14px}
+
+/* Proofs */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line2);background:none;color:var(--muted);padding:7px 14px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+.chip.on{border-color:var(--violet);color:var(--text);background:var(--violet-soft)}
+.table{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.trow{display:grid;grid-template-columns:130px 1fr 1fr 1.4fr 150px;align-items:center;padding:15px 22px;border-bottom:1px solid var(--line);font-size:14px}
+.trow:last-child{border-bottom:0}
+.trow.th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--surface)}
+.trow .asset{font-weight:500}
+.trow .dir{font-family:var(--mono);font-size:12.5px}
+.dir.long{color:var(--up)} .dir.short{color:var(--down)}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:4px 10px;border-radius:6px;width:fit-content}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.status.ok{color:var(--violet-2);background:var(--violet-soft)}
+.status.ko{color:var(--down);background:rgba(224,100,92,.08)}
+.status.wait{color:var(--wait);background:rgba(201,165,74,.08)}
+.rr{font-family:var(--mono);text-align:right}
+.proof-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:20px;flex-wrap:wrap}
+
+
+/* Cases */
+.cases{border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden;margin-bottom:56px}
+.case-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.case-tab{background:none;border:0;border-right:1px solid var(--line);color:var(--muted);padding:18px 24px;text-align:left;cursor:pointer;font-family:var(--sans);position:relative;transition:.2s}
+.case-tab:last-child{border-right:0}
+.case-tab:hover{color:var(--text);background:var(--surface)}
+.case-tab.on{color:var(--text);background:var(--surface)}
+.case-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--violet)}
+.case-tab b{display:block;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em}
+.case-tab span{font-size:12.5px;color:var(--dim)}
+.case-view{display:grid;grid-template-columns:1fr 320px}
+.case-fig{position:relative;background:#000;cursor:zoom-in;display:flex;align-items:center;border-right:1px solid var(--line);min-height:300px}
+.case-fig img{display:block;width:100%;height:auto}
+.case-fig .zoom{position:absolute;right:14px;top:14px;font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(10,11,16,.8);border:1px solid var(--line2);border-radius:6px;padding:4px 9px;letter-spacing:.06em}
+.case-info{padding:28px 26px;display:flex;flex-direction:column;gap:20px}
+.case-info .meta{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.case-info .meta div > span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.case-info .meta div b{font-weight:500;font-size:14px}
+.case-info h3{font-size:20px;line-height:1.3}
+.case-info p{color:var(--muted);font-size:14px}
+.case-info .src{margin-top:auto;font-family:var(--mono);font-size:11px;color:var(--dim);border-top:1px solid var(--line);padding-top:16px}
+.sublabel{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+#lightbox{display:none;position:fixed;inset:0;z-index:120;background:rgba(5,6,10,.94);align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+#lightbox img{max-width:100%;max-height:100%;border:1px solid var(--line2);border-radius:8px}
+@media (max-width:980px){.case-view{grid-template-columns:1fr}.case-fig{border-right:0;border-bottom:1px solid var(--line)}.case-tab{padding:14px}.case-tab span{display:none}}
+
+/* Stats */
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;background:var(--bg2)}
+.tile .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.tile .v{font-family:var(--display);font-weight:300;font-size:34px;margin-top:10px;line-height:1}
+.tile .d{font-size:12.5px;color:var(--muted);margin-top:8px}
+.tile .d .up{color:var(--up)}
+.charts{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px}
+.panel{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--bg2)}
+.panel h3{font-size:17px;font-weight:400;margin-bottom:4px}
+.panel .sub{color:var(--dim);font-size:12.5px;margin-bottom:20px}
+.cbox{position:relative;height:260px}
+.probs{width:100%;border-collapse:collapse;font-size:13.5px}
+.probs th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 0 12px}
+.probs td{padding:11px 0;border-top:1px solid var(--line)}
+.probs td:not(:first-child),.probs th:not(:first-child){text-align:right;font-family:var(--mono)}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--violet)}
+
+/* Offers */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:14px;padding:34px 30px;background:var(--bg2);display:flex;flex-direction:column;position:relative}
+.plan.featured{border-color:rgba(148,70,224,.55);background:linear-gradient(180deg,rgba(148,70,224,.08),var(--bg2) 45%)}
+.plan .tag{position:absolute;top:-11px;left:30px;background:var(--violet);color:#fff;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:5px}
+.plan .tag.soft{background:var(--surface2);color:var(--muted);border:1px solid var(--line2)}
+.plan .name{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.plan .price{font-family:var(--display);font-weight:300;font-size:40px;margin:18px 0 4px;line-height:1}
+.plan .price small{font-size:15px;color:var(--muted)}
+.plan .desc{color:var(--muted);font-size:14px;min-height:46px;margin-bottom:24px}
+.plan ul{list-style:none;display:grid;gap:12px;font-size:14px;margin-bottom:30px;flex:1}
+.plan li{display:flex;gap:11px;align-items:flex-start}
+.plan li svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--violet-2)}
+.plan .btn{justify-content:center}
+.plan .wr{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--violet-2);background:var(--violet-soft);padding:3px 9px;border-radius:5px;margin-bottom:6px}
+
+/* Socials */
+.socials{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}
+.soc{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--bg2);display:flex;flex-direction:column;gap:14px;transition:.2s}
+.soc:hover{border-color:var(--line2);background:var(--surface)}
+.soc .ic{width:42px;height:42px;border-radius:9px;border:1px solid var(--line2);display:grid;place-items:center}
+.soc .ic svg{width:20px;height:20px}
+.soc h3{font-size:20px}
+.soc p{color:var(--muted);font-size:14px;flex:1}
+.soc .go{font-size:13px;color:var(--violet-2);display:flex;align-items:center;gap:8px}
+.soc.big{grid-row:span 2}
+.soc .yt-preview{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg);font-family:var(--mono);font-size:12px;color:var(--muted);display:grid;gap:8px}
+.soc .yt-preview div{display:flex;justify-content:space-between}
+.discord{grid-column:span 2;flex-direction:row;align-items:center;gap:28px;border-color:rgba(148,70,224,.4)}
+.discord .txt{flex:1}
+
+/* Team */
+.mission{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:70px}
+.mission blockquote{font-family:var(--display);font-weight:300;font-size:26px;line-height:1.35;border-left:1px solid var(--violet);padding-left:28px}
+.values{display:grid;gap:22px}
+.val h4{font-weight:500;font-size:15px;margin-bottom:4px}
+.val p{color:var(--muted);font-size:14px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.member{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--bg2)}
+.avatar{width:56px;height:56px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--display);font-size:19px;color:var(--violet-2);margin-bottom:20px;background:var(--surface)}
+.member h3{font-size:19px}
+.member .role{font-family:var(--mono);font-size:11.5px;color:var(--violet-2);letter-spacing:.08em;margin:4px 0 14px;text-transform:uppercase}
+.member p{color:var(--muted);font-size:14px}
+.member .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.member .tags span{font-size:11.5px;border:1px solid var(--line2);border-radius:5px;padding:2px 8px;color:var(--muted)}
+
+/* FAQ */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--violet-2);font-size:18px}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px;font-size:14.5px;max-width:700px}
+
+/* CTA */
+.final{text-align:center;padding:120px 0}
+.final svg{width:96px;height:96px;margin-bottom:26px}
+.final h2{max-width:720px;margin:0 auto 16px}
+.final .lead{margin:0 auto 34px}
+.final .ctas{justify-content:center}
+.countdown{display:flex;justify-content:center;gap:12px;margin:0 0 36px}
+.countdown div{border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-width:76px;background:var(--bg2)}
+.countdown b{display:block;font-family:var(--display);font-weight:300;font-size:28px;line-height:1}
+.countdown span{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+
+footer{border-top:1px solid var(--line);padding:50px 0 40px;color:var(--dim);font-size:12.5px}
+footer .top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+footer .flinks{display:flex;gap:22px;color:var(--muted)}
+footer .risk{border-top:1px solid var(--line);padding-top:24px;line-height:1.7;max-width:900px}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .links{display:none}
+  .links.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 28px;border-bottom:1px solid var(--line)}
+  .burger{display:block;margin-left:auto}
+  nav .btn{display:none}
+  .hero .wrap:first-child,.mission{grid-template-columns:1fr}
+  .hero-mark{display:none}
+  .kpis,.statgrid{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .steps,.plans,.team,.charts{grid-template-columns:1fr}
+  .socials{grid-template-columns:1fr}.soc.big{grid-row:auto}.discord{grid-column:auto;flex-direction:column;align-items:flex-start}
+  .trow{grid-template-columns:86px 1fr 1fr 110px;row-gap:6px;padding:14px 16px}
+  .trow .hide-m{display:none}
+  section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Pleroma">
+      <svg class="mark" data-k="2.6"></svg>
+      <svg class="wm" data-k="1.9"></svg>
+    </a>
+    <div class="links" id="links">
+      <a href="#proofs" data-i18n="nav.proofs"></a>
+      <a href="#stats" data-i18n="nav.stats"></a>
+      <a href="#offers" data-i18n="nav.offers"></a>
+      <a href="#community" data-i18n="nav.community"></a>
+      <a href="#team" data-i18n="nav.team"></a>
+    </div>
+    <div class="lang" role="group" aria-label="Langue">
+      <button data-lang="fr" class="on">FR</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <a href="#" class="btn primary discord-link" data-i18n="nav.cta"></a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="pill"><i data-i18n="hero.pillTag"></i><span data-i18n="hero.pill"></span></div>
+      <h1 data-i18n-html="hero.title"></h1>
+      <p class="lead" data-i18n="hero.lead"></p>
+      <div class="compat"><span data-i18n="hero.compat"></span><i>Scalping</i><i>Intraday</i><i>Swing</i><i>Price action</i><i>SMC / ICT</i><i data-i18n="hero.ta"></i></div>
+      <div class="ctas">
+        <a href="#" class="btn primary discord-link"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9 .3 13.6.4 18a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4-2 1 1.3 2a19.7 19.7 0 0 0 6-3c.4-5.1-.8-9.6-3.7-13.6ZM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg><span data-i18n="hero.cta1"></span></a>
+        <a href="#proofs" class="btn" data-i18n="hero.cta2"></a>
+      </div>
+    </div>
+    <div class="hero-mark"><svg class="mark big"></svg></div>
+  </div>
+  <div class="wrap">
+    <div class="kpis reveal">
+      <div class="kpi"><div class="v">78<small>%</small></div><div class="l" data-i18n="kpi.wr"></div></div>
+      <div class="kpi"><div class="v">412</div><div class="l" data-i18n="kpi.zones"></div></div>
+      <div class="kpi"><div class="v">2.4<small>R</small></div><div class="l" data-i18n="kpi.rr"></div></div>
+      <div class="kpi"><div class="v">52</div><div class="l" data-i18n="kpi.recaps"></div></div>
+    </div>
+    <p class="note" data-i18n="common.sample"></p>
+  </div>
+</header>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="head reveal"><div><div class="eyebrow" data-i18n="how.eyebrow"></div><h2 data-i18n="how.title"></h2><p class="lead" data-i18n="how.lead"></p></div></div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3 data-i18n="how.s1t"></h3><p data-i18n="how.s1d"></p></div>
+      <div class="step reveal"><div class="n">02</div><h3 data-i18n="how.s2t"></h3><p data-i18n="how.s2d"></p></div>
+      <div class="step reveal"><div class="n">03</div><h3 data-i18n="how.s3t"></h3><p data-i18n="how.s3d"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOFS -->
+<section id="proofs">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="eyebrow" data-i18n="proofs.eyebrow"></div><h2 data-i18n="proofs.title"></h2><p class="lead" data-i18n="proofs.lead"></p></div>
+      <div class="filters" id="filters">
+        <button class="chip on" data-f="all" data-i18n="proofs.fAll"></button>
+        <button class="chip" data-f="ok" data-i18n="proofs.fOk"></button>
+        <button class="chip" data-f="ko" data-i18n="proofs.fKo"></button>
+        <button class="chip" data-f="wait" data-i18n="proofs.fWait"></button>
+      </div>
+    </div>
+    <div class="sublabel reveal" data-i18n="cases.label"></div>
+    <div class="cases reveal">
+      <div class="case-tabs" id="caseTabs"></div>
+      <div class="case-view">
+        <figure class="case-fig" id="caseFig"><img id="caseImg" alt=""><span class="zoom" data-i18n="cases.zoom"></span></figure>
+        <div class="case-info" id="caseInfo"></div>
+      </div>
+    </div>
+    <div class="sublabel reveal" data-i18n="cases.tableLabel"></div>
+    <div class="table reveal" id="proofTable"></div>
+    <div class="proof-foot">
+      <p class="note" style="margin:0" data-i18n="common.sample"></p>
+      <a href="#" class="btn lnk-yt2" data-i18n="proofs.yt"></a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="wrap">
+    <div class="head reveal"><div><div class="eyebrow" data-i18n="stats.eyebrow"></div><h2 data-i18n="stats.title"></h2><p class="lead" data-i18n="stats.lead"></p></div></div>
+    <div class="statgrid">
+      <div class="tile reveal"><div class="l" data-i18n="stats.t1"></div><div class="v">78.4%</div><div class="d"><span class="up">+2.1 pts</span> <span data-i18n="stats.vsPrev"></span></div></div>
+      <div class="tile reveal"><div class="l" data-i18n="stats.t2"></div><div class="v">1.86</div><div class="d" data-i18n="stats.t2d"></div></div>
+      <div class="tile reveal"><div class="l" data-i18n="stats.t3"></div><div class="v">−4.2R</div><div class="d" data-i18n="stats.t3d"></div></div>
+      <div class="tile reveal"><div class="l" data-i18n="stats.t4"></div><div class="v">+186R</div><div class="d" data-i18n="stats.t4d"></div></div>
+    </div>
+    <div class="charts">
+      <div class="panel reveal"><h3 data-i18n="stats.c1"></h3><div class="sub" data-i18n="stats.c1s"></div><div class="cbox"><canvas id="chWr"></canvas></div></div>
+      <div class="panel reveal"><h3 data-i18n="stats.c2"></h3><div class="sub" data-i18n="stats.c2s"></div><div class="cbox"><canvas id="chCum"></canvas></div></div>
+    </div>
+    <div class="charts">
+      <div class="panel reveal"><h3 data-i18n="stats.c3"></h3><div class="sub" data-i18n="stats.c3s"></div>
+        <table class="probs" id="probTable"></table>
+      </div>
+      <div class="panel reveal"><h3 data-i18n="stats.c4"></h3><div class="sub" data-i18n="stats.c4s"></div><div class="cbox"><canvas id="chAsset"></canvas></div></div>
+    </div>
+    <p class="note" data-i18n="common.sample"></p>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div class="wrap">
+    <div class="head reveal"><div><div class="eyebrow" data-i18n="offers.eyebrow"></div><h2 data-i18n="offers.title"></h2><p class="lead" data-i18n="offers.lead"></p></div></div>
+    <div class="plans">
+      <div class="plan featured reveal">
+        <span class="tag" data-i18n="offers.freeTag"></span>
+        <div class="name" data-i18n="offers.freeName"></div>
+        <div class="price">0 €<small data-i18n="offers.until"></small></div>
+        <p class="desc" data-i18n="offers.freeDesc"></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.f1"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.f2"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.f3"></span></li>
+        </ul>
+        <a href="#" class="btn primary discord-link" data-i18n="offers.freeCta"></a>
+      </div>
+      <div class="plan reveal">
+        <span class="tag soft" data-i18n="offers.soon"></span>
+        <div class="name">Essential</div>
+        <div class="price">— €<small data-i18n="offers.month"></small></div>
+        <p class="desc" data-i18n="offers.essDesc"></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span><span class="wr">70–80% WR</span><br><span data-i18n="offers.e1"></span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.e2"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.e3"></span></li>
+        </ul>
+        <button class="btn" data-i18n="offers.notify" onclick="openNotify('Essential')"></button>
+      </div>
+      <div class="plan reveal">
+        <span class="tag soft" data-i18n="offers.soon"></span>
+        <div class="name">Premium</div>
+        <div class="price">— €<small data-i18n="offers.month"></small></div>
+        <p class="desc" data-i18n="offers.preDesc"></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.p0"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span><span class="wr">95% WR</span><br><span data-i18n="offers.p1"></span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n-html="offers.p2"></span></li>
+        </ul>
+        <button class="btn" data-i18n="offers.notify" onclick="openNotify('Premium')"></button>
+      </div>
+    </div>
+    <p class="note" data-i18n="offers.wrNote"></p>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="wrap">
+    <div class="head reveal"><div><div class="eyebrow" data-i18n="com.eyebrow"></div><h2 data-i18n="com.title"></h2><p class="lead" data-i18n="com.lead"></p></div></div>
+    <div class="socials">
+      <a href="#" class="soc big reveal" id="lnk-yt">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg></div>
+        <h3>YouTube</h3>
+        <p data-i18n="com.yt"></p>
+        <div class="yt-preview">
+          <div><span data-i18n="com.ytWeek"></span><span>S46 · 2026</span></div>
+          <div><span data-i18n="com.ytZones"></span><span>9</span></div>
+          <div><span data-i18n="com.ytValid"></span><span style="color:var(--up)">7</span></div>
+          <div><span>Winrate</span><span style="color:var(--violet-2)">77.8%</span></div>
+        </div>
+        <span class="go"><span data-i18n="com.ytGo"></span> →</span>
+      </a>
+      <a href="#" class="soc reveal" id="lnk-tt">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg></div>
+        <h3>TikTok</h3>
+        <p data-i18n="com.tt"></p>
+        <span class="go"><span data-i18n="com.follow"></span> →</span>
+      </a>
+      <a href="#" class="soc reveal" id="lnk-ig">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></div>
+        <h3>Instagram</h3>
+        <p data-i18n="com.ig"></p>
+        <span class="go"><span data-i18n="com.follow"></span> →</span>
+      </a>
+      <a href="#" class="soc discord reveal discord-link">
+        <div class="ic" style="border-color:rgba(148,70,224,.5);color:var(--violet-2)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9 .3 13.6.4 18a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4-2 1 1.3 2a19.7 19.7 0 0 0 6-3c.4-5.1-.8-9.6-3.7-13.6ZM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg></div>
+        <div class="txt"><h3>Discord</h3><p data-i18n="com.dc"></p></div>
+        <span class="btn primary" data-i18n="nav.cta"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="head reveal"><div><div class="eyebrow" data-i18n="team.eyebrow"></div><h2 data-i18n="team.title"></h2></div></div>
+    <div class="mission reveal">
+      <blockquote data-i18n="team.quote"></blockquote>
+      <div class="values">
+        <div class="val"><h4 data-i18n="team.v1t"></h4><p data-i18n="team.v1d"></p></div>
+        <div class="val"><h4 data-i18n="team.v2t"></h4><p data-i18n="team.v2d"></p></div>
+        <div class="val"><h4 data-i18n="team.v3t"></h4><p data-i18n="team.v3d"></p></div>
+      </div>
+    </div>
+    <div class="team">
+      <div class="member reveal"><div class="avatar">A</div><h3 data-i18n="team.m1n"></h3><div class="role" data-i18n="team.m1r"></div><p data-i18n="team.m1d"></p><div class="tags"><span>Forex</span><span>Indices</span><span>Price action</span></div></div>
+      <div class="member reveal"><div class="avatar">B</div><h3 data-i18n="team.m2n"></h3><div class="role" data-i18n="team.m2r"></div><p data-i18n="team.m2d"></p><div class="tags"><span>Python</span><span>Backtesting</span><span>Risk</span></div></div>
+      <div class="member reveal"><div class="avatar">C</div><h3 data-i18n="team.m3n"></h3><div class="role" data-i18n="team.m3r"></div><p data-i18n="team.m3d"></p><div class="tags"><span>Macro</span><span>Risk-on / off</span><span>Sentiment</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="head reveal"><div><div class="eyebrow">FAQ</div><h2 data-i18n="faq.title"></h2></div></div>
+    <div class="faq reveal">
+      <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+      <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+      <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+      <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+      <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <svg class="mark" data-k="1.6"></svg>
+    <h2 data-i18n="final.title"></h2>
+    <p class="lead" data-i18n="final.lead"></p>
+    <div class="countdown" id="countdown"></div>
+    <div class="ctas"><a href="#" class="btn primary discord-link" data-i18n="hero.cta1"></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><svg class="mark" data-k="2.8" style="width:30px;height:30px"></svg><svg class="wm" data-k="2" style="height:13px"></svg></div>
+      <div class="flinks">
+        <a href="#" class="lnk-yt2">YouTube</a><a href="#" class="lnk-tt2">TikTok</a><a href="#" class="lnk-ig2">Instagram</a><a href="#" class="discord-link">Discord</a>
+      </div>
+    </div>
+    <p class="risk" data-i18n="footer.risk"></p>
+    <p style="margin-top:18px">© 2026 Pleroma · <span data-i18n="footer.rights"></span></p>
+  </div>
+</footer>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lbImg" alt=""></div>
+
+<!-- Notify dialog -->
+<div id="notify" style="display:none;position:fixed;inset:0;background:rgba(5,6,10,.75);z-index:100;align-items:center;justify-content:center;padding:20px">
+  <form style="background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:32px;max-width:420px;width:100%" onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;color:var(--muted)&quot;>'+T('notify.ok')+'</p>';setTimeout(closeNotify,1800)">
+    <h3 style="font-size:22px;margin-bottom:8px" id="notifyTitle"></h3>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:22px" data-i18n="notify.desc"></p>
+    <input type="email" required placeholder="email@exemple.com" style="width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;color:var(--text);font:inherit;margin-bottom:14px">
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" class="btn" onclick="closeNotify()" data-i18n="notify.cancel"></button>
+      <button class="btn primary" data-i18n="notify.send"></button>
+    </div>
+  </form>
+</div>
+
+<script>
+/* ========= CONFIG : remplacez par vos liens ========= */
+const LINKS = {
+  discord:   '#',   // ex: https://discord.gg/xxxx
+  youtube:   'https://www.youtube.com/channel/UCnSc-9H0EcJMqbmo633Ru9Q',   // ex: https://youtube.com/@pleroma
+  tiktok:    'https://www.tiktok.com/@pleroma.pz',
+  instagram: 'https://www.instagram.com/pleroma_pz/'
+};
+
+/* ========= Logo (tracé d'après le logo officiel) ========= */
+const LOGO={
+ long:[[546,218,546,348],[546,544,546,672],[349,332,460,397],[742,332,631,397],[349,560,460,495],[742,560,631,495]],
+ short:[[515,299,525,349,'#b4b4ba'],[489,318,506,356,'#c4c4c8'],[466,336,488,366,'#d0d0d4'],[431,342,473,380,'#c4c4c8'],
+        [579,286,566,350,'#b4b4ba'],[603,315,586,355,'#9a9aa2'],[623,340,604,366,'#c4c4c8'],[656,347,619,380,'#d0d0d4'],
+        [386,393,452,415,'#9a9aa2'],[414,432,447,436,'#b4b4ba'],[406,461,447,456,'#c4c4c8'],[405,492,452,476,'#b4b4ba'],
+        [705,394,639,415,'#b4b4ba'],[675,432,644,436,'#c4c4c8'],[675,459,644,456,'#9a9aa2'],[698,495,639,476,'#b4b4ba'],
+        [472,511,427,552,'#9a9aa2'],[489,525,465,558,'#c4c4c8'],[506,535,491,569,'#b4b4ba'],[525,542,515,591,'#c4c4c8'],
+        [619,511,674,561,'#b4b4ba'],[604,525,627,557,'#d0d0d4'],[586,535,598,563,'#9a9aa2'],[566,542,580,605,'#9a9aa2']],
+ ring:{cx:546,cy:446,r:64}
+};
+const NS='http://www.w3.org/2000/svg';
+function el(svg,tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);svg.appendChild(e);return e;}
+function ringArcs(svg,cx,cy,r,w){ // two arcs with the logo's gaps (top + lower-right)
+  const P=Math.PI/180,pt=a=>[cx+Math.cos(a*P)*r,cy-Math.sin(a*P)*r];
+  const [a1,a2]=[pt(115),pt(270)],[b1,b2]=[pt(90),pt(-65)];
+  el(svg,'path',{d:`M${a1} A${r} ${r} 0 0 0 ${a2}`,fill:'none',stroke:'#9446e0','stroke-width':w,'stroke-linecap':'butt'});
+  el(svg,'path',{d:`M${b1} A${r} ${r} 0 0 1 ${b2}`,fill:'none',stroke:'#9446e0','stroke-width':w,'stroke-linecap':'butt'});
+}
+function drawMark(svg){
+  const k=+(svg.dataset.k||1);
+  svg.setAttribute('viewBox','311 211 470 470');
+  LOGO.long.forEach(([x1,y1,x2,y2])=>el(svg,'line',{x1,y1,x2,y2,stroke:'#ececf0','stroke-width':4.2*k}));
+  LOGO.short.forEach(([x1,y1,x2,y2,c])=>el(svg,'line',{x1,y1,x2,y2,stroke:c,'stroke-width':3.2*k}));
+  ringArcs(svg,LOGO.ring.cx,LOGO.ring.cy,LOGO.ring.r,4.2*k);
+}
+function drawWord(svg){
+  const k=+(svg.dataset.k||1), w=3*k, c='#e8e8ec';
+  svg.setAttribute('viewBox','200 798 692 102');
+  const path=d=>el(svg,'path',{d,fill:'none',stroke:c,'stroke-width':w});
+  path('M211 889 V812'); path('M214 810 H240 A20 20 0 0 1 240 850 H223');          // P
+  path('M308 810 V889'); path('M322 889 H352');                                    // L
+  path('M399 810 V843 M399 856 V889'); path('M399 810 H446 M414 850 H437 M399 889 H446'); // E
+  path('M493 810 V889'); path('M496 810 H522 A20 20 0 0 1 522 850 H505'); path('M521 858 L542 889'); // R
+  ringArcs(svg,628,850,39,w);                                                      // O
+  path('M713 889 V808 L745 856 L776 808 V838 M776 856 V889');                      // M
+  path('M823 889 L852 808 L872 861 M876 875 L881 889');                            // A
+}
+document.querySelectorAll('svg.mark').forEach(drawMark);
+document.querySelectorAll('svg.wm').forEach(drawWord);
+
+/* ========= Translations ========= */
+const I18N = {
+fr:{
+ 'cases.label':'Exemples réels — zones annoncées puis respectées','cases.tableLabel':'Historique complet','cases.zoom':'Agrandir',
+ 'cases.asset':'Actif','cases.tf':'Unité de temps','cases.type':'Type de zone','cases.status':'Statut','cases.src':'Capture TradingView · zones tracées avant le mouvement',
+ 'cases.c1t':'Nasdaq 100 — rejet en résistance, rebond sur support','cases.c1type':'Résistance + support',
+ 'cases.c1d':'La résistance a rejeté le prix à 10h30, puis à nouveau en fin de séance. Le support, touché par une mèche à 16h, a lancé un rebond d’environ 200 points.',
+ 'cases.c2t':'Nasdaq 100 — range entre deux zones','cases.c2type':'Range',
+ 'cases.c2d':'Le prix est resté contenu entre les deux zones toute la séance. Testé à 15h, le support a servi de point de départ à une impulsion haussière d’environ 190 points.',
+ 'cases.c3t':'Livre sterling — rejet sur zone d’offre','cases.c3type':'Zone d’offre',
+ 'cases.c3d':'Zone d’offre retestée à 9h : rejet immédiat, puis baisse d’environ 25 pips sur le reste de la séance.',
+ 'nav.proofs':'Preuves','nav.stats':'Statistiques','nav.offers':'Offres','nav.community':'Communauté','nav.team':'Équipe','nav.cta':'Rejoindre le Discord',
+ 'hero.pillTag':'GRATUIT','hero.pill':'Analyses offertes jusqu’au 31/12/2026',
+ 'hero.title':'Des zones précises.<br><em>Adaptables à toutes les stratégies.</em>',
+ 'hero.lead':'Les zones Pleroma ne remplacent pas votre méthode, elles la complètent. Quelle que soit votre stratégie, elles apportent une confirmation supplémentaire avant de prendre position. Chaque zone est annoncée à l’avance, puis validée ou invalidée publiquement.','hero.compat':'Compatible avec','hero.ta':'Analyse fondamentale',
+ 'hero.cta1':'Accéder aux analyses','hero.cta2':'Voir l’historique',
+ 'kpi.wr':'Winrate global des zones','kpi.zones':'Zones partagées et suivies','kpi.rr':'Ratio risque / rendement moyen','kpi.recaps':'Récaps hebdomadaires publiés',
+ 'common.sample':'* Données illustratives — seront remplacées par les données réelles.',
+ 'how.eyebrow':'Méthode','how.title':'Un processus simple et auditable','how.lead':'Chaque zone est annoncée avant le mouvement, horodatée, puis évaluée selon des critères fixés à l’avance.',
+ 'how.s1t':'Annonce','how.s1d':'Les zones sont publiées sur le Discord avant l’ouverture, avec actif, niveau, direction et invalidation.',
+ 'how.s2t':'Suivi','how.s2d':'Chaque zone est suivie jusqu’à validation ou invalidation, sans modification a posteriori.',
+ 'how.s3t':'Bilan','how.s3d':'Un récap vidéo chaque semaine sur YouTube : zones validées, invalidées et winrate de la période.',
+ 'proofs.eyebrow':'Preuves','proofs.title':'Historique des zones','proofs.lead':'Toutes les zones partagées, avec leur résultat. Aucune n’est retirée de l’historique.',
+ 'proofs.fAll':'Toutes','proofs.fOk':'Validées','proofs.fKo':'Invalidées','proofs.fWait':'En cours',
+ 'proofs.date':'Date','proofs.asset':'Actif','proofs.dir':'Direction','proofs.zone':'Zone','proofs.res':'Résultat','proofs.status':'Statut',
+ 'proofs.ok':'Validée','proofs.ko':'Invalidée','proofs.wait':'En cours','proofs.yt':'Voir les récaps vidéo',
+ 'stats.eyebrow':'Statistiques','stats.title':'Les chiffres, sans filtre','stats.lead':'Métriques de performance, distributions et probabilités calculées sur l’ensemble des zones publiées.',
+ 'stats.t1':'Winrate 12 mois','stats.vsPrev':'vs période précédente','stats.t2':'Profit factor','stats.t2d':'Gains bruts / pertes brutes','stats.t3':'Drawdown max','stats.t3d':'Plus forte baisse consécutive','stats.t4':'Performance cumulée','stats.t4d':'En multiples du risque (R)',
+ 'stats.c1':'Winrate mensuel','stats.c1s':'Part des zones validées par mois','stats.c2':'Performance cumulée','stats.c2s':'En R, depuis le lancement',
+ 'stats.c3':'Probabilités par configuration','stats.c3s':'Taux de réussite observé selon le type de zone','stats.c4':'Winrate par classe d’actifs','stats.c4s':'Sur 12 mois glissants',
+ 'stats.cfg':'Configuration','stats.n':'Occurr.','stats.p':'Proba.',
+ 'stats.k1':'Zone de demande H4','stats.k2':'Zone d’offre H4','stats.k3':'Retest de cassure','stats.k4':'Confluence multi-UT','stats.k5':'Zone + sentiment aligné',
+ 'stats.assets':['Forex','Indices','Matières 1res','Crypto'],
+ 'offers.eyebrow':'Offres','offers.title':'Commencez gratuitement','offers.lead':'L’accès aux analyses est offert jusqu’au 31 décembre 2026. Les formules payantes arriveront ensuite.',
+ 'offers.freeTag':'Disponible','offers.freeName':'Accès Discord','offers.until':' jusqu’au 31/12/2026','offers.freeDesc':'Toutes les analyses partagées, sans engagement ni carte bancaire.',
+ 'offers.f1':'Zones partagées chaque semaine','offers.f2':'Récap hebdo et historique complet','offers.f3':'Communauté et échanges avec l’équipe','offers.freeCta':'Rejoindre gratuitement',
+ 'offers.soon':'Bientôt','offers.month':' / mois','offers.essDesc':'Les zones à haute probabilité, pour un suivi régulier des marchés.',
+ 'offers.e1':'Zones partagées avec un winrate historique de 70 à 80 %','offers.e2':'Alertes en temps réel','offers.e3':'Accès aux statistiques détaillées',
+ 'offers.preDesc':'L’offre complète, avec nos zones les plus sélectives et le sentiment de marché.',
+ 'offers.p0':'Tout le contenu Essential','offers.p1':'Zones à 95 % de winrate historique','offers.p2':'<b>Indicateur RORO Index</b> — sentiment risk-on / risk-off actualisé en temps réel',
+ 'offers.notify':'Être prévenu','offers.wrNote':'Les winrates indiqués sont historiques et ne garantissent pas les résultats futurs.',
+ 'com.eyebrow':'Communauté','com.title':'Suivez-nous partout','com.lead':'Les analyses sur Discord, les bilans sur YouTube, l’essentiel en format court sur TikTok et Instagram.',
+ 'com.yt':'Chaque semaine, le récap des zones annoncées : celles qui ont été validées, celles qui ne l’ont pas été, et le winrate de la semaine.',
+ 'com.ytWeek':'Semaine','com.ytZones':'Zones annoncées','com.ytValid':'Zones validées','com.ytGo':'Voir la chaîne',
+ 'com.tt':'Les zones et résultats marquants, en format court.','com.ig':'Visuels des zones, résultats et coulisses de l’analyse.','com.follow':'Suivre',
+ 'com.dc':'Notre plateforme d’analyses : zones en temps réel, historique, échanges avec l’équipe. Accès offert jusqu’au 31/12/2026.',
+ 'team.eyebrow':'À propos','team.title':'L’équipe et notre mission',
+ 'team.quote':'Rendre l’analyse des marchés lisible, mesurable et vérifiable — pour que chaque décision repose sur des faits, pas sur des promesses.',
+ 'team.v1t':'Transparence','team.v1d':'Chaque zone est publiée avant le mouvement et reste dans l’historique, quel que soit son résultat.',
+ 'team.v2t':'Rigueur statistique','team.v2d':'Nos méthodes sont testées, mesurées et ajustées à partir des données.',
+ 'team.v3t':'Sobriété','team.v3d':'Pas de promesses de gains. Des analyses, des chiffres et une gestion du risque claire.',
+ 'team.m1n':'Prénom Nom','team.m1r':'Fondateur · Analyste','team.m1d':'X ans d’expérience sur les marchés. Spécialiste de l’analyse technique et des zones de liquidité.',
+ 'team.m2n':'Prénom Nom','team.m2r':'Quant · Data','team.m2d':'Responsable des statistiques, du backtesting et du suivi de la performance.',
+ 'team.m3n':'Prénom Nom','team.m3r':'Macro · Sentiment','team.m3d':'Analyse macroéconomique et conception de l’indicateur RORO Index.',
+ 'faq.title':'Questions fréquentes',
+ 'faq.q1':'L’accès est-il vraiment gratuit ?','faq.a1':'Oui. Toutes les analyses partagées sur le Discord sont offertes jusqu’au 31 décembre 2026, sans carte bancaire.',
+ 'faq.q2':'Comment est calculé le winrate ?','faq.a2':'Une zone est validée si le prix atteint l’objectif avant l’invalidation définie à l’annonce. Le winrate est le rapport entre zones validées et zones clôturées.',
+ 'faq.q3':'Quels marchés analysez-vous ?','faq.a3':'Principalement le Forex, les indices, les matières premières et les principales cryptomonnaies.',
+ 'faq.q4':'Qu’est-ce que le RORO Index ?','faq.a4':'Un indicateur propriétaire qui mesure le sentiment de marché (risk-on / risk-off) en temps réel. Il sera inclus dans la formule Premium.',
+ 'faq.q5':'S’agit-il de conseils en investissement ?','faq.a5':'Non. Nos contenus sont des analyses à caractère éducatif et informatif. Chacun reste responsable de ses décisions.',
+ 'final.title':'Accédez aux analyses dès aujourd’hui','final.lead':'Rejoignez le Discord et suivez les zones en temps réel. Offert jusqu’au 31 décembre 2026.',
+ 'cd':['jours','heures','min','sec'],
+ 'footer.risk':'Avertissement : le trading sur les marchés financiers comporte un risque élevé de perte en capital. Les performances passées ne préjugent pas des performances futures. Les contenus Pleroma sont fournis à titre informatif et éducatif et ne constituent pas un conseil en investissement personnalisé.',
+ 'footer.rights':'Tous droits réservés',
+ 'notify.title':'Formule ','notify.desc':'Laissez votre email, nous vous préviendrons au lancement.','notify.send':'Me prévenir','notify.cancel':'Annuler','notify.ok':'Merci, c’est noté.',
+ 'months':['Déc','Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov']
+},
+en:{
+ 'cases.label':'Real examples — zones announced, then respected','cases.tableLabel':'Full history','cases.zoom':'Enlarge',
+ 'cases.asset':'Asset','cases.tf':'Timeframe','cases.type':'Zone type','cases.status':'Status','cases.src':'TradingView capture · zones drawn before the move',
+ 'cases.c1t':'Nasdaq 100 — resistance rejection, support bounce','cases.c1type':'Resistance + support',
+ 'cases.c1d':'Resistance rejected price at 10:30, then again late in the session. Support, tagged by a wick at 16:00, triggered a bounce of roughly 200 points.',
+ 'cases.c2t':'Nasdaq 100 — range between two zones','cases.c2type':'Range',
+ 'cases.c2d':'Price stayed contained between both zones all session. Tested at 15:00, support became the launch point for a bullish move of roughly 190 points.',
+ 'cases.c3t':'British pound — supply zone rejection','cases.c3type':'Supply zone',
+ 'cases.c3d':'Supply zone retested at 09:00: immediate rejection, followed by a drop of roughly 25 pips through the rest of the session.',
+ 'nav.proofs':'Track record','nav.stats':'Statistics','nav.offers':'Plans','nav.community':'Community','nav.team':'Team','nav.cta':'Join the Discord',
+ 'hero.pillTag':'FREE','hero.pill':'Analyses free until 12/31/2026',
+ 'hero.title':'Precise zones.<br><em>Built to fit any strategy.</em>',
+ 'hero.lead':'Pleroma zones don’t replace your method, they complement it. Whatever your strategy, they add an extra confirmation before you take a position. Every zone is announced in advance, then publicly validated or invalidated.','hero.compat':'Works with','hero.ta':'Fundamental analysis',
+ 'hero.cta1':'Access the analyses','hero.cta2':'View the track record',
+ 'kpi.wr':'Overall zone win rate','kpi.zones':'Zones shared and tracked','kpi.rr':'Average risk / reward','kpi.recaps':'Weekly recaps published',
+ 'common.sample':'* Illustrative data — to be replaced with real data.',
+ 'how.eyebrow':'Method','how.title':'A simple, auditable process','how.lead':'Each zone is announced before the move, timestamped, then assessed against criteria set in advance.',
+ 'how.s1t':'Announce','how.s1d':'Zones are posted on Discord before the open, with asset, level, direction and invalidation.',
+ 'how.s2t':'Track','how.s2d':'Each zone is tracked until validated or invalidated, with no after-the-fact edits.',
+ 'how.s3t':'Review','how.s3d':'A weekly video recap on YouTube: validated zones, invalidated zones and the period’s win rate.',
+ 'proofs.eyebrow':'Track record','proofs.title':'Zone history','proofs.lead':'Every zone we share, with its outcome. None is ever removed from the record.',
+ 'proofs.fAll':'All','proofs.fOk':'Validated','proofs.fKo':'Invalidated','proofs.fWait':'Open',
+ 'proofs.date':'Date','proofs.asset':'Asset','proofs.dir':'Direction','proofs.zone':'Zone','proofs.res':'Result','proofs.status':'Status',
+ 'proofs.ok':'Validated','proofs.ko':'Invalidated','proofs.wait':'Open','proofs.yt':'Watch the video recaps',
+ 'stats.eyebrow':'Statistics','stats.title':'The numbers, unfiltered','stats.lead':'Performance metrics, distributions and probabilities computed across every published zone.',
+ 'stats.t1':'12-month win rate','stats.vsPrev':'vs previous period','stats.t2':'Profit factor','stats.t2d':'Gross gains / gross losses','stats.t3':'Max drawdown','stats.t3d':'Largest consecutive decline','stats.t4':'Cumulative performance','stats.t4d':'In multiples of risk (R)',
+ 'stats.c1':'Monthly win rate','stats.c1s':'Share of zones validated each month','stats.c2':'Cumulative performance','stats.c2s':'In R, since launch',
+ 'stats.c3':'Probabilities by setup','stats.c3s':'Observed success rate by zone type','stats.c4':'Win rate by asset class','stats.c4s':'Rolling 12 months',
+ 'stats.cfg':'Setup','stats.n':'Count','stats.p':'Prob.',
+ 'stats.k1':'H4 demand zone','stats.k2':'H4 supply zone','stats.k3':'Breakout retest','stats.k4':'Multi-timeframe confluence','stats.k5':'Zone + aligned sentiment',
+ 'stats.assets':['Forex','Indices','Commodities','Crypto'],
+ 'offers.eyebrow':'Plans','offers.title':'Start for free','offers.lead':'Access to our analyses is free until December 31, 2026. Paid plans will follow.',
+ 'offers.freeTag':'Available','offers.freeName':'Discord access','offers.until':' until 12/31/2026','offers.freeDesc':'Every shared analysis, no commitment, no credit card.',
+ 'offers.f1':'Zones shared every week','offers.f2':'Weekly recap and full history','offers.f3':'Community and direct exchange with the team','offers.freeCta':'Join for free',
+ 'offers.soon':'Coming soon','offers.month':' / month','offers.essDesc':'High-probability zones for consistent market coverage.',
+ 'offers.e1':'Shared zones with a 70–80% historical win rate','offers.e2':'Real-time alerts','offers.e3':'Access to detailed statistics',
+ 'offers.preDesc':'The complete offer, with our most selective zones and market sentiment.',
+ 'offers.p0':'Everything in Essential','offers.p1':'Zones with a 95% historical win rate','offers.p2':'<b>RORO Index indicator</b> — risk-on / risk-off sentiment updated in real time',
+ 'offers.notify':'Get notified','offers.wrNote':'Win rates shown are historical and do not guarantee future results.',
+ 'com.eyebrow':'Community','com.title':'Follow us everywhere','com.lead':'Analyses on Discord, reviews on YouTube, the highlights in short format on TikTok and Instagram.',
+ 'com.yt':'Every week, a recap of the zones we announced: which were validated, which weren’t, and the week’s win rate.',
+ 'com.ytWeek':'Week','com.ytZones':'Zones announced','com.ytValid':'Zones validated','com.ytGo':'Visit the channel',
+ 'com.tt':'Key zones and results, in short format.','com.ig':'Zone visuals, results and behind-the-scenes analysis.','com.follow':'Follow',
+ 'com.dc':'Our analysis platform: real-time zones, history, direct exchange with the team. Free access until 12/31/2026.',
+ 'team.eyebrow':'About','team.title':'The team and our mission',
+ 'team.quote':'Make market analysis readable, measurable and verifiable — so every decision rests on facts, not promises.',
+ 'team.v1t':'Transparency','team.v1d':'Every zone is published before the move and stays in the record, whatever the outcome.',
+ 'team.v2t':'Statistical rigor','team.v2d':'Our methods are tested, measured and refined from the data.',
+ 'team.v3t':'Restraint','team.v3d':'No profit promises. Analyses, numbers and clear risk management.',
+ 'team.m1n':'First Last','team.m1r':'Founder · Analyst','team.m1d':'X years of market experience. Specialist in technical analysis and liquidity zones.',
+ 'team.m2n':'First Last','team.m2r':'Quant · Data','team.m2d':'Leads statistics, backtesting and performance tracking.',
+ 'team.m3n':'First Last','team.m3r':'Macro · Sentiment','team.m3d':'Macroeconomic analysis and design of the RORO Index indicator.',
+ 'faq.title':'Frequently asked questions',
+ 'faq.q1':'Is access really free?','faq.a1':'Yes. Every analysis shared on Discord is free until December 31, 2026, no credit card required.',
+ 'faq.q2':'How is the win rate calculated?','faq.a2':'A zone is validated if price reaches the target before the invalidation level set at announcement. Win rate is validated zones divided by closed zones.',
+ 'faq.q3':'Which markets do you cover?','faq.a3':'Mainly Forex, indices, commodities and the major cryptocurrencies.',
+ 'faq.q4':'What is the RORO Index?','faq.a4':'A proprietary indicator measuring market sentiment (risk-on / risk-off) in real time. It will be included in the Premium plan.',
+ 'faq.q5':'Is this investment advice?','faq.a5':'No. Our content is educational and informational analysis. Everyone remains responsible for their own decisions.',
+ 'final.title':'Access the analyses today','final.lead':'Join the Discord and follow zones in real time. Free until December 31, 2026.',
+ 'cd':['days','hours','min','sec'],
+ 'footer.risk':'Risk warning: trading financial markets carries a high risk of capital loss. Past performance is not indicative of future results. Pleroma content is provided for informational and educational purposes and does not constitute personalized investment advice.',
+ 'footer.rights':'All rights reserved',
+ 'notify.title':'Plan ','notify.desc':'Leave your email and we’ll let you know at launch.','notify.send':'Notify me','notify.cancel':'Cancel','notify.ok':'Thanks, you’re on the list.',
+ 'months':['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov']
+}};
+let lang='fr';
+try{ const s=localStorage.getItem('pleroma-lang'); if(s) lang=s; else if(!(navigator.language||'fr').startsWith('fr')) lang='en'; }catch(e){}
+const T=k=>I18N[lang][k];
+
+/* ========= Proof data (exemple) ========= */
+const PROOFS=[
+ ['12/11','EUR/USD','long','1.0712 – 1.0698','+2.6R','ok'],
+ ['12/11','NAS100','short','20 940 – 20 985','—','wait'],
+ ['11/11','XAU/USD','long','2 612 – 2 604','+3.1R','ok'],
+ ['10/11','GBP/USD','short','1.2955 – 1.2970','+1.8R','ok'],
+ ['07/11','US30','long','43 120 – 43 060','−1R','ko'],
+ ['06/11','BTC/USD','long','68 400 – 67 900','+2.2R','ok'],
+ ['05/11','USD/JPY','short','152.40 – 152.75','+2.0R','ok'],
+ ['04/11','GER40','long','19 180 – 19 120','+1.5R','ok'],
+ ['31/10','EUR/USD','short','1.0890 – 1.0905','−1R','ko'],
+ ['30/10','XAU/USD','long','2 740 – 2 731','+2.8R','ok'],
+ ['29/10','SPX500','long','5 805 – 5 790','+1.9R','ok'],
+ ['28/10','WTI','short','71.40 – 71.85','+2.4R','ok']
+];
+let filter='all';
+function renderProofs(){
+  const head=`<div class="trow th"><span>${T('proofs.date')}</span><span>${T('proofs.asset')}</span><span>${T('proofs.dir')}</span><span class="hide-m">${T('proofs.zone')}</span><span>${T('proofs.status')}</span></div>`;
+  const rows=PROOFS.filter(r=>filter==='all'||r[5]===filter).map(r=>`<div class="trow"><span class="mono" style="color:var(--muted)">${r[0]}/2026</span><span class="asset">${r[1]}</span><span class="dir ${r[2]}">${r[2]==='long'?'▲ LONG':'▼ SHORT'}</span><span class="mono hide-m">${r[3]}</span><span><span class="status ${r[5]}">${T('proofs.'+r[5])}</span></span></div>`).join('');
+  document.getElementById('proofTable').innerHTML=head+rows;
+}
+document.querySelectorAll('#filters .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');filter=b.dataset.f;renderProofs();});
+
+
+/* ========= Cases ========= */
+const CASES=[
+ {img:'img/nq-1.webp',sym:'NQ1!',name:'Nasdaq 100 E-mini',tf:'5 min',k:'c1'},
+ {img:'img/nq-2.webp',sym:'NQ1!',name:'Nasdaq 100 E-mini',tf:'5 min',k:'c2'},
+ {img:'img/gbp-1.webp',sym:'6B1!',name:'British Pound Futures',tf:'15 min',k:'c3'}
+];
+let caseIdx=0;
+function renderCases(){
+  document.getElementById('caseTabs').innerHTML=CASES.map((c,i)=>`<button class="case-tab ${i===caseIdx?'on':''}" data-i="${i}"><b>${c.sym} · ${c.tf}</b><span>${T('cases.'+c.k+'type')}</span></button>`).join('');
+  document.querySelectorAll('.case-tab').forEach(b=>b.onclick=()=>{caseIdx=+b.dataset.i;renderCases();});
+  const c=CASES[caseIdx], img=document.getElementById('caseImg');
+  img.src=c.img; img.alt=T('cases.'+c.k+'t');
+  document.getElementById('caseInfo').innerHTML=`<h3>${T('cases.'+c.k+'t')}</h3>
+    <div class="meta"><div><span>${T('cases.asset')}</span><b>${c.name}</b></div><div><span>${T('cases.tf')}</span><b>${c.tf}</b></div>
+    <div><span>${T('cases.type')}</span><b>${T('cases.'+c.k+'type')}</b></div><div><span>${T('cases.status')}</span><b><span class="status ok">${T('proofs.ok')}</span></b></div></div>
+    <p>${T('cases.'+c.k+'d')}</p><div class="src">${T('cases.src')}</div>`;
+}
+document.getElementById('caseFig').onclick=()=>{document.getElementById('lbImg').src=CASES[caseIdx].img;document.getElementById('lightbox').style.display='flex';};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').style.display='none';});
+
+/* ========= Probabilities ========= */
+const PROBS=[['stats.k1',86,81],['stats.k2',74,77],['stats.k3',58,72],['stats.k4',41,88],['stats.k5',22,95]];
+function renderProbs(){
+  document.getElementById('probTable').innerHTML=`<tr><th>${T('stats.cfg')}</th><th>${T('stats.n')}</th><th>${T('stats.p')}</th></tr>`+
+   PROBS.map(([k,n,p])=>`<tr><td>${T(k)}<div class="bar"><span style="width:${p}%"></span></div></td><td>${n}</td><td style="color:var(--text)">${p}%</td></tr>`).join('');
+}
+
+/* ========= Charts ========= */
+let charts=[];
+function renderCharts(){
+  if(!window.Chart) return;
+  charts.forEach(c=>c.destroy());charts=[];
+  Chart.defaults.color='#8a8d99';Chart.defaults.font.family="'IBM Plex Mono', monospace";Chart.defaults.font.size=11;
+  const grid={color:'#1f2230',drawTicks:false},border={display:false};
+  const tip={backgroundColor:'#171a24',borderColor:'#2a2e3e',borderWidth:1,padding:10,titleColor:'#e8e8ec',bodyColor:'#e8e8ec',displayColors:false};
+  const months=T('months'), wr=[74,79,72,81,76,83,77,80,75,82,78,79];
+  charts.push(new Chart(chWr,{type:'bar',data:{labels:months,datasets:[{data:wr,backgroundColor:wr.map((v,i)=>i===11?'#9446e0':'rgba(148,70,224,.38)'),borderRadius:3,maxBarThickness:26}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tip,callbacks:{label:c=>c.raw+'%'}}},scales:{y:{min:50,max:100,grid,border,ticks:{callback:v=>v+'%',padding:8,stepSize:10}},x:{grid:{display:false},border}}}}));
+  let cum=0; const cumData=[12,14,9,18,13,20,15,17,12,19,16,21].map(v=>cum+=v);
+  charts.push(new Chart(chCum,{type:'line',data:{labels:months,datasets:[{data:cumData,borderColor:'#b07cf0',borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:.3,fill:true,
+    backgroundColor:ctx=>{const g=ctx.chart.ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(148,70,224,.25)');g.addColorStop(1,'rgba(148,70,224,0)');return g;}}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tip,mode:'index',intersect:false,callbacks:{label:c=>'+'+c.raw+'R'}}},interaction:{mode:'index',intersect:false},scales:{y:{grid,border,ticks:{callback:v=>v+'R',padding:8}},x:{grid:{display:false},border,ticks:{maxTicksLimit:6}}}}}));
+  charts.push(new Chart(chAsset,{type:'bar',data:{labels:T('stats.assets'),datasets:[{data:[80,77,79,71],backgroundColor:'rgba(148,70,224,.55)',hoverBackgroundColor:'#9446e0',borderRadius:3,maxBarThickness:22}]},
+    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tip,callbacks:{label:c=>c.raw+'%'}}},scales:{x:{min:50,max:100,grid,border,ticks:{callback:v=>v+'%',padding:6}},y:{grid:{display:false},border,ticks:{font:{family:"'Inter', sans-serif",size:12}}}}}}));
+}
+
+/* ========= Countdown to 31/12/2026 ========= */
+function tick(){
+  const end=new Date('2026-12-31T23:59:59+01:00'), d=Math.max(0,end-new Date()), L=T('cd');
+  const v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
+  document.getElementById('countdown').innerHTML=v.map((x,i)=>`<div><b>${String(x).padStart(2,'0')}</b><span>${L[i]}</span></div>`).join('');
+}
+setInterval(tick,1000);
+
+/* ========= Apply language ========= */
+function apply(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T(el.dataset.i18n);if(v!=null)el.textContent=v;});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=T(el.dataset.i18nHtml);});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  renderProofs();renderCases();renderProbs();renderCharts();tick();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('pleroma-lang',lang)}catch(e){};apply();});
+
+/* ========= Links ========= */
+document.querySelectorAll('.discord-link').forEach(a=>a.href=LINKS.discord);
+[['#lnk-yt, .lnk-yt2','youtube'],['#lnk-tt, .lnk-tt2','tiktok'],['#lnk-ig, .lnk-ig2','instagram']].forEach(([s,k])=>document.querySelectorAll(s).forEach(a=>a.href=LINKS[k]));
+document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+
+/* ========= Notify modal ========= */
+const notifyEl=document.getElementById('notify'), notifyHTML=notifyEl.innerHTML;
+function openNotify(p){notifyEl.innerHTML=notifyHTML;apply();document.getElementById('notifyTitle').textContent=T('notify.title')+p;notifyEl.style.display='flex';}
+function closeNotify(){notifyEl.style.display='none';}
+notifyEl.addEventListener('click',e=>{if(e.target===notifyEl)closeNotify();});
+
+/* ========= Reveal ========= */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+apply();
+</script>
+</body>
+</html>
