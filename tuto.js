@@ -2,20 +2,22 @@
 {
 const PINS = {
 fr:[
-  [75.5, 5.6, 'Actif et unité de temps', 'Le marché analysé et l’unité de temps des bougies.'],
-  [14.1, 31.3, 'Sens et objectif', 'BUY ou SELL, et la cible en ticks à viser depuis ton entrée.'],
-  [52, 31.3, 'La zone : 68 %', 'Le cœur de la distribution (±1σ). C’est là que la réaction est la plus probable.'],
-  [38, 26, 'L’extension : 95 %', 'Bande en pointillés (±2σ). Le prix peut déborder ici sans casser le scénario.'],
-  [66, 21, 'La limite : 99,7 %', 'Fine ligne pointillée (±3σ). Au-delà, la zone est invalidée.'],
-  [95.8, 27.8, 'Les prix exacts', 'Pastilles pleines : bords de la zone. Pastilles en pointillés : bords de l’extension.']
+  [75.9, 5.6, 'Actif et unité de temps', 'Le marché analysé et l’unité de temps des bougies (ici GBP/USD en 15 minutes).'],
+  [21.5, 44.4, 'Zone, sens et objectif', 'Le numéro de la zone, BUY ou SELL, et la cible en ticks à viser depuis ton entrée.'],
+  [38.8, 48.3, 'La zone : 68 %', 'Le cœur de la distribution (±1σ). C’est là que la réaction est la plus probable.'],
+  [47.5, 41.5, 'L’extension : 95 %', 'Bande plus sombre entre les tirets (±2σ). Le prix peut déborder ici sans casser le scénario.'],
+  [35, 34.8, 'La limite : 99,7 %', 'Fine ligne pointillée (±3σ). Au-delà, la zone est invalidée.'],
+  [83.4, 38.3, 'La courbe en cloche', 'Elle montre où se concentrent les réactions : 68 % dans la zone, de moins en moins vers les bords.'],
+  [96, 48.3, 'Les prix exacts', 'Pastilles pleines : bords de la zone. Pastilles en pointillés : bords de l’extension.']
 ],
 en:[
-  [75.5, 5.6, 'Asset and timeframe', 'The market analysed and the candle timeframe.'],
-  [14.1, 31.3, 'Direction and target', 'BUY or SELL, and the target in ticks from your entry.'],
-  [52, 31.3, 'The zone: 68%', 'The core of the distribution (±1σ). This is where a reaction is most likely.'],
-  [38, 26, 'The extension: 95%', 'Dashed band (±2σ). Price can overshoot here without breaking the scenario.'],
-  [66, 21, 'The limit: 99.7%', 'Thin dotted line (±3σ). Beyond it, the zone is invalidated.'],
-  [95.8, 27.8, 'Exact prices', 'Solid tags: zone edges. Dashed tags: extension edges.']
+  [75.9, 5.6, 'Asset and timeframe', 'The market analysed and the candle timeframe (here GBP/USD on 15 minutes).'],
+  [21.5, 44.4, 'Zone, direction and target', 'The zone number, BUY or SELL, and the target in ticks from your entry.'],
+  [38.8, 48.3, 'The zone: 68%', 'The core of the distribution (±1σ). This is where a reaction is most likely.'],
+  [47.5, 41.5, 'The extension: 95%', 'Darker band between the dashes (±2σ). Price can overshoot here without breaking the scenario.'],
+  [35, 34.8, 'The limit: 99.7%', 'Thin dotted line (±3σ). Beyond it, the zone is invalidated.'],
+  [83.4, 38.3, 'The bell curve', 'It shows where reactions cluster: 68% inside the zone, fewer and fewer towards the edges.'],
+  [96, 48.3, 'Exact prices', 'Solid tags: zone edges. Dashed tags: extension edges.']
 ]};
 
 const page = document.getElementById('p-tuto');
