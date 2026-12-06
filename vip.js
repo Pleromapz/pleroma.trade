@@ -8,7 +8,7 @@ fr:{
  'vip.login':'Se connecter','vip.account':'Espace VIP','vip.title':'Analyses VIP',
  'vip.lead':'Les zones et analyses réservées aux membres, publiées en temps réel.',
  'vip.gateT':'Espace réservé aux membres',
- 'vip.gateP':'Créez votre compte gratuitement en un clic avec Google pour accéder aux analyses en cours et à tout l’historique.',
+ 'vip.gateP':'Connectez-vous avec Google pour consulter tout l’historique. Les analyses en cours sont réservées aux abonnés.',
  'vip.google':'Continuer avec Google',
  'vip.legal':'En continuant, vous acceptez notre <a href="confidentialite.html">politique de confidentialité</a>. Nous recevons uniquement votre nom et votre adresse e-mail.',
  'vip.live':'En cours','vip.done':'Historique','vip.logout':'Se déconnecter',
@@ -22,20 +22,24 @@ fr:{
  'vip.all':'Toutes','vip.allA':'Tous les actifs','vip.wins':'Validées','vip.losses':'Invalidées','vip.stWin':'✓ Validée','vip.stLose':'✕ Invalidée',
  'vip.rate':'Taux de réussite','vip.rateOf':'sur {n} zones clôturées','vip.zOk':'{v}/{n} zones validées','vip.zKo':'{v}/{n} zones invalidées','vip.zone':'Zone','vip.vRes':'Résultat','vip.vAnn':'Annonce','vip.emptyF':'Aucune analyse dans cette catégorie pour le moment.','tile.vip':'Analyses réservées aux membres.',
  'home.proofs':'Accéder aux preuves','tile.community':'Réseaux sociaux, équipe et FAQ.',
- 'final.lead':'Créez votre compte gratuit en un clic et suivez les zones en temps réel. Offert jusqu’au 31 décembre 2026.',
+ 'final.lead':'Connectez-vous en un clic pour consulter l’historique, puis choisissez une formule pour suivre les zones en temps réel.',
  'pv.topT':'Chaque zone ci-dessous a été publiée avant le mouvement.','pv.topP':'Les prochaines arrivent dans l’espace VIP.','pv.go':'Accéder aux analyses VIP',
- 'pv.endT':'Les prochaines zones sont publiées dans l’espace VIP','pv.endP':'Toutes ces analyses y ont été partagées à l’avance, avant que le prix n’arrive sur la zone. Créez votre compte pour recevoir les suivantes en temps réel.','pv.endS':'Gratuit · Sans carte bancaire · Connexion Google en un clic',
+ 'pv.endT':'Les prochaines zones sont publiées dans l’espace VIP','pv.endP':'Toutes ces analyses y ont été partagées à l’avance, avant que le prix n’arrive sur la zone. Abonnez-vous pour recevoir les suivantes en temps réel.','pv.endS':'Connexion Google en un clic',
  'off.f1':'Accès à toutes les analyses VIP','off.f2':'Accès aux analyses macroéconomiques','off.f3':'Accès au Gamma exposure','off.f4':'RORO Index Indicator','off.f5':'Analyse macroéconomique et technique d’actions (Stock Picking)',
  'off.essD':'Toutes nos analyses de zones, en cours et historique.','off.preD':'Les analyses, plus la lecture macroéconomique et le sentiment de marché.','off.eliD':'L’offre complète, avec le Stock Picking.',
  'off.cmpT':'Comparer les offres','off.cmpF':'Contenu',
  'disc.t':'Avant de continuer','disc.p':'Contenu fourni à titre informatif et éducatif uniquement. Il ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi. Les performances passées ne préjugent pas des performances futures. Chacun reste seul responsable de ses décisions d’investissement et de leurs conséquences. Pleroma ne saurait être tenu responsable des pertes éventuelles.',
- 'disc.chk':'J’ai lu et j’accepte ces conditions.','disc.ok':'J’accepte et je continue','disc.no':'Annuler'
+ 'disc.chk':'J’ai lu et j’accepte ces conditions.','disc.ok':'J’accepte et je continue','disc.no':'Annuler',
+ 'lock.n1':'1 analyse en cours en ce moment','lock.n':'{n} analyses en cours en ce moment','lock.n0':'Les prochaines analyses arrivent ici',
+ 'lock.t':'Les analyses en cours sont réservées aux abonnés','lock.exp':'Votre abonnement {p} a expiré le {d}',
+ 'lock.p':'Abonnez-vous pour recevoir chaque zone avant le mouvement, en temps réel. L’historique reste accessible avec votre compte.',
+ 'lock.go':'Voir les offres','lock.renew':'Renouveler mon abonnement','lock.hist':'Voir l’historique','sub.exp':'Expiré'
 },
 en:{
  'vip.login':'Sign in','vip.account':'VIP area','vip.title':'VIP analyses',
  'vip.lead':'Members-only zones and analyses, published in real time.',
  'vip.gateT':'Members-only area',
- 'vip.gateP':'Create your free account in one click with Google to access open analyses and the full history.',
+ 'vip.gateP':'Sign in with Google to browse the full history. Open analyses are reserved for subscribers.',
  'vip.google':'Continue with Google',
  'vip.legal':'By continuing, you accept our <a href="confidentialite.html">privacy policy</a> (in French). We only receive your name and email address.',
  'vip.live':'Open','vip.done':'History','vip.logout':'Sign out',
@@ -49,14 +53,18 @@ en:{
  'vip.all':'All','vip.allA':'All assets','vip.wins':'Validated','vip.losses':'Invalidated','vip.stWin':'✓ Validated','vip.stLose':'✕ Invalidated',
  'vip.rate':'Success rate','vip.rateOf':'out of {n} closed zones','vip.zOk':'{v}/{n} zones validated','vip.zKo':'{v}/{n} zones invalidated','vip.zone':'Zone','vip.vRes':'Result','vip.vAnn':'Call','vip.emptyF':'No analysis in this category yet.','tile.vip':'Members-only analyses.',
  'home.proofs':'See the track record','tile.community':'Socials, team and FAQ.',
- 'final.lead':'Create your free account in one click and follow zones in real time. Free until December 31, 2026.',
+ 'final.lead':'Sign in with one click to browse the history, then pick a plan to follow zones in real time.',
  'pv.topT':'Every zone below was posted before the move.','pv.topP':'The next ones land in the VIP area.','pv.go':'Access the VIP analyses',
- 'pv.endT':'The next zones are posted in the VIP area','pv.endP':'Every analysis here was shared there in advance, before price reached the zone. Create your account to get the next ones in real time.','pv.endS':'Free · No credit card · One-click Google sign-in',
+ 'pv.endT':'The next zones are posted in the VIP area','pv.endP':'Every analysis here was shared there in advance, before price reached the zone. Subscribe to get the next ones in real time.','pv.endS':'One-click Google sign-in',
  'off.f1':'Access to all VIP analyses','off.f2':'Access to macroeconomic analyses','off.f3':'Access to Gamma exposure','off.f4':'RORO Index Indicator','off.f5':'Macroeconomic and technical stock analysis (Stock Picking)',
  'off.essD':'All our zone analyses, open and history.','off.preD':'The analyses, plus macro reading and market sentiment.','off.eliD':'The complete plan, with Stock Picking.',
  'off.cmpT':'Compare plans','off.cmpF':'Content',
  'disc.t':'Before you continue','disc.p':'For informational and educational purposes only. This is not investment advice, a personal recommendation, or a solicitation to buy or sell any financial instrument. Trading futures and leveraged products involves a high risk of loss, which may exceed your initial investment. Past performance is not indicative of future results. You are solely responsible for your trading decisions and their consequences. Pleroma accepts no liability for any losses.',
- 'disc.chk':'I have read and accept these terms.','disc.ok':'I accept and continue','disc.no':'Cancel'
+ 'disc.chk':'I have read and accept these terms.','disc.ok':'I accept and continue','disc.no':'Cancel',
+ 'lock.n1':'1 analysis open right now','lock.n':'{n} analyses open right now','lock.n0':'The next analyses land here',
+ 'lock.t':'Open analyses are reserved for subscribers','lock.exp':'Your {p} plan expired on {d}',
+ 'lock.p':'Subscribe to get every zone before the move, in real time. The history stays available with your account.',
+ 'lock.go':'See the plans','lock.renew':'Renew my plan','lock.hist':'View the history','sub.exp':'Expired'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const V = k => VT[L()][k];
@@ -67,6 +75,9 @@ const GICON = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20
 const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 
 let sb = null, session = null, rows = null, tab = 'live', loading = false, failed = false, authMsg = '';
+let sub = null, liveN = null;
+const PLAN = {essential:'Essential', premium:'Premium', elite:'Elite'};
+const hasAccess = () => !!(sub && Date.parse(sub.paid_until) > Date.now());
 let pubRows = null, pubLoading = false, pubFailed = false;
 const hf = {r:'all', a:'all'}, pf = {r:'all', a:'all'}, lf = {a:'all'};
 /* Actifs du filtre : code affiché + mots reconnus dans le titre de l'analyse */
@@ -151,18 +162,22 @@ async function signIn(btn){
 }
 async function signOut(){
   if(sb) await sb.auth.signOut();
-  session = null; rows = null; render(); renderAuthBtn();
+  session = null; rows = null; sub = null; liveN = null; render(); renderAuthBtn();
 }
 
 /* ----- données ----- */
 async function load(){
   if(!sb || !session || loading) return;
   loading = true; failed = false; render();
-  const { data, error } = await sb.from('analyses')
-    .select('id,created_at,title,asset,timeframe,description,image,result_image,status,result,closed_at,zones')
-    .order('created_at', { ascending:false });
+  const [an, sb2, lc] = await Promise.all([
+    sb.from('analyses').select('id,created_at,title,asset,timeframe,description,image,result_image,status,result,closed_at,zones').order('created_at', { ascending:false }),
+    sb.from('subscriptions').select('plan,paid_until').maybeSingle(),
+    sb.rpc('live_count')
+  ]);
   loading = false;
-  if(error){ failed = true; rows = null; } else { rows = data || []; }
+  sub = sb2 && !sb2.error ? sb2.data : null;
+  liveN = lc && !lc.error && typeof lc.data === 'number' ? lc.data : null;
+  if(an.error){ failed = true; rows = null; } else { rows = an.data || []; }
   render();
 }
 
@@ -337,23 +352,27 @@ function render(){
   const live = (rows||[]).filter(a=>a.status!=='terminee');
   const done = (rows||[]).filter(a=>a.status==='terminee');
   const bar = vEl('div','vip-bar');
-  const sub = vEl('div','vip-sub');
-  [['live',V('vip.live'),live.length],['done',V('vip.done'),done.length]].forEach(([k,lbl,n])=>{
+  const tabsEl = vEl('div','vip-sub');
+  const acc = hasAccess();
+  [['live',V('vip.live'),acc ? live.length : liveN],['done',V('vip.done'),done.length]].forEach(([k,lbl,n])=>{
     const b = vEl('button', k===tab?'on':''); b.type='button';
-    b.appendChild(document.createTextNode(lbl)); if(rows) b.appendChild(vEl('b','', String(n)));
+    if(k==='live' && !acc){ const ic = vEl('span','lk'); ic.innerHTML = LOCK; b.appendChild(ic); }
+    b.appendChild(document.createTextNode(lbl)); if(rows && n!=null) b.appendChild(vEl('b','', String(n)));
     b.addEventListener('click', ()=>{ tab=k; render(); });
-    sub.appendChild(b);
+    tabsEl.appendChild(b);
   });
   const user = vEl('div','vip-user');
   const av = vEl('span','av', initials(session.user));
+  if(sub && PLAN[sub.plan]) user.appendChild(vEl('span', 'plan' + (acc ? '' : ' off'), PLAN[sub.plan] + (acc ? '' : ' · ' + V('sub.exp'))));
   const mail = vEl('span','', session.user?.email || '');
   const out = vEl('button','', V('vip.logout')); out.type='button'; out.addEventListener('click', signOut);
   user.append(av, mail, out);
-  bar.append(sub, user);
+  bar.append(tabsEl, user);
   box.appendChild(bar);
 
   if(loading && !rows){ box.appendChild(vEl('div','vip-load', V('vip.loading'))); return; }
   if(failed){ box.appendChild(vEl('div','vip-msg err', V('vip.err'))); return; }
+  if(tab==='live' && !acc){ lockView(box); return; }
   if(tab==='done' && done.length){ histView(box, done, hf, render); return; }
   if(tab==='live' && live.length){ liveView(box, live, lf, render); return; }
   const list = tab==='live' ? live : done;
@@ -366,6 +385,30 @@ function render(){
   const grid = vEl('div','vip-list');
   list.forEach(a=>grid.appendChild(card(a)));
   box.appendChild(grid);
+}
+
+/* ----- En cours sans abonnement actif : aperçu flouté + appel vers les offres ----- */
+function lockView(target){
+  const w = vEl('div','vip-lock');
+  const bg = vEl('div','vl-bg'); bg.setAttribute('aria-hidden','true');
+  for(let i=0;i<2;i++){
+    const c = vEl('div','an'); const im = vEl('img'); im.src = 'tuto-6b1.webp'; im.alt = ''; c.appendChild(im);
+    const b = vEl('div','an-body'); ['w40','w80','w60'].forEach(x=>b.appendChild(vEl('i','sk '+x))); c.appendChild(b);
+    bg.appendChild(c);
+  }
+  w.appendChild(bg);
+  const cd = vEl('div','vl-card');
+  const lk = vEl('div','vl-ic'); lk.innerHTML = LOCK; cd.appendChild(lk);
+  cd.appendChild(vEl('div','vl-n', liveN ? (liveN===1 ? V('lock.n1') : V('lock.n').replace('{n}', liveN)) : V('lock.n0')));
+  const exp = sub && PLAN[sub.plan];
+  cd.appendChild(vEl('h3','', exp ? V('lock.exp').replace('{p}', PLAN[sub.plan]).replace('{d}', fmtDate(sub.paid_until)) : V('lock.t')));
+  cd.appendChild(vEl('p','', V('lock.p')));
+  const go = vEl('a','btn primary vl-go'); go.href = '#offres'; go.innerHTML = STAR; go.appendChild(vEl('span','', exp ? V('lock.renew') : V('lock.go'))); go.appendChild(vEl('span','ar','→'));
+  cd.appendChild(go);
+  const h = vEl('button','vl-hist', V('lock.hist')); h.type = 'button'; h.addEventListener('click', ()=>{ tab='done'; render(); window.scrollTo(0, page.offsetTop); });
+  cd.appendChild(h);
+  w.appendChild(cd);
+  target.appendChild(w);
 }
 
 /* ----- navigation vers la page VIP ----- */
