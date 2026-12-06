@@ -9,14 +9,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="vip.css">
-<link rel="stylesheet" href="tuto.css">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="vip.css?v=7">
+<link rel="stylesheet" href="tuto.css?v=7">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
-<script src="app.js" defer></script>
-<script src="vip.js" defer></script>
-<script src="tuto.js" defer></script>
+<script src="app.js?v=7" defer></script>
+<script src="vip.js?v=7" defer></script>
+<script src="tuto.js?v=7" defer></script>
 </head>
 <body>
 
@@ -127,30 +127,6 @@
       <div><div class="eyebrow" data-i18n="proofs.eyebrow"></div><h2 data-i18n="proofs.title"></h2><p class="lead" data-i18n="proofs.lead"></p></div>
     </div>
     <div id="proofBox"></div>
-    <div class="proof-old" hidden>
-    <div class="sublabel" data-i18n="cases.label"></div>
-    <div class="cases">
-      <div class="case-tabs" id="caseTabs"></div>
-      <div class="case-view">
-        <figure class="case-fig" id="caseFig"><img id="caseImg" alt=""><span class="zoom" data-i18n="cases.zoom"></span></figure>
-        <div class="case-info" id="caseInfo"></div>
-      </div>
-    </div>
-    <div class="table-head">
-      <div class="sublabel" data-i18n="cases.tableLabel"></div>
-      <div class="filters" id="filters">
-        <button class="chip on" data-f="all" data-i18n="proofs.fAll"></button>
-        <button class="chip" data-f="ok" data-i18n="proofs.fOk"></button>
-        <button class="chip" data-f="ko" data-i18n="proofs.fKo"></button>
-        <button class="chip" data-f="wait" data-i18n="proofs.fWait"></button>
-      </div>
-    </div>
-    <div class="table" id="proofTable"></div>
-    <div class="proof-foot">
-      <p class="note" style="margin:0" data-i18n="common.sample"></p>
-      <a href="#" class="btn lnk-yt2" data-i18n="proofs.yt"></a>
-    </div>
-    </div>
   </div>
 </section>
 
