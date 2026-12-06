@@ -19,7 +19,7 @@ fr:{
  'vip.err':'Impossible de charger les analyses. Vérifiez votre connexion puis rechargez la page.',
  'vip.errAuth':'La connexion n’a pas pu démarrer. Réessayez dans un instant.',
  'vip.zoom':'Agrandir le visuel',
- 'vip.all':'Toutes','vip.wins':'Validées','vip.losses':'Invalidées','vip.stWin':'✓ Validée','vip.stLose':'✕ Invalidée',
+ 'vip.all':'Toutes','vip.allA':'Tous les actifs','vip.wins':'Validées','vip.losses':'Invalidées','vip.stWin':'✓ Validée','vip.stLose':'✕ Invalidée',
  'vip.rate':'Taux de réussite','vip.rateOf':'sur {n} analyses clôturées','vip.emptyF':'Aucune analyse dans cette catégorie pour le moment.','tile.vip':'Analyses réservées aux membres, en cours et historique.'
 },
 en:{
@@ -37,7 +37,7 @@ en:{
  'vip.err':'Analyses could not be loaded. Check your connection and reload the page.',
  'vip.errAuth':'Sign-in could not start. Please try again in a moment.',
  'vip.zoom':'Enlarge the visual',
- 'vip.all':'All','vip.wins':'Validated','vip.losses':'Invalidated','vip.stWin':'✓ Validated','vip.stLose':'✕ Invalidated',
+ 'vip.all':'All','vip.allA':'All assets','vip.wins':'Validated','vip.losses':'Invalidated','vip.stWin':'✓ Validated','vip.stLose':'✕ Invalidated',
  'vip.rate':'Success rate','vip.rateOf':'out of {n} closed analyses','vip.emptyF':'No analysis in this category yet.','tile.vip':'Members-only analyses, open and history.'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
@@ -48,8 +48,20 @@ const page = $('#p-vip'), box = $('#vipBox'), authBtn = $('#authBtn');
 const GICON = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
 const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 
-let sb = null, session = null, rows = null, tab = 'live', hf = 'all', loading = false, failed = false, authMsg = '';
-let pubRows = null, pubLoading = false, pubFailed = false, pf = 'all';
+let sb = null, session = null, rows = null, tab = 'live', loading = false, failed = false, authMsg = '';
+let pubRows = null, pubLoading = false, pubFailed = false;
+const hf = {r:'all', a:'all'}, pf = {r:'all', a:'all'};
+/* Actifs du filtre : code affiché + mots reconnus dans le titre de l'analyse */
+const ASSETS = [
+  ['NQ1', /\bM?NQ1?!?(?![A-Za-z0-9])/, /nasdaq/i],
+  ['ES1', /\bM?ES1?!?(?![A-Za-z0-9])/, /s&p ?500/i],
+  ['YM1', /\bM?YM1?!?(?![A-Za-z0-9])/, /dow jones|\bdow\b|us30/i],
+  ['GC1', /\bM?GC1?!?(?![A-Za-z0-9])/, /\bgold\b|xau/i],
+  ['CL1', /\bM?CL1?!?(?![A-Za-z0-9])/, /crude|p[ée]trole|\bwti\b/i],
+  ['6E1', /\bM?6E1?!?(?![A-Za-z0-9])/, /euro fx|eur\/?usd/i],
+  ['6B1', /\bM?6B1?!?(?![A-Za-z0-9])/, /british pound|livre sterling|gbp\/?usd/i]
+];
+const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); const m = ASSETS.find(([,c,n]) => c.test(t)) || ASSETS.find(([,,n]) => n.test(t)); return m ? m[0] : null; };
 const proofBox = $('#proofBox');
 try{
   if(window.supabase && window.supabase.createClient){
@@ -144,7 +156,8 @@ function card(a){
 }
 
 /* ----- historique (onglet VIP et page Preuves) ----- */
-function histView(target, done, cur, setF){
+function histView(target, all, f, redraw){
+  const done = f.a==='all' ? all : all.filter(a=>assetOf(a)===f.a);
   const wins = done.filter(a=>a.result==='valide'), losses = done.filter(a=>a.result==='invalide');
   const n = wins.length + losses.length;
   const hd = vEl('div','vip-hist');
@@ -153,19 +166,27 @@ function histView(target, done, cur, setF){
     st.appendChild(vEl('b','', Math.round(wins.length*100/n) + ' %'));
     const tx = vEl('div'); tx.appendChild(vEl('span','', V('vip.rate'))); tx.appendChild(vEl('small','', V('vip.rateOf').replace('{n}', n)));
     st.appendChild(tx);
-    const bar = vEl('div','vip-meter'); const f = vEl('i'); f.style.width = (wins.length*100/n) + '%'; bar.appendChild(f); st.appendChild(bar);
+    const bar = vEl('div','vip-meter'); const fi = vEl('i'); fi.style.width = (wins.length*100/n) + '%'; bar.appendChild(fi); st.appendChild(bar);
     hd.appendChild(st);
   }
   const fl = vEl('div','vip-filter');
   [['all',V('vip.all'),done.length],['win',V('vip.wins'),wins.length],['lose',V('vip.losses'),losses.length]].forEach(([k,lbl,c])=>{
-    const b = vEl('button', 'f-'+k + (k===cur?' on':'')); b.type='button';
+    const b = vEl('button', 'f-'+k + (k===f.r?' on':'')); b.type='button';
     b.appendChild(document.createTextNode(lbl)); b.appendChild(vEl('b','', String(c)));
-    b.addEventListener('click', ()=>setF(k));
+    b.addEventListener('click', ()=>{ f.r=k; redraw(); });
     fl.appendChild(b);
   });
   hd.appendChild(fl);
+  const fa = vEl('div','vip-assets');
+  [['all',V('vip.allA'),all.length]].concat(ASSETS.map(([k])=>[k,k,all.filter(a=>assetOf(a)===k).length])).forEach(([k,lbl,c])=>{
+    const b = vEl('button', (k===f.a?'on':'') + (c?'':' zero')); b.type='button';
+    b.appendChild(document.createTextNode(lbl)); b.appendChild(vEl('b','', String(c)));
+    b.addEventListener('click', ()=>{ f.a=k; redraw(); });
+    fa.appendChild(b);
+  });
+  hd.appendChild(fa);
   target.appendChild(hd);
-  const list = cur==='win' ? wins : cur==='lose' ? losses : done;
+  const list = f.r==='win' ? wins : f.r==='lose' ? losses : done;
   if(!list.length){ const e = vEl('div','vip-empty'); e.appendChild(document.createTextNode(V('vip.emptyF'))); target.appendChild(e); return; }
   const grid = vEl('div','vip-list');
   list.forEach(a=>grid.appendChild(card(a)));
@@ -193,7 +214,7 @@ function renderPub(){
     const e = vEl('div','vip-empty'); e.appendChild(vEl('b','', V('vip.emptyDoneT'))); e.appendChild(document.createTextNode(V('vip.emptyDone')));
     proofBox.appendChild(e); return;
   }
-  histView(proofBox, pubRows, pf, k=>{ pf=k; renderPub(); });
+  histView(proofBox, pubRows, pf, renderPub);
 }
 function showProofs(){
   if(location.hash !== '#preuves') return;
@@ -238,7 +259,7 @@ function render(){
 
   if(loading && !rows){ box.appendChild(vEl('div','vip-load', V('vip.loading'))); return; }
   if(failed){ box.appendChild(vEl('div','vip-msg err', V('vip.err'))); return; }
-  if(tab==='done' && done.length){ histView(box, done, hf, k=>{ hf=k; render(); }); return; }
+  if(tab==='done' && done.length){ histView(box, done, hf, render); return; }
   const list = tab==='live' ? live : done;
   if(!list.length){
     const e = vEl('div','vip-empty');

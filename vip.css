@@ -75,6 +75,13 @@
 .vip-filter .f-all.on{border-color:var(--violet);color:var(--text);background:var(--violet-soft)}
 .vip-filter .f-win b{color:var(--up)} .vip-filter .f-win.on{border-color:var(--up);color:var(--text);background:rgba(76,195,138,.12)}
 .vip-filter .f-lose b{color:var(--down)} .vip-filter .f-lose.on{border-color:var(--down);color:var(--text);background:rgba(224,100,92,.1)}
+.vip-assets{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.vip-assets button{border:1px solid var(--line2);background:none;color:var(--muted);padding:6px 12px;border-radius:8px;font:12.5px var(--mono);letter-spacing:.04em;cursor:pointer;min-height:34px}
+.vip-assets button b{font-weight:500;margin-left:6px;color:var(--violet-2)}
+.vip-assets button:hover{color:var(--text)}
+.vip-assets button.on{border-color:var(--violet);color:var(--text);background:var(--violet-soft)}
+.vip-assets button.zero{opacity:.5}
+.vip-assets button:first-child{font-family:var(--sans);letter-spacing:0}
 .vip-empty{border:1px dashed var(--line2);border-radius:14px;padding:44px 24px;text-align:center;color:var(--muted)}
 .vip-empty b{display:block;color:var(--text);font-weight:500;font-size:16px;margin-bottom:6px}
 .vip-load{color:var(--dim);font-family:var(--mono);font-size:12.5px;padding:30px 0}
