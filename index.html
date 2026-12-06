@@ -351,36 +351,6 @@
       </div>
       <p class="honest"><b>Ce que les maths ne promettent pas :</b> les marchés connaissent parfois des mouvements plus violents que la loi normale ne le prévoit. C'est justement pour ça que la limite à 99,7 % sert de seuil d'invalidation : au-delà, le scénario est faux et on coupe. Un cadre statistique te donne une probabilité et un plan, jamais une certitude.</p>
     </div>
-    <div class="tu-s">
-      <h3 class="t">Comment s'en servir, sur un exemple</h3>
-      <p class="lead">Prenons la zone SELL du visuel : haut à <span class="v">21 487,25</span>, bas à <span class="v">21 475,75</span>.</p>
-      <ol class="steps">
-        <li><div><h4>Repère le sens</h4><p>L'étiquette indique SELL : on cherche à vendre quand le prix monte dans la zone. Une zone BUY se lit à l'inverse : on cherche à acheter quand le prix descend dedans.</p></div></li>
-        <li><div><h4>Attends le prix dans la zone (68 %)</h4><p>C'est là que la réaction est la plus probable. Exemple : une vente à <span class="v">21 485,00</span>.</p></div></li>
-        <li><div><h4>Vise l'objectif en ticks</h4><p>Target ticks : 15. Sur le NQ, 1 tick = 0,25 point, donc 15 ticks = 3,75 points. Objectif de la vente : <span class="v">21 481,25</span>. Soit 75 $ par contrat NQ, ou 7,50 $ en micro (MNQ).</p></div></li>
-        <li><div><h4>Garde la limite en tête</h4><p>Le prix peut déborder dans l'extension (95 %, jusqu'à <span class="v">21 493,00</span>) sans casser le scénario. Au-dessus de la limite à 99,7 % (<span class="v">21 498,75</span>), la zone est invalidée : c'est ton repère pour placer ton stop.</p></div></li>
-      </ol>
-      <div class="tbl-w"><table class="tbl">
-        <thead><tr><th>Niveau</th><th>Calcul</th><th>Probabilité</th><th style="text-align:right">Prix (exemple)</th></tr></thead>
-        <tbody>
-          <tr><td>Limite haute</td><td>centre + 3σ</td><td>99,7 %</td><td class="r">21 498,75</td></tr>
-          <tr><td>Extension haute</td><td>centre + 2σ</td><td>95 %</td><td class="r">21 493,00</td></tr>
-          <tr class="core"><td>Haut de zone</td><td>centre + 1σ</td><td rowspan="2">68 %</td><td class="r">21 487,25</td></tr>
-          <tr class="core"><td>Bas de zone</td><td>centre − 1σ</td><td class="r">21 475,75</td></tr>
-          <tr><td>Extension basse</td><td>centre − 2σ</td><td>95 %</td><td class="r">21 470,00</td></tr>
-          <tr><td>Limite basse</td><td>centre − 3σ</td><td>99,7 %</td><td class="r">21 464,25</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">Centre = 21 481,50 · σ = 11,50 ÷ 2 = 5,75 points (23 ticks).</p>
-    </div>
-    <div class="tu-s tfaq">
-      <h3 class="t">Questions fréquentes</h3>
-      <details><summary>Pourquoi un objectif fixe de 15 ticks ?</summary><p>Un objectif court, atteignable pendant la réaction la plus probable, sans avoir besoin que le prix traverse toute la zone. Il est indiqué sur chaque visuel et peut changer selon l'actif et le contexte.</p></details>
-      <details><summary>Que faire si le prix traverse la zone sans réagir ?</summary><p>S'il dépasse l'extension (95 %), la probabilité joue contre toi. S'il franchit la limite (99,7 %), la zone est invalidée : on sort et on attend le visuel suivant.</p></details>
-      <details><summary>Pourquoi certaines zones sont plus hautes que d'autres ?</summary><p>Une zone large signifie une dispersion plus grande (σ plus grand) : l'extension et la limite sont alors plus éloignées. Une zone fine donne des niveaux serrés et précis.</p></details>
-      <p class="disc">Contenu éducatif. Le trading comporte un risque de perte en capital ; les probabilités décrivent un modèle, pas un résultat garanti.</p>
-      <div class="tu-end"><a href="#vip" class="btn">← Retour aux analyses VIP</a></div>
-    </div>
   </div>
   <div class="tu" data-l="en">
     <div class="tu-s">
@@ -415,36 +385,6 @@
         <div class="card"><div class="n">1 σ</div><h4>One measurement, nothing arbitrary</h4><p>The zone height sets σ (σ = height ÷ 2). The extension and the limit follow automatically. Same method, every day, on every asset: objective and repeatable.</p></div>
       </div>
       <p class="honest"><b>What the maths does not promise:</b> markets sometimes move more violently than the normal distribution predicts. That is exactly why the 99.7% limit is the invalidation level: beyond it, the scenario is wrong and we cut. A statistical framework gives you a probability and a plan, never a certainty.</p>
-    </div>
-    <div class="tu-s">
-      <h3 class="t">How to use it, step by step</h3>
-      <p class="lead">Take the SELL zone on the chart: top at <span class="v">21,487.25</span>, bottom at <span class="v">21,475.75</span>.</p>
-      <ol class="steps">
-        <li><div><h4>Check the direction</h4><p>The label says SELL: we look to sell when price rises into the zone. A BUY zone reads the other way: we look to buy when price drops into it.</p></div></li>
-        <li><div><h4>Wait for price in the zone (68%)</h4><p>This is where a reaction is most likely. Example: a sell at <span class="v">21,485.00</span>.</p></div></li>
-        <li><div><h4>Aim for the target in ticks</h4><p>Target ticks: 15. On NQ, 1 tick = 0.25 point, so 15 ticks = 3.75 points. Sell target: <span class="v">21,481.25</span>. That is $75 per NQ contract, or $7.50 on the micro (MNQ).</p></div></li>
-        <li><div><h4>Keep the limit in mind</h4><p>Price can overshoot into the extension (95%, up to <span class="v">21,493.00</span>) without breaking the scenario. Above the 99.7% limit (<span class="v">21,498.75</span>), the zone is invalidated: that is your reference for your stop.</p></div></li>
-      </ol>
-      <div class="tbl-w"><table class="tbl">
-        <thead><tr><th>Level</th><th>Formula</th><th>Probability</th><th style="text-align:right">Price (example)</th></tr></thead>
-        <tbody>
-          <tr><td>Upper limit</td><td>centre + 3σ</td><td>99.7%</td><td class="r">21,498.75</td></tr>
-          <tr><td>Upper extension</td><td>centre + 2σ</td><td>95%</td><td class="r">21,493.00</td></tr>
-          <tr class="core"><td>Zone top</td><td>centre + 1σ</td><td rowspan="2">68%</td><td class="r">21,487.25</td></tr>
-          <tr class="core"><td>Zone bottom</td><td>centre − 1σ</td><td class="r">21,475.75</td></tr>
-          <tr><td>Lower extension</td><td>centre − 2σ</td><td>95%</td><td class="r">21,470.00</td></tr>
-          <tr><td>Lower limit</td><td>centre − 3σ</td><td>99.7%</td><td class="r">21,464.25</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">Centre = 21,481.50 · σ = 11.50 ÷ 2 = 5.75 points (23 ticks).</p>
-    </div>
-    <div class="tu-s tfaq">
-      <h3 class="t">FAQ</h3>
-      <details><summary>Why a fixed 15-tick target?</summary><p>A short target, reachable during the most likely reaction, without needing price to cross the whole zone. It is shown on every chart and can change with the asset and context.</p></details>
-      <details><summary>What if price goes through the zone without reacting?</summary><p>If it moves past the extension (95%), probability is against you. If it crosses the limit (99.7%), the zone is invalidated: exit and wait for the next chart.</p></details>
-      <details><summary>Why are some zones taller than others?</summary><p>A wide zone means a larger spread (bigger σ): the extension and limit are further away. A thin zone gives tight, precise levels.</p></details>
-      <p class="disc">Educational content. Trading involves a risk of capital loss; probabilities describe a model, not a guaranteed outcome.</p>
-      <div class="tu-end"><a href="#vip" class="btn">← Back to VIP analyses</a></div>
     </div>
   </div>
   </div>
