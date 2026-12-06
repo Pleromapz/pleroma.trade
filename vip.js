@@ -53,13 +53,13 @@ let pubRows = null, pubLoading = false, pubFailed = false;
 const hf = {r:'all', a:'all'}, pf = {r:'all', a:'all'};
 /* Actifs du filtre : code affiché + mots reconnus dans le titre de l'analyse */
 const ASSETS = [
-  ['NQ1', /\bM?NQ1?!?(?![A-Za-z0-9])/, /nasdaq/i],
-  ['ES1', /\bM?ES1?!?(?![A-Za-z0-9])/, /s&p ?500/i],
-  ['YM1', /\bM?YM1?!?(?![A-Za-z0-9])/, /dow jones|\bdow\b|us30/i],
-  ['GC1', /\bM?GC1?!?(?![A-Za-z0-9])/, /\bgold\b|xau/i],
-  ['CL1', /\bM?CL1?!?(?![A-Za-z0-9])/, /crude|p[ée]trole|\bwti\b/i],
-  ['6E1', /\bM?6E1?!?(?![A-Za-z0-9])/, /euro fx|eur\/?usd/i],
-  ['6B1', /\bM?6B1?!?(?![A-Za-z0-9])/, /british pound|livre sterling|gbp\/?usd/i]
+  ['NQ1', /\bM?NQ1?!?(?![A-Za-z0-9])/, /nasdaq/i, 'Nasdaq', 'Nasdaq'],
+  ['ES1', /\bM?ES1?!?(?![A-Za-z0-9])/, /s&p ?500/i, 'S&P 500', 'S&P 500'],
+  ['YM1', /\bM?YM1?!?(?![A-Za-z0-9])/, /dow jones|\bdow\b|us30/i, 'Dow Jones', 'Dow Jones'],
+  ['GC1', /\bM?GC1?!?(?![A-Za-z0-9])/, /\bgold\b|xau/i, 'Gold', 'Gold'],
+  ['CL1', /\bM?CL1?!?(?![A-Za-z0-9])/, /crude|p[ée]trole|\bwti\b/i, 'Pétrole', 'Crude Oil'],
+  ['6E1', /\bM?6E1?!?(?![A-Za-z0-9])/, /euro fx|eur\/?usd/i, 'Euro FX', 'Euro FX'],
+  ['6B1', /\bM?6B1?!?(?![A-Za-z0-9])/, /british pound|livre sterling|gbp\/?usd/i, 'Livre sterling', 'British Pound']
 ];
 const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); const m = ASSETS.find(([,c,n]) => c.test(t)) || ASSETS.find(([,,n]) => n.test(t)); return m ? m[0] : null; };
 const proofBox = $('#proofBox');
@@ -81,14 +81,15 @@ function initials(u){
   const n = (u && (u.user_metadata?.full_name || u.user_metadata?.name || u.email)) || '?';
   return String(n).trim().charAt(0).toUpperCase();
 }
+/* FR : « 06 déc. 2026 à 03:05 » · EN (format américain) : « Dec 6, 2026 at 3:05 AM » */
 function fmtDate(iso){
-  try{ return new Date(iso).toLocaleDateString(L()==='en'?'en-GB':'fr-FR',{day:'2-digit',month:'short',year:'numeric',timeZone:'Europe/Paris'}); }catch(e){ return ''; }
+  try{ return new Date(iso).toLocaleDateString(L()==='en'?'en-US':'fr-FR', L()==='en' ? {month:'short',day:'numeric',year:'numeric',timeZone:'Europe/Paris'} : {day:'2-digit',month:'short',year:'numeric',timeZone:'Europe/Paris'}); }catch(e){ return ''; }
 }
 /* Date + heure de Paris, avec le décalage du jour (UTC+1 en hiver, UTC+2 en été) */
 function fmtFull(iso){
   try{
     const d = new Date(iso), tz = 'Europe/Paris';
-    const time = d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:tz});
+    const time = L()==='en' ? d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz}) : d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:tz});
     const off = (new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'shortOffset'}).formatToParts(d).find(p=>p.type==='timeZoneName')||{}).value || '';
     return fmtDate(iso) + ' ' + V('vip.at') + ' ' + time + (off ? ' (' + off.replace('GMT','UTC') + ')' : '');
   }catch(e){ return fmtDate(iso); }
@@ -202,7 +203,7 @@ function histView(target, all, f, redraw){
   });
   hd.appendChild(fl);
   const fa = vEl('div','vip-assets');
-  [['all',V('vip.allA'),all.length]].concat(ASSETS.map(([k])=>[k,k,all.filter(a=>assetOf(a)===k).length])).forEach(([k,lbl,c])=>{
+  [['all',V('vip.allA'),all.length]].concat(ASSETS.map(([k,,,fr,en])=>[k,(L()==='en'?en:fr)+' ('+k+')',all.filter(a=>assetOf(a)===k).length])).forEach(([k,lbl,c])=>{
     const b = vEl('button', (k===f.a?'on':'') + (c?'':' zero')); b.type='button';
     b.appendChild(document.createTextNode(lbl)); b.appendChild(vEl('b','', String(c)));
     b.addEventListener('click', ()=>{ f.a=k; redraw(); });
