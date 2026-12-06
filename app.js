@@ -71,7 +71,7 @@ fr:{
  'how.s1t':'Annonce','how.s1d':'Les zones sont publiées sur le Discord avant l’ouverture, avec actif, niveau, direction et invalidation.',
  'how.s2t':'Suivi','how.s2d':'Chaque zone est suivie jusqu’à validation ou invalidation, sans modification a posteriori.',
  'how.s3t':'Bilan','how.s3d':'Un récap vidéo chaque semaine sur YouTube : zones validées, invalidées et winrate de la période.',
- 'proofs.eyebrow':'Preuves','proofs.title':'Historique des zones','proofs.lead':'Toutes les zones partagées, avec leur résultat. Aucune n’est retirée de l’historique.',
+ 'proofs.eyebrow':'Preuves','proofs.title':'Historique des zones','proofs.lead':'Toutes les zones partagées, avec leur résultat.',
  'proofs.fAll':'Toutes','proofs.fOk':'Validées','proofs.fKo':'Invalidées','proofs.fWait':'En cours',
  'proofs.date':'Date','proofs.asset':'Actif','proofs.dir':'Direction','proofs.zone':'Zone','proofs.res':'Résultat','proofs.status':'Statut',
  'proofs.ok':'Validée','proofs.ko':'Invalidée','proofs.wait':'En cours','proofs.yt':'Voir les récaps vidéo',
@@ -138,7 +138,7 @@ en:{
  'how.s1t':'Announce','how.s1d':'Zones are posted on Discord before the open, with asset, level, direction and invalidation.',
  'how.s2t':'Track','how.s2d':'Each zone is tracked until validated or invalidated, with no after-the-fact edits.',
  'how.s3t':'Review','how.s3d':'A weekly video recap on YouTube: validated zones, invalidated zones and the period’s win rate.',
- 'proofs.eyebrow':'Track record','proofs.title':'Zone history','proofs.lead':'Every zone we share, with its outcome. None is ever removed from the record.',
+ 'proofs.eyebrow':'Track record','proofs.title':'Zone history','proofs.lead':'Every zone we share, with its outcome.',
  'proofs.fAll':'All','proofs.fOk':'Validated','proofs.fKo':'Invalidated','proofs.fWait':'Open',
  'proofs.date':'Date','proofs.asset':'Asset','proofs.dir':'Direction','proofs.zone':'Zone','proofs.res':'Result','proofs.status':'Status',
  'proofs.ok':'Validated','proofs.ko':'Invalidated','proofs.wait':'Open','proofs.yt':'Watch the video recaps',
@@ -187,49 +187,7 @@ let lang='fr';
 try{ const s=localStorage.getItem('pleroma-lang'); if(s) lang=s; else if(!(navigator.language||'fr').startsWith('fr')) lang='en'; }catch(e){}
 const T=k=>I18N[lang][k];
 
-/* ========= Proof data (exemple) ========= */
-const PROOFS=[
- ['12/11','EUR/USD','long','1.0712 – 1.0698','+2.6R','ok'],
- ['12/11','NAS100','short','20 940 – 20 985','—','wait'],
- ['11/11','XAU/USD','long','2 612 – 2 604','+3.1R','ok'],
- ['10/11','GBP/USD','short','1.2955 – 1.2970','+1.8R','ok'],
- ['07/11','US30','long','43 120 – 43 060','−1R','ko'],
- ['06/11','BTC/USD','long','68 400 – 67 900','+2.2R','ok'],
- ['05/11','USD/JPY','short','152.40 – 152.75','+2.0R','ok'],
- ['04/11','GER40','long','19 180 – 19 120','+1.5R','ok'],
- ['31/10','EUR/USD','short','1.0890 – 1.0905','−1R','ko'],
- ['30/10','XAU/USD','long','2 740 – 2 731','+2.8R','ok'],
- ['29/10','SPX500','long','5 805 – 5 790','+1.9R','ok'],
- ['28/10','WTI','short','71.40 – 71.85','+2.4R','ok']
-];
-let filter='all';
-function renderProofs(){
-  const head=`<div class="trow th"><span>${T('proofs.date')}</span><span>${T('proofs.asset')}</span><span>${T('proofs.dir')}</span><span class="hide-m">${T('proofs.zone')}</span><span>${T('proofs.status')}</span></div>`;
-  const rows=PROOFS.filter(r=>filter==='all'||r[5]===filter).map(r=>`<div class="trow"><span class="mono" style="color:var(--muted)">${r[0]}/2026</span><span class="asset">${r[1]}</span><span class="dir ${r[2]}">${r[2]==='long'?'▲ LONG':'▼ SHORT'}</span><span class="mono hide-m">${r[3]}</span><span><span class="status ${r[5]}">${T('proofs.'+r[5])}</span></span></div>`).join('');
-  document.getElementById('proofTable').innerHTML=head+rows;
-}
-document.querySelectorAll('#filters .chip').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');filter=b.dataset.f;renderProofs();});
-
-
-/* ========= Cases ========= */
-const CASES=[
- {img:'nq-1.webp',sym:'NQ1!',name:'Nasdaq 100 E-mini',tf:'5 min',k:'c1'},
- {img:'nq-2.webp',sym:'NQ1!',name:'Nasdaq 100 E-mini',tf:'5 min',k:'c2'},
- {img:'gbp-1.webp',sym:'6B1!',name:'British Pound Futures',tf:'15 min',k:'c3'}
-];
-let caseIdx=0;
-function renderCases(){
-  document.getElementById('caseTabs').innerHTML=CASES.map((c,i)=>`<button class="case-tab ${i===caseIdx?'on':''}" data-i="${i}"><b>${c.sym} · ${c.tf}</b><span>${T('cases.'+c.k+'type')}</span></button>`).join('');
-  document.querySelectorAll('.case-tab').forEach(b=>b.onclick=()=>{caseIdx=+b.dataset.i;renderCases();});
-  const c=CASES[caseIdx], img=document.getElementById('caseImg');
-  img.src=c.img; img.alt=T('cases.'+c.k+'t');
-  document.getElementById('caseInfo').innerHTML=`<h3>${T('cases.'+c.k+'t')}</h3>
-    <div class="meta"><div><span>${T('cases.asset')}</span><b>${c.name}</b></div><div><span>${T('cases.tf')}</span><b>${c.tf}</b></div>
-    <div><span>${T('cases.type')}</span><b>${T('cases.'+c.k+'type')}</b></div><div><span>${T('cases.status')}</span><b><span class="status ok">${T('proofs.ok')}</span></b></div></div>
-    <p>${T('cases.'+c.k+'d')}</p><div class="src">${T('cases.src')}</div>`;
-}
-document.getElementById('caseFig').onclick=()=>{document.getElementById('lbImg').src=CASES[caseIdx].img;document.getElementById('lightbox').style.display='flex';};
+/* ========= Lightbox ========= */
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').style.display='none';});
 
 /* ========= Probabilities ========= */
@@ -273,7 +231,7 @@ function apply(){
   document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=T(el.dataset.i18nHtml);});
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   document.querySelectorAll('[data-i18n-back]').forEach(el=>{el.textContent='← '+T('common.back');});
-  renderProofs();renderCases();renderProbs();if(current==='stats')renderCharts();tick();
+  renderProbs();if(current==='stats')renderCharts();tick();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('pleroma-lang',lang)}catch(e){};apply();});
 

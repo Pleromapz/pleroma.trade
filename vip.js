@@ -64,14 +64,14 @@ function initials(u){
 function fmtDate(iso){
   try{ return new Date(iso).toLocaleDateString(L()==='en'?'en-GB':'fr-FR',{day:'2-digit',month:'short',year:'numeric'}); }catch(e){ return ''; }
 }
-function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function vEl(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 
 /* ----- textes statiques ----- */
 function applyTexts(){
   document.querySelectorAll('[data-vi18n]').forEach(e=>{ const v=V(e.dataset.vi18n); if(v!=null) e.textContent=v; });
   renderAuthBtn();
   if(page.classList.contains('on')) render();
-  renderProofs();
+  renderPub();
 }
 
 /* ----- bouton du menu ----- */
@@ -119,26 +119,26 @@ async function load(){
 /* ----- affichage ----- */
 function card(a){
   const out = a.status==='terminee' ? (a.result==='valide' ? 'win' : a.result==='invalide' ? 'lose' : '') : '';
-  const c = el('article','an' + (out ? ' an-'+out : ''));
+  const c = vEl('article','an' + (out ? ' an-'+out : ''));
   if(a.image){
-    const b = el('button','an-img'); b.type='button'; b.setAttribute('aria-label', V('vip.zoom'));
-    const img = el('img'); img.src = a.image; img.alt = a.title || ''; img.loading = 'lazy';
+    const b = vEl('button','an-img'); b.type='button'; b.setAttribute('aria-label', V('vip.zoom'));
+    const img = vEl('img'); img.src = a.image; img.alt = a.title || ''; img.loading = 'lazy';
     b.appendChild(img);
-    if(out) b.appendChild(el('span','an-stamp', out==='win' ? V('vip.stWin') : V('vip.stLose')));
+    if(out) b.appendChild(vEl('span','an-stamp', out==='win' ? V('vip.stWin') : V('vip.stLose')));
     b.addEventListener('click', ()=>{ const lb=$('#lightbox'), li=$('#lbImg'); if(lb&&li){ li.src=a.image; lb.style.display='flex'; } });
     c.appendChild(b);
   }
-  const body = el('div','an-body');
-  const top = el('div','an-top');
+  const body = vEl('div','an-body');
+  const top = vEl('div','an-top');
   const st = a.status!=='terminee' ? ['st-live',V('vip.stLive')] : out==='win' ? ['st-win',V('vip.stWin')] : out==='lose' ? ['st-lose',V('vip.stLose')] : ['st-done',V('vip.stDone')];
-  top.appendChild(el('span','status '+st[0], st[1]));
-  top.appendChild(el('span','an-meta', fmtDate(a.created_at)));
+  top.appendChild(vEl('span','status '+st[0], st[1]));
+  top.appendChild(vEl('span','an-meta', fmtDate(a.created_at)));
   body.appendChild(top);
-  body.appendChild(el('h3','', a.title || ''));
+  body.appendChild(vEl('h3','', a.title || ''));
   const meta = [a.asset, a.timeframe].filter(Boolean).join(' · ');
-  if(meta) body.appendChild(el('div','an-meta', meta));
-  if(a.description) body.appendChild(el('p','an-desc', a.description));
-  if(a.status==='terminee' && a.closed_at) body.appendChild(el('div','an-meta an-closed', V('vip.closed') + ' ' + fmtDate(a.closed_at)));
+  if(meta) body.appendChild(vEl('div','an-meta', meta));
+  if(a.description) body.appendChild(vEl('p','an-desc', a.description));
+  if(a.status==='terminee' && a.closed_at) body.appendChild(vEl('div','an-meta an-closed', V('vip.closed') + ' ' + fmtDate(a.closed_at)));
   c.appendChild(body);
   return c;
 }
@@ -147,27 +147,27 @@ function card(a){
 function histView(target, done, cur, setF){
   const wins = done.filter(a=>a.result==='valide'), losses = done.filter(a=>a.result==='invalide');
   const n = wins.length + losses.length;
-  const hd = el('div','vip-hist');
+  const hd = vEl('div','vip-hist');
   if(n){
-    const st = el('div','vip-rate');
-    st.appendChild(el('b','', Math.round(wins.length*100/n) + ' %'));
-    const tx = el('div'); tx.appendChild(el('span','', V('vip.rate'))); tx.appendChild(el('small','', V('vip.rateOf').replace('{n}', n)));
+    const st = vEl('div','vip-rate');
+    st.appendChild(vEl('b','', Math.round(wins.length*100/n) + ' %'));
+    const tx = vEl('div'); tx.appendChild(vEl('span','', V('vip.rate'))); tx.appendChild(vEl('small','', V('vip.rateOf').replace('{n}', n)));
     st.appendChild(tx);
-    const bar = el('div','vip-meter'); const f = el('i'); f.style.width = (wins.length*100/n) + '%'; bar.appendChild(f); st.appendChild(bar);
+    const bar = vEl('div','vip-meter'); const f = vEl('i'); f.style.width = (wins.length*100/n) + '%'; bar.appendChild(f); st.appendChild(bar);
     hd.appendChild(st);
   }
-  const fl = el('div','vip-filter');
+  const fl = vEl('div','vip-filter');
   [['all',V('vip.all'),done.length],['win',V('vip.wins'),wins.length],['lose',V('vip.losses'),losses.length]].forEach(([k,lbl,c])=>{
-    const b = el('button', 'f-'+k + (k===cur?' on':'')); b.type='button';
-    b.appendChild(document.createTextNode(lbl)); b.appendChild(el('b','', String(c)));
+    const b = vEl('button', 'f-'+k + (k===cur?' on':'')); b.type='button';
+    b.appendChild(document.createTextNode(lbl)); b.appendChild(vEl('b','', String(c)));
     b.addEventListener('click', ()=>setF(k));
     fl.appendChild(b);
   });
   hd.appendChild(fl);
   target.appendChild(hd);
   const list = cur==='win' ? wins : cur==='lose' ? losses : done;
-  if(!list.length){ const e = el('div','vip-empty'); e.appendChild(document.createTextNode(V('vip.emptyF'))); target.appendChild(e); return; }
-  const grid = el('div','vip-list');
+  if(!list.length){ const e = vEl('div','vip-empty'); e.appendChild(document.createTextNode(V('vip.emptyF'))); target.appendChild(e); return; }
+  const grid = vEl('div','vip-list');
   list.forEach(a=>grid.appendChild(card(a)));
   target.appendChild(grid);
 }
@@ -175,29 +175,29 @@ function histView(target, done, cur, setF){
 /* ----- page Preuves : historique public ----- */
 async function loadPub(){
   if(!sb || pubLoading) return;
-  pubLoading = true; pubFailed = false; renderProofs();
+  pubLoading = true; pubFailed = false; renderPub();
   const { data, error } = await sb.from('analyses')
     .select('id,created_at,title,asset,timeframe,description,image,status,result,closed_at')
     .eq('status','terminee')
     .order('created_at', { ascending:false });
   pubLoading = false;
   if(error){ pubFailed = true; pubRows = null; } else { pubRows = data || []; }
-  renderProofs();
+  renderPub();
 }
-function renderProofs(){
+function renderPub(){
   if(!proofBox) return;
   proofBox.textContent = '';
-  if(!sb || pubFailed){ proofBox.appendChild(el('div','vip-msg err', V('vip.err'))); return; }
-  if(!pubRows){ proofBox.appendChild(el('div','vip-load', V('vip.loading'))); return; }
+  if(!sb || pubFailed){ proofBox.appendChild(vEl('div','vip-msg err', V('vip.err'))); return; }
+  if(!pubRows){ proofBox.appendChild(vEl('div','vip-load', V('vip.loading'))); return; }
   if(!pubRows.length){
-    const e = el('div','vip-empty'); e.appendChild(el('b','', V('vip.emptyDoneT'))); e.appendChild(document.createTextNode(V('vip.emptyDone')));
+    const e = vEl('div','vip-empty'); e.appendChild(vEl('b','', V('vip.emptyDoneT'))); e.appendChild(document.createTextNode(V('vip.emptyDone')));
     proofBox.appendChild(e); return;
   }
-  histView(proofBox, pubRows, pf, k=>{ pf=k; renderProofs(); });
+  histView(proofBox, pubRows, pf, k=>{ pf=k; renderPub(); });
 }
 function showProofs(){
   if(location.hash !== '#preuves') return;
-  renderProofs();
+  renderPub();
   if(!pubRows) loadPub();
 }
 window.addEventListener('hashchange', showProofs);
@@ -206,47 +206,47 @@ function render(){
   if(!box) return;
   box.textContent = '';
   if(!session){
-    const g = el('div','vip-gate');
-    const lock = el('div','lock'); lock.innerHTML = LOCK; g.appendChild(lock);
-    g.appendChild(el('h3','', V('vip.gateT')));
-    g.appendChild(el('p','', V('vip.gateP')));
-    const b = el('button','gbtn'); b.type='button'; b.innerHTML = GICON; b.appendChild(el('span','', V('vip.google')));
+    const g = vEl('div','vip-gate');
+    const lock = vEl('div','lock'); lock.innerHTML = LOCK; g.appendChild(lock);
+    g.appendChild(vEl('h3','', V('vip.gateT')));
+    g.appendChild(vEl('p','', V('vip.gateP')));
+    const b = vEl('button','gbtn'); b.type='button'; b.innerHTML = GICON; b.appendChild(vEl('span','', V('vip.google')));
     b.addEventListener('click', ()=>signIn(b));
     g.appendChild(b);
-    if(authMsg) g.appendChild(el('div','vip-msg', authMsg));
-    const s = el('small'); s.innerHTML = V('vip.legal'); g.appendChild(s);
+    if(authMsg) g.appendChild(vEl('div','vip-msg', authMsg));
+    const s = vEl('small'); s.innerHTML = V('vip.legal'); g.appendChild(s);
     box.appendChild(g);
     return;
   }
   const live = (rows||[]).filter(a=>a.status!=='terminee');
   const done = (rows||[]).filter(a=>a.status==='terminee');
-  const bar = el('div','vip-bar');
-  const sub = el('div','vip-sub');
+  const bar = vEl('div','vip-bar');
+  const sub = vEl('div','vip-sub');
   [['live',V('vip.live'),live.length],['done',V('vip.done'),done.length]].forEach(([k,lbl,n])=>{
-    const b = el('button', k===tab?'on':''); b.type='button';
-    b.appendChild(document.createTextNode(lbl)); if(rows) b.appendChild(el('b','', String(n)));
+    const b = vEl('button', k===tab?'on':''); b.type='button';
+    b.appendChild(document.createTextNode(lbl)); if(rows) b.appendChild(vEl('b','', String(n)));
     b.addEventListener('click', ()=>{ tab=k; render(); });
     sub.appendChild(b);
   });
-  const user = el('div','vip-user');
-  const av = el('span','av', initials(session.user));
-  const mail = el('span','', session.user?.email || '');
-  const out = el('button','', V('vip.logout')); out.type='button'; out.addEventListener('click', signOut);
+  const user = vEl('div','vip-user');
+  const av = vEl('span','av', initials(session.user));
+  const mail = vEl('span','', session.user?.email || '');
+  const out = vEl('button','', V('vip.logout')); out.type='button'; out.addEventListener('click', signOut);
   user.append(av, mail, out);
   bar.append(sub, user);
   box.appendChild(bar);
 
-  if(loading && !rows){ box.appendChild(el('div','vip-load', V('vip.loading'))); return; }
-  if(failed){ box.appendChild(el('div','vip-msg err', V('vip.err'))); return; }
+  if(loading && !rows){ box.appendChild(vEl('div','vip-load', V('vip.loading'))); return; }
+  if(failed){ box.appendChild(vEl('div','vip-msg err', V('vip.err'))); return; }
   if(tab==='done' && done.length){ histView(box, done, hf, k=>{ hf=k; render(); }); return; }
   const list = tab==='live' ? live : done;
   if(!list.length){
-    const e = el('div','vip-empty');
-    e.appendChild(el('b','', tab==='live'?V('vip.emptyLiveT'):V('vip.emptyDoneT')));
+    const e = vEl('div','vip-empty');
+    e.appendChild(vEl('b','', tab==='live'?V('vip.emptyLiveT'):V('vip.emptyDoneT')));
     e.appendChild(document.createTextNode(tab==='live'?V('vip.emptyLive'):V('vip.emptyDone')));
     box.appendChild(e); return;
   }
-  const grid = el('div','vip-list');
+  const grid = vEl('div','vip-list');
   list.forEach(a=>grid.appendChild(card(a)));
   box.appendChild(grid);
 }
