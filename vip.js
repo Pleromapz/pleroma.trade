@@ -78,6 +78,8 @@ const zonesOf = a => {
   return [{n:1, result: a.result==='valide' || a.result==='invalide' ? a.result : null}];
 };
 const tally = a => { const z = zonesOf(a); return {n: z.length, v: z.filter(x=>x.result==='valide').length, i: z.filter(x=>x.result==='invalide').length, z}; };
+/* Filtre par actif : on compte les zones, pas les analyses */
+const zc = list => list.reduce((s, a) => s + tally(a).n, 0);
 const fill = (k, v, n) => V(k).replace('{v}', v).replace('{n}', n);
 try{
   if(window.supabase && window.supabase.createClient){
@@ -224,7 +226,7 @@ function histView(target, all, f, redraw){
   });
   hd.appendChild(fl);
   const fa = vEl('div','vip-assets');
-  [['all',V('vip.allA'),all.length]].concat(ASSETS.map(([k,,,fr,en])=>[k,(L()==='en'?en:fr)+' ('+k+')',all.filter(a=>assetOf(a)===k).length])).forEach(([k,lbl,c])=>{
+  [['all',V('vip.allA'),zc(all)]].concat(ASSETS.map(([k,,,fr,en])=>[k,(L()==='en'?en:fr)+' ('+k+')',zc(all.filter(a=>assetOf(a)===k))])).forEach(([k,lbl,c])=>{
     const b = vEl('button', (k===f.a?'on':'') + (c?'':' zero')); b.type='button';
     b.appendChild(document.createTextNode(lbl)); b.appendChild(vEl('b','', String(c)));
     b.addEventListener('click', ()=>{ f.a=k; redraw(); });
