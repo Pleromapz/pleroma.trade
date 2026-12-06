@@ -1,0 +1,78 @@
+/* ===== Tuto : lire un visuel Pleroma ===== */
+
+/* Bandeau d'accès depuis la page VIP */
+.tuto-cta{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:18px 20px;margin:-26px 0 28px;border:1px solid rgba(148,70,224,.55);border-radius:14px;background:linear-gradient(110deg,rgba(148,70,224,.22),rgba(148,70,224,.06) 60%,var(--bg2));color:var(--text);transition:border-color .2s,transform .2s}
+.tuto-cta:hover{border-color:var(--violet-2);transform:translateY(-1px)}
+.tuto-cta .ic{width:52px;height:52px;border-radius:12px;background:var(--violet);display:grid;place-items:center;color:#fff;box-shadow:0 6px 24px rgba(148,70,224,.45)}
+.tuto-cta .ic svg{width:24px;height:24px}
+.tuto-cta b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.25}
+.tuto-cta small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.tuto-cta .go{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1a1024;font-weight:600;font-size:14px;padding:12px 18px;border-radius:9px;white-space:nowrap}
+@media (max-width:640px){
+  .tuto-cta{grid-template-columns:auto 1fr;margin-top:-30px}
+  .tuto-cta .go{grid-column:1/-1;justify-content:center}
+}
+
+/* Page du tuto */
+html[lang="en"] [data-l="fr"],html:not([lang="en"]) [data-l="en"]{display:none!important}
+.tu-s{padding:clamp(34px,5vw,60px) 0;border-top:1px solid var(--line)}
+.tu-s:first-child{border-top:0;padding-top:0}
+.tu h3.t{font-family:var(--display);font-weight:300;font-size:clamp(24px,3vw,34px);line-height:1.15;margin-bottom:10px}
+.tu .lead{margin-bottom:24px}
+.tu .v{color:var(--text);white-space:nowrap;font-weight:600}
+.tu .note{font-size:13px;color:var(--dim);margin-top:10px}
+
+.tu .ex{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:22px;align-items:start}
+.tu .shot{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#000}
+.tu .shot img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+@media(min-width:981px){.tu .shot{position:sticky;top:90px}}
+.tu .pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fff;color:#2A1052;font:700 14px/28px var(--sans);text-align:center;border:0;cursor:pointer;box-shadow:0 0 0 4px rgba(148,70,224,.55);padding:0}
+.tu .pin.on,.tu .pin:hover{background:var(--violet);color:#fff;box-shadow:0 0 0 5px rgba(212,188,244,.5)}
+.tu .keys{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tu .keys li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);cursor:pointer;transition:border-color .2s}
+.tu .keys li.on{border-color:var(--violet)}
+.tu .keys b{display:block;font-weight:600;font-size:15px}
+.tu .keys span{color:var(--muted);font-size:14px}
+.tu .keys i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--surface2);color:var(--violet-2);font:700 14px/28px var(--sans);text-align:center}
+.tu .keys li.on i{background:var(--violet);color:#fff}
+
+.tu .sim{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:center}
+.tu .fig2{position:relative;height:300px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.tu .fig2 svg{position:absolute;inset:0;width:100%;height:100%}
+.tu .cnt{display:grid;gap:10px}
+.tu .cnt div{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.tu .cnt b{font:300 30px/1 var(--display);color:#fff}
+.tu .cnt small{display:block;color:var(--muted);font-size:13px}
+.tu .cnt em{font-style:normal;color:var(--violet-2);font-size:13px}
+.tu .simbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tu .b2{min-height:46px;border-radius:9px;border:1px solid var(--violet);background:var(--violet);color:#fff;font:600 14px var(--sans);padding:0 16px;cursor:pointer}
+.tu .b2.g{background:transparent;color:var(--violet-2)}
+
+.tu .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tu .cards .card{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.tu .cards .n{font:300 36px/1 var(--display);color:var(--violet-2)}
+.tu .cards h4{font-size:17px;margin:12px 0 6px;font-weight:600}
+.tu .cards p{margin:0;color:var(--muted);font-size:14.5px}
+.tu .honest{margin-top:14px;padding:16px 18px;border:1px solid rgba(148,70,224,.35);border-radius:12px;font-size:14.5px;color:var(--muted)}
+.tu .honest b{color:var(--text)}
+
+.tu .steps{counter-reset:s;display:grid;grid-template-columns:1fr;gap:12px;margin:0;padding:0;list-style:none}
+.tu .steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.tu .steps li::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;border:1.5px solid var(--violet);display:grid;place-items:center;font:300 24px var(--display);color:var(--violet-2)}
+.tu .steps h4{margin:2px 0 4px;font-size:17px;font-weight:600}
+.tu .steps p{margin:0;color:var(--muted);font-size:14.5px}
+.tu .tbl-w{overflow-x:auto}
+.tu .tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;min-width:460px}
+.tu .tbl th,.tu .tbl td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}
+.tu .tbl th{color:var(--muted);font-weight:500;font-size:13px}
+.tu .tbl td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}
+.tu .tbl tr.core td{background:rgba(148,70,224,.12)}
+
+.tu .tfaq details{border:1px solid var(--line);border-radius:10px;background:var(--bg2);margin-bottom:10px}
+.tu .tfaq summary{cursor:pointer;padding:16px 18px;font-weight:600;min-height:44px}
+.tu .tfaq p{margin:0;padding:0 18px 16px;color:var(--muted);font-size:14.5px}
+.tu .disc{font-size:12.5px;color:var(--dim);margin-top:22px}
+.tu-end{display:flex;justify-content:center;margin-top:30px}
+
+@media(max-width:980px){.tu .ex,.tu .sim{grid-template-columns:1fr}.tu .cards{grid-template-columns:1fr}}
+@media(max-width:600px){.tu .pin{width:22px;height:22px;font-size:12px;line-height:22px;box-shadow:0 0 0 3px rgba(148,70,224,.55)}.tu .steps li{grid-template-columns:1fr}.tu .fig2{height:240px}}

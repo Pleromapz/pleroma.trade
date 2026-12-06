@@ -11,10 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="vip.css">
+<link rel="stylesheet" href="tuto.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
 <script src="app.js" defer></script>
 <script src="vip.js" defer></script>
+<script src="tuto.js" defer></script>
 </head>
 <body>
 
@@ -301,7 +303,150 @@
   <div class="wrap">
     <a href="#" class="back" data-i18n-back></a>
     <div class="head"><div><div class="eyebrow">VIP</div><h2 data-vi18n="vip.title"></h2><p class="lead" data-vi18n="vip.lead"></p></div></div>
+    <a href="#tuto" class="tuto-cta">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
+      <span data-l="fr"><b>Comment lire nos visuels ?</b><small>Le tuto en 2 minutes : zones, probabilités, objectifs et invalidation.</small></span>
+      <span data-l="en"><b>How to read our charts</b><small>The 2-minute guide: zones, probabilities, targets and invalidation.</small></span>
+      <span class="go"><span data-l="fr">Voir le tuto</span><span data-l="en">Open the guide</span> →</span>
+    </a>
     <div id="vipBox"></div>
+  </div>
+</section>
+
+<section class="page" id="p-tuto" data-page="tuto">
+  <div class="wrap">
+    <a href="#vip" class="back"><span data-l="fr">← Analyses VIP</span><span data-l="en">← VIP analyses</span></a>
+    <div class="head"><div><div class="eyebrow">Tuto</div><h2><span data-l="fr">Lire un visuel Pleroma en 2 minutes</span><span data-l="en">Read a Pleroma chart in 2 minutes</span></h2></div></div>
+  <div class="tu" data-l="fr">
+    <div class="tu-s">
+      <p class="lead">Chaque zone n'est pas un simple rectangle : c'est une loi de probabilité posée sur le graphique. Touche les numéros pour découvrir chaque élément.</p>
+      <div class="ex">
+        <div class="shot"><img src="tuto-exemple.webp" alt="Exemple de visuel Pleroma sur le Nasdaq100 (NQ1) en M5, avec une zone SELL et deux zones BUY" width="1600" height="900"></div>
+        <ol class="keys"></ol>
+      </div>
+      <p class="note">Exemple illustratif : Nasdaq100 (NQ1), unité de temps 5 minutes.</p>
+    </div>
+    <div class="tu-s">
+      <h3 class="t">Pourquoi une courbe en cloche ?</h3>
+      <p class="lead">Autour d'un niveau important, le prix ne s'arrête jamais pile au même endroit : il se disperse. Cette dispersion suit une forme bien connue des mathématiciens, la loi normale. La plupart des réactions se font près du centre, très peu loin de lui. Lance la simulation pour le voir de tes yeux.</p>
+      <div class="sim">
+        <div>
+          <div class="fig2"><svg class="bell" role="img" aria-label="Courbe en cloche avec les points simulés et les bandes 68, 95 et 99,7 pour cent"></svg></div>
+          <div class="simbtn"><button type="button" class="b2 run">Simuler 1 000 réactions de prix</button><button type="button" class="b2 g reset">Effacer</button></div>
+        </div>
+        <div class="cnt">
+          <div><span><small>Dans la zone (±1σ)</small><b class="c1">–</b></span><em>théorie 68,3 %</em></div>
+          <div><span><small>Dans l'extension (±2σ)</small><b class="c2">–</b></span><em>théorie 95,4 %</em></div>
+          <div><span><small>Avant la limite (±3σ)</small><b class="c3">–</b></span><em>théorie 99,7 %</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="tu-s">
+      <h3 class="t">Pourquoi c'est solide mathématiquement</h3>
+      <p class="lead">Rien n'est placé « au feeling ». Tout découle d'une seule mesure et de règles statistiques utilisées partout, de la physique à la gestion des risques des banques.</p>
+      <div class="cards">
+        <div class="card"><div class="n">TCL</div><h4>Le théorème central limite</h4><p>Le prix est le résultat de milliers d'ordres indépendants. Quand on additionne beaucoup de petites décisions, leur somme tend vers une loi normale. C'est l'un des résultats les plus robustes des mathématiques.</p></div>
+        <div class="card"><div class="n">68 · 95 · 99,7</div><h4>La règle des trois sigmas</h4><p>Pour une loi normale, 68 % des valeurs tombent à ±1 écart-type (σ) du centre, 95 % à ±2σ et 99,7 % à ±3σ. Nos trois niveaux reprennent exactement ces seuils.</p></div>
+        <div class="card"><div class="n">1 σ</div><h4>Une seule mesure, zéro arbitraire</h4><p>La hauteur de la zone fixe σ (σ = hauteur ÷ 2). L'extension et la limite en découlent automatiquement. Même méthode, chaque jour, sur chaque actif : c'est objectif et reproductible.</p></div>
+      </div>
+      <p class="honest"><b>Ce que les maths ne promettent pas :</b> les marchés connaissent parfois des mouvements plus violents que la loi normale ne le prévoit. C'est justement pour ça que la limite à 99,7 % sert de seuil d'invalidation : au-delà, le scénario est faux et on coupe. Un cadre statistique te donne une probabilité et un plan, jamais une certitude.</p>
+    </div>
+    <div class="tu-s">
+      <h3 class="t">Comment s'en servir, sur un exemple</h3>
+      <p class="lead">Prenons la zone SELL du visuel : haut à <span class="v">21 487,25</span>, bas à <span class="v">21 475,75</span>.</p>
+      <ol class="steps">
+        <li><div><h4>Repère le sens</h4><p>L'étiquette indique SELL : on cherche à vendre quand le prix monte dans la zone. Une zone BUY se lit à l'inverse : on cherche à acheter quand le prix descend dedans.</p></div></li>
+        <li><div><h4>Attends le prix dans la zone (68 %)</h4><p>C'est là que la réaction est la plus probable. Exemple : une vente à <span class="v">21 485,00</span>.</p></div></li>
+        <li><div><h4>Vise l'objectif en ticks</h4><p>Target ticks : 15. Sur le NQ, 1 tick = 0,25 point, donc 15 ticks = 3,75 points. Objectif de la vente : <span class="v">21 481,25</span>. Soit 75 $ par contrat NQ, ou 7,50 $ en micro (MNQ).</p></div></li>
+        <li><div><h4>Garde la limite en tête</h4><p>Le prix peut déborder dans l'extension (95 %, jusqu'à <span class="v">21 493,00</span>) sans casser le scénario. Au-dessus de la limite à 99,7 % (<span class="v">21 498,75</span>), la zone est invalidée : c'est ton repère pour placer ton stop.</p></div></li>
+      </ol>
+      <div class="tbl-w"><table class="tbl">
+        <thead><tr><th>Niveau</th><th>Calcul</th><th>Probabilité</th><th style="text-align:right">Prix (exemple)</th></tr></thead>
+        <tbody>
+          <tr><td>Limite haute</td><td>centre + 3σ</td><td>99,7 %</td><td class="r">21 498,75</td></tr>
+          <tr><td>Extension haute</td><td>centre + 2σ</td><td>95 %</td><td class="r">21 493,00</td></tr>
+          <tr class="core"><td>Haut de zone</td><td>centre + 1σ</td><td rowspan="2">68 %</td><td class="r">21 487,25</td></tr>
+          <tr class="core"><td>Bas de zone</td><td>centre − 1σ</td><td class="r">21 475,75</td></tr>
+          <tr><td>Extension basse</td><td>centre − 2σ</td><td>95 %</td><td class="r">21 470,00</td></tr>
+          <tr><td>Limite basse</td><td>centre − 3σ</td><td>99,7 %</td><td class="r">21 464,25</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Centre = 21 481,50 · σ = 11,50 ÷ 2 = 5,75 points (23 ticks).</p>
+    </div>
+    <div class="tu-s tfaq">
+      <h3 class="t">Questions fréquentes</h3>
+      <details><summary>Pourquoi un objectif fixe de 15 ticks ?</summary><p>Un objectif court, atteignable pendant la réaction la plus probable, sans avoir besoin que le prix traverse toute la zone. Il est indiqué sur chaque visuel et peut changer selon l'actif et le contexte.</p></details>
+      <details><summary>Que faire si le prix traverse la zone sans réagir ?</summary><p>S'il dépasse l'extension (95 %), la probabilité joue contre toi. S'il franchit la limite (99,7 %), la zone est invalidée : on sort et on attend le visuel suivant.</p></details>
+      <details><summary>Pourquoi certaines zones sont plus hautes que d'autres ?</summary><p>Une zone large signifie une dispersion plus grande (σ plus grand) : l'extension et la limite sont alors plus éloignées. Une zone fine donne des niveaux serrés et précis.</p></details>
+      <p class="disc">Contenu éducatif. Le trading comporte un risque de perte en capital ; les probabilités décrivent un modèle, pas un résultat garanti.</p>
+      <div class="tu-end"><a href="#vip" class="btn">← Retour aux analyses VIP</a></div>
+    </div>
+  </div>
+  <div class="tu" data-l="en">
+    <div class="tu-s">
+      <p class="lead">Each zone is not just a rectangle: it is a probability distribution drawn on the chart. Tap the numbers to explore each element.</p>
+      <div class="ex">
+        <div class="shot"><img src="tuto-exemple.webp" alt="Example Pleroma chart on the Nasdaq100 (NQ1), 5-minute timeframe, with one SELL zone and two BUY zones" width="1600" height="900"></div>
+        <ol class="keys"></ol>
+      </div>
+      <p class="note">Illustrative example: Nasdaq100 (NQ1), 5-minute timeframe.</p>
+    </div>
+    <div class="tu-s">
+      <h3 class="t">Why a bell curve?</h3>
+      <p class="lead">Around a key level, price never stops at exactly the same spot: it spreads out. That spread follows a shape mathematicians know well, the normal distribution. Most reactions happen near the centre, very few far from it. Run the simulation to see it for yourself.</p>
+      <div class="sim">
+        <div>
+          <div class="fig2"><svg class="bell" role="img" aria-label="Bell curve with simulated points and the 68, 95 and 99.7 percent bands"></svg></div>
+          <div class="simbtn"><button type="button" class="b2 run">Simulate 1,000 price reactions</button><button type="button" class="b2 g reset">Clear</button></div>
+        </div>
+        <div class="cnt">
+          <div><span><small>Inside the zone (±1σ)</small><b class="c1">–</b></span><em>theory 68.3%</em></div>
+          <div><span><small>Inside the extension (±2σ)</small><b class="c2">–</b></span><em>theory 95.4%</em></div>
+          <div><span><small>Before the limit (±3σ)</small><b class="c3">–</b></span><em>theory 99.7%</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="tu-s">
+      <h3 class="t">Why it is mathematically sound</h3>
+      <p class="lead">Nothing is placed by gut feeling. Everything comes from a single measurement and statistical rules used everywhere, from physics to bank risk management.</p>
+      <div class="cards">
+        <div class="card"><div class="n">CLT</div><h4>The central limit theorem</h4><p>Price is the outcome of thousands of independent orders. When you add up many small decisions, their sum tends towards a normal distribution. It is one of the most robust results in mathematics.</p></div>
+        <div class="card"><div class="n">68 · 95 · 99.7</div><h4>The three-sigma rule</h4><p>For a normal distribution, 68% of values fall within ±1 standard deviation (σ) of the centre, 95% within ±2σ and 99.7% within ±3σ. Our three levels use exactly these thresholds.</p></div>
+        <div class="card"><div class="n">1 σ</div><h4>One measurement, nothing arbitrary</h4><p>The zone height sets σ (σ = height ÷ 2). The extension and the limit follow automatically. Same method, every day, on every asset: objective and repeatable.</p></div>
+      </div>
+      <p class="honest"><b>What the maths does not promise:</b> markets sometimes move more violently than the normal distribution predicts. That is exactly why the 99.7% limit is the invalidation level: beyond it, the scenario is wrong and we cut. A statistical framework gives you a probability and a plan, never a certainty.</p>
+    </div>
+    <div class="tu-s">
+      <h3 class="t">How to use it, step by step</h3>
+      <p class="lead">Take the SELL zone on the chart: top at <span class="v">21,487.25</span>, bottom at <span class="v">21,475.75</span>.</p>
+      <ol class="steps">
+        <li><div><h4>Check the direction</h4><p>The label says SELL: we look to sell when price rises into the zone. A BUY zone reads the other way: we look to buy when price drops into it.</p></div></li>
+        <li><div><h4>Wait for price in the zone (68%)</h4><p>This is where a reaction is most likely. Example: a sell at <span class="v">21,485.00</span>.</p></div></li>
+        <li><div><h4>Aim for the target in ticks</h4><p>Target ticks: 15. On NQ, 1 tick = 0.25 point, so 15 ticks = 3.75 points. Sell target: <span class="v">21,481.25</span>. That is $75 per NQ contract, or $7.50 on the micro (MNQ).</p></div></li>
+        <li><div><h4>Keep the limit in mind</h4><p>Price can overshoot into the extension (95%, up to <span class="v">21,493.00</span>) without breaking the scenario. Above the 99.7% limit (<span class="v">21,498.75</span>), the zone is invalidated: that is your reference for your stop.</p></div></li>
+      </ol>
+      <div class="tbl-w"><table class="tbl">
+        <thead><tr><th>Level</th><th>Formula</th><th>Probability</th><th style="text-align:right">Price (example)</th></tr></thead>
+        <tbody>
+          <tr><td>Upper limit</td><td>centre + 3σ</td><td>99.7%</td><td class="r">21,498.75</td></tr>
+          <tr><td>Upper extension</td><td>centre + 2σ</td><td>95%</td><td class="r">21,493.00</td></tr>
+          <tr class="core"><td>Zone top</td><td>centre + 1σ</td><td rowspan="2">68%</td><td class="r">21,487.25</td></tr>
+          <tr class="core"><td>Zone bottom</td><td>centre − 1σ</td><td class="r">21,475.75</td></tr>
+          <tr><td>Lower extension</td><td>centre − 2σ</td><td>95%</td><td class="r">21,470.00</td></tr>
+          <tr><td>Lower limit</td><td>centre − 3σ</td><td>99.7%</td><td class="r">21,464.25</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Centre = 21,481.50 · σ = 11.50 ÷ 2 = 5.75 points (23 ticks).</p>
+    </div>
+    <div class="tu-s tfaq">
+      <h3 class="t">FAQ</h3>
+      <details><summary>Why a fixed 15-tick target?</summary><p>A short target, reachable during the most likely reaction, without needing price to cross the whole zone. It is shown on every chart and can change with the asset and context.</p></details>
+      <details><summary>What if price goes through the zone without reacting?</summary><p>If it moves past the extension (95%), probability is against you. If it crosses the limit (99.7%), the zone is invalidated: exit and wait for the next chart.</p></details>
+      <details><summary>Why are some zones taller than others?</summary><p>A wide zone means a larger spread (bigger σ): the extension and limit are further away. A thin zone gives tight, precise levels.</p></details>
+      <p class="disc">Educational content. Trading involves a risk of capital loss; probabilities describe a model, not a guaranteed outcome.</p>
+      <div class="tu-end"><a href="#vip" class="btn">← Back to VIP analyses</a></div>
+    </div>
+  </div>
   </div>
 </section>
 
