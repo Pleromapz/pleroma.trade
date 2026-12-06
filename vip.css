@@ -124,3 +124,12 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 }
 
 .status.st-win::before,.status.st-lose::before,.status.st-mix::before{display:none}
+
+/* Communauté : logos des réseaux en couleur */
+.soc .ic{border:0}
+.soc .ic svg{color:#fff}
+#lnk-yt .ic{background:#FF0033;box-shadow:0 6px 20px -6px rgba(255,0,51,.6)}
+#lnk-tt .ic{background:#000;border:1px solid #2a2a2a}
+#lnk-tt .ic svg{filter:drop-shadow(-1.5px -1.5px 0 #25F4EE) drop-shadow(1.5px 1.5px 0 #FE2C55)}
+#lnk-ig .ic{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);box-shadow:0 6px 20px -6px rgba(214,36,159,.6)}
+.soc.discord .ic{background:#5865F2!important;border:0!important;color:#fff!important;box-shadow:0 6px 20px -6px rgba(88,101,242,.65)}
