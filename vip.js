@@ -1,0 +1,227 @@
+/* ========= Espace VIP : connexion Google (Supabase) et analyses réservées ========= */
+{
+const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
+const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y'; // clé publique : la protection est assurée par les règles de la base
+
+const VT = {
+fr:{
+ 'vip.login':'Se connecter','vip.account':'Espace VIP','vip.title':'Analyses VIP',
+ 'vip.lead':'Les zones et analyses réservées aux membres, publiées en temps réel.',
+ 'vip.gateT':'Espace réservé aux membres',
+ 'vip.gateP':'Créez votre compte gratuitement en un clic avec Google pour accéder aux analyses en cours et à tout l’historique.',
+ 'vip.google':'Continuer avec Google',
+ 'vip.legal':'En continuant, vous acceptez notre <a href="confidentialite.html">politique de confidentialité</a>. Nous recevons uniquement votre nom et votre adresse e-mail.',
+ 'vip.live':'En cours','vip.done':'Historique','vip.logout':'Se déconnecter',
+ 'vip.stLive':'En cours','vip.stDone':'Terminée','vip.result':'Résultat','vip.closed':'Clôturée le',
+ 'vip.emptyLiveT':'Aucune analyse en cours','vip.emptyLive':'Les nouvelles analyses apparaîtront ici dès leur publication.',
+ 'vip.emptyDoneT':'Historique vide','vip.emptyDone':'Les analyses terminées seront archivées ici.',
+ 'vip.loading':'Chargement des analyses…','vip.redirect':'Redirection vers Google…',
+ 'vip.err':'Impossible de charger les analyses. Vérifiez votre connexion puis rechargez la page.',
+ 'vip.errAuth':'La connexion n’a pas pu démarrer. Réessayez dans un instant.',
+ 'vip.zoom':'Agrandir le visuel','tile.vip':'Analyses réservées aux membres, en cours et historique.'
+},
+en:{
+ 'vip.login':'Sign in','vip.account':'VIP area','vip.title':'VIP analyses',
+ 'vip.lead':'Members-only zones and analyses, published in real time.',
+ 'vip.gateT':'Members-only area',
+ 'vip.gateP':'Create your free account in one click with Google to access open analyses and the full history.',
+ 'vip.google':'Continue with Google',
+ 'vip.legal':'By continuing, you accept our <a href="confidentialite.html">privacy policy</a> (in French). We only receive your name and email address.',
+ 'vip.live':'Open','vip.done':'History','vip.logout':'Sign out',
+ 'vip.stLive':'Open','vip.stDone':'Closed','vip.result':'Result','vip.closed':'Closed on',
+ 'vip.emptyLiveT':'No open analysis','vip.emptyLive':'New analyses will appear here as soon as they are published.',
+ 'vip.emptyDoneT':'History is empty','vip.emptyDone':'Closed analyses will be archived here.',
+ 'vip.loading':'Loading analyses…','vip.redirect':'Redirecting to Google…',
+ 'vip.err':'Analyses could not be loaded. Check your connection and reload the page.',
+ 'vip.errAuth':'Sign-in could not start. Please try again in a moment.',
+ 'vip.zoom':'Enlarge the visual','tile.vip':'Members-only analyses, open and history.'
+}};
+const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
+const V = k => VT[L()][k];
+
+const $ = s => document.querySelector(s);
+const page = $('#p-vip'), box = $('#vipBox'), authBtn = $('#authBtn');
+const GICON = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+
+let sb = null, session = null, rows = null, tab = 'live', loading = false, failed = false, authMsg = '';
+try{
+  if(window.supabase && window.supabase.createClient){
+    sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{flowType:'pkce', detectSessionInUrl:true, persistSession:true, autoRefreshToken:true}});
+  }
+}catch(e){ sb = null; }
+
+function initials(u){
+  const n = (u && (u.user_metadata?.full_name || u.user_metadata?.name || u.email)) || '?';
+  return String(n).trim().charAt(0).toUpperCase();
+}
+function fmtDate(iso){
+  try{ return new Date(iso).toLocaleDateString(L()==='en'?'en-GB':'fr-FR',{day:'2-digit',month:'short',year:'numeric'}); }catch(e){ return ''; }
+}
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+/* ----- textes statiques ----- */
+function applyTexts(){
+  document.querySelectorAll('[data-vi18n]').forEach(e=>{ const v=V(e.dataset.vi18n); if(v!=null) e.textContent=v; });
+  renderAuthBtn();
+  if(page.classList.contains('on')) render();
+}
+
+/* ----- bouton du menu ----- */
+function renderAuthBtn(){
+  if(!authBtn) return;
+  if(session){
+    authBtn.innerHTML = '<span class="av"></span><span class="lbl"></span>';
+    authBtn.querySelector('.av').textContent = initials(session.user);
+    authBtn.querySelector('.lbl').textContent = V('vip.account');
+    authBtn.setAttribute('aria-label', V('vip.account'));
+  }else{
+    authBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="lbl"></span>';
+    authBtn.querySelector('.lbl').textContent = V('vip.login');
+    authBtn.setAttribute('aria-label', V('vip.login'));
+  }
+}
+authBtn && authBtn.addEventListener('click', ()=>{ location.hash = 'vip'; });
+
+/* ----- connexion ----- */
+async function signIn(btn){
+  if(!sb){ authMsg = V('vip.errAuth'); render(); return; }
+  try{ sessionStorage.setItem('pleroma-go-vip','1'); }catch(e){}
+  if(btn){ btn.disabled = true; }
+  authMsg = V('vip.redirect'); render();
+  const { error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: location.origin + '/' } });
+  if(error){ authMsg = V('vip.errAuth'); render(); }
+}
+async function signOut(){
+  if(sb) await sb.auth.signOut();
+  session = null; rows = null; render(); renderAuthBtn();
+}
+
+/* ----- données ----- */
+async function load(){
+  if(!sb || !session || loading) return;
+  loading = true; failed = false; render();
+  const { data, error } = await sb.from('analyses')
+    .select('id,created_at,title,asset,timeframe,description,image,status,result,closed_at')
+    .order('created_at', { ascending:false });
+  loading = false;
+  if(error){ failed = true; rows = null; } else { rows = data || []; }
+  render();
+}
+
+/* ----- affichage ----- */
+function card(a){
+  const c = el('article','an');
+  if(a.image){
+    const b = el('button','an-img'); b.type='button'; b.setAttribute('aria-label', V('vip.zoom'));
+    const img = el('img'); img.src = a.image; img.alt = a.title || ''; img.loading = 'lazy';
+    b.appendChild(img);
+    b.addEventListener('click', ()=>{ const lb=$('#lightbox'), li=$('#lbImg'); if(lb&&li){ li.src=a.image; lb.style.display='flex'; } });
+    c.appendChild(b);
+  }
+  const body = el('div','an-body');
+  const top = el('div','an-top');
+  top.appendChild(el('span','status '+(a.status==='terminee'?'st-done':'st-live'), a.status==='terminee'?V('vip.stDone'):V('vip.stLive')));
+  top.appendChild(el('span','an-meta', fmtDate(a.created_at)));
+  body.appendChild(top);
+  body.appendChild(el('h3','', a.title || ''));
+  const meta = [a.asset, a.timeframe].filter(Boolean).join(' · ');
+  if(meta) body.appendChild(el('div','an-meta', meta));
+  if(a.description) body.appendChild(el('p','an-desc', a.description));
+  if(a.status==='terminee' && (a.result || a.closed_at)){
+    const r = el('div','an-res');
+    r.appendChild(el('span','', V('vip.result') + (a.closed_at ? ' · ' + V('vip.closed') + ' ' + fmtDate(a.closed_at) : '')));
+    if(a.result) r.appendChild(document.createTextNode(a.result));
+    body.appendChild(r);
+  }
+  c.appendChild(body);
+  return c;
+}
+
+function render(){
+  if(!box) return;
+  box.textContent = '';
+  if(!session){
+    const g = el('div','vip-gate');
+    const lock = el('div','lock'); lock.innerHTML = LOCK; g.appendChild(lock);
+    g.appendChild(el('h3','', V('vip.gateT')));
+    g.appendChild(el('p','', V('vip.gateP')));
+    const b = el('button','gbtn'); b.type='button'; b.innerHTML = GICON; b.appendChild(el('span','', V('vip.google')));
+    b.addEventListener('click', ()=>signIn(b));
+    g.appendChild(b);
+    if(authMsg) g.appendChild(el('div','vip-msg', authMsg));
+    const s = el('small'); s.innerHTML = V('vip.legal'); g.appendChild(s);
+    box.appendChild(g);
+    return;
+  }
+  const live = (rows||[]).filter(a=>a.status!=='terminee');
+  const done = (rows||[]).filter(a=>a.status==='terminee');
+  const bar = el('div','vip-bar');
+  const sub = el('div','vip-sub');
+  [['live',V('vip.live'),live.length],['done',V('vip.done'),done.length]].forEach(([k,lbl,n])=>{
+    const b = el('button', k===tab?'on':''); b.type='button';
+    b.appendChild(document.createTextNode(lbl)); if(rows) b.appendChild(el('b','', String(n)));
+    b.addEventListener('click', ()=>{ tab=k; render(); });
+    sub.appendChild(b);
+  });
+  const user = el('div','vip-user');
+  const av = el('span','av', initials(session.user));
+  const mail = el('span','', session.user?.email || '');
+  const out = el('button','', V('vip.logout')); out.type='button'; out.addEventListener('click', signOut);
+  user.append(av, mail, out);
+  bar.append(sub, user);
+  box.appendChild(bar);
+
+  if(loading && !rows){ box.appendChild(el('div','vip-load', V('vip.loading'))); return; }
+  if(failed){ box.appendChild(el('div','vip-msg err', V('vip.err'))); return; }
+  const list = tab==='live' ? live : done;
+  if(!list.length){
+    const e = el('div','vip-empty');
+    e.appendChild(el('b','', tab==='live'?V('vip.emptyLiveT'):V('vip.emptyDoneT')));
+    e.appendChild(document.createTextNode(tab==='live'?V('vip.emptyLive'):V('vip.emptyDone')));
+    box.appendChild(e); return;
+  }
+  const grid = el('div','vip-list');
+  list.forEach(a=>grid.appendChild(card(a)));
+  box.appendChild(grid);
+}
+
+/* ----- navigation vers la page VIP ----- */
+function showVip(){
+  if(location.hash !== '#vip') return;
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on', p.id==='p-vip'));
+  document.querySelectorAll('a[data-page]').forEach(a=>a.classList.toggle('on', a.dataset.page==='vip'));
+  window.scrollTo(0,0);
+  render();
+  if(session && !rows) load();
+}
+window.addEventListener('hashchange', showVip);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click', ()=>setTimeout(applyTexts,0)));
+
+/* ----- session ----- */
+async function start(){
+  applyTexts();
+  if(sb){
+    const { data } = await sb.auth.getSession();
+    session = data?.session || null;
+    sb.auth.onAuthStateChange((ev, s)=>{
+      session = s || null;
+      if(!session) rows = null;
+      renderAuthBtn();
+      if(ev==='SIGNED_IN'){
+        let go=false; try{ go = sessionStorage.getItem('pleroma-go-vip')==='1'; sessionStorage.removeItem('pleroma-go-vip'); }catch(e){}
+        if(go && location.hash!=='#vip'){ location.hash='vip'; return; }
+      }
+      if(page.classList.contains('on')){ render(); if(session && !rows) load(); }
+    });
+    if(/[?&]code=/.test(location.search)){
+      history.replaceState(null, '', location.pathname + (location.hash||''));
+    }
+    let go=false; try{ go = session && sessionStorage.getItem('pleroma-go-vip')==='1'; if(go) sessionStorage.removeItem('pleroma-go-vip'); }catch(e){}
+    if(go && location.hash!=='#vip'){ location.hash='vip'; }
+  }
+  renderAuthBtn();
+  showVip();
+}
+start();
+}
