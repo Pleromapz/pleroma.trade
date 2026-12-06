@@ -156,7 +156,7 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 .com-faq{margin-top:64px;scroll-margin-top:90px}
 .com-faq h3{font-family:var(--display);font-weight:300;font-size:clamp(26px,3vw,34px);margin:0 0 18px}
 /* Accueil : 7 tuiles, la tuile VIP prend 2 cases pour garder une grille pleine */
-.explore .tiles .tile-link.vip{grid-column:span 2}
+.explore .tiles .tile-link.vip{grid-column:auto}
 .explore .tiles .tile-link:last-child{grid-column:auto}
 /* Mise en avant du VIP : contour violet lumineux (même idée que les analyses validées) */
 .tile-link.vip{border-color:rgba(148,70,224,.85);box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6)}
@@ -206,3 +206,9 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 .disc-chk input{width:18px;height:18px;margin-top:1px;accent-color:var(--violet);flex:none}
 .disc-row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .disc-row .btn[disabled]{opacity:.45;cursor:not-allowed}
+/* Communauté : équipe intégrée · accueil : 6 tuiles sur 3 colonnes */
+.com-team{margin-top:64px;scroll-margin-top:90px}
+.com-team>h3{font-family:var(--display);font-weight:300;font-size:clamp(26px,3vw,34px);margin:6px 0 28px}
+.com-team .mission{margin-bottom:40px}
+@media (min-width:981px){.explore .tiles{grid-template-columns:repeat(3,1fr)}.tiles.tiles-more{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:980px){.tiles.tiles-more .tile-link:last-child:nth-child(odd){grid-column:span 2}}
