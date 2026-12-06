@@ -165,3 +165,7 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 .btn.vip-go:hover{box-shadow:0 0 0 1px rgba(212,188,244,.7),0 10px 40px -8px rgba(148,70,224,.95)}
 .btn.vip-go svg,.final .btn svg{width:18px;height:18px}
 .final .btn svg{margin:0}
+/* Accueil : bouton Preuves avec le contour vert des analyses validées */
+.btn.proof-btn{border-color:rgba(76,195,138,.75);background:linear-gradient(180deg,rgba(76,195,138,.10),rgba(76,195,138,.03));box-shadow:0 0 0 1px rgba(76,195,138,.35),0 10px 40px -12px rgba(76,195,138,.55)}
+.btn.proof-btn svg{color:var(--up)}
+.btn.proof-btn:hover{border-color:var(--up);box-shadow:0 0 0 1px rgba(76,195,138,.55),0 12px 44px -10px rgba(76,195,138,.7)}
