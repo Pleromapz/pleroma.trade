@@ -9,14 +9,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=25">
-<link rel="stylesheet" href="vip.css?v=25">
-<link rel="stylesheet" href="tuto.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="vip.css?v=26">
+<link rel="stylesheet" href="tuto.css?v=26">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
-<script src="app.js?v=25" defer></script>
-<script src="vip.js?v=25" defer></script>
-<script src="tuto.js?v=25" defer></script>
+<script src="app.js?v=26" defer></script>
+<script src="vip.js?v=26" defer></script>
+<script src="tuto.js?v=26" defer></script>
 </head>
 <body>
 
@@ -158,27 +158,13 @@
     <a href="#" class="back" data-i18n-back></a>
     <div class="head"><div><div class="eyebrow" data-i18n="offers.eyebrow"></div><h2 data-i18n="offers.title"></h2><p class="lead" data-i18n="offers.lead"></p></div></div>
     <div class="plans">
-      <div class="plan featured">
-        <span class="tag" data-i18n="offers.freeTag"></span>
-        <div class="name" data-i18n="offers.freeName"></div>
-        <div class="price">0 €<small data-i18n="offers.until"></small></div>
-        <p class="desc" data-i18n="offers.freeDesc"></p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.f1"></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.f2"></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.f3"></span></li>
-        </ul>
-        <a href="#" class="btn primary discord-link" data-i18n="offers.freeCta"></a>
-      </div>
       <div class="plan">
         <span class="tag soft" data-i18n="offers.soon"></span>
         <div class="name">Essential</div>
         <div class="price">— €<small data-i18n="offers.month"></small></div>
-        <p class="desc" data-i18n="offers.essDesc"></p>
+        <p class="desc" data-vi18n="off.essD"></p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span><span class="wr">70–80% WR</span><br><span data-i18n="offers.e1"></span></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.e2"></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.e3"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-vi18n="off.f1"></span></li>
         </ul>
         <button class="btn" data-i18n="offers.notify" onclick="openNotify('Essential')"></button>
       </div>
@@ -186,16 +172,43 @@
         <span class="tag soft" data-i18n="offers.soon"></span>
         <div class="name">Premium</div>
         <div class="price">— €<small data-i18n="offers.month"></small></div>
-        <p class="desc" data-i18n="offers.preDesc"></p>
+        <p class="desc" data-vi18n="off.preD"></p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="offers.p0"></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span><span class="wr">95% WR</span><br><span data-i18n="offers.p1"></span></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-i18n-html="offers.p2"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-vi18n="off.f1"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-vi18n="off.f2"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-vi18n="off.f3"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-vi18n="off.f4"></span></li>
         </ul>
         <button class="btn" data-i18n="offers.notify" onclick="openNotify('Premium')"></button>
       </div>
+      <div class="plan featured">
+        <span class="tag soft" data-i18n="offers.soon"></span>
+        <div class="name">Elite</div>
+        <div class="price">— €<small data-i18n="offers.month"></small></div>
+        <p class="desc" data-vi18n="off.eliD"></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-vi18n="off.f1"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-vi18n="off.f2"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-vi18n="off.f3"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-vi18n="off.f4"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span data-vi18n="off.f5"></span></li>
+        </ul>
+        <button class="btn" data-i18n="offers.notify" onclick="openNotify('Elite')"></button>
+      </div>
     </div>
-    <p class="note" data-i18n="offers.wrNote"></p>
+    <div class="cmp">
+      <h3 data-vi18n="off.cmpT"></h3>
+      <div class="cmp-wrap"><table>
+        <thead><tr><th data-vi18n="off.cmpF"></th><th>Essential</th><th>Premium</th><th class="hl">Elite</th></tr></thead>
+        <tbody>
+          <tr><td data-vi18n="off.f1"></td><td><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span></td><td><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span></td><td class="hl"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span></td></tr>
+          <tr><td data-vi18n="off.f2"></td><td><span class="no">—</span></td><td><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span></td><td class="hl"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span></td></tr>
+          <tr><td data-vi18n="off.f3"></td><td><span class="no">—</span></td><td><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span></td><td class="hl"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span></td></tr>
+          <tr><td data-vi18n="off.f4"></td><td><span class="no">—</span></td><td><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span></td><td class="hl"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span></td></tr>
+          <tr><td data-vi18n="off.f5"></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td class="hl"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
   </div>
 </section>
 
