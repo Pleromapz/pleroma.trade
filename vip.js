@@ -20,7 +20,11 @@ fr:{
  'vip.errAuth':'La connexion n’a pas pu démarrer. Réessayez dans un instant.',
  'vip.zoom':'Agrandir le visuel',
  'vip.all':'Toutes','vip.allA':'Tous les actifs','vip.wins':'Validées','vip.losses':'Invalidées','vip.stWin':'✓ Validée','vip.stLose':'✕ Invalidée',
- 'vip.rate':'Taux de réussite','vip.rateOf':'sur {n} zones clôturées','vip.zOk':'{v}/{n} zones validées','vip.zKo':'{v}/{n} zones invalidées','vip.zone':'Zone','vip.emptyF':'Aucune analyse dans cette catégorie pour le moment.','tile.vip':'Analyses réservées aux membres, en cours et historique.'
+ 'vip.rate':'Taux de réussite','vip.rateOf':'sur {n} zones clôturées','vip.zOk':'{v}/{n} zones validées','vip.zKo':'{v}/{n} zones invalidées','vip.zone':'Zone','vip.emptyF':'Aucune analyse dans cette catégorie pour le moment.','tile.vip':'Analyses réservées aux membres, en cours et historique.',
+ 'home.proofs':'Accéder aux preuves','tile.community':'Discord, YouTube, TikTok, Instagram et FAQ.',
+ 'final.lead':'Créez votre compte gratuit en un clic et suivez les zones en temps réel. Offert jusqu’au 31 décembre 2026.',
+ 'pv.topT':'Chaque zone ci-dessous a été publiée avant le mouvement.','pv.topP':'Les prochaines arrivent dans l’espace VIP. Gratuit, en un clic avec Google.','pv.go':'Accéder aux analyses VIP',
+ 'pv.endT':'Les prochaines zones sont publiées dans l’espace VIP','pv.endP':'Toutes ces analyses y ont été partagées à l’avance, avant que le prix n’arrive sur la zone. Créez votre compte pour recevoir les suivantes en temps réel.','pv.endS':'Gratuit · Sans carte bancaire · Connexion Google en un clic'
 },
 en:{
  'vip.login':'Sign in','vip.account':'VIP area','vip.title':'VIP analyses',
@@ -38,7 +42,11 @@ en:{
  'vip.errAuth':'Sign-in could not start. Please try again in a moment.',
  'vip.zoom':'Enlarge the visual',
  'vip.all':'All','vip.allA':'All assets','vip.wins':'Validated','vip.losses':'Invalidated','vip.stWin':'✓ Validated','vip.stLose':'✕ Invalidated',
- 'vip.rate':'Success rate','vip.rateOf':'out of {n} closed zones','vip.zOk':'{v}/{n} zones validated','vip.zKo':'{v}/{n} zones invalidated','vip.zone':'Zone','vip.emptyF':'No analysis in this category yet.','tile.vip':'Members-only analyses, open and history.'
+ 'vip.rate':'Success rate','vip.rateOf':'out of {n} closed zones','vip.zOk':'{v}/{n} zones validated','vip.zKo':'{v}/{n} zones invalidated','vip.zone':'Zone','vip.emptyF':'No analysis in this category yet.','tile.vip':'Members-only analyses, open and history.',
+ 'home.proofs':'See the track record','tile.community':'Discord, YouTube, TikTok, Instagram and FAQ.',
+ 'final.lead':'Create your free account in one click and follow zones in real time. Free until December 31, 2026.',
+ 'pv.topT':'Every zone below was posted before the move.','pv.topP':'The next ones land in the VIP area. Free, one click with Google.','pv.go':'Access the VIP analyses',
+ 'pv.endT':'The next zones are posted in the VIP area','pv.endP':'Every analysis here was shared there in advance, before price reached the zone. Create your account to get the next ones in real time.','pv.endS':'Free · No credit card · One-click Google sign-in'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const V = k => VT[L()][k];
@@ -230,6 +238,23 @@ async function loadPub(){
   if(error){ pubFailed = true; pubRows = null; } else { pubRows = data || []; }
   renderPub();
 }
+/* Appels vers le VIP sur la page Preuves : un juste après le taux de réussite (preuve la plus forte, vue sans défiler), un en fin de liste (décision après avoir tout vu) */
+const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>';
+function ctaTop(){
+  const a = vEl('a','pv-cta'); a.href = '#vip';
+  const ic = vEl('span','ic'); ic.innerHTML = STAR; a.appendChild(ic);
+  const t = vEl('span'); t.appendChild(vEl('b','', V('pv.topT'))); t.appendChild(vEl('small','', V('pv.topP'))); a.appendChild(t);
+  a.appendChild(vEl('span','go', V('pv.go') + ' →'));
+  return a;
+}
+function ctaEnd(){
+  const d = vEl('div','pv-end');
+  d.appendChild(vEl('h3','', V('pv.endT')));
+  d.appendChild(vEl('p','', V('pv.endP')));
+  const a = vEl('a','btn primary'); a.href = '#vip'; a.innerHTML = STAR; a.appendChild(vEl('span','', V('pv.go'))); d.appendChild(a);
+  d.appendChild(vEl('small','', V('pv.endS')));
+  return d;
+}
 function renderPub(){
   if(!proofBox) return;
   proofBox.textContent = '';
@@ -237,11 +262,15 @@ function renderPub(){
   if(!pubRows){ proofBox.appendChild(vEl('div','vip-load', V('vip.loading'))); return; }
   if(!pubRows.length){
     const e = vEl('div','vip-empty'); e.appendChild(vEl('b','', V('vip.emptyDoneT'))); e.appendChild(document.createTextNode(V('vip.emptyDone')));
-    proofBox.appendChild(e); return;
+    proofBox.appendChild(e); proofBox.appendChild(ctaEnd()); return;
   }
   histView(proofBox, pubRows, pf, renderPub);
+  const hd = proofBox.querySelector('.vip-hist');
+  if(hd) hd.after(ctaTop());
+  proofBox.appendChild(ctaEnd());
 }
 function showProofs(){
+  if(location.hash === '#faq'){ location.replace('#communaute'); setTimeout(()=>{ const f=document.getElementById('faq-block'); f && f.scrollIntoView(); }, 60); return; }
   if(location.hash !== '#preuves') return;
   renderPub();
   if(!pubRows) loadPub();

@@ -5,7 +5,7 @@
 .tiles .tile-link:last-child{grid-column:auto}
 .tile-link.vip{border-color:rgba(148,70,224,.45);background:linear-gradient(160deg,rgba(148,70,224,.12),var(--bg2) 60%)}
 .tile-link.vip .ti{border-color:rgba(148,70,224,.5)}
-.tiles.tiles-more{grid-template-columns:repeat(4,1fr)}
+.tiles.tiles-more{grid-template-columns:repeat(3,1fr)}
 .tag-vip{font-family:var(--mono);font-size:10px;letter-spacing:.1em;background:var(--violet);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 
 /* Écran connexion */
@@ -133,3 +133,28 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 #lnk-tt .ic svg{filter:drop-shadow(-1.5px -1.5px 0 #25F4EE) drop-shadow(1.5px 1.5px 0 #FE2C55)}
 #lnk-ig .ic{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);box-shadow:0 6px 20px -6px rgba(214,36,159,.6)}
 .soc.discord .ic{background:#5865F2!important;border:0!important;color:#fff!important;box-shadow:0 6px 20px -6px rgba(88,101,242,.65)}
+
+/* Page Preuves : appels vers le VIP */
+.pv-cta{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:18px 20px;margin:0 0 22px;border:1px solid rgba(148,70,224,.55);border-radius:14px;background:linear-gradient(110deg,rgba(148,70,224,.22),rgba(148,70,224,.06) 60%,var(--bg2));color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+.pv-cta:hover{border-color:var(--violet-2);transform:translateY(-1px)}
+.pv-cta .ic{width:48px;height:48px;border-radius:12px;background:var(--violet);display:grid;place-items:center;color:#fff;box-shadow:0 6px 24px rgba(148,70,224,.45)}
+.pv-cta .ic svg{width:22px;height:22px}
+.pv-cta b{display:block;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.25}
+.pv-cta small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.pv-cta .go{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1a1024;font-weight:600;font-size:14px;padding:12px 18px;border-radius:9px;white-space:nowrap}
+.pv-end{margin-top:40px;text-align:center;padding:clamp(32px,5vw,56px) 24px;border:1px solid rgba(148,70,224,.45);border-radius:18px;background:radial-gradient(120% 140% at 50% 0%,rgba(148,70,224,.28),rgba(148,70,224,.05) 55%,var(--bg2))}
+.pv-end h3{font-family:var(--display);font-weight:300;font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 auto 12px;max-width:24ch;text-wrap:balance}
+.pv-end p{color:var(--muted);max-width:52ch;margin:0 auto 24px}
+.pv-end .btn{font-size:15px;padding:14px 24px}
+.pv-end .btn svg{width:18px;height:18px}
+.pv-end small{display:block;margin-top:14px;color:var(--muted);font-size:13px}
+@media(max-width:640px){.pv-cta{grid-template-columns:auto 1fr}.pv-cta .go{grid-column:1/-1;justify-content:center}}
+/* Accueil : bouton Preuves visible aussi sur téléphone */
+.hero .ctas .btn.proof-btn{display:inline-flex}
+.hero .ctas .btn svg{width:18px;height:18px}
+/* Communauté : FAQ intégrée */
+.com-faq{margin-top:64px;scroll-margin-top:90px}
+.com-faq h3{font-family:var(--display);font-weight:300;font-size:clamp(26px,3vw,34px);margin:0 0 18px}
+/* Accueil : 7 tuiles, la tuile VIP prend 2 cases pour garder une grille pleine */
+.explore .tiles .tile-link.vip{grid-column:span 2}
+.explore .tiles .tile-link:last-child{grid-column:auto}
