@@ -59,9 +59,9 @@ fr:{
  'cases.c3t':'Livre sterling — rejet sur zone d’offre','cases.c3type':'Zone d’offre',
  'cases.c3d':'Zone d’offre retestée à 9h : rejet immédiat, puis baisse d’environ 25 pips sur le reste de la séance.',
  'nav.home':'Accueil','nav.how':'Méthode','common.back':'Accueil','home.explore':'Explorer','home.more':'Continuer la visite','tab.stats':'Stats','tab.community':'Réseaux','next.proofs':'Voir les preuves',
- 'tile.how':'Comment les zones sont annoncées, suivies et évaluées.','tile.proofs':'Exemples réels et historique complet des zones.','tile.stats':'Winrate, performance et probabilités.','tile.offers':'Accès gratuit et formules à venir.','tile.community':'Discord, YouTube, TikTok et Instagram.','tile.team':'Notre mission et les personnes derrière Pleroma.','tile.faq':'Les réponses aux questions fréquentes.',
+ 'tile.how':'Comment les zones sont annoncées, suivies et évaluées.','tile.proofs':'Exemples réels et historique complet des zones.','tile.stats':'Winrate, performance et probabilités.','tile.offers':'Les trois formules et leur comparatif.','tile.community':'Discord, YouTube, TikTok et Instagram.','tile.team':'Notre mission et les personnes derrière Pleroma.','tile.faq':'Les réponses aux questions fréquentes.',
  'nav.proofs':'Preuves','nav.stats':'Statistiques','nav.offers':'Offres','nav.community':'Communauté','nav.team':'Équipe','nav.cta':'Rejoindre le Discord',
- 'hero.pillTag':'GRATUIT','hero.pill':'Analyses offertes jusqu’au 31/12/2026',
+ 'hero.pillTag':'VIP','hero.pill':'Zones publiées avant le mouvement',
  'hero.title':'Des zones précises.<br><em>Adaptables à toutes les stratégies.</em>',
  'hero.lead':'Les zones Pleroma ne remplacent pas votre méthode, elles la complètent. Quelle que soit votre stratégie, elles apportent une confirmation supplémentaire avant de prendre position. Chaque zone est annoncée à l’avance, puis validée ou invalidée publiquement.','hero.compat':'Compatible avec','hero.ta':'Analyse fondamentale',
  'hero.cta1':'Accéder aux analyses','hero.cta2':'Voir l’historique',
@@ -82,7 +82,7 @@ fr:{
  'stats.cfg':'Configuration','stats.n':'Occurr.','stats.p':'Proba.',
  'stats.k1':'Zone de demande H4','stats.k2':'Zone d’offre H4','stats.k3':'Retest de cassure','stats.k4':'Confluence multi-UT','stats.k5':'Zone + sentiment aligné',
  'stats.assets':['Forex','Indices','Matières 1res','Crypto'],
- 'offers.eyebrow':'Offres','offers.title':'Commencez gratuitement','offers.lead':'L’accès aux analyses est offert jusqu’au 31 décembre 2026. Les formules payantes arriveront ensuite.',
+ 'offers.eyebrow':'Offres','offers.title':'Choisissez votre formule','offers.lead':'Trois formules selon ce que vous voulez suivre. Comparez-les ci-dessous.',
  'offers.freeTag':'Disponible','offers.freeName':'Accès Discord','offers.until':' jusqu’au 31/12/2026','offers.freeDesc':'Toutes les analyses partagées, sans engagement ni carte bancaire.',
  'offers.f1':'Zones partagées chaque semaine','offers.f2':'Récap hebdo et historique complet','offers.f3':'Communauté et échanges avec l’équipe','offers.freeCta':'Rejoindre gratuitement',
  'offers.soon':'Bientôt','offers.month':' / mois','offers.essDesc':'Les zones à haute probabilité, pour un suivi régulier des marchés.',
@@ -94,7 +94,7 @@ fr:{
  'com.yt':'Chaque semaine, le récap des zones annoncées : celles qui ont été validées, celles qui ne l’ont pas été, et le winrate de la semaine.',
  'com.ytWeek':'Semaine','com.ytZones':'Zones annoncées','com.ytValid':'Zones validées','com.ytGo':'Voir la chaîne',
  'com.tt':'Les zones et résultats marquants, en format court.','com.ig':'Visuels des zones, résultats et coulisses de l’analyse.','com.follow':'Suivre',
- 'com.dc':'Notre plateforme d’analyses : zones en temps réel, historique, échanges avec l’équipe. Accès offert jusqu’au 31/12/2026.',
+ 'com.dc':'Échangez avec l’équipe et la communauté autour des zones.',
  'team.eyebrow':'À propos','team.title':'L’équipe et notre mission',
  'team.quote':'Rendre l’analyse des marchés lisible, mesurable et vérifiable — pour que chaque décision repose sur des faits, pas sur des promesses.',
  'team.v1t':'Transparence','team.v1d':'Chaque zone est publiée avant le mouvement et reste dans l’historique, quel que soit son résultat.',
@@ -104,12 +104,12 @@ fr:{
  'team.m2n':'Prénom Nom','team.m2r':'Quant · Data','team.m2d':'Responsable des statistiques, du backtesting et du suivi de la performance.',
  'team.m3n':'Prénom Nom','team.m3r':'Macro · Sentiment','team.m3d':'Analyse macroéconomique et conception de l’indicateur RORO Index.',
  'faq.title':'Questions fréquentes',
- 'faq.q1':'L’accès est-il vraiment gratuit ?','faq.a1':'Oui. Toutes les analyses partagées sur le Discord sont offertes jusqu’au 31 décembre 2026, sans carte bancaire.',
+ 'faq.q1':'Comment accéder aux analyses en cours ?','faq.a1':'Connectez-vous avec Google, puis choisissez une formule : Essential, Premium ou Elite. L’historique complet est consultable dès la connexion.',
  'faq.q2':'Comment est calculé le winrate ?','faq.a2':'Une zone est validée si le prix atteint l’objectif avant l’invalidation définie à l’annonce. Le winrate est le rapport entre zones validées et zones clôturées.',
  'faq.q3':'Quels marchés analysez-vous ?','faq.a3':'Principalement le Forex, les indices, les matières premières et les principales cryptomonnaies.',
  'faq.q4':'Qu’est-ce que le RORO Index ?','faq.a4':'Un indicateur propriétaire qui mesure le sentiment de marché (risk-on / risk-off) en temps réel. Il sera inclus dans la formule Premium.',
  'faq.q5':'S’agit-il de conseils en investissement ?','faq.a5':'Non. Nos contenus sont des analyses à caractère éducatif et informatif. Chacun reste responsable de ses décisions.',
- 'final.title':'Accédez aux analyses dès aujourd’hui','final.lead':'Rejoignez le Discord et suivez les zones en temps réel. Offert jusqu’au 31 décembre 2026.',
+ 'final.title':'Accédez aux analyses dès aujourd’hui','final.lead':'Connectez-vous en un clic pour consulter l’historique, puis choisissez une formule pour suivre les zones en temps réel.',
  'cd':['jours','heures','min','sec'],
  'footer.risk':'Avertissement : le trading sur les marchés financiers comporte un risque élevé de perte en capital. Les performances passées ne préjugent pas des performances futures. Les contenus Pleroma sont fournis à titre informatif et éducatif et ne constituent pas un conseil en investissement personnalisé.',
  'footer.rights':'Tous droits réservés',
@@ -126,9 +126,9 @@ en:{
  'cases.c3t':'British pound — supply zone rejection','cases.c3type':'Supply zone',
  'cases.c3d':'Supply zone retested at 09:00: immediate rejection, followed by a drop of roughly 25 pips through the rest of the session.',
  'nav.home':'Home','nav.how':'Method','common.back':'Home','home.explore':'Explore','home.more':'Keep exploring','tab.stats':'Stats','tab.community':'Social','next.proofs':'See the track record',
- 'tile.how':'How zones are announced, tracked and assessed.','tile.proofs':'Real examples and the full zone history.','tile.stats':'Win rate, performance and probabilities.','tile.offers':'Free access and upcoming plans.','tile.community':'Discord, YouTube, TikTok and Instagram.','tile.team':'Our mission and the people behind Pleroma.','tile.faq':'Answers to common questions.',
+ 'tile.how':'How zones are announced, tracked and assessed.','tile.proofs':'Real examples and the full zone history.','tile.stats':'Win rate, performance and probabilities.','tile.offers':'The three plans side by side.','tile.community':'Discord, YouTube, TikTok and Instagram.','tile.team':'Our mission and the people behind Pleroma.','tile.faq':'Answers to common questions.',
  'nav.proofs':'Track record','nav.stats':'Statistics','nav.offers':'Plans','nav.community':'Community','nav.team':'Team','nav.cta':'Join the Discord',
- 'hero.pillTag':'FREE','hero.pill':'Analyses free until 12/31/2026',
+ 'hero.pillTag':'VIP','hero.pill':'Zones posted before the move',
  'hero.title':'Precise zones.<br><em>Built to fit any strategy.</em>',
  'hero.lead':'Pleroma zones don’t replace your method, they complement it. Whatever your strategy, they add an extra confirmation before you take a position. Every zone is announced in advance, then publicly validated or invalidated.','hero.compat':'Works with','hero.ta':'Fundamental analysis',
  'hero.cta1':'Access the analyses','hero.cta2':'View the track record',
@@ -149,7 +149,7 @@ en:{
  'stats.cfg':'Setup','stats.n':'Count','stats.p':'Prob.',
  'stats.k1':'H4 demand zone','stats.k2':'H4 supply zone','stats.k3':'Breakout retest','stats.k4':'Multi-timeframe confluence','stats.k5':'Zone + aligned sentiment',
  'stats.assets':['Forex','Indices','Commodities','Crypto'],
- 'offers.eyebrow':'Plans','offers.title':'Start for free','offers.lead':'Access to our analyses is free until December 31, 2026. Paid plans will follow.',
+ 'offers.eyebrow':'Plans','offers.title':'Choose your plan','offers.lead':'Three plans depending on what you want to follow. Compare them below.',
  'offers.freeTag':'Available','offers.freeName':'Discord access','offers.until':' until 12/31/2026','offers.freeDesc':'Every shared analysis, no commitment, no credit card.',
  'offers.f1':'Zones shared every week','offers.f2':'Weekly recap and full history','offers.f3':'Community and direct exchange with the team','offers.freeCta':'Join for free',
  'offers.soon':'Coming soon','offers.month':' / month','offers.essDesc':'High-probability zones for consistent market coverage.',
@@ -161,7 +161,7 @@ en:{
  'com.yt':'Every week, a recap of the zones we announced: which were validated, which weren’t, and the week’s win rate.',
  'com.ytWeek':'Week','com.ytZones':'Zones announced','com.ytValid':'Zones validated','com.ytGo':'Visit the channel',
  'com.tt':'Key zones and results, in short format.','com.ig':'Zone visuals, results and behind-the-scenes analysis.','com.follow':'Follow',
- 'com.dc':'Our analysis platform: real-time zones, history, direct exchange with the team. Free access until 12/31/2026.',
+ 'com.dc':'Talk with the team and the community about the zones.',
  'team.eyebrow':'About','team.title':'The team and our mission',
  'team.quote':'Make market analysis readable, measurable and verifiable — so every decision rests on facts, not promises.',
  'team.v1t':'Transparency','team.v1d':'Every zone is published before the move and stays in the record, whatever the outcome.',
@@ -171,12 +171,12 @@ en:{
  'team.m2n':'First Last','team.m2r':'Quant · Data','team.m2d':'Leads statistics, backtesting and performance tracking.',
  'team.m3n':'First Last','team.m3r':'Macro · Sentiment','team.m3d':'Macroeconomic analysis and design of the RORO Index indicator.',
  'faq.title':'Frequently asked questions',
- 'faq.q1':'Is access really free?','faq.a1':'Yes. Every analysis shared on Discord is free until December 31, 2026, no credit card required.',
+ 'faq.q1':'How do I access open analyses?','faq.a1':'Sign in with Google, then pick a plan: Essential, Premium or Elite. The full history is available as soon as you sign in.',
  'faq.q2':'How is the win rate calculated?','faq.a2':'A zone is validated if price reaches the target before the invalidation level set at announcement. Win rate is validated zones divided by closed zones.',
  'faq.q3':'Which markets do you cover?','faq.a3':'Mainly Forex, indices, commodities and the major cryptocurrencies.',
  'faq.q4':'What is the RORO Index?','faq.a4':'A proprietary indicator measuring market sentiment (risk-on / risk-off) in real time. It will be included in the Premium plan.',
  'faq.q5':'Is this investment advice?','faq.a5':'No. Our content is educational and informational analysis. Everyone remains responsible for their own decisions.',
- 'final.title':'Access the analyses today','final.lead':'Join the Discord and follow zones in real time. Free until December 31, 2026.',
+ 'final.title':'Access the analyses today','final.lead':'Sign in with one click to browse the history, then pick a plan to follow zones in real time.',
  'cd':['days','hours','min','sec'],
  'footer.risk':'Risk warning: trading financial markets carries a high risk of capital loss. Past performance is not indicative of future results. Pleroma content is provided for informational and educational purposes and does not constitute personalized investment advice.',
  'footer.rights':'All rights reserved',
@@ -216,13 +216,6 @@ function renderCharts(){
     options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tip,callbacks:{label:c=>c.raw+'%'}}},scales:{x:{min:50,max:100,grid,border,ticks:{callback:v=>v+'%',padding:6}},y:{grid:{display:false},border,ticks:{font:{family:"'Inter', sans-serif",size:12}}}}}}));
 }
 
-/* ========= Countdown to 31/12/2026 ========= */
-function tick(){
-  const end=new Date('2026-12-31T23:59:59+01:00'), d=Math.max(0,end-new Date()), L=T('cd');
-  const v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
-  document.getElementById('countdown').innerHTML=v.map((x,i)=>`<div><b>${String(x).padStart(2,'0')}</b><span>${L[i]}</span></div>`).join('');
-}
-setInterval(tick,1000);
 
 /* ========= Apply language ========= */
 function apply(){
@@ -231,7 +224,7 @@ function apply(){
   document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=T(el.dataset.i18nHtml);});
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   document.querySelectorAll('[data-i18n-back]').forEach(el=>{el.textContent='← '+T('common.back');});
-  renderProbs();if(current==='stats')renderCharts();tick();
+  renderProbs();if(current==='stats')renderCharts();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('pleroma-lang',lang)}catch(e){};apply();});
 
