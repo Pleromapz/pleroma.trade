@@ -9,14 +9,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
-<link rel="stylesheet" href="vip.css?v=16">
-<link rel="stylesheet" href="tuto.css?v=16">
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="vip.css?v=18">
+<link rel="stylesheet" href="tuto.css?v=18">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
-<script src="app.js?v=16" defer></script>
-<script src="vip.js?v=16" defer></script>
-<script src="tuto.js?v=16" defer></script>
+<script src="app.js?v=18" defer></script>
+<script src="vip.js?v=18" defer></script>
+<script src="tuto.js?v=18" defer></script>
 </head>
 <body>
 
@@ -34,7 +34,6 @@
       <a href="#offres" data-page="offres" data-i18n="nav.offers"></a>
       <a href="#communaute" data-page="communaute" data-i18n="nav.community"></a>
       <a href="#equipe" data-page="equipe" data-i18n="nav.team"></a>
-      <a href="#faq" data-page="faq">FAQ</a>
       <a href="#vip" data-page="vip">VIP <span class="tag-vip">★</span></a>
     </div>
     <div class="lang" role="group" aria-label="Langue">
@@ -61,8 +60,8 @@
         <p class="lead" data-i18n="hero.lead"></p>
         <div class="compat"><span data-i18n="hero.compat"></span><i>Scalping</i><i>Intraday</i><i>Swing</i><i>Price action</i><i>SMC / ICT</i><i data-i18n="hero.ta"></i></div>
         <div class="ctas">
-          <a href="#" class="btn primary discord-link"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9 .3 13.6.4 18a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4-2 1 1.3 2a19.7 19.7 0 0 0 6-3c.4-5.1-.8-9.6-3.7-13.6ZM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg><span data-i18n="hero.cta1"></span></a>
-          <a href="#preuves" class="btn" data-i18n="hero.cta2"></a>
+          <a href="#vip" class="btn primary vip-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg><span data-i18n="hero.cta1"></span></a>
+          <a href="#preuves" class="btn proof-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg><span data-vi18n="home.proofs"></span></a>
         </div>
       </div>
       <div class="hero-mark"><svg class="mark big"></svg></div>
@@ -87,9 +86,8 @@
         <a href="#preuves" class="tile-link"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12l4 4L19 6"/></svg></span><b data-i18n="nav.proofs"></b><span data-i18n="tile.proofs"></span><i>→</i></a>
         <a href="#stats" class="tile-link"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b data-i18n="nav.stats"></b><span data-i18n="tile.stats"></span><i>→</i></a>
         <a href="#offres" class="tile-link"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l9-6 9 6-9 6-9-6Z"/><path d="M3 15l9 6 9-6"/></svg></span><b data-i18n="nav.offers"></b><span data-i18n="tile.offers"></span><i>→</i></a>
-        <a href="#communaute" class="tile-link"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span><b data-i18n="nav.community"></b><span data-i18n="tile.community"></span><i>→</i></a>
+        <a href="#communaute" class="tile-link"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span><b data-i18n="nav.community"></b><span data-vi18n="tile.community"></span><i>→</i></a>
         <a href="#equipe" class="tile-link"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b data-i18n="nav.team"></b><span data-i18n="tile.team"></span><i>→</i></a>
-        <a href="#faq" class="tile-link"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.3"/></svg></span><b>FAQ</b><span data-i18n="tile.faq"></span><i>→</i></a>
       </div>
     </div>
   </section>
@@ -98,9 +96,9 @@
     <div class="wrap">
       <svg class="mark" data-k="1.6"></svg>
       <h2 data-i18n="final.title"></h2>
-      <p class="lead" data-i18n="final.lead"></p>
+      <p class="lead" data-vi18n="final.lead"></p>
       <div class="countdown" id="countdown"></div>
-      <div class="ctas"><a href="#" class="btn primary discord-link" data-i18n="hero.cta1"></a></div>
+      <div class="ctas"><a href="#vip" class="btn primary vip-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg><span data-i18n="hero.cta1"></span></a></div>
     </div>
   </section>
 </div>
@@ -238,6 +236,16 @@
         <span class="btn primary" data-i18n="nav.cta"></span>
       </a>
     </div>
+    <div class="com-faq" id="faq-block">
+      <h3 data-i18n="faq.title"></h3>
+      <div class="faq">
+        <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+        <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+        <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+        <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+        <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -258,21 +266,6 @@
       <div class="member"><div class="avatar">A</div><h3 data-i18n="team.m1n"></h3><div class="role" data-i18n="team.m1r"></div><p data-i18n="team.m1d"></p><div class="tags"><span>Forex</span><span>Indices</span><span>Price action</span></div></div>
       <div class="member"><div class="avatar">B</div><h3 data-i18n="team.m2n"></h3><div class="role" data-i18n="team.m2r"></div><p data-i18n="team.m2d"></p><div class="tags"><span>Python</span><span>Backtesting</span><span>Risk</span></div></div>
       <div class="member"><div class="avatar">C</div><h3 data-i18n="team.m3n"></h3><div class="role" data-i18n="team.m3r"></div><p data-i18n="team.m3d"></p><div class="tags"><span>Macro</span><span>Risk-on / off</span><span>Sentiment</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section class="page" id="p-faq" data-page="faq">
-  <div class="wrap">
-    <a href="#" class="back" data-i18n-back></a>
-    <div class="head"><div><div class="eyebrow">FAQ</div><h2 data-i18n="faq.title"></h2></div></div>
-    <div class="faq">
-      <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
-      <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
-      <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
-      <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
-      <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
     </div>
   </div>
 </section>
