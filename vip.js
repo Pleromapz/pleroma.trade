@@ -387,16 +387,9 @@ function render(){
   box.appendChild(grid);
 }
 
-/* ----- En cours sans abonnement actif : aperçu flouté + appel vers les offres ----- */
+/* ----- En cours sans abonnement actif : encadré avec appel vers les offres ----- */
 function lockView(target){
   const w = vEl('div','vip-lock');
-  const bg = vEl('div','vl-bg'); bg.setAttribute('aria-hidden','true');
-  for(let i=0;i<2;i++){
-    const c = vEl('div','an'); const im = vEl('img'); im.src = 'tuto-6b1.webp'; im.alt = ''; c.appendChild(im);
-    const b = vEl('div','an-body'); ['w40','w80','w60'].forEach(x=>b.appendChild(vEl('i','sk '+x))); c.appendChild(b);
-    bg.appendChild(c);
-  }
-  w.appendChild(bg);
   const cd = vEl('div','vl-card');
   const lk = vEl('div','vl-ic'); lk.innerHTML = LOCK; cd.appendChild(lk);
   cd.appendChild(vEl('div','vl-n', liveN ? (liveN===1 ? V('lock.n1') : V('lock.n').replace('{n}', liveN)) : V('lock.n0')));
