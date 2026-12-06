@@ -24,7 +24,10 @@ fr:{
  'home.proofs':'Accéder aux preuves','tile.community':'Discord, YouTube, TikTok, Instagram et FAQ.',
  'final.lead':'Créez votre compte gratuit en un clic et suivez les zones en temps réel. Offert jusqu’au 31 décembre 2026.',
  'pv.topT':'Chaque zone ci-dessous a été publiée avant le mouvement.','pv.topP':'Les prochaines arrivent dans l’espace VIP.','pv.go':'Accéder aux analyses VIP',
- 'pv.endT':'Les prochaines zones sont publiées dans l’espace VIP','pv.endP':'Toutes ces analyses y ont été partagées à l’avance, avant que le prix n’arrive sur la zone. Créez votre compte pour recevoir les suivantes en temps réel.','pv.endS':'Gratuit · Sans carte bancaire · Connexion Google en un clic'
+ 'pv.endT':'Les prochaines zones sont publiées dans l’espace VIP','pv.endP':'Toutes ces analyses y ont été partagées à l’avance, avant que le prix n’arrive sur la zone. Créez votre compte pour recevoir les suivantes en temps réel.','pv.endS':'Gratuit · Sans carte bancaire · Connexion Google en un clic',
+ 'off.f1':'Accès à toutes les analyses','off.f2':'Accès aux analyses macroéconomiques','off.f3':'Accès au Gamma exposure','off.f4':'RORO Index Indicator','off.f5':'Analyse macroéconomique et technique d’actions (Stock Picking)',
+ 'off.essD':'Toutes nos analyses de zones, en cours et historique.','off.preD':'Les analyses, plus la lecture macroéconomique et le sentiment de marché.','off.eliD':'L’offre complète, avec le Stock Picking.',
+ 'off.cmpT':'Comparer les offres','off.cmpF':'Contenu'
 },
 en:{
  'vip.login':'Sign in','vip.account':'VIP area','vip.title':'VIP analyses',
@@ -46,7 +49,10 @@ en:{
  'home.proofs':'See the track record','tile.community':'Discord, YouTube, TikTok, Instagram and FAQ.',
  'final.lead':'Create your free account in one click and follow zones in real time. Free until December 31, 2026.',
  'pv.topT':'Every zone below was posted before the move.','pv.topP':'The next ones land in the VIP area.','pv.go':'Access the VIP analyses',
- 'pv.endT':'The next zones are posted in the VIP area','pv.endP':'Every analysis here was shared there in advance, before price reached the zone. Create your account to get the next ones in real time.','pv.endS':'Free · No credit card · One-click Google sign-in'
+ 'pv.endT':'The next zones are posted in the VIP area','pv.endP':'Every analysis here was shared there in advance, before price reached the zone. Create your account to get the next ones in real time.','pv.endS':'Free · No credit card · One-click Google sign-in',
+ 'off.f1':'Access to all analyses','off.f2':'Access to macroeconomic analyses','off.f3':'Access to Gamma exposure','off.f4':'RORO Index Indicator','off.f5':'Macroeconomic and technical stock analysis (Stock Picking)',
+ 'off.essD':'All our zone analyses, open and history.','off.preD':'The analyses, plus macro reading and market sentiment.','off.eliD':'The complete plan, with Stock Picking.',
+ 'off.cmpT':'Compare plans','off.cmpF':'Content'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const V = k => VT[L()][k];

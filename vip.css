@@ -176,3 +176,19 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 .an-tog button:hover{color:#fff}
 .an-tog button.on{background:#fff;color:#14101c}
 .vip-assets.solo{border-top:0;padding-top:0}
+/* Offres : tableau comparatif */
+.cmp{margin-top:56px}
+.cmp h3{font-family:var(--display);font-weight:300;font-size:clamp(24px,3vw,32px);margin:0 0 18px}
+.cmp-wrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--bg2)}
+.cmp table{width:100%;border-collapse:collapse;min-width:560px;font-size:15px}
+.cmp th{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:16px 18px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child{text-align:left}
+.cmp td{padding:15px 18px;border-bottom:1px solid var(--line);text-align:center}
+.cmp td:first-child{text-align:left;color:var(--text)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp .hl{background:rgba(148,70,224,.07)}
+.cmp th.hl{color:var(--violet-2)}
+.cmp .yes{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(76,195,138,.14);color:var(--up)}
+.cmp .yes svg{width:15px;height:15px}
+.cmp .no{color:var(--dim)}
+.plan ul{align-content:start}
