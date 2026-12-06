@@ -58,7 +58,7 @@ const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 let sb = null, session = null, rows = null, tab = 'live', loading = false, failed = false, authMsg = '';
 let pubRows = null, pubLoading = false, pubFailed = false;
-const hf = {r:'all', a:'all'}, pf = {r:'all', a:'all'};
+const hf = {r:'all', a:'all'}, pf = {r:'all', a:'all'}, lf = {a:'all'};
 /* Actifs du filtre : code affiché + mots reconnus dans le titre de l'analyse */
 const ASSETS = [
   ['NQ1', /\bM?NQ1?!?(?![A-Za-z0-9])/, /nasdaq/i, 'Nasdaq', 'Nasdaq'],
@@ -202,6 +202,29 @@ function card(a){
   return c;
 }
 
+/* ----- filtre par actif (En cours, Historique, Preuves) ----- */
+function assetBar(all, f, redraw){
+  const fa = vEl('div','vip-assets');
+  [['all',V('vip.allA'),zc(all)]].concat(ASSETS.map(([k,,,fr,en])=>[k,(L()==='en'?en:fr)+' ('+k+')',zc(all.filter(a=>assetOf(a)===k))])).forEach(([k,lbl,c])=>{
+    const b = vEl('button', (k===f.a?'on':'') + (c?'':' zero')); b.type='button';
+    b.appendChild(document.createTextNode(lbl)); b.appendChild(vEl('b','', String(c)));
+    b.addEventListener('click', ()=>{ f.a=k; redraw(); });
+    fa.appendChild(b);
+  });
+  return fa;
+}
+/* ----- onglet En cours : filtre par actif puis les analyses ----- */
+function liveView(target, all, f, redraw){
+  const hd = vEl('div','vip-hist');
+  const fa = assetBar(all, f, redraw); fa.classList.add('solo'); hd.appendChild(fa);
+  target.appendChild(hd);
+  const list = f.a==='all' ? all : all.filter(a=>assetOf(a)===f.a);
+  if(!list.length){ const e = vEl('div','vip-empty'); e.appendChild(document.createTextNode(V('vip.emptyF'))); target.appendChild(e); return; }
+  const grid = vEl('div','vip-list');
+  list.forEach(a=>grid.appendChild(card(a)));
+  target.appendChild(grid);
+}
+
 /* ----- historique (onglet VIP et page Preuves) ----- */
 function histView(target, all, f, redraw){
   const done = f.a==='all' ? all : all.filter(a=>assetOf(a)===f.a);
@@ -225,14 +248,7 @@ function histView(target, all, f, redraw){
     fl.appendChild(b);
   });
   hd.appendChild(fl);
-  const fa = vEl('div','vip-assets');
-  [['all',V('vip.allA'),zc(all)]].concat(ASSETS.map(([k,,,fr,en])=>[k,(L()==='en'?en:fr)+' ('+k+')',zc(all.filter(a=>assetOf(a)===k))])).forEach(([k,lbl,c])=>{
-    const b = vEl('button', (k===f.a?'on':'') + (c?'':' zero')); b.type='button';
-    b.appendChild(document.createTextNode(lbl)); b.appendChild(vEl('b','', String(c)));
-    b.addEventListener('click', ()=>{ f.a=k; redraw(); });
-    fa.appendChild(b);
-  });
-  hd.appendChild(fa);
+  hd.appendChild(assetBar(all, f, redraw));
   target.appendChild(hd);
   const list = f.r==='win' ? wins : f.r==='lose' ? losses : done;
   if(!list.length){ const e = vEl('div','vip-empty'); e.appendChild(document.createTextNode(V('vip.emptyF'))); target.appendChild(e); return; }
@@ -328,6 +344,7 @@ function render(){
   if(loading && !rows){ box.appendChild(vEl('div','vip-load', V('vip.loading'))); return; }
   if(failed){ box.appendChild(vEl('div','vip-msg err', V('vip.err'))); return; }
   if(tab==='done' && done.length){ histView(box, done, hf, render); return; }
+  if(tab==='live' && live.length){ liveView(box, live, lf, render); return; }
   const list = tab==='live' ? live : done;
   if(!list.length){
     const e = vEl('div','vip-empty');

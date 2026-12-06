@@ -175,3 +175,4 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 .an-tog button{border:0;background:none;color:#b9bccb;font:500 12.5px var(--sans);padding:6px 11px;border-radius:7px;cursor:pointer;min-height:30px}
 .an-tog button:hover{color:#fff}
 .an-tog button.on{background:#fff;color:#14101c}
+.vip-assets.solo{border-top:0;padding-top:0}
