@@ -61,6 +61,13 @@
 .an-win .an-stamp{background:var(--up);color:#0b1a12;box-shadow:0 4px 18px rgba(76,195,138,.5)}
 .an-lose .an-stamp{background:rgba(20,10,12,.75);color:var(--down);border:1px solid rgba(224,100,92,.5)}
 .an-closed{color:var(--muted)}
+.st-mix{color:var(--text);background:var(--violet-soft)}
+.an-mix{border-color:rgba(148,70,224,.6);box-shadow:0 0 0 1px rgba(148,70,224,.25)}
+.an-mix .an-stamp{background:rgba(20,10,30,.82);color:#fff;border:1px solid rgba(148,70,224,.7)}
+.an-zones{display:flex;gap:6px;flex-wrap:wrap}
+.an-zones span{font:12px var(--mono);letter-spacing:.03em;padding:4px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--muted)}
+.an-zones span.ok{color:var(--up);border-color:rgba(76,195,138,.5);background:rgba(76,195,138,.08)}
+.an-zones span.ko{color:var(--down);border-color:rgba(224,100,92,.45);background:rgba(224,100,92,.07)}
 /* Historique : taux de réussite + filtres */
 .vip-hist{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
 .vip-rate{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;row-gap:10px;min-width:240px;flex:1}
@@ -115,4 +122,4 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
   nav .wrap{gap:16px}
 }
 
-.status.st-win::before,.status.st-lose::before{display:none}
+.status.st-win::before,.status.st-lose::before,.status.st-mix::before{display:none}

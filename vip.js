@@ -20,7 +20,7 @@ fr:{
  'vip.errAuth':'La connexion n’a pas pu démarrer. Réessayez dans un instant.',
  'vip.zoom':'Agrandir le visuel',
  'vip.all':'Toutes','vip.allA':'Tous les actifs','vip.wins':'Validées','vip.losses':'Invalidées','vip.stWin':'✓ Validée','vip.stLose':'✕ Invalidée',
- 'vip.rate':'Taux de réussite','vip.rateOf':'sur {n} analyses clôturées','vip.emptyF':'Aucune analyse dans cette catégorie pour le moment.','tile.vip':'Analyses réservées aux membres, en cours et historique.'
+ 'vip.rate':'Taux de réussite','vip.rateOf':'sur {n} zones clôturées','vip.zOk':'{v}/{n} zones validées','vip.zKo':'{v}/{n} zones invalidées','vip.zone':'Zone','vip.emptyF':'Aucune analyse dans cette catégorie pour le moment.','tile.vip':'Analyses réservées aux membres, en cours et historique.'
 },
 en:{
  'vip.login':'Sign in','vip.account':'VIP area','vip.title':'VIP analyses',
@@ -38,7 +38,7 @@ en:{
  'vip.errAuth':'Sign-in could not start. Please try again in a moment.',
  'vip.zoom':'Enlarge the visual',
  'vip.all':'All','vip.allA':'All assets','vip.wins':'Validated','vip.losses':'Invalidated','vip.stWin':'✓ Validated','vip.stLose':'✕ Invalidated',
- 'vip.rate':'Success rate','vip.rateOf':'out of {n} closed analyses','vip.emptyF':'No analysis in this category yet.','tile.vip':'Members-only analyses, open and history.'
+ 'vip.rate':'Success rate','vip.rateOf':'out of {n} closed zones','vip.zOk':'{v}/{n} zones validated','vip.zKo':'{v}/{n} zones invalidated','vip.zone':'Zone','vip.emptyF':'No analysis in this category yet.','tile.vip':'Members-only analyses, open and history.'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const V = k => VT[L()][k];
@@ -63,6 +63,14 @@ const ASSETS = [
 ];
 const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); const m = ASSETS.find(([,c,n]) => c.test(t)) || ASSETS.find(([,,n]) => n.test(t)); return m ? m[0] : null; };
 const proofBox = $('#proofBox');
+/* Zones d'une analyse clôturée : chaque zone compte dans le taux de réussite */
+const zonesOf = a => {
+  let z = a.zones; if(typeof z === 'string'){ try{ z = JSON.parse(z); }catch(e){ z = null; } }
+  if(Array.isArray(z) && z.length) return z.map((x,i)=>({n: x.n || i+1, result: x.result || null}));
+  return [{n:1, result: a.result==='valide' || a.result==='invalide' ? a.result : null}];
+};
+const tally = a => { const z = zonesOf(a); return {n: z.length, v: z.filter(x=>x.result==='valide').length, i: z.filter(x=>x.result==='invalide').length, z}; };
+const fill = (k, v, n) => V(k).replace('{v}', v).replace('{n}', n);
 try{
   if(window.supabase && window.supabase.createClient){
     sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{flowType:'pkce', detectSessionInUrl:true, persistSession:true, autoRefreshToken:true}});
@@ -121,7 +129,7 @@ async function load(){
   if(!sb || !session || loading) return;
   loading = true; failed = false; render();
   const { data, error } = await sb.from('analyses')
-    .select('id,created_at,title,asset,timeframe,description,image,status,result,closed_at')
+    .select('id,created_at,title,asset,timeframe,description,image,status,result,closed_at,zones')
     .order('created_at', { ascending:false });
   loading = false;
   if(error){ failed = true; rows = null; } else { rows = data || []; }
@@ -130,19 +138,21 @@ async function load(){
 
 /* ----- affichage ----- */
 function card(a){
-  const out = a.status==='terminee' ? (a.result==='valide' ? 'win' : a.result==='invalide' ? 'lose' : '') : '';
+  const t = tally(a);
+  const out = a.status!=='terminee' ? '' : t.v && t.v===t.n ? 'win' : t.i && t.i===t.n ? 'lose' : (t.v || t.i) ? 'mix' : '';
+  const lbl = out==='win' ? (t.n>1 ? '✓ '+fill('vip.zOk', t.v, t.n) : V('vip.stWin')) : out==='lose' ? (t.n>1 ? '✕ '+fill('vip.zKo', t.i, t.n) : V('vip.stLose')) : out==='mix' ? fill('vip.zOk', t.v, t.n) : '';
   const c = vEl('article','an' + (out ? ' an-'+out : ''));
   if(a.image){
     const b = vEl('button','an-img'); b.type='button'; b.setAttribute('aria-label', V('vip.zoom'));
     const img = vEl('img'); img.src = a.image; img.alt = a.title || ''; img.loading = 'lazy';
     b.appendChild(img);
-    if(out) b.appendChild(vEl('span','an-stamp', out==='win' ? V('vip.stWin') : V('vip.stLose')));
+    if(out) b.appendChild(vEl('span','an-stamp', lbl));
     b.addEventListener('click', ()=>{ const lb=$('#lightbox'), li=$('#lbImg'); if(lb&&li){ li.src=a.image; lb.style.display='flex'; } });
     c.appendChild(b);
   }
   const body = vEl('div','an-body');
   const top = vEl('div','an-top');
-  const st = a.status!=='terminee' ? ['st-live',V('vip.stLive')] : out==='win' ? ['st-win',V('vip.stWin')] : out==='lose' ? ['st-lose',V('vip.stLose')] : ['st-done',V('vip.stDone')];
+  const st = a.status!=='terminee' ? ['st-live',V('vip.stLive')] : out ? ['st-'+out, lbl] : ['st-done',V('vip.stDone')];
   top.appendChild(vEl('span','status '+st[0], st[1]));
   top.appendChild(vEl('span','an-meta', fmtDate(a.created_at)));
   body.appendChild(top);
@@ -150,6 +160,11 @@ function card(a){
   const meta = [a.asset, a.timeframe].filter(Boolean).join(' · ');
   if(meta) body.appendChild(vEl('div','an-meta', meta));
   if(a.description) body.appendChild(vEl('p','an-desc', a.description));
+  if(a.status==='terminee' && t.n>1){
+    const zl = vEl('div','an-zones');
+    t.z.forEach(z=>zl.appendChild(vEl('span', z.result==='valide'?'ok':z.result==='invalide'?'ko':'', V('vip.zone')+' '+z.n+(z.result==='valide'?' ✓':z.result==='invalide'?' ✕':''))));
+    body.appendChild(zl);
+  }
   if(a.status==='terminee' && a.closed_at) body.appendChild(vEl('div','an-meta an-closed', V('vip.closed') + ' ' + fmtDate(a.closed_at)));
   c.appendChild(body);
   return c;
@@ -158,19 +173,20 @@ function card(a){
 /* ----- historique (onglet VIP et page Preuves) ----- */
 function histView(target, all, f, redraw){
   const done = f.a==='all' ? all : all.filter(a=>assetOf(a)===f.a);
-  const wins = done.filter(a=>a.result==='valide'), losses = done.filter(a=>a.result==='invalide');
-  const n = wins.length + losses.length;
+  const T = done.map(tally), zv = T.reduce((s,t)=>s+t.v,0), zi = T.reduce((s,t)=>s+t.i,0);
+  const wins = done.filter((a,k)=>T[k].v), losses = done.filter((a,k)=>T[k].i);
+  const n = zv + zi;
   const hd = vEl('div','vip-hist');
   if(n){
     const st = vEl('div','vip-rate');
-    st.appendChild(vEl('b','', Math.round(wins.length*100/n) + ' %'));
+    st.appendChild(vEl('b','', Math.round(zv*100/n) + ' %'));
     const tx = vEl('div'); tx.appendChild(vEl('span','', V('vip.rate'))); tx.appendChild(vEl('small','', V('vip.rateOf').replace('{n}', n)));
     st.appendChild(tx);
-    const bar = vEl('div','vip-meter'); const fi = vEl('i'); fi.style.width = (wins.length*100/n) + '%'; bar.appendChild(fi); st.appendChild(bar);
+    const bar = vEl('div','vip-meter'); const fi = vEl('i'); fi.style.width = (zv*100/n) + '%'; bar.appendChild(fi); st.appendChild(bar);
     hd.appendChild(st);
   }
   const fl = vEl('div','vip-filter');
-  [['all',V('vip.all'),done.length],['win',V('vip.wins'),wins.length],['lose',V('vip.losses'),losses.length]].forEach(([k,lbl,c])=>{
+  [['all',V('vip.all'),n],['win',V('vip.wins'),zv],['lose',V('vip.losses'),zi]].forEach(([k,lbl,c])=>{
     const b = vEl('button', 'f-'+k + (k===f.r?' on':'')); b.type='button';
     b.appendChild(document.createTextNode(lbl)); b.appendChild(vEl('b','', String(c)));
     b.addEventListener('click', ()=>{ f.r=k; redraw(); });
@@ -198,7 +214,7 @@ async function loadPub(){
   if(!sb || pubLoading) return;
   pubLoading = true; pubFailed = false; renderPub();
   const { data, error } = await sb.from('analyses')
-    .select('id,created_at,title,asset,timeframe,description,image,status,result,closed_at')
+    .select('id,created_at,title,asset,timeframe,description,image,status,result,closed_at,zones')
     .eq('status','terminee')
     .order('created_at', { ascending:false });
   pubLoading = false;
