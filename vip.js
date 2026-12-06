@@ -252,7 +252,6 @@ function ctaEnd(){
   d.appendChild(vEl('h3','', V('pv.endT')));
   d.appendChild(vEl('p','', V('pv.endP')));
   const a = vEl('a','btn primary'); a.href = '#vip'; a.innerHTML = STAR; a.appendChild(vEl('span','', V('pv.go'))); d.appendChild(a);
-  d.appendChild(vEl('small','', V('pv.endS')));
   return d;
 }
 function renderPub(){
