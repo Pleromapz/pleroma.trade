@@ -192,3 +192,17 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 .cmp .yes svg{width:15px;height:15px}
 .cmp .no{color:var(--dim)}
 .plan ul{align-content:start}
+/* Avertissement : fenêtre à accepter + mention en bas de la page VIP */
+.vip-disc{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;font-style:italic;line-height:1.6;max-width:900px}
+.disc-ov{position:fixed;inset:0;z-index:200;background:rgba(5,6,10,.78);display:flex;align-items:center;justify-content:center;padding:20px}
+.disc-box{background:var(--surface,var(--bg2));border:1px solid var(--line2);border-radius:16px;padding:28px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.disc-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.disc-hd h3{font-size:22px;margin:0}
+.disc-lang{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.disc-lang button{background:none;border:0;color:var(--muted);font:500 12px var(--mono);padding:7px 11px;cursor:pointer}
+.disc-lang button.on{background:var(--violet-soft);color:var(--text)}
+.disc-txt{color:var(--muted);font-size:14px;font-style:italic;line-height:1.65;margin:0 0 18px}
+.disc-chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text);cursor:pointer;margin-bottom:20px}
+.disc-chk input{width:18px;height:18px;margin-top:1px;accent-color:var(--violet);flex:none}
+.disc-row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.disc-row .btn[disabled]{opacity:.45;cursor:not-allowed}

@@ -27,7 +27,9 @@ fr:{
  'pv.endT':'Les prochaines zones sont publiées dans l’espace VIP','pv.endP':'Toutes ces analyses y ont été partagées à l’avance, avant que le prix n’arrive sur la zone. Créez votre compte pour recevoir les suivantes en temps réel.','pv.endS':'Gratuit · Sans carte bancaire · Connexion Google en un clic',
  'off.f1':'Accès à toutes les analyses VIP','off.f2':'Accès aux analyses macroéconomiques','off.f3':'Accès au Gamma exposure','off.f4':'RORO Index Indicator','off.f5':'Analyse macroéconomique et technique d’actions (Stock Picking)',
  'off.essD':'Toutes nos analyses de zones, en cours et historique.','off.preD':'Les analyses, plus la lecture macroéconomique et le sentiment de marché.','off.eliD':'L’offre complète, avec le Stock Picking.',
- 'off.cmpT':'Comparer les offres','off.cmpF':'Contenu'
+ 'off.cmpT':'Comparer les offres','off.cmpF':'Contenu',
+ 'disc.t':'Avant de continuer','disc.p':'Contenu fourni à titre informatif et éducatif uniquement. Il ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi. Les performances passées ne préjugent pas des performances futures. Chacun reste seul responsable de ses décisions d’investissement et de leurs conséquences. Pleroma ne saurait être tenu responsable des pertes éventuelles.',
+ 'disc.chk':'J’ai lu et j’accepte ces conditions.','disc.ok':'J’accepte et je continue','disc.no':'Annuler'
 },
 en:{
  'vip.login':'Sign in','vip.account':'VIP area','vip.title':'VIP analyses',
@@ -52,7 +54,9 @@ en:{
  'pv.endT':'The next zones are posted in the VIP area','pv.endP':'Every analysis here was shared there in advance, before price reached the zone. Create your account to get the next ones in real time.','pv.endS':'Free · No credit card · One-click Google sign-in',
  'off.f1':'Access to all VIP analyses','off.f2':'Access to macroeconomic analyses','off.f3':'Access to Gamma exposure','off.f4':'RORO Index Indicator','off.f5':'Macroeconomic and technical stock analysis (Stock Picking)',
  'off.essD':'All our zone analyses, open and history.','off.preD':'The analyses, plus macro reading and market sentiment.','off.eliD':'The complete plan, with Stock Picking.',
- 'off.cmpT':'Compare plans','off.cmpF':'Content'
+ 'off.cmpT':'Compare plans','off.cmpF':'Content',
+ 'disc.t':'Before you continue','disc.p':'For informational and educational purposes only. This is not investment advice, a personal recommendation, or a solicitation to buy or sell any financial instrument. Trading futures and leveraged products involves a high risk of loss, which may exceed your initial investment. Past performance is not indicative of future results. You are solely responsible for your trading decisions and their consequences. Pleroma accepts no liability for any losses.',
+ 'disc.chk':'I have read and accept these terms.','disc.ok':'I accept and continue','disc.no':'Cancel'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const V = k => VT[L()][k];
@@ -400,6 +404,35 @@ async function start(){
   renderAuthBtn();
   showVip();
   showProofs();
+}
+/* ----- Avertissement à accepter au moment de prendre une offre ----- */
+function askDisc(next){
+  let lg = L();
+  const ov = vEl('div','disc-ov'); ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+  const bx = vEl('div','disc-box'); ov.appendChild(bx);
+  const draw = () => {
+    const T = k => VT[lg][k];
+    bx.textContent = '';
+    const hd = vEl('div','disc-hd'); hd.appendChild(vEl('h3','', T('disc.t')));
+    const sw = vEl('div','disc-lang');
+    ['fr','en'].forEach(k=>{ const b = vEl('button', k===lg?'on':'', k.toUpperCase()); b.type='button'; b.addEventListener('click', ()=>{ lg=k; draw(); }); sw.appendChild(b); });
+    hd.appendChild(sw); bx.appendChild(hd);
+    bx.appendChild(vEl('p','disc-txt', T('disc.p')));
+    const lab = vEl('label','disc-chk'); const cb = vEl('input'); cb.type='checkbox'; lab.append(cb, vEl('span','', T('disc.chk'))); bx.appendChild(lab);
+    const row = vEl('div','disc-row');
+    const no = vEl('button','btn', T('disc.no')); no.type='button'; no.addEventListener('click', ()=>ov.remove());
+    const ok = vEl('button','btn primary', T('disc.ok')); ok.type='button'; ok.disabled = true;
+    cb.addEventListener('change', ()=>{ ok.disabled = !cb.checked; });
+    ok.addEventListener('click', ()=>{ if(!cb.checked) return; ov.remove(); next(); });
+    row.append(no, ok); bx.appendChild(row);
+  };
+  draw();
+  ov.addEventListener('click', e=>{ if(e.target===ov) ov.remove(); });
+  document.body.appendChild(ov);
+}
+if(typeof window.openNotify === 'function'){
+  const openPlan = window.openNotify;
+  window.openNotify = plan => askDisc(()=>openPlan(plan));
 }
 start();
 }
