@@ -58,8 +58,8 @@ const ASSETS = [
   ['YM1', /\bM?YM1?!?(?![A-Za-z0-9])/, /dow jones|\bdow\b|us30/i, 'Dow Jones', 'Dow Jones'],
   ['GC1', /\bM?GC1?!?(?![A-Za-z0-9])/, /\bgold\b|xau/i, 'Gold', 'Gold'],
   ['CL1', /\bM?CL1?!?(?![A-Za-z0-9])/, /crude|p[ée]trole|\bwti\b/i, 'Pétrole', 'Crude Oil'],
-  ['6E1', /\bM?6E1?!?(?![A-Za-z0-9])/, /euro fx|eur\/?usd/i, 'Euro FX', 'Euro FX'],
-  ['6B1', /\bM?6B1?!?(?![A-Za-z0-9])/, /british pound|livre sterling|gbp\/?usd/i, 'Livre sterling', 'British Pound']
+  ['6E1', /\bM?6E1?!?(?![A-Za-z0-9])/, /euro fx|eur\/?usd/i, 'EUR/USD', 'EUR/USD'],
+  ['6B1', /\bM?6B1?!?(?![A-Za-z0-9])/, /british pound|livre sterling|gbp\/?usd/i, 'GBP/USD', 'GBP/USD']
 ];
 const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); const m = ASSETS.find(([,c,n]) => c.test(t)) || ASSETS.find(([,,n]) => n.test(t)); return m ? m[0] : null; };
 const proofBox = $('#proofBox');
