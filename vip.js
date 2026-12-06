@@ -139,7 +139,8 @@ async function load(){
 /* ----- affichage ----- */
 function card(a){
   const t = tally(a);
-  const out = a.status!=='terminee' ? '' : t.v && t.v===t.n ? 'win' : t.i && t.i===t.n ? 'lose' : (t.v || t.i) ? 'mix' : '';
+  /* Vert : au moins 50 % des zones validées · Orange : moins de 50 % · Rouge : aucune */
+  const out = a.status!=='terminee' || !(t.v + t.i) ? '' : t.v === 0 ? 'lose' : t.v*2 >= t.v + t.i ? 'win' : 'mix';
   const lbl = out==='win' ? (t.n>1 ? '✓ '+fill('vip.zOk', t.v, t.n) : V('vip.stWin')) : out==='lose' ? (t.n>1 ? '✕ '+fill('vip.zKo', t.i, t.n) : V('vip.stLose')) : out==='mix' ? fill('vip.zOk', t.v, t.n) : '';
   const c = vEl('article','an' + (out ? ' an-'+out : ''));
   if(a.image){
