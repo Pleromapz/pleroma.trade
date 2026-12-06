@@ -12,7 +12,7 @@ fr:{
  'vip.google':'Continuer avec Google',
  'vip.legal':'En continuant, vous acceptez notre <a href="confidentialite.html">politique de confidentialité</a>. Nous recevons uniquement votre nom et votre adresse e-mail.',
  'vip.live':'En cours','vip.done':'Historique','vip.logout':'Se déconnecter',
- 'vip.stLive':'En cours','vip.stDone':'Terminée','vip.result':'Résultat','vip.closed':'Clôturée le','vip.posted':'Publiée le','vip.at':'à',
+ 'vip.stLive':'En cours','vip.stDone':'Terminée','vip.result':'Résultat','vip.closed':'Résultat publié le','vip.posted':'Publiée le','vip.at':'à',
  'vip.emptyLiveT':'Aucune analyse en cours','vip.emptyLive':'Les nouvelles analyses apparaîtront ici dès leur publication.',
  'vip.emptyDoneT':'Historique vide','vip.emptyDone':'Les analyses terminées seront archivées ici.',
  'vip.loading':'Chargement des analyses…','vip.redirect':'Redirection vers Google…',
@@ -30,7 +30,7 @@ en:{
  'vip.google':'Continue with Google',
  'vip.legal':'By continuing, you accept our <a href="confidentialite.html">privacy policy</a> (in French). We only receive your name and email address.',
  'vip.live':'Open','vip.done':'History','vip.logout':'Sign out',
- 'vip.stLive':'Open','vip.stDone':'Closed','vip.result':'Result','vip.closed':'Closed on','vip.posted':'Posted on','vip.at':'at',
+ 'vip.stLive':'Open','vip.stDone':'Closed','vip.result':'Result','vip.closed':'Result posted on','vip.posted':'Posted on','vip.at':'at',
  'vip.emptyLiveT':'No open analysis','vip.emptyLive':'New analyses will appear here as soon as they are published.',
  'vip.emptyDoneT':'History is empty','vip.emptyDone':'Closed analyses will be archived here.',
  'vip.loading':'Loading analyses…','vip.redirect':'Redirecting to Google…',
@@ -165,17 +165,15 @@ function card(a){
   const st = a.status!=='terminee' ? ['st-live',V('vip.stLive')] : out ? ['st-'+out, lbl] : ['st-done',V('vip.stDone')];
   top.appendChild(vEl('span','status '+st[0], st[1]));
   body.appendChild(top);
-  body.appendChild(vEl('h3','', a.title || ''));
-  body.appendChild(vEl('div','an-meta an-time', V('vip.posted') + ' ' + fmtFull(a.created_at)));
-  const meta = [a.asset, a.timeframe].filter(Boolean).join(' · ');
-  if(meta) body.appendChild(vEl('div','an-meta', meta));
-  if(a.description) body.appendChild(vEl('p','an-desc', a.description));
   if(a.status==='terminee' && t.n>1){
     const zl = vEl('div','an-zones');
     t.z.forEach(z=>zl.appendChild(vEl('span', z.result==='valide'?'ok':z.result==='invalide'?'ko':'', V('vip.zone')+' '+z.n+(z.result==='valide'?' ✓':z.result==='invalide'?' ✕':''))));
     body.appendChild(zl);
   }
-  if(a.status==='terminee' && a.closed_at) body.appendChild(vEl('div','an-meta an-time an-closed', V('vip.closed') + ' ' + fmtFull(a.closed_at)));
+  body.appendChild(vEl('h3','', a.title || ''));
+  body.appendChild(vEl('div','an-time', V('vip.posted') + ' ' + fmtFull(a.created_at)));
+  if(a.status==='terminee' && a.closed_at) body.appendChild(vEl('div','an-time', V('vip.closed') + ' ' + fmtFull(a.closed_at)));
+  if(a.description) body.appendChild(vEl('p','an-desc', a.description));
   c.appendChild(body);
   return c;
 }
