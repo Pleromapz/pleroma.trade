@@ -23,7 +23,7 @@ fr:{
  'vip.rate':'Taux de réussite','vip.rateOf':'sur {n} zones clôturées','vip.zOk':'{v}/{n} zones validées','vip.zKo':'{v}/{n} zones invalidées','vip.zone':'Zone','vip.emptyF':'Aucune analyse dans cette catégorie pour le moment.','tile.vip':'Analyses réservées aux membres.',
  'home.proofs':'Accéder aux preuves','tile.community':'Discord, YouTube, TikTok, Instagram et FAQ.',
  'final.lead':'Créez votre compte gratuit en un clic et suivez les zones en temps réel. Offert jusqu’au 31 décembre 2026.',
- 'pv.topT':'Chaque zone ci-dessous a été publiée avant le mouvement.','pv.topP':'Les prochaines arrivent dans l’espace VIP. Gratuit, en un clic avec Google.','pv.go':'Accéder aux analyses VIP',
+ 'pv.topT':'Chaque zone ci-dessous a été publiée avant le mouvement.','pv.topP':'Les prochaines arrivent dans l’espace VIP.','pv.go':'Accéder aux analyses VIP',
  'pv.endT':'Les prochaines zones sont publiées dans l’espace VIP','pv.endP':'Toutes ces analyses y ont été partagées à l’avance, avant que le prix n’arrive sur la zone. Créez votre compte pour recevoir les suivantes en temps réel.','pv.endS':'Gratuit · Sans carte bancaire · Connexion Google en un clic'
 },
 en:{
@@ -45,7 +45,7 @@ en:{
  'vip.rate':'Success rate','vip.rateOf':'out of {n} closed zones','vip.zOk':'{v}/{n} zones validated','vip.zKo':'{v}/{n} zones invalidated','vip.zone':'Zone','vip.emptyF':'No analysis in this category yet.','tile.vip':'Members-only analyses.',
  'home.proofs':'See the track record','tile.community':'Discord, YouTube, TikTok, Instagram and FAQ.',
  'final.lead':'Create your free account in one click and follow zones in real time. Free until December 31, 2026.',
- 'pv.topT':'Every zone below was posted before the move.','pv.topP':'The next ones land in the VIP area. Free, one click with Google.','pv.go':'Access the VIP analyses',
+ 'pv.topT':'Every zone below was posted before the move.','pv.topP':'The next ones land in the VIP area.','pv.go':'Access the VIP analyses',
  'pv.endT':'The next zones are posted in the VIP area','pv.endP':'Every analysis here was shared there in advance, before price reached the zone. Create your account to get the next ones in real time.','pv.endS':'Free · No credit card · One-click Google sign-in'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
