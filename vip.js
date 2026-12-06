@@ -18,7 +18,9 @@ fr:{
  'vip.loading':'Chargement des analyses…','vip.redirect':'Redirection vers Google…',
  'vip.err':'Impossible de charger les analyses. Vérifiez votre connexion puis rechargez la page.',
  'vip.errAuth':'La connexion n’a pas pu démarrer. Réessayez dans un instant.',
- 'vip.zoom':'Agrandir le visuel','tile.vip':'Analyses réservées aux membres, en cours et historique.'
+ 'vip.zoom':'Agrandir le visuel',
+ 'vip.all':'Toutes','vip.wins':'Validées','vip.losses':'Invalidées','vip.stWin':'✓ Validée','vip.stLose':'✕ Invalidée',
+ 'vip.rate':'Taux de réussite','vip.rateOf':'sur {n} analyses clôturées','vip.emptyF':'Aucune analyse dans cette catégorie pour le moment.','tile.vip':'Analyses réservées aux membres, en cours et historique.'
 },
 en:{
  'vip.login':'Sign in','vip.account':'VIP area','vip.title':'VIP analyses',
@@ -34,7 +36,9 @@ en:{
  'vip.loading':'Loading analyses…','vip.redirect':'Redirecting to Google…',
  'vip.err':'Analyses could not be loaded. Check your connection and reload the page.',
  'vip.errAuth':'Sign-in could not start. Please try again in a moment.',
- 'vip.zoom':'Enlarge the visual','tile.vip':'Members-only analyses, open and history.'
+ 'vip.zoom':'Enlarge the visual',
+ 'vip.all':'All','vip.wins':'Validated','vip.losses':'Invalidated','vip.stWin':'✓ Validated','vip.stLose':'✕ Invalidated',
+ 'vip.rate':'Success rate','vip.rateOf':'out of {n} closed analyses','vip.emptyF':'No analysis in this category yet.','tile.vip':'Members-only analyses, open and history.'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const V = k => VT[L()][k];
@@ -44,7 +48,7 @@ const page = $('#p-vip'), box = $('#vipBox'), authBtn = $('#authBtn');
 const GICON = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
 const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 
-let sb = null, session = null, rows = null, tab = 'live', loading = false, failed = false, authMsg = '';
+let sb = null, session = null, rows = null, tab = 'live', hf = 'all', loading = false, failed = false, authMsg = '';
 try{
   if(window.supabase && window.supabase.createClient){
     sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{flowType:'pkce', detectSessionInUrl:true, persistSession:true, autoRefreshToken:true}});
@@ -111,29 +115,27 @@ async function load(){
 
 /* ----- affichage ----- */
 function card(a){
-  const c = el('article','an');
+  const out = a.status==='terminee' ? (a.result==='valide' ? 'win' : a.result==='invalide' ? 'lose' : '') : '';
+  const c = el('article','an' + (out ? ' an-'+out : ''));
   if(a.image){
     const b = el('button','an-img'); b.type='button'; b.setAttribute('aria-label', V('vip.zoom'));
     const img = el('img'); img.src = a.image; img.alt = a.title || ''; img.loading = 'lazy';
     b.appendChild(img);
+    if(out) b.appendChild(el('span','an-stamp', out==='win' ? V('vip.stWin') : V('vip.stLose')));
     b.addEventListener('click', ()=>{ const lb=$('#lightbox'), li=$('#lbImg'); if(lb&&li){ li.src=a.image; lb.style.display='flex'; } });
     c.appendChild(b);
   }
   const body = el('div','an-body');
   const top = el('div','an-top');
-  top.appendChild(el('span','status '+(a.status==='terminee'?'st-done':'st-live'), a.status==='terminee'?V('vip.stDone'):V('vip.stLive')));
+  const st = a.status!=='terminee' ? ['st-live',V('vip.stLive')] : out==='win' ? ['st-win',V('vip.stWin')] : out==='lose' ? ['st-lose',V('vip.stLose')] : ['st-done',V('vip.stDone')];
+  top.appendChild(el('span','status '+st[0], st[1]));
   top.appendChild(el('span','an-meta', fmtDate(a.created_at)));
   body.appendChild(top);
   body.appendChild(el('h3','', a.title || ''));
   const meta = [a.asset, a.timeframe].filter(Boolean).join(' · ');
   if(meta) body.appendChild(el('div','an-meta', meta));
   if(a.description) body.appendChild(el('p','an-desc', a.description));
-  if(a.status==='terminee' && (a.result || a.closed_at)){
-    const r = el('div','an-res');
-    r.appendChild(el('span','', V('vip.result') + (a.closed_at ? ' · ' + V('vip.closed') + ' ' + fmtDate(a.closed_at) : '')));
-    if(a.result) r.appendChild(document.createTextNode(a.result));
-    body.appendChild(r);
-  }
+  if(a.status==='terminee' && a.closed_at) body.appendChild(el('div','an-meta an-closed', V('vip.closed') + ' ' + fmtDate(a.closed_at)));
   c.appendChild(body);
   return c;
 }
@@ -174,7 +176,31 @@ function render(){
 
   if(loading && !rows){ box.appendChild(el('div','vip-load', V('vip.loading'))); return; }
   if(failed){ box.appendChild(el('div','vip-msg err', V('vip.err'))); return; }
-  const list = tab==='live' ? live : done;
+  let list = tab==='live' ? live : done;
+  if(tab==='done' && done.length){
+    const wins = done.filter(a=>a.result==='valide'), losses = done.filter(a=>a.result==='invalide');
+    const n = wins.length + losses.length;
+    const hd = el('div','vip-hist');
+    if(n){
+      const st = el('div','vip-rate');
+      st.appendChild(el('b','', Math.round(wins.length*100/n) + ' %'));
+      const tx = el('div'); tx.appendChild(el('span','', V('vip.rate'))); tx.appendChild(el('small','', V('vip.rateOf').replace('{n}', n)));
+      st.appendChild(tx);
+      const bar = el('div','vip-meter'); const f = el('i'); f.style.width = (wins.length*100/n) + '%'; bar.appendChild(f); st.appendChild(bar);
+      hd.appendChild(st);
+    }
+    const fl = el('div','vip-filter');
+    [['all',V('vip.all'),done.length],['win',V('vip.wins'),wins.length],['lose',V('vip.losses'),losses.length]].forEach(([k,lbl,c])=>{
+      const b = el('button', 'f-'+k + (k===hf?' on':'')); b.type='button';
+      b.appendChild(document.createTextNode(lbl)); b.appendChild(el('b','', String(c)));
+      b.addEventListener('click', ()=>{ hf=k; render(); });
+      fl.appendChild(b);
+    });
+    hd.appendChild(fl);
+    box.appendChild(hd);
+    if(hf==='win') list = wins; else if(hf==='lose') list = losses;
+    if(!list.length){ const e = el('div','vip-empty'); e.appendChild(document.createTextNode(V('vip.emptyF'))); box.appendChild(e); return; }
+  }
   if(!list.length){
     const e = el('div','vip-empty');
     e.appendChild(el('b','', tab==='live'?V('vip.emptyLiveT'):V('vip.emptyDoneT')));
