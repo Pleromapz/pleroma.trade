@@ -33,7 +33,8 @@ fr:{
  'lock.n1':'1 analyse en cours en ce moment','lock.n':'{n} analyses en cours en ce moment','lock.n0':'Les prochaines analyses arrivent ici',
  'lock.t':'Les analyses en cours sont réservées aux abonnés','lock.exp':'Votre abonnement {p} a expiré le {d}',
  'lock.p':'Abonnez-vous pour recevoir chaque zone avant le mouvement, en temps réel. L’historique reste accessible avec votre compte.',
- 'lock.go':'Voir les offres','lock.renew':'Renouveler mon abonnement','lock.hist':'Voir l’historique','sub.exp':'Expiré'
+ 'lock.go':'Voir les offres','lock.renew':'Renouveler mon abonnement','lock.hist':'Voir l’historique','sub.exp':'Expiré',
+ 'an.warn':'⚠️ Attention : ces zones sont conçues pour des conditions de marché normales. Elles ne doivent pas être utilisées les jours fériés bancaires (bank holidays), ni pendant les annonces économiques à impact moyen ou fort, où la volatilité peut rendre les niveaux inopérants.'
 },
 en:{
  'vip.login':'Sign in','vip.account':'VIP area','vip.title':'VIP analyses',
@@ -64,7 +65,8 @@ en:{
  'lock.n1':'1 analysis open right now','lock.n':'{n} analyses open right now','lock.n0':'The next analyses land here',
  'lock.t':'Open analyses are reserved for subscribers','lock.exp':'Your {p} plan expired on {d}',
  'lock.p':'Subscribe to get every zone before the move, in real time. The history stays available with your account.',
- 'lock.go':'See the plans','lock.renew':'Renew my plan','lock.hist':'View the history','sub.exp':'Expired'
+ 'lock.go':'See the plans','lock.renew':'Renew my plan','lock.hist':'View the history','sub.exp':'Expired',
+ 'an.warn':'⚠️ Warning: these zones are designed for normal market conditions. They should not be used on bank holidays or during medium- or high-impact economic news releases, when volatility can make the levels ineffective.'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const V = k => VT[L()][k];
@@ -222,7 +224,8 @@ function card(a){
   body.appendChild(vEl('h3','', a.title || ''));
   body.appendChild(vEl('div','an-time', V('vip.posted') + ' ' + fmtFull(a.created_at)));
   if(a.status==='terminee' && a.closed_at) body.appendChild(vEl('div','an-time', V('vip.closed') + ' ' + fmtFull(a.closed_at)));
-  if(a.description) body.appendChild(vEl('p','an-desc', a.description));
+  /* L'avertissement standard publié depuis l'artéfact (en français) est affiché dans la langue choisie */
+  if(a.description) body.appendChild(vEl('p','an-desc', a.description.trim() === VT.fr['an.warn'] ? V('an.warn') : a.description));
   c.appendChild(body);
   return c;
 }
