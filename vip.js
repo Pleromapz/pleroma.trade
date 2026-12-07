@@ -5,7 +5,7 @@ const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y'; // clé publiqu
 
 const VT = {
 fr:{
- 'vip.login':'Se connecter','vip.account':'Espace VIP','vip.title':'Analyses VIP',
+ 'vip.login':'Se connecter','vip.account':'Espace membre','vip.title':'Analyses membres','nav.member':'Membre','hero.pillTag':'Membres',
  'vip.lead':'Les zones et analyses réservées aux membres, publiées en temps réel.',
  'vip.gateT':'Espace réservé aux membres',
  'vip.gateP':'Connectez-vous avec Google pour consulter tout l’historique. Les analyses en cours sont réservées aux abonnés.',
@@ -23,9 +23,9 @@ fr:{
  'vip.rate':'Taux de réussite','vip.rateOf':'sur {n} zones clôturées','vip.zOk':'{v}/{n} zones validées','vip.zKo':'{v}/{n} zones invalidées','vip.zone':'Zone','vip.vRes':'Résultat','vip.vAnn':'Annonce','vip.emptyF':'Aucune analyse dans cette catégorie pour le moment.','tile.vip':'Analyses réservées aux membres.',
  'home.proofs':'Accéder aux preuves','tile.community':'Réseaux sociaux, équipe et FAQ.',
  'final.lead':'Connectez-vous en un clic pour consulter l’historique, puis choisissez une formule pour suivre les zones en temps réel.',
- 'pv.topT':'Chaque zone ci-dessous a été publiée avant le mouvement.','pv.topP':'Les prochaines arrivent dans l’espace VIP.','pv.go':'Accéder aux analyses VIP',
- 'pv.endT':'Les prochaines zones sont publiées dans l’espace VIP','pv.endP':'Toutes ces analyses y ont été partagées à l’avance, avant que le prix n’arrive sur la zone. Abonnez-vous pour recevoir les suivantes en temps réel.','pv.endS':'Connexion Google en un clic',
- 'off.f1':'Accès à toutes les analyses VIP','off.f2':'Accès aux analyses macroéconomiques','off.f3':'Accès au Gamma exposure','off.f4':'RORO Index Indicator','off.f5':'Analyse macroéconomique et technique d’actions (Stock Picking)',
+ 'pv.topT':'Chaque zone ci-dessous a été publiée avant le mouvement.','pv.topP':'Les prochaines arrivent dans l’espace membre.','pv.go':'Accéder aux analyses membres',
+ 'pv.endT':'Les prochaines zones sont publiées dans l’espace membre','pv.endP':'Toutes ces analyses y ont été partagées à l’avance, avant que le prix n’arrive sur la zone. Abonnez-vous pour recevoir les suivantes en temps réel.','pv.endS':'Connexion Google en un clic',
+ 'off.f1':'Accès à toutes les analyses membres','off.f2':'Accès aux analyses macroéconomiques','off.f3':'Accès au Gamma exposure','off.f4':'RORO Index Indicator','off.f5':'Analyse macroéconomique et technique d’actions (Stock Picking)',
  'off.essD':'Toutes nos analyses de zones, en cours et historique.','off.preD':'Les analyses, plus la lecture macroéconomique et le sentiment de marché.','off.eliD':'L’offre complète, avec le Stock Picking.',
  'off.cmpT':'Comparer les offres','off.cmpF':'Contenu',
  'disc.t':'Avant de continuer','disc.p':'Contenu fourni à titre informatif et éducatif uniquement. Il ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi. Les performances passées ne préjugent pas des performances futures. Chacun reste seul responsable de ses décisions d’investissement et de leurs conséquences. Pleroma ne saurait être tenu responsable des pertes éventuelles.',
@@ -37,7 +37,7 @@ fr:{
  'an.warn':'⚠️ Attention : ces zones sont conçues pour des conditions de marché normales. Elles ne doivent pas être utilisées les jours fériés bancaires (bank holidays), ni pendant les annonces économiques à impact moyen ou fort, où la volatilité peut rendre les niveaux inopérants.'
 },
 en:{
- 'vip.login':'Sign in','vip.account':'VIP area','vip.title':'VIP analyses',
+ 'vip.login':'Sign in','vip.account':'Member area','vip.title':'Member analyses','nav.member':'Member','hero.pillTag':'Members',
  'vip.lead':'Members-only zones and analyses, published in real time.',
  'vip.gateT':'Members-only area',
  'vip.gateP':'Sign in with Google to browse the full history. Open analyses are reserved for subscribers.',
@@ -55,9 +55,9 @@ en:{
  'vip.rate':'Success rate','vip.rateOf':'out of {n} closed zones','vip.zOk':'{v}/{n} zones validated','vip.zKo':'{v}/{n} zones invalidated','vip.zone':'Zone','vip.vRes':'Result','vip.vAnn':'Call','vip.emptyF':'No analysis in this category yet.','tile.vip':'Members-only analyses.',
  'home.proofs':'See the track record','tile.community':'Socials, team and FAQ.',
  'final.lead':'Sign in with one click to browse the history, then pick a plan to follow zones in real time.',
- 'pv.topT':'Every zone below was posted before the move.','pv.topP':'The next ones land in the VIP area.','pv.go':'Access the VIP analyses',
- 'pv.endT':'The next zones are posted in the VIP area','pv.endP':'Every analysis here was shared there in advance, before price reached the zone. Subscribe to get the next ones in real time.','pv.endS':'One-click Google sign-in',
- 'off.f1':'Access to all VIP analyses','off.f2':'Access to macroeconomic analyses','off.f3':'Access to Gamma exposure','off.f4':'RORO Index Indicator','off.f5':'Macroeconomic and technical stock analysis (Stock Picking)',
+ 'pv.topT':'Every zone below was posted before the move.','pv.topP':'The next ones land in the member area.','pv.go':'Access the member analyses',
+ 'pv.endT':'The next zones are posted in the member area','pv.endP':'Every analysis here was shared there in advance, before price reached the zone. Subscribe to get the next ones in real time.','pv.endS':'One-click Google sign-in',
+ 'off.f1':'Access to all member analyses','off.f2':'Access to macroeconomic analyses','off.f3':'Access to Gamma exposure','off.f4':'RORO Index Indicator','off.f5':'Macroeconomic and technical stock analysis (Stock Picking)',
  'off.essD':'All our zone analyses, open and history.','off.preD':'The analyses, plus macro reading and market sentiment.','off.eliD':'The complete plan, with Stock Picking.',
  'off.cmpT':'Compare plans','off.cmpF':'Content',
  'disc.t':'Before you continue','disc.p':'For informational and educational purposes only. This is not investment advice, a personal recommendation, or a solicitation to buy or sell any financial instrument. Trading futures and leveraged products involves a high risk of loss, which may exceed your initial investment. Past performance is not indicative of future results. You are solely responsible for your trading decisions and their consequences. Pleroma accepts no liability for any losses.',
@@ -175,7 +175,7 @@ async function load(){
   if(!sb || !session || loading) return;
   loading = true; failed = false; render();
   const [an, sb2, lc] = await Promise.all([
-    sb.from('analyses').select('id,created_at,title,asset,timeframe,description,image,result_image,status,result,closed_at,zones').order('created_at', { ascending:false }),
+    sb.from('analyses').select('id,created_at,title,asset,timeframe,description,image,result_image,result_image_en,status,result,closed_at,zones').order('created_at', { ascending:false }),
     sb.from('subscriptions').select('plan,paid_until').maybeSingle(),
     sb.rpc('live_count')
   ]);
@@ -192,16 +192,18 @@ function card(a){
   const c = vEl('article','an');
   if(a.image || a.result_image){
     /* Analyse terminée avec screen du résultat : on montre la réaction d'abord, l'annonce reste à un clic */
-    const two = a.status==='terminee' && a.image && a.result_image;
+    /* Screen du résultat dans la langue du site (version anglaise : « Maximum tick range ») */
+    const res = (L()==='en' && a.result_image_en) || a.result_image;
+    const two = a.status==='terminee' && a.image && res;
     const media = vEl('div','an-media');
     const b = vEl('button','an-img'); b.type='button'; b.setAttribute('aria-label', V('vip.zoom'));
-    const img = vEl('img'); img.src = two ? a.result_image : (a.image || a.result_image); img.alt = a.title || ''; img.loading = 'lazy';
+    const img = vEl('img'); img.src = two ? res : (a.image || res); img.alt = a.title || ''; img.loading = 'lazy';
     b.appendChild(img);
     b.addEventListener('click', ()=>{ const lb=$('#lightbox'), li=$('#lbImg'); if(lb&&li){ li.src=img.src; lb.style.display='flex'; } });
     media.appendChild(b);
     if(two){
       const tg = vEl('div','an-tog');
-      [[V('vip.vRes'), a.result_image], [V('vip.vAnn'), a.image]].forEach(([t, src], i)=>{
+      [[V('vip.vRes'), res], [V('vip.vAnn'), a.image]].forEach(([t, src], i)=>{
         const x = vEl('button', i ? '' : 'on', t); x.type = 'button';
         x.addEventListener('click', e=>{ e.stopPropagation(); img.src = src; tg.querySelectorAll('button').forEach(y=>y.classList.toggle('on', y===x)); });
         tg.appendChild(x);
@@ -265,7 +267,7 @@ async function loadPub(){
   if(!sb || pubLoading) return;
   pubLoading = true; pubFailed = false; renderPub();
   const { data, error } = await sb.from('analyses')
-    .select('id,created_at,title,asset,timeframe,description,image,result_image,status,result,closed_at,zones')
+    .select('id,created_at,title,asset,timeframe,description,image,result_image,result_image_en,status,result,closed_at,zones')
     .eq('status','terminee')
     .order('created_at', { ascending:false });
   pubLoading = false;
