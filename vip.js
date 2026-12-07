@@ -185,11 +185,8 @@ async function load(){
 
 /* ----- affichage ----- */
 function card(a){
-  const t = tally(a);
-  /* Vert : au moins 50 % des zones validées · Orange : moins de 50 % · Rouge : aucune */
-  const out = a.status!=='terminee' || !(t.v + t.i) ? '' : t.v === 0 ? 'lose' : t.v*2 >= t.v + t.i ? 'win' : 'mix';
-  const lbl = out==='win' ? (t.n>1 ? '✓ '+fill('vip.zOk', t.v, t.n) : V('vip.stWin')) : out==='lose' ? (t.n>1 ? '✕ '+fill('vip.zKo', t.i, t.n) : V('vip.stLose')) : out==='mix' ? fill('vip.zOk', t.v, t.n) : '';
-  const c = vEl('article','an' + (out ? ' an-'+out : ''));
+  /* Présentation neutre : pas de validé / invalidé, seulement En cours ou Terminée */
+  const c = vEl('article','an');
   if(a.image || a.result_image){
     /* Analyse terminée avec screen du résultat : on montre la réaction d'abord, l'annonce reste à un clic */
     const two = a.status==='terminee' && a.image && a.result_image;
@@ -197,7 +194,6 @@ function card(a){
     const b = vEl('button','an-img'); b.type='button'; b.setAttribute('aria-label', V('vip.zoom'));
     const img = vEl('img'); img.src = two ? a.result_image : (a.image || a.result_image); img.alt = a.title || ''; img.loading = 'lazy';
     b.appendChild(img);
-    if(out) b.appendChild(vEl('span','an-stamp', lbl));
     b.addEventListener('click', ()=>{ const lb=$('#lightbox'), li=$('#lbImg'); if(lb&&li){ li.src=img.src; lb.style.display='flex'; } });
     media.appendChild(b);
     if(two){
@@ -213,14 +209,9 @@ function card(a){
   }
   const body = vEl('div','an-body');
   const top = vEl('div','an-top');
-  const st = a.status!=='terminee' ? ['st-live',V('vip.stLive')] : out ? ['st-'+out, lbl] : ['st-done',V('vip.stDone')];
+  const st = a.status!=='terminee' ? ['st-live',V('vip.stLive')] : ['st-done',V('vip.stDone')];
   top.appendChild(vEl('span','status '+st[0], st[1]));
   body.appendChild(top);
-  if(a.status==='terminee' && t.n>1){
-    const zl = vEl('div','an-zones');
-    t.z.forEach(z=>zl.appendChild(vEl('span', z.result==='valide'?'ok':z.result==='invalide'?'ko':'', V('vip.zone')+' '+z.n+(z.result==='valide'?' ✓':z.result==='invalide'?' ✕':''))));
-    body.appendChild(zl);
-  }
   body.appendChild(vEl('h3','', a.title || ''));
   body.appendChild(vEl('div','an-time', V('vip.posted') + ' ' + fmtFull(a.created_at)));
   if(a.status==='terminee' && a.closed_at) body.appendChild(vEl('div','an-time', V('vip.closed') + ' ' + fmtFull(a.closed_at)));
@@ -254,31 +245,12 @@ function liveView(target, all, f, redraw){
 }
 
 /* ----- historique (onglet VIP et page Preuves) ----- */
+/* Présentation neutre : seulement le filtre par actif, sans taux de réussite ni filtre validé / invalidé */
 function histView(target, all, f, redraw){
-  const done = f.a==='all' ? all : all.filter(a=>assetOf(a)===f.a);
-  const T = done.map(tally), zv = T.reduce((s,t)=>s+t.v,0), zi = T.reduce((s,t)=>s+t.i,0);
-  const wins = done.filter((a,k)=>T[k].v), losses = done.filter((a,k)=>T[k].i);
-  const n = zv + zi;
+  const list = f.a==='all' ? all : all.filter(a=>assetOf(a)===f.a);
   const hd = vEl('div','vip-hist');
-  if(n){
-    const st = vEl('div','vip-rate');
-    st.appendChild(vEl('b','', Math.round(zv*100/n) + ' %'));
-    const tx = vEl('div'); tx.appendChild(vEl('span','', V('vip.rate'))); tx.appendChild(vEl('small','', V('vip.rateOf').replace('{n}', n)));
-    st.appendChild(tx);
-    const bar = vEl('div','vip-meter'); const fi = vEl('i'); fi.style.width = (zv*100/n) + '%'; bar.appendChild(fi); st.appendChild(bar);
-    hd.appendChild(st);
-  }
-  const fl = vEl('div','vip-filter');
-  [['all',V('vip.all'),n],['win',V('vip.wins'),zv],['lose',V('vip.losses'),zi]].forEach(([k,lbl,c])=>{
-    const b = vEl('button', 'f-'+k + (k===f.r?' on':'')); b.type='button';
-    b.appendChild(document.createTextNode(lbl)); b.appendChild(vEl('b','', String(c)));
-    b.addEventListener('click', ()=>{ f.r=k; redraw(); });
-    fl.appendChild(b);
-  });
-  hd.appendChild(fl);
-  hd.appendChild(assetBar(all, f, redraw));
+  const fa = assetBar(all, f, redraw); fa.classList.add('solo'); hd.appendChild(fa);
   target.appendChild(hd);
-  const list = f.r==='win' ? wins : f.r==='lose' ? losses : done;
   if(!list.length){ const e = vEl('div','vip-empty'); e.appendChild(document.createTextNode(V('vip.emptyF'))); target.appendChild(e); return; }
   const grid = vEl('div','vip-list');
   list.forEach(a=>grid.appendChild(card(a)));
@@ -297,7 +269,7 @@ async function loadPub(){
   if(error){ pubFailed = true; pubRows = null; } else { pubRows = data || []; }
   renderPub();
 }
-/* Appels vers le VIP sur la page Preuves : un juste après le taux de réussite (preuve la plus forte, vue sans défiler), un en fin de liste (décision après avoir tout vu) */
+/* Appels vers le VIP sur la page Preuves : un juste après le filtre par actif (vu sans défiler), un en fin de liste (décision après avoir tout vu) */
 const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>';
 function ctaTop(){
   const a = vEl('a','pv-cta'); a.href = '#vip';
