@@ -167,6 +167,9 @@ async function signOut(){
   session = null; rows = null; sub = null; liveN = null; render(); renderAuthBtn();
 }
 
+/* ----- tri : du plus récent au plus ancien, selon la date affichée (publication ou résultat) ----- */
+const tsOf = (a,k) => { const t = Date.parse(a[k] || a.created_at); return isNaN(t) ? 0 : t; };
+const byDate = k => (a,b) => tsOf(b,k) - tsOf(a,k);
 /* ----- données ----- */
 async function load(){
   if(!sb || !session || loading) return;
@@ -266,7 +269,7 @@ async function loadPub(){
     .eq('status','terminee')
     .order('created_at', { ascending:false });
   pubLoading = false;
-  if(error){ pubFailed = true; pubRows = null; } else { pubRows = data || []; }
+  if(error){ pubFailed = true; pubRows = null; } else { pubRows = (data || []).sort(byDate('closed_at')); }
   renderPub();
 }
 /* Appels vers le VIP sur la page Preuves : un juste après le filtre par actif (vu sans défiler), un en fin de liste (décision après avoir tout vu) */
@@ -324,8 +327,8 @@ function render(){
     box.appendChild(g);
     return;
   }
-  const live = (rows||[]).filter(a=>a.status!=='terminee');
-  const done = (rows||[]).filter(a=>a.status==='terminee');
+  const live = (rows||[]).filter(a=>a.status!=='terminee').sort(byDate('created_at'));
+  const done = (rows||[]).filter(a=>a.status==='terminee').sort(byDate('closed_at'));
   const bar = vEl('div','vip-bar');
   const tabsEl = vEl('div','vip-sub');
   const acc = hasAccess();
