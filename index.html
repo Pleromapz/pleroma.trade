@@ -9,14 +9,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=34">
-<link rel="stylesheet" href="vip.css?v=34">
-<link rel="stylesheet" href="tuto.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="vip.css?v=35">
+<link rel="stylesheet" href="tuto.css?v=35">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
-<script src="app.js?v=34" defer></script>
-<script src="vip.js?v=34" defer></script>
-<script src="tuto.js?v=34" defer></script>
+<script src="app.js?v=35" defer></script>
+<script src="vip.js?v=35" defer></script>
+<script src="tuto.js?v=35" defer></script>
 </head>
 <body>
 
@@ -33,7 +33,7 @@
       <a href="#stats" data-page="stats" data-i18n="nav.stats"></a>
       <a href="#offres" data-page="offres" data-i18n="nav.offers"></a>
       <a href="#communaute" data-page="communaute" data-i18n="nav.community"></a>
-      <a href="#vip" data-page="vip">VIP <span class="tag-vip">★</span></a>
+      <a href="#vip" data-page="vip"><span data-vi18n="nav.member">Membre</span> <span class="tag-vip">★</span></a>
     </div>
     <div class="lang" role="group" aria-label="Langue">
       <button data-lang="fr" class="on">FR</button>
@@ -54,7 +54,7 @@
   <header class="hero">
     <div class="wrap">
       <div>
-        <div class="pill"><i data-i18n="hero.pillTag"></i><span data-i18n="hero.pill"></span></div>
+        <div class="pill"><i data-vi18n="hero.pillTag">Membres</i><span data-i18n="hero.pill"></span></div>
         <h1 data-i18n-html="hero.title"></h1>
         <p class="lead" data-i18n="hero.lead"></p>
         <div class="compat"><span data-i18n="hero.compat"></span><i>Scalping</i><i>Intraday</i><i>Swing</i><i>Price action</i><i>SMC / ICT</i><i data-i18n="hero.ta"></i></div>
@@ -79,7 +79,7 @@
     <div class="wrap">
       <div class="eyebrow" data-i18n="home.explore"></div>
       <div class="tiles">
-        <a href="#vip" class="tile-link vip"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span><b>VIP</b><span data-vi18n="tile.vip"></span><i>→</i></a>
+        <a href="#vip" class="tile-link vip"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span><b data-vi18n="nav.member">Membre</b><span data-vi18n="tile.vip"></span><i>→</i></a>
         <a href="#methode" class="tile-link"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><b data-i18n="nav.how"></b><span data-i18n="tile.how"></span><i>→</i></a>
         <a href="#preuves" class="tile-link"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12l4 4L19 6"/></svg></span><b data-i18n="nav.proofs"></b><span data-i18n="tile.proofs"></span><i>→</i></a>
         <a href="#stats" class="tile-link"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b data-i18n="nav.stats"></b><span data-i18n="tile.stats"></span><i>→</i></a>
@@ -275,11 +275,11 @@
   </div>
 </section>
 
-<!-- ================= VIP ================= -->
+<!-- ================= ESPACE MEMBRE ================= -->
 <section class="page" id="p-vip" data-page="vip">
   <div class="wrap">
     <a href="#" class="back" data-i18n-back></a>
-    <div class="head"><div><div class="eyebrow">VIP</div><h2 data-vi18n="vip.title"></h2><p class="lead" data-vi18n="vip.lead"></p></div></div>
+    <div class="head"><div><div class="eyebrow" data-vi18n="nav.member">Membre</div><h2 data-vi18n="vip.title"></h2><p class="lead" data-vi18n="vip.lead"></p></div></div>
     <a href="#tuto" class="tuto-cta">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
       <span data-l="fr"><b>Comment lire nos visuels ?</b><small>Le tuto en 2 minutes : zones, probabilités, objectifs et invalidation.</small></span>
@@ -293,7 +293,7 @@
 
 <section class="page" id="p-tuto" data-page="tuto">
   <div class="wrap">
-    <a href="#vip" class="back"><span data-l="fr">← Analyses VIP</span><span data-l="en">← VIP analyses</span></a>
+    <a href="#vip" class="back"><span data-l="fr">← Analyses membres</span><span data-l="en">← Member analyses</span></a>
     <div class="head"><div><div class="eyebrow">Tuto</div><h2><span data-l="fr">Lire un visuel Pleroma en 2 minutes</span><span data-l="en">Read a Pleroma chart in 2 minutes</span></h2></div></div>
   <div class="tu" data-l="fr">
     <div class="tu-s">
@@ -389,7 +389,7 @@
   <a href="#preuves" data-page="preuves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12l4 4L19 6"/></svg><span data-i18n="nav.proofs"></span></a>
   <a href="#stats" data-page="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="tab.stats"></span></a>
   <a href="#offres" data-page="offres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9l9-6 9 6-9 6-9-6Z"/><path d="M3 15l9 6 9-6"/></svg><span data-i18n="nav.offers"></span></a>
-  <a href="#vip" data-page="vip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg><span>VIP</span></a>
+  <a href="#vip" data-page="vip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg><span data-vi18n="nav.member">Membre</span></a>
 </div>
 
 <div id="lightbox" onclick="this.style.display='none'"><img id="lbImg" alt=""></div>
