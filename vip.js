@@ -179,7 +179,7 @@ async function load(){
   if(!sb || !session || loading) return;
   loading = true; failed = false; render();
   const [an, sb2, lc] = await Promise.all([
-    sb.from('analyses').select('id,created_at,title,asset,timeframe,description,image,result_image,result_image_en,status,result,closed_at,zones').order('created_at', { ascending:false }),
+    sb.from('analyses').select('id,created_at,title,asset,timeframe,description,status,result,closed_at,zones').order('created_at', { ascending:false }),
     sb.from('subscriptions').select('plan,paid_until').maybeSingle(),
     sb.rpc('live_count')
   ]);
@@ -190,32 +190,53 @@ async function load(){
   render();
 }
 
-/* ----- affichage ----- */
-function card(a){
-  /* Présentation neutre : pas de validé / invalidé, seulement En cours ou Terminée */
-  const c = vEl('article','an');
-  if(a.image || a.result_image){
+/* ----- visuels : chargement différé et mis en cache (une requête par analyse, au moment où elle devient visible) ----- */
+const imgCache = {};
+async function getImgs(id){
+  const k = id + ':' + L();
+  if(!imgCache[k]) imgCache[k] = (async ()=>{
+    const cols = L()==='en' ? 'image,result_image,result_image_en' : 'image,result_image';
+    const { data, error } = await sb.from('analyses').select(cols).eq('id', id).maybeSingle();
+    if(error){ delete imgCache[k]; throw error; }
+    return data || {};
+  })();
+  return imgCache[k];
+}
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.unobserve(e.target); e.target._load && e.target._load(); } }), {rootMargin:'600px 0px'}) : null;
+function lazyMedia(media, a){
+  media._load = async ()=>{
+    let d; try{ d = await getImgs(a.id); }catch(e){ media.classList.remove('ph'); media.classList.add('err'); return; }
+    media.classList.remove('ph');
+    const res = (L()==='en' && d.result_image_en) || d.result_image;
+    if(!d.image && !res){ media.remove(); return; }
     /* Analyse terminée avec screen du résultat : on montre la réaction d'abord, l'annonce reste à un clic */
-    /* Screen du résultat dans la langue du site (version anglaise : « Maximum tick range ») */
-    const res = (L()==='en' && a.result_image_en) || a.result_image;
-    const two = a.status==='terminee' && a.image && res;
-    const media = vEl('div','an-media');
+    const two = a.status==='terminee' && d.image && res;
     const b = vEl('button','an-img'); b.type='button'; b.setAttribute('aria-label', V('vip.zoom'));
-    const img = vEl('img'); img.src = two ? res : (a.image || res); img.alt = a.title || ''; img.loading = 'lazy';
+    const img = vEl('img'); img.src = two ? res : (d.image || res); img.alt = a.title || ''; img.decoding = 'async';
     b.appendChild(img);
     b.addEventListener('click', ()=>{ const lb=$('#lightbox'), li=$('#lbImg'); if(lb&&li){ li.src=img.src; lb.style.display='flex'; } });
     media.appendChild(b);
     if(two){
       const tg = vEl('div','an-tog');
-      [[V('vip.vRes'), res], [V('vip.vAnn'), a.image]].forEach(([t, src], i)=>{
+      [[V('vip.vRes'), res], [V('vip.vAnn'), d.image]].forEach(([t, src], i)=>{
         const x = vEl('button', i ? '' : 'on', t); x.type = 'button';
         x.addEventListener('click', e=>{ e.stopPropagation(); img.src = src; tg.querySelectorAll('button').forEach(y=>y.classList.toggle('on', y===x)); });
         tg.appendChild(x);
       });
       media.appendChild(tg);
     }
-    c.appendChild(media);
-  }
+  };
+  if(io) io.observe(media); else media._load();
+}
+
+/* ----- affichage ----- */
+function card(a){
+  /* Présentation neutre : pas de validé / invalidé, seulement En cours ou Terminée */
+  const c = vEl('article','an');
+  /* Les visuels sont chargés à part, seulement quand la carte arrive à l'écran : la liste s'affiche tout de suite */
+  const media = vEl('div','an-media ph');
+  c.appendChild(media);
+  lazyMedia(media, a);
   const body = vEl('div','an-body');
   const top = vEl('div','an-top');
   const st = a.status!=='terminee' ? ['st-live',V('vip.stLive')] : ['st-done',V('vip.stDone')];
@@ -277,6 +298,9 @@ const TZ = 'Europe/Paris';
 .vg-h{position:sticky;top:68px;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 4px 12px;margin-bottom:16px;background:rgba(10,11,16,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
 .vg-h h3{font-family:var(--display);font-weight:400;font-size:21px;color:var(--text);margin:0}
 .vg-h h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--violet-2);margin-right:12px;vertical-align:middle;box-shadow:0 0 10px var(--violet)}
+.an-media.ph{aspect-ratio:16/9;background:linear-gradient(100deg,#0c0d13 30%,#15161f 50%,#0c0d13 70%) 0 0/300% 100%;animation:anph 1.3s linear infinite}
+@keyframes anph{to{background-position:-150% 0}}
+.an-media.err{aspect-ratio:16/9;background:#0c0d13}
 .an-legal{margin-top:8px;font-size:11.5px;line-height:1.5;font-style:italic;color:var(--muted);opacity:.75}
 .vg-n{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap}
 @media (max-width:760px){.vg-h h3{font-size:17px}.vip-period{align-items:flex-start}}`; document.head.appendChild(st); }
@@ -356,7 +380,7 @@ async function loadPub(){
   if(!sb || pubLoading) return;
   pubLoading = true; pubFailed = false; renderPub();
   const { data, error } = await sb.from('analyses')
-    .select('id,created_at,title,asset,timeframe,description,image,result_image,result_image_en,status,result,closed_at,zones')
+    .select('id,created_at,title,asset,timeframe,description,status,result,closed_at,zones')
     .eq('status','terminee')
     .order('created_at', { ascending:false });
   pubLoading = false;
