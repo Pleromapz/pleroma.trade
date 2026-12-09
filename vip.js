@@ -34,6 +34,7 @@ fr:{
  'lock.t':'Les analyses en cours sont réservées aux abonnés','lock.exp':'Votre abonnement {p} a expiré le {d}',
  'lock.p':'Abonnez-vous pour recevoir chaque zone avant le mouvement, en temps réel. L’historique reste accessible avec votre compte.',
  'lock.go':'Voir les offres','lock.renew':'Renouveler mon abonnement','lock.hist':'Voir l’historique','sub.exp':'Expiré',
+ 'per.by':'Regrouper par','per.week':'Semaine','per.month':'Mois','per.day':'Jour','per.date':'Date précise','per.clear':'Effacer la date','per.none':'Aucune analyse publiée ce jour-là.','per.n1':'1 analyse','per.n':'{n} analyses','per.wk':'Semaine du {a} au {b}','per.wk2':'Semaine du {a} au {b}',
  'an.warn':'⚠️ Attention : ces zones sont conçues pour des conditions de marché normales. Elles ne doivent pas être utilisées les jours fériés bancaires (bank holidays), ni pendant les annonces économiques à impact moyen ou fort, où la volatilité peut rendre les niveaux inopérants.'
 },
 en:{
@@ -66,6 +67,7 @@ en:{
  'lock.t':'Open analyses are reserved for subscribers','lock.exp':'Your {p} plan expired on {d}',
  'lock.p':'Subscribe to get every zone before the move, in real time. The history stays available with your account.',
  'lock.go':'See the plans','lock.renew':'Renew my plan','lock.hist':'View the history','sub.exp':'Expired',
+ 'per.by':'Group by','per.week':'Week','per.month':'Month','per.day':'Day','per.date':'Specific date','per.clear':'Clear date','per.none':'No analysis was posted on that day.','per.n1':'1 analysis','per.n':'{n} analyses','per.wk':'Week of {a} – {b}','per.wk2':'Week of {a} – {b}',
  'an.warn':'⚠️ Warning: these zones are designed for normal market conditions. They should not be used on bank holidays or during medium- or high-impact economic news releases, when volatility can make the levels ineffective.'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
@@ -81,7 +83,7 @@ let sub = null, liveN = null;
 const PLAN = {essential:'Essential', premium:'Premium', elite:'Elite'};
 const hasAccess = () => !!(sub && Date.parse(sub.paid_until) > Date.now());
 let pubRows = null, pubLoading = false, pubFailed = false;
-const hf = {r:'all', a:'all'}, pf = {r:'all', a:'all'}, lf = {a:'all'};
+const hf = {r:'all', a:'all', g:'week', d:''}, pf = {r:'all', a:'all', g:'week', d:''}, lf = {a:'all'};
 /* Actifs du filtre : code affiché + mots reconnus dans le titre de l'analyse */
 const ASSETS = [
   ['NQ1', /\bM?NQ1?!?(?![A-Za-z0-9])/, /nasdaq/i, 'Nasdaq', 'Nasdaq'],
@@ -250,16 +252,91 @@ function liveView(target, all, f, redraw){
 }
 
 /* ----- historique (onglet VIP et page Preuves) ----- */
-/* Présentation neutre : seulement le filtre par actif, sans taux de réussite ni filtre validé / invalidé */
+/* Présentation neutre, classée par date de publication affichée, regroupée par semaine (ou mois / jour) */
+const TZ = 'Europe/Paris';
+/* styles du regroupement par période (injectés ici pour garder vip.css inchangé) */
+{ const st = document.createElement('style'); st.textContent = `.vip-period{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.vp-l{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
+.vp-seg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vp-seg button{border:1px solid var(--line2);background:none;color:var(--muted);padding:6px 14px;border-radius:8px;font:13px var(--sans);cursor:pointer;min-height:34px}
+.vp-seg button:hover{color:var(--text)}
+.vp-seg button.on{border-color:var(--violet);color:var(--text);background:var(--violet-soft)}
+.vp-date{display:flex;align-items:center;gap:8px;cursor:pointer}
+.vp-date input{background:var(--bg);border:1px solid var(--line2);border-radius:8px;color:var(--text);font:13px var(--sans);padding:6px 10px;min-height:34px;color-scheme:dark}
+.vp-date.on input{border-color:var(--violet);background:var(--violet-soft)}
+.vp-x{border:1px solid var(--line2);background:none;color:var(--muted);width:34px;height:34px;border-radius:8px;font-size:18px;line-height:1;cursor:pointer}
+.vp-x:hover{color:var(--text);border-color:var(--muted)}
+.vip-grp{margin-bottom:34px}
+.vg-h{position:sticky;top:68px;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 4px 12px;margin-bottom:16px;background:rgba(10,11,16,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+.vg-h h3{font-family:var(--display);font-weight:400;font-size:21px;color:var(--text);margin:0}
+.vg-h h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--violet-2);margin-right:12px;vertical-align:middle;box-shadow:0 0 10px var(--violet)}
+.vg-n{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap}
+@media (max-width:760px){.vg-h h3{font-size:17px}.vip-period{align-items:flex-start}}`; document.head.appendChild(st); }
+const dayKey = iso => { try{ return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso)); }catch(e){ return ''; } };
+const kDate = k => { const [y,m,d] = k.split('-').map(Number); return new Date(Date.UTC(y, m-1, d)); };
+const kOf = dt => dt.toISOString().slice(0,10);
+const loc = () => L()==='en' ? 'en-US' : 'fr-FR';
+const fD = (dt, o) => dt.toLocaleDateString(loc(), Object.assign({timeZone:'UTC'}, o));
+function weekLabel(mon){
+  const sun = new Date(mon.getTime() + 6*864e5);
+  const sm = mon.getUTCMonth()===sun.getUTCMonth(), sy = mon.getUTCFullYear()===sun.getUTCFullYear();
+  let a, b;
+  if(L()==='en'){
+    a = fD(mon, sy ? {month:'short', day:'numeric'} : {month:'short', day:'numeric', year:'numeric'});
+    b = fD(sun, sm ? {day:'numeric', year:'numeric'} : {month:'short', day:'numeric', year:'numeric'});
+  }else{
+    a = fD(mon, sm ? {day:'numeric'} : sy ? {day:'numeric', month:'short'} : {day:'numeric', month:'short', year:'numeric'});
+    b = fD(sun, {day:'numeric', month:'short', year:'numeric'});
+  }
+  return V('per.wk').replace('{a}', a).replace('{b}', b);
+}
+function groupOf(a, g){
+  const k = dayKey(a.created_at); if(!k) return ['?', '—'];
+  const dt = kDate(k);
+  if(g==='day'){ const t = fD(dt, {weekday:'long', day:'numeric', month:'long', year:'numeric'}); return [k, t.charAt(0).toUpperCase() + t.slice(1)]; }
+  if(g==='month'){ const t = fD(dt, {month:'long', year:'numeric'}); return [k.slice(0,7), t.charAt(0).toUpperCase() + t.slice(1)]; }
+  const mon = new Date(dt.getTime() - ((dt.getUTCDay()+6)%7)*864e5);
+  return [kOf(mon), weekLabel(mon)];
+}
+function periodBar(f, redraw){
+  const bar = vEl('div','vip-period');
+  const seg = vEl('div','vp-seg'); seg.appendChild(vEl('span','vp-l', V('per.by')));
+  [['week','per.week'],['month','per.month'],['day','per.day']].forEach(([k,t])=>{
+    const b = vEl('button', !f.d && f.g===k ? 'on' : '', V(t)); b.type='button';
+    b.addEventListener('click', ()=>{ f.g=k; f.d=''; redraw(); });
+    seg.appendChild(b);
+  });
+  bar.appendChild(seg);
+  const dw = vEl('label','vp-date' + (f.d ? ' on' : ''));
+  dw.appendChild(vEl('span','vp-l', V('per.date')));
+  const inp = vEl('input'); inp.type='date'; inp.value = f.d || '';
+  inp.addEventListener('change', ()=>{ f.d = inp.value; redraw(); });
+  dw.appendChild(inp);
+  if(f.d){ const x = vEl('button','vp-x','×'); x.type='button'; x.setAttribute('aria-label', V('per.clear')); x.addEventListener('click', e=>{ e.preventDefault(); f.d=''; redraw(); }); dw.appendChild(x); }
+  bar.appendChild(dw);
+  return bar;
+}
 function histView(target, all, f, redraw){
-  const list = f.a==='all' ? all : all.filter(a=>assetOf(a)===f.a);
+  let list = (f.a==='all' ? all : all.filter(a=>assetOf(a)===f.a)).slice().sort(byDate('created_at'));
   const hd = vEl('div','vip-hist');
   const fa = assetBar(all, f, redraw); fa.classList.add('solo'); hd.appendChild(fa);
+  hd.appendChild(periodBar(f, redraw));
   target.appendChild(hd);
-  if(!list.length){ const e = vEl('div','vip-empty'); e.appendChild(document.createTextNode(V('vip.emptyF'))); target.appendChild(e); return; }
-  const grid = vEl('div','vip-list');
-  list.forEach(a=>grid.appendChild(card(a)));
-  target.appendChild(grid);
+  if(f.d) list = list.filter(a=>dayKey(a.created_at)===f.d);
+  if(!list.length){ const e = vEl('div','vip-empty'); e.appendChild(document.createTextNode(V(f.d ? 'per.none' : 'vip.emptyF'))); target.appendChild(e); return; }
+  const g = f.d ? 'day' : (f.g || 'week');
+  const groups = [];
+  list.forEach(a=>{ const [k, lbl] = groupOf(a, g); let G = groups[groups.length-1]; if(!G || G.k!==k){ G = {k, lbl, items:[]}; groups.push(G); } G.items.push(a); });
+  groups.forEach(G=>{
+    const sec = vEl('div','vip-grp');
+    const h = vEl('div','vg-h'); h.appendChild(vEl('h3','', G.lbl));
+    h.appendChild(vEl('span','vg-n', G.items.length===1 ? V('per.n1') : V('per.n').replace('{n}', G.items.length)));
+    sec.appendChild(h);
+    const grid = vEl('div','vip-list');
+    G.items.forEach(a=>grid.appendChild(card(a)));
+    sec.appendChild(grid);
+    target.appendChild(sec);
+  });
 }
 
 /* ----- page Preuves : historique public ----- */
