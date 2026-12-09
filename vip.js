@@ -35,6 +35,7 @@ fr:{
  'lock.p':'Abonnez-vous pour recevoir chaque zone avant le mouvement, en temps réel. L’historique reste accessible avec votre compte.',
  'lock.go':'Voir les offres','lock.renew':'Renouveler mon abonnement','lock.hist':'Voir l’historique','sub.exp':'Expiré',
  'per.by':'Regrouper par','per.week':'Semaine','per.month':'Mois','per.day':'Jour','per.date':'Date précise','per.clear':'Effacer la date','per.none':'Aucune analyse publiée ce jour-là.','per.n1':'1 analyse','per.n':'{n} analyses','per.wk':'Semaine du {a} au {b}','per.wk2':'Semaine du {a} au {b}',
+ 'an.legal':'Cette analyse est fournie à titre indicatif. Elle ne constitue pas un conseil de PLEROMA sur l’évolution future de l’actif étudié. Il s’agit d’un outil d’aide à la décision. En tout état de cause, il vous appartient de procéder à une évaluation indépendante. En délivrant cette analyse, PLEROMA n’agit pas en tant que conseil.',
  'an.warn':'⚠️ Attention : ces zones sont conçues pour des conditions de marché normales. Elles ne doivent pas être utilisées les jours fériés bancaires (bank holidays), ni pendant les annonces économiques à impact moyen ou fort, où la volatilité peut rendre les niveaux inopérants.'
 },
 en:{
@@ -68,6 +69,7 @@ en:{
  'lock.p':'Subscribe to get every zone before the move, in real time. The history stays available with your account.',
  'lock.go':'See the plans','lock.renew':'Renew my plan','lock.hist':'View the history','sub.exp':'Expired',
  'per.by':'Group by','per.week':'Week','per.month':'Month','per.day':'Day','per.date':'Specific date','per.clear':'Clear date','per.none':'No analysis was posted on that day.','per.n1':'1 analysis','per.n':'{n} analyses','per.wk':'Week of {a} – {b}','per.wk2':'Week of {a} – {b}',
+ 'an.legal':'This analysis is provided for information purposes only. It does not constitute advice from PLEROMA on the future performance of the asset studied. It is a decision-support tool. In any event, it is your responsibility to carry out your own independent assessment. In providing this analysis, PLEROMA is not acting as an adviser.',
  'an.warn':'⚠️ Warning: these zones are designed for normal market conditions. They should not be used on bank holidays or during medium- or high-impact economic news releases, when volatility can make the levels ineffective.'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
@@ -223,7 +225,12 @@ function card(a){
   body.appendChild(vEl('div','an-time', V('vip.posted') + ' ' + fmtFull(a.created_at)));
   if(a.status==='terminee' && a.closed_at) body.appendChild(vEl('div','an-time', V('vip.closed') + ' ' + fmtFull(a.closed_at)));
   /* L'avertissement standard publié depuis l'artéfact (en français) est affiché dans la langue choisie */
-  if(a.description) body.appendChild(vEl('p','an-desc', a.description.trim() === VT.fr['an.warn'] ? V('an.warn') : a.description));
+  /* + mention légale, en petit et en italique, sous l'avertissement standard (anciennes et nouvelles analyses) */
+  if(a.description){
+    const d = a.description.trim(), std = d === VT.fr['an.warn'] || d === VT.fr['an.warn'] + '\n\n' + VT.fr['an.legal'];
+    body.appendChild(vEl('p','an-desc', std ? V('an.warn') : a.description));
+    if(std) body.appendChild(vEl('p','an-legal', V('an.legal')));
+  }
   c.appendChild(body);
   return c;
 }
@@ -270,6 +277,7 @@ const TZ = 'Europe/Paris';
 .vg-h{position:sticky;top:68px;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 4px 12px;margin-bottom:16px;background:rgba(10,11,16,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
 .vg-h h3{font-family:var(--display);font-weight:400;font-size:21px;color:var(--text);margin:0}
 .vg-h h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--violet-2);margin-right:12px;vertical-align:middle;box-shadow:0 0 10px var(--violet)}
+.an-legal{margin-top:8px;font-size:11.5px;line-height:1.5;font-style:italic;color:var(--muted);opacity:.75}
 .vg-n{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap}
 @media (max-width:760px){.vg-h h3{font-size:17px}.vip-period{align-items:flex-start}}`; document.head.appendChild(st); }
 const dayKey = iso => { try{ return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso)); }catch(e){ return ''; } };
