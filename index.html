@@ -17,7 +17,7 @@
 <script src="app.js?v=39" defer></script>
 <script src="vip.js?v=39" defer></script>
 <script src="tuto.js?v=39" defer></script>
-<script src="stats.js?v=42" defer></script>
+<script src="stats.js?v=43" defer></script>
 </head>
 <body>
 
@@ -64,15 +64,6 @@
         </div>
       </div>
       <div class="hero-mark"><svg class="mark big"></svg></div>
-    </div>
-    <div class="wrap">
-      <div class="kpis">
-        <div class="kpi"><div class="v">78<small>%</small></div><div class="l" data-i18n="kpi.wr"></div></div>
-        <div class="kpi"><div class="v">412</div><div class="l" data-i18n="kpi.zones"></div></div>
-        <div class="kpi"><div class="v">2.4<small>R</small></div><div class="l" data-i18n="kpi.rr"></div></div>
-        <div class="kpi"><div class="v">52</div><div class="l" data-i18n="kpi.recaps"></div></div>
-      </div>
-      <p class="note" data-i18n="common.sample"></p>
     </div>
   </header>
 
@@ -130,11 +121,9 @@
   <div class="wrap">
     <a href="#" class="back" data-i18n-back></a>
     <div class="head"><div><div class="eyebrow" data-i18n="stats.eyebrow"></div><h2 data-i18n="stats.title"></h2><p class="lead" data-i18n="stats.lead"></p></div></div>
-    <div class="statgrid">
+    <div class="statgrid two">
       <div class="tile" id="tCount"><div class="l"></div><div class="v">–</div><div class="d"></div></div>
-      <div class="tile"><div class="l" data-i18n="stats.t2"></div><div class="v">1.86</div><div class="d" data-i18n="stats.t2d"></div></div>
-      <div class="tile"><div class="l" data-i18n="stats.t3"></div><div class="v">−4.2R</div><div class="d" data-i18n="stats.t3d"></div></div>
-      <div class="tile"><div class="l" data-i18n="stats.t4"></div><div class="v">+186R</div><div class="d" data-i18n="stats.t4d"></div></div>
+      <div class="tile" id="tAssets"><div class="l"></div><div class="v">–</div><div class="d"></div></div>
     </div>
     <div class="charts">
       <div class="panel"><h3 data-i18n="stats.c1"></h3><div class="sub" data-i18n="stats.c1s"></div><div class="cbox"><canvas id="chWr"></canvas></div></div>
@@ -148,7 +137,6 @@
     </div>
     <div class="charts one"><div class="panel" id="ampPanel"></div></div>
     <div class="charts one"><div class="panel" id="simPanel"></div></div>
-    <p class="note" data-i18n="common.sample"></p>
   </div>
 </section>
 
