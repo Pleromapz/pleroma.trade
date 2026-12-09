@@ -3,8 +3,8 @@
 {
 const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
 const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
-const VT = {fr:{"amp.t1": "Amplitude par actif", "amp.s1": "Répartition des amplitudes maximales atteintes après la zone, en ticks, sur l’historique des analyses terminées. La ligne verte indique la moyenne.", "amp.mean": "moyenne", "amp.cnt": "Analyses", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Métaux", "amp.c.nrg": "Énergie", "amp.none": "Pas encore de données pour cette catégorie.", "amp.n": "{n} analyses", "amp.n1": "1 analyse", "amp.avg": "Amplitude moyenne", "amp.unit": "ticks", "sim.t": "Simulation : distribution des amplitudes", "sim.s": "Testez la loi normale sur les amplitudes réelles d’un actif.", "sim.exp": "Chaque analyse terminée a une amplitude maximale : le plus grand mouvement du prix, en ticks, après la réaction sur la zone. À partir de l’historique de l’actif choisi, on calcule l’amplitude moyenne (μ) et sa dispersion, l’écart-type (σ). On suppose ensuite que les amplitudes suivent une loi normale, la fameuse courbe en cloche, et on tire 1 000 trades fictifs. Choisissez un objectif en ticks : vous voyez la part des trades qui l’auraient atteint, selon la théorie et selon la simulation.", "sim.asset": "Actif", "sim.target": "Objectif", "sim.run": "Simuler 1 000 trades", "sim.again": "Relancer la simulation", "sim.mu": "Moyenne (μ)", "sim.sd": "Écart-type (σ)", "sim.real": "Amplitudes réelles", "sim.th": "Probabilité théorique", "sim.sim": "Résultat de la simulation", "sim.reach": "d’atteindre au moins {x} ticks", "sim.few": "Il faut au moins 3 amplitudes enregistrées sur un actif pour lancer la simulation.", "sim.none": "Les données arrivent : les amplitudes des analyses terminées s’afficheront ici dès qu’elles seront renseignées.", "sim.bars": "Trades simulés", "sim.curve": "Loi normale", "sim.warn": "Simulation statistique à but pédagogique : elle ne garantit en rien les résultats futurs."},
-en:{"amp.t1": "Range by asset", "amp.s1": "Distribution of the maximum ranges reached after the zone, in ticks, across the history of closed analyses. The green line shows the average.", "amp.mean": "average", "amp.cnt": "Analyses", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Metals", "amp.c.nrg": "Energy", "amp.none": "No data for this category yet.", "amp.n": "{n} analyses", "amp.n1": "1 analysis", "amp.avg": "Average range", "amp.unit": "ticks", "sim.t": "Simulation: range distribution", "sim.s": "Test the normal distribution on an asset’s real ranges.", "sim.exp": "Each closed analysis has a maximum range: the largest price move, in ticks, after the reaction at the zone. From the chosen asset’s history we compute the average range (μ) and its spread, the standard deviation (σ). We then assume ranges follow a normal distribution, the well-known bell curve, and draw 1,000 simulated trades. Pick a target in ticks to see the share of trades that would have reached it, in theory and in the simulation.", "sim.asset": "Asset", "sim.target": "Target", "sim.run": "Simulate 1,000 trades", "sim.again": "Run again", "sim.mu": "Average (μ)", "sim.sd": "Std. deviation (σ)", "sim.real": "Real ranges", "sim.th": "Theoretical probability", "sim.sim": "Simulation result", "sim.reach": "of reaching at least {x} ticks", "sim.few": "At least 3 recorded ranges on an asset are needed to run the simulation.", "sim.none": "Data is on its way: ranges from closed analyses will appear here as soon as they are recorded.", "sim.bars": "Simulated trades", "sim.curve": "Normal distribution", "sim.warn": "Statistical simulation for educational purposes only: it does not guarantee future results."}};
+const VT = {fr:{"amp.t1": "Amplitude par actif", "amp.s1": "Chaque point est une analyse terminée, placé selon l’amplitude maximale atteinte après la zone, en ticks. La bande couvre la moitié centrale des trades, le trait vert marque la médiane.", "amp.mean": "moyenne", "amp.med": "Médiane", "amp.p80": "8 trades sur 10 ≥", "amp.max": "Record", "amp.cnt": "Analyses", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Métaux", "amp.c.nrg": "Énergie", "amp.none": "Pas encore de données pour cette catégorie.", "amp.n": "{n} analyses", "amp.n1": "1 analyse", "amp.avg": "Amplitude moyenne", "amp.unit": "ticks", "sim.t": "Simulation : distribution des amplitudes", "sim.s": "Testez la loi normale sur les amplitudes réelles d’un actif.", "sim.exp": "Chaque analyse terminée a une amplitude maximale : le plus grand mouvement du prix, en ticks, après la réaction sur la zone. À partir de l’historique de l’actif choisi, on calcule l’amplitude moyenne (μ) et sa dispersion, l’écart-type (σ). On suppose ensuite que les amplitudes suivent une loi normale, la fameuse courbe en cloche, et on tire 1 000 trades fictifs. Choisissez un objectif en ticks : vous voyez la part des trades qui l’auraient atteint, selon la théorie et selon la simulation.", "sim.asset": "Actif", "sim.target": "Objectif", "sim.run": "Simuler 1 000 trades", "sim.again": "Relancer la simulation", "sim.mu": "Moyenne (μ)", "sim.sd": "Écart-type (σ)", "sim.real": "Amplitudes réelles", "sim.th": "Probabilité théorique", "sim.sim": "Résultat de la simulation", "sim.reach": "d’atteindre au moins {x} ticks", "sim.few": "Il faut au moins 3 amplitudes enregistrées sur un actif pour lancer la simulation.", "sim.none": "Les données arrivent : les amplitudes des analyses terminées s’afficheront ici dès qu’elles seront renseignées.", "sim.bars": "Trades simulés", "sim.curve": "Loi normale", "sim.warn": "Simulation statistique à but pédagogique : elle ne garantit en rien les résultats futurs."},
+en:{"amp.t1": "Range by asset", "amp.s1": "Each dot is a closed analysis, placed at the maximum range reached after the zone, in ticks. The band covers the middle half of the trades, the green mark shows the median.", "amp.mean": "average", "amp.med": "Median", "amp.p80": "8 in 10 trades ≥", "amp.max": "Max", "amp.cnt": "Analyses", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Metals", "amp.c.nrg": "Energy", "amp.none": "No data for this category yet.", "amp.n": "{n} analyses", "amp.n1": "1 analysis", "amp.avg": "Average range", "amp.unit": "ticks", "sim.t": "Simulation: range distribution", "sim.s": "Test the normal distribution on an asset’s real ranges.", "sim.exp": "Each closed analysis has a maximum range: the largest price move, in ticks, after the reaction at the zone. From the chosen asset’s history we compute the average range (μ) and its spread, the standard deviation (σ). We then assume ranges follow a normal distribution, the well-known bell curve, and draw 1,000 simulated trades. Pick a target in ticks to see the share of trades that would have reached it, in theory and in the simulation.", "sim.asset": "Asset", "sim.target": "Target", "sim.run": "Simulate 1,000 trades", "sim.again": "Run again", "sim.mu": "Average (μ)", "sim.sd": "Std. deviation (σ)", "sim.real": "Real ranges", "sim.th": "Theoretical probability", "sim.sim": "Simulation result", "sim.reach": "of reaching at least {x} ticks", "sim.few": "At least 3 recorded ranges on an asset are needed to run the simulation.", "sim.none": "Data is on its way: ranges from closed analyses will appear here as soon as they are recorded.", "sim.bars": "Simulated trades", "sim.curve": "Normal distribution", "sim.warn": "Statistical simulation for educational purposes only: it does not guarantee future results."}};
 VT.fr['vip.loading'] = 'Chargement…'; VT.en['vip.loading'] = 'Loading…';
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const V = k => VT[L()][k];
@@ -27,8 +27,15 @@ const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); c
 .amp-card h4{font:400 14.5px var(--sans);color:var(--text);margin:0}
 .amp-card .mv{font:500 15px var(--mono);color:#7CFFA0;white-space:nowrap}
 .amp-card .mt{font-size:11.5px;color:var(--dim);margin-bottom:8px}
-.amp-card .cb{position:relative;height:150px}
-.amp-card .amp-empty{height:150px}
+.amp-card .strip{display:block;width:100%;height:auto;overflow:visible}
+.amp-card .strip text{font:10px var(--mono);fill:#8a8d99}
+.amp-card .strip circle{transition:r .15s}
+.amp-card .strip circle:hover{r:6}
+.amp-card .amp-empty{height:78px}
+.amp-card .ks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.amp-card .ks small{display:block;font-size:10.5px;color:var(--dim);line-height:1.3;margin-bottom:3px}
+.amp-card .ks b{font:500 14px var(--mono);color:var(--text)}
+.amp-card .ks div:first-child b{color:#7CFFA0}
 @media (max-width:1000px){.amp-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.amp-grid{grid-template-columns:1fr}}
 .amp-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 18px}
@@ -56,7 +63,7 @@ const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); c
 `; document.head.appendChild(st); }
 /* ===================== Statistiques : amplitudes (moyenne par actif + simulation gaussienne) ===================== */
 const ampPanel = $('#ampPanel'), simPanel = $('#simPanel');
-let ampRows = null, ampLoading = false, simAsset = null, simTarget = null, simData = null, ampCharts = [], simChart = null;
+let ampRows = null, ampLoading = false, simAsset = null, simTarget = null, simData = null, simChart = null;
 const aName = k => { const a = ASSETS.find(x=>x[0]===k); return a ? (L()==='en' ? a[4] : a[3]) + ' (' + k + ')' : k; };
 const fmtN = (v, d=1) => (Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toLocaleString(L()==='en'?'en-US':'fr-FR');
 function ampByAsset(){
@@ -90,37 +97,37 @@ const chartTheme = () => {
 };
 function renderAmp(){
   if(!ampPanel || !simPanel) return;
-  ampCharts.forEach(c=>c.destroy()); ampCharts = [];
   if(simChart){ simChart.destroy(); simChart = null; }
   const by = ampByAsset();
-  /* --- 1) un petit histogramme par actif, chacun avec ses propres axes (les échelles de ticks sont trop différentes) --- */
+  /* --- 1) une carte par actif : chaque analyse = un point, bande = moitié centrale, trait vert = médiane --- */
   ampPanel.textContent = '';
   ampPanel.append(vEl('h3','',V('amp.t1')), vEl('div','sub',V('amp.s1')));
   const grid = vEl('div','amp-grid'); ampPanel.appendChild(grid);
-  const th0 = chartTheme();
+  const NS = 'http://www.w3.org/2000/svg', sv = (t, at) => { const e = document.createElementNS(NS, t); for(const k in at) e.setAttribute(k, at[k]); return e; };
   ['NQ1','ES1','GC1','CL1','6E1','6B1'].forEach(k=>{
-    const card = vEl('div','amp-card'), xs = by[k] || [];
+    const card = vEl('div','amp-card'), xs = (by[k] || []).slice().sort((a,b)=>a-b);
     const hd = vEl('div','hd'); hd.appendChild(vEl('h4','',aName(k)));
-    const mean = xs.length ? xs.reduce((a,b)=>a+b,0)/xs.length : null;
-    hd.appendChild(vEl('span','mv', mean==null ? '–' : fmtN(mean,0)+' '+V('amp.unit')));
-    card.appendChild(hd);
-    card.appendChild(vEl('div','mt', xs.length ? V('amp.mean')+' · '+(xs.length===1?V('amp.n1'):V('amp.n').replace('{n}',xs.length)) : ''));
-    grid.appendChild(card);
+    hd.appendChild(vEl('span','mt', xs.length ? (xs.length===1?V('amp.n1'):V('amp.n').replace('{n}',xs.length)) : ''));
+    card.appendChild(hd); grid.appendChild(card);
     if(!ampRows){ card.appendChild(vEl('div','amp-empty',V('vip.loading'))); return; }
-    if(!xs.length || !th0){ card.appendChild(vEl('div','amp-empty',V('amp.none'))); return; }
-    /* classes de largeur « ronde » (1, 2, 5, 10, 20, 50…) pour des axes lisibles */
-    const mn = Math.min(...xs), mx = Math.max(...xs), raw = Math.max(1, (mx - mn) / 6);
-    const p10 = Math.pow(10, Math.floor(Math.log10(raw))), step = [1,2,2.5,5,10].map(f=>f*p10).find(v=>v>=raw);
-    const lo = Math.floor(mn/step)*step, nb = Math.max(1, Math.ceil((mx - lo + 1e-9)/step));
-    const cnt = Array(nb).fill(0); xs.forEach(v=>{ cnt[Math.min(nb-1, Math.floor((v-lo)/step))]++; });
-    const labels = cnt.map((_,i)=>fmtN(lo+i*step,0));
-    const cb = vEl('div','cb'), cv = document.createElement('canvas'); cb.appendChild(cv); card.appendChild(cb);
-    const meanLine = {id:'mean', afterDatasetsDraw(ch){ const x = ch.scales.x, a = ch.chartArea; const px = x.getPixelForValue((mean-lo)/step - 0.5);
-      const c = ch.ctx; c.save(); c.strokeStyle='#7CFFA0'; c.setLineDash([4,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(px,a.top); c.lineTo(px,a.bottom); c.stroke(); c.restore(); }};
-    ampCharts.push(new Chart(cv,{type:'bar',data:{labels,datasets:[{data:cnt,backgroundColor:'rgba(148,70,224,.55)',hoverBackgroundColor:'#9446e0',borderRadius:2,barPercentage:1,categoryPercentage:.9}]},
-      options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{...th0.tip,callbacks:{title:c=>fmtN(lo+c[0].dataIndex*step,0)+' – '+fmtN(lo+(c[0].dataIndex+1)*step,0)+' '+V('amp.unit'),label:c=>V('amp.cnt')+' : '+c.raw}}},
-        scales:{y:{beginAtZero:true,grid:th0.grid,border:th0.border,ticks:{precision:0,padding:6,maxTicksLimit:4,font:{size:10}}},x:{grid:{display:false},border:th0.border,ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:4,font:{size:10}}}}},
-      plugins:[meanLine]}));
+    if(!xs.length){ card.appendChild(vEl('div','amp-empty',V('amp.none'))); return; }
+    const qt = p => { const i = (xs.length-1)*p, a = Math.floor(i), b = Math.ceil(i); return xs[a] + (xs[b]-xs[a])*(i-a); };
+    const med = qt(.5), q1 = qt(.25), q3 = qt(.75), p20 = qt(.2), mx = xs[xs.length-1];
+    /* échelle : de 0 à un maximum « rond » */
+    const raw = mx / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw || 1))), step = [1,2,2.5,5,10].map(f=>f*p10).find(v=>v>=raw) || 1, top = Math.ceil(mx/step)*step || 1;
+    const W = 300, H = 78, L0 = 6, R0 = 6, X = v => L0 + (W-L0-R0) * v / top, Y0 = 30;
+    const svg = sv('svg', {class:'strip', viewBox:`0 0 ${W} ${H}`});
+    svg.appendChild(sv('line', {x1:L0, x2:W-R0, y1:Y0, y2:Y0, stroke:'#1f2230', 'stroke-width':1}));
+    svg.appendChild(sv('rect', {x:X(q1), y:Y0-14, width:Math.max(2, X(q3)-X(q1)), height:28, rx:4, fill:'rgba(148,70,224,.16)', stroke:'rgba(148,70,224,.45)'}));
+    svg.appendChild(sv('line', {x1:X(med), x2:X(med), y1:Y0-18, y2:Y0+18, stroke:'#7CFFA0', 'stroke-width':2}));
+    xs.forEach((v,i)=>{ const c = sv('circle', {cx:X(v), cy:Y0 + ((i%3)-1)*7, r:4.5, fill:'#b07cf0', 'fill-opacity':.85, stroke:'#0a0b10', 'stroke-width':1});
+      const t = sv('title', {}); t.textContent = fmtN(v,0)+' '+V('amp.unit'); c.appendChild(t); svg.appendChild(c); });
+    for(let v=0; v<=top+1e-9; v+=step){ const tx = sv('text', {x:X(v), y:H-4, 'text-anchor': v===0 ? 'start' : (v>=top-1e-9 ? 'end' : 'middle')}); tx.textContent = fmtN(v,0); svg.appendChild(tx);
+      svg.appendChild(sv('line', {x1:X(v), x2:X(v), y1:Y0+20, y2:Y0+24, stroke:'#2a2e3e'})); }
+    card.appendChild(svg);
+    const ks = vEl('div','ks');
+    [[V('amp.med'), med], [V('amp.p80'), p20], [V('amp.max'), mx]].forEach(([l,v])=>{ const d = vEl('div'); d.appendChild(vEl('small','',l)); d.appendChild(vEl('b','',fmtN(v,0)+' '+V('amp.unit'))); ks.appendChild(d); });
+    card.appendChild(ks);
   });
   /* --- 2) simulation gaussienne --- */
   simPanel.textContent = '';
