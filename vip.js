@@ -5,7 +5,7 @@ const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y'; // clé publiqu
 
 const VT = {
 fr:{
- 'vip.login':'Se connecter','vip.account':'Espace membre','vip.title':'Analyses membres','nav.member':'Membre','hero.pillTag':'Membres',
+ 'vip.login':'Se connecter','vip.account':'Espace membre','vip.title':'Analyses membres','nav.member':'Membre','hero.pillTag':'Membres','com.lead2':'Retrouvez-nous sur nos réseaux et échangez avec la communauté sur Discord.',
  'vip.lead':'Les zones et analyses réservées aux membres, publiées en temps réel.',
  'vip.gateT':'Espace réservé aux membres',
  'vip.gateP':'Connectez-vous avec Google pour consulter tout l’historique. Les analyses en cours sont réservées aux abonnés.',
@@ -39,7 +39,7 @@ fr:{
  'an.warn':'⚠️ Attention : ces zones sont conçues pour des conditions de marché normales. Elles ne doivent pas être utilisées les jours fériés bancaires (bank holidays), ni pendant les annonces économiques à impact moyen ou fort, où la volatilité peut rendre les niveaux inopérants.'
 },
 en:{
- 'vip.login':'Sign in','vip.account':'Member area','vip.title':'Member analyses','nav.member':'Member','hero.pillTag':'Members',
+ 'vip.login':'Sign in','vip.account':'Member area','vip.title':'Member analyses','nav.member':'Member','hero.pillTag':'Members','com.lead2':'Find us on our socials and talk with the community on Discord.',
  'vip.lead':'Members-only zones and analyses, published in real time.',
  'vip.gateT':'Members-only area',
  'vip.gateP':'Sign in with Google to browse the full history. Open analyses are reserved for subscribers.',
@@ -90,7 +90,6 @@ const hf = {r:'all', a:'all', g:'week', d:''}, pf = {r:'all', a:'all', g:'week',
 const ASSETS = [
   ['NQ1', /\bM?NQ1?!?(?![A-Za-z0-9])/, /nasdaq/i, 'Nasdaq', 'Nasdaq'],
   ['ES1', /\bM?ES1?!?(?![A-Za-z0-9])/, /s&p ?500/i, 'S&P 500', 'S&P 500'],
-  ['YM1', /\bM?YM1?!?(?![A-Za-z0-9])/, /dow jones|\bdow\b|us30/i, 'Dow Jones', 'Dow Jones'],
   ['GC1', /\bM?GC1?!?(?![A-Za-z0-9])/, /\bgold\b|xau/i, 'Gold', 'Gold'],
   ['CL1', /\bM?CL1?!?(?![A-Za-z0-9])/, /crude|p[ée]trole|\bwti\b/i, 'Pétrole', 'Crude Oil'],
   ['6E1', /\bM?6E1?!?(?![A-Za-z0-9])/, /euro fx|eur\/?usd/i, 'EUR/USD', 'EUR/USD'],
@@ -301,6 +300,9 @@ const TZ = 'Europe/Paris';
 .an-media.ph{aspect-ratio:16/9;background:linear-gradient(100deg,#0c0d13 30%,#15161f 50%,#0c0d13 70%) 0 0/300% 100%;animation:anph 1.3s linear infinite}
 @keyframes anph{to{background-position:-150% 0}}
 .an-media.err{aspect-ratio:16/9;background:#0c0d13}
+#p-communaute .socials{grid-template-columns:repeat(3,1fr)}
+#p-communaute .soc.discord{grid-column:1/-1}
+@media (max-width:900px){#p-communaute .socials{grid-template-columns:1fr}}
 .an-legal{margin-top:8px;font-size:11.5px;line-height:1.5;font-style:italic;color:var(--muted);opacity:.75}
 .vg-n{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap}
 @media (max-width:760px){.vg-h h3{font-size:17px}.vip-period{align-items:flex-start}}`; document.head.appendChild(st); }
