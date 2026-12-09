@@ -26,21 +26,22 @@ const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); c
 .amp-card .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
 .amp-card h4{font:400 14.5px var(--sans);color:var(--text);margin:0}
 .amp-card .mv{font:500 15px var(--mono);color:#7CFFA0;white-space:nowrap}
-.amp-card .mt{font-size:11.5px;color:var(--dim);margin-bottom:8px}
+.amp-card .mt{font:12px var(--sans);color:var(--dim);margin-bottom:8px}
 .amp-card .strip{display:block;width:100%;height:auto;overflow:visible}
-.amp-card .strip text{font:10px var(--mono);fill:#8a8d99}
+.amp-card .strip text{font:10.5px var(--sans);fill:#8a8d99}
 .amp-card .strip circle{transition:r .15s}
 .amp-card .strip circle:hover{r:6}
 .amp-card .amp-empty{height:78px}
-.amp-card .ks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
-.amp-card .ks small{display:block;font-size:10.5px;color:var(--dim);line-height:1.3;margin-bottom:3px}
-.amp-card .ks b{font:500 14px var(--mono);color:var(--text)}
+.amp-card .ks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;border-top:1px solid var(--line);padding-top:12px}
+.amp-card .ks small{display:block;font:12px var(--sans);color:var(--muted);line-height:1.3;margin-bottom:5px}
+.amp-card .ks b{font:400 19px var(--display);color:var(--text);white-space:nowrap}
+.amp-card .ks b span{font-size:13px;color:var(--muted);margin-left:3px}
 .amp-card .ks div:first-child b{color:#7CFFA0}
 @media (max-width:1000px){.amp-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.amp-grid{grid-template-columns:1fr}}
 .amp-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 18px}
 .amp-tabs button{border:1px solid var(--line2);background:none;color:var(--muted);padding:6px 14px;border-radius:8px;font:13px var(--sans);cursor:pointer;min-height:34px;display:inline-flex;align-items:center;gap:8px}
-.amp-tabs button b{font:500 11px var(--mono);color:var(--violet-2)}
+.amp-tabs button b{font:500 12px var(--sans);color:var(--violet-2)}
 .amp-tabs button.on{border-color:var(--violet);color:var(--text);background:var(--violet-soft)}
 .amp-tabs button.zero{opacity:.5}
 .amp-empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:13.5px;border:1px dashed var(--line2);border-radius:10px;padding:20px}
@@ -51,7 +52,7 @@ const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); c
 .sim-ctl .amp-tabs{margin:0}
 .sim-tg{display:flex;align-items:center;gap:12px;flex:1 1 260px}
 .sim-tg input{flex:1;accent-color:#9446e0}
-.sim-tg b{font:500 13px var(--mono);color:#7CFFA0;min-width:84px;text-align:right}
+.sim-tg b{font:400 18px var(--display);color:#7CFFA0;min-width:96px;text-align:right}
 .sim-run{min-height:40px}
 .sim-kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
 .sim-kpi div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
@@ -126,7 +127,7 @@ function renderAmp(){
       svg.appendChild(sv('line', {x1:X(v), x2:X(v), y1:Y0+20, y2:Y0+24, stroke:'#2a2e3e'})); }
     card.appendChild(svg);
     const ks = vEl('div','ks');
-    [[V('amp.med'), med], [V('amp.p80'), p20], [V('amp.max'), mx]].forEach(([l,v])=>{ const d = vEl('div'); d.appendChild(vEl('small','',l)); d.appendChild(vEl('b','',fmtN(v,0)+' '+V('amp.unit'))); ks.appendChild(d); });
+    [[V('amp.med'), med], [V('amp.p80'), p20], [V('amp.max'), mx]].forEach(([l,v])=>{ const d = vEl('div'); d.appendChild(vEl('small','',l)); const bb = vEl('b','',fmtN(v,0)); bb.appendChild(vEl('span','',V('amp.unit'))); d.appendChild(bb); ks.appendChild(d); });
     card.appendChild(ks);
   });
   /* --- 2) simulation gaussienne --- */
