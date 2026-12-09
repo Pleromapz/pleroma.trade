@@ -3,8 +3,8 @@
 {
 const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
 const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
-const VT = {fr:{"amp.t1": "Amplitude moyenne par actif", "amp.s1": "Amplitude maximale moyenne atteinte après la zone, en ticks, calculée sur l’historique des analyses terminées.", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Métaux", "amp.c.nrg": "Énergie", "amp.none": "Pas encore de données pour cette catégorie.", "amp.n": "{n} analyses", "amp.n1": "1 analyse", "amp.avg": "Amplitude moyenne", "amp.unit": "ticks", "sim.t": "Simulation : distribution des amplitudes", "sim.s": "Testez la loi normale sur les amplitudes réelles d’un actif.", "sim.exp": "Chaque analyse terminée a une amplitude maximale : le plus grand mouvement du prix, en ticks, après la réaction sur la zone. À partir de l’historique de l’actif choisi, on calcule l’amplitude moyenne (μ) et sa dispersion, l’écart-type (σ). On suppose ensuite que les amplitudes suivent une loi normale, la fameuse courbe en cloche, et on tire 1 000 trades fictifs. Choisissez un objectif en ticks : vous voyez la part des trades qui l’auraient atteint, selon la théorie et selon la simulation.", "sim.asset": "Actif", "sim.target": "Objectif", "sim.run": "Simuler 1 000 trades", "sim.again": "Relancer la simulation", "sim.mu": "Moyenne (μ)", "sim.sd": "Écart-type (σ)", "sim.real": "Amplitudes réelles", "sim.th": "Probabilité théorique", "sim.sim": "Résultat de la simulation", "sim.reach": "d’atteindre au moins {x} ticks", "sim.few": "Il faut au moins 3 amplitudes enregistrées sur un actif pour lancer la simulation.", "sim.none": "Les données arrivent : les amplitudes des analyses terminées s’afficheront ici dès qu’elles seront renseignées.", "sim.bars": "Trades simulés", "sim.curve": "Loi normale", "sim.warn": "Simulation statistique à but pédagogique : elle ne garantit en rien les résultats futurs."},
-en:{"amp.t1": "Average range by asset", "amp.s1": "Average maximum range reached after the zone, in ticks, computed from the history of closed analyses.", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Metals", "amp.c.nrg": "Energy", "amp.none": "No data for this category yet.", "amp.n": "{n} analyses", "amp.n1": "1 analysis", "amp.avg": "Average range", "amp.unit": "ticks", "sim.t": "Simulation: range distribution", "sim.s": "Test the normal distribution on an asset’s real ranges.", "sim.exp": "Each closed analysis has a maximum range: the largest price move, in ticks, after the reaction at the zone. From the chosen asset’s history we compute the average range (μ) and its spread, the standard deviation (σ). We then assume ranges follow a normal distribution, the well-known bell curve, and draw 1,000 simulated trades. Pick a target in ticks to see the share of trades that would have reached it, in theory and in the simulation.", "sim.asset": "Asset", "sim.target": "Target", "sim.run": "Simulate 1,000 trades", "sim.again": "Run again", "sim.mu": "Average (μ)", "sim.sd": "Std. deviation (σ)", "sim.real": "Real ranges", "sim.th": "Theoretical probability", "sim.sim": "Simulation result", "sim.reach": "of reaching at least {x} ticks", "sim.few": "At least 3 recorded ranges on an asset are needed to run the simulation.", "sim.none": "Data is on its way: ranges from closed analyses will appear here as soon as they are recorded.", "sim.bars": "Simulated trades", "sim.curve": "Normal distribution", "sim.warn": "Statistical simulation for educational purposes only: it does not guarantee future results."}};
+const VT = {fr:{"amp.t1": "Amplitude par actif", "amp.s1": "Répartition des amplitudes maximales atteintes après la zone, en ticks, sur l’historique des analyses terminées. La ligne verte indique la moyenne.", "amp.mean": "moyenne", "amp.cnt": "Analyses", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Métaux", "amp.c.nrg": "Énergie", "amp.none": "Pas encore de données pour cette catégorie.", "amp.n": "{n} analyses", "amp.n1": "1 analyse", "amp.avg": "Amplitude moyenne", "amp.unit": "ticks", "sim.t": "Simulation : distribution des amplitudes", "sim.s": "Testez la loi normale sur les amplitudes réelles d’un actif.", "sim.exp": "Chaque analyse terminée a une amplitude maximale : le plus grand mouvement du prix, en ticks, après la réaction sur la zone. À partir de l’historique de l’actif choisi, on calcule l’amplitude moyenne (μ) et sa dispersion, l’écart-type (σ). On suppose ensuite que les amplitudes suivent une loi normale, la fameuse courbe en cloche, et on tire 1 000 trades fictifs. Choisissez un objectif en ticks : vous voyez la part des trades qui l’auraient atteint, selon la théorie et selon la simulation.", "sim.asset": "Actif", "sim.target": "Objectif", "sim.run": "Simuler 1 000 trades", "sim.again": "Relancer la simulation", "sim.mu": "Moyenne (μ)", "sim.sd": "Écart-type (σ)", "sim.real": "Amplitudes réelles", "sim.th": "Probabilité théorique", "sim.sim": "Résultat de la simulation", "sim.reach": "d’atteindre au moins {x} ticks", "sim.few": "Il faut au moins 3 amplitudes enregistrées sur un actif pour lancer la simulation.", "sim.none": "Les données arrivent : les amplitudes des analyses terminées s’afficheront ici dès qu’elles seront renseignées.", "sim.bars": "Trades simulés", "sim.curve": "Loi normale", "sim.warn": "Simulation statistique à but pédagogique : elle ne garantit en rien les résultats futurs."},
+en:{"amp.t1": "Range by asset", "amp.s1": "Distribution of the maximum ranges reached after the zone, in ticks, across the history of closed analyses. The green line shows the average.", "amp.mean": "average", "amp.cnt": "Analyses", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Metals", "amp.c.nrg": "Energy", "amp.none": "No data for this category yet.", "amp.n": "{n} analyses", "amp.n1": "1 analysis", "amp.avg": "Average range", "amp.unit": "ticks", "sim.t": "Simulation: range distribution", "sim.s": "Test the normal distribution on an asset’s real ranges.", "sim.exp": "Each closed analysis has a maximum range: the largest price move, in ticks, after the reaction at the zone. From the chosen asset’s history we compute the average range (μ) and its spread, the standard deviation (σ). We then assume ranges follow a normal distribution, the well-known bell curve, and draw 1,000 simulated trades. Pick a target in ticks to see the share of trades that would have reached it, in theory and in the simulation.", "sim.asset": "Asset", "sim.target": "Target", "sim.run": "Simulate 1,000 trades", "sim.again": "Run again", "sim.mu": "Average (μ)", "sim.sd": "Std. deviation (σ)", "sim.real": "Real ranges", "sim.th": "Theoretical probability", "sim.sim": "Simulation result", "sim.reach": "of reaching at least {x} ticks", "sim.few": "At least 3 recorded ranges on an asset are needed to run the simulation.", "sim.none": "Data is on its way: ranges from closed analyses will appear here as soon as they are recorded.", "sim.bars": "Simulated trades", "sim.curve": "Normal distribution", "sim.warn": "Statistical simulation for educational purposes only: it does not guarantee future results."}};
 VT.fr['vip.loading'] = 'Chargement…'; VT.en['vip.loading'] = 'Loading…';
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const V = k => VT[L()][k];
@@ -20,6 +20,17 @@ const ASSETS = [
 ];
 const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); const m = ASSETS.find(([,c]) => c.test(t)) || ASSETS.find(([,,n]) => n.test(t)); return m ? m[0] : null; };
 { const st = document.createElement('style'); st.textContent = `.charts.one{grid-template-columns:1fr}
+#p-stats .charts:not(.one){display:none}
+.amp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.amp-card{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:14px 14px 10px}
+.amp-card .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+.amp-card h4{font:400 14.5px var(--sans);color:var(--text);margin:0}
+.amp-card .mv{font:500 15px var(--mono);color:#7CFFA0;white-space:nowrap}
+.amp-card .mt{font-size:11.5px;color:var(--dim);margin-bottom:8px}
+.amp-card .cb{position:relative;height:150px}
+.amp-card .amp-empty{height:150px}
+@media (max-width:1000px){.amp-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.amp-grid{grid-template-columns:1fr}}
 .amp-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 18px}
 .amp-tabs button{border:1px solid var(--line2);background:none;color:var(--muted);padding:6px 14px;border-radius:8px;font:13px var(--sans);cursor:pointer;min-height:34px;display:inline-flex;align-items:center;gap:8px}
 .amp-tabs button b{font:500 11px var(--mono);color:var(--violet-2)}
@@ -44,9 +55,8 @@ const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); c
 @media (max-width:900px){.sim-kpi{grid-template-columns:1fr 1fr}.sim-kpi div:nth-child(5){grid-column:1/-1}}
 `; document.head.appendChild(st); }
 /* ===================== Statistiques : amplitudes (moyenne par actif + simulation gaussienne) ===================== */
-const AMP_CATS = [['idx',['NQ1','ES1']],['fx',['6E1','6B1']],['met',['GC1']],['nrg',['CL1']]];
 const ampPanel = $('#ampPanel'), simPanel = $('#simPanel');
-let ampRows = null, ampLoading = false, ampCat = null, simAsset = null, simTarget = null, simData = null, ampChart = null, simChart = null;
+let ampRows = null, ampLoading = false, simAsset = null, simTarget = null, simData = null, ampCharts = [], simChart = null;
 const aName = k => { const a = ASSETS.find(x=>x[0]===k); return a ? (L()==='en' ? a[4] : a[3]) + ' (' + k + ')' : k; };
 const fmtN = (v, d=1) => (Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toLocaleString(L()==='en'?'en-US':'fr-FR');
 function ampByAsset(){
@@ -80,37 +90,38 @@ const chartTheme = () => {
 };
 function renderAmp(){
   if(!ampPanel || !simPanel) return;
-  if(ampChart){ ampChart.destroy(); ampChart = null; }
+  ampCharts.forEach(c=>c.destroy()); ampCharts = [];
   if(simChart){ simChart.destroy(); simChart = null; }
   const by = ampByAsset();
-  /* --- 1) histogramme vertical : amplitude moyenne par actif, séparé par catégorie (les échelles de ticks sont trop différentes) --- */
+  /* --- 1) un petit histogramme par actif, chacun avec ses propres axes (les échelles de ticks sont trop différentes) --- */
   ampPanel.textContent = '';
   ampPanel.append(vEl('h3','',V('amp.t1')), vEl('div','sub',V('amp.s1')));
-  const withData = AMP_CATS.filter(([,ks])=>ks.some(k=>by[k]));
-  if(!ampCat || !AMP_CATS.some(c=>c[0]===ampCat)) ampCat = (withData[0] || AMP_CATS[0])[0];
-  const tabs = vEl('div','amp-tabs');
-  AMP_CATS.forEach(([c,ks])=>{
-    const n = ks.reduce((s,k)=>s+(by[k]?by[k].length:0),0);
-    const b = vEl('button', (c===ampCat?'on':'') + (n?'':' zero'), V('amp.c.'+c)); b.type='button';
-    b.appendChild(vEl('b','',String(n)));
-    b.addEventListener('click', ()=>{ ampCat = c; renderAmp(); });
-    tabs.appendChild(b);
+  const grid = vEl('div','amp-grid'); ampPanel.appendChild(grid);
+  const th0 = chartTheme();
+  ['NQ1','ES1','GC1','CL1','6E1','6B1'].forEach(k=>{
+    const card = vEl('div','amp-card'), xs = by[k] || [];
+    const hd = vEl('div','hd'); hd.appendChild(vEl('h4','',aName(k)));
+    const mean = xs.length ? xs.reduce((a,b)=>a+b,0)/xs.length : null;
+    hd.appendChild(vEl('span','mv', mean==null ? '–' : fmtN(mean,0)+' '+V('amp.unit')));
+    card.appendChild(hd);
+    card.appendChild(vEl('div','mt', xs.length ? V('amp.mean')+' · '+(xs.length===1?V('amp.n1'):V('amp.n').replace('{n}',xs.length)) : ''));
+    grid.appendChild(card);
+    if(!ampRows){ card.appendChild(vEl('div','amp-empty',V('vip.loading'))); return; }
+    if(!xs.length || !th0){ card.appendChild(vEl('div','amp-empty',V('amp.none'))); return; }
+    /* classes de largeur « ronde » (1, 2, 5, 10, 20, 50…) pour des axes lisibles */
+    const mn = Math.min(...xs), mx = Math.max(...xs), raw = Math.max(1, (mx - mn) / 6);
+    const p10 = Math.pow(10, Math.floor(Math.log10(raw))), step = [1,2,2.5,5,10].map(f=>f*p10).find(v=>v>=raw);
+    const lo = Math.floor(mn/step)*step, nb = Math.max(1, Math.ceil((mx - lo + 1e-9)/step));
+    const cnt = Array(nb).fill(0); xs.forEach(v=>{ cnt[Math.min(nb-1, Math.floor((v-lo)/step))]++; });
+    const labels = cnt.map((_,i)=>fmtN(lo+i*step,0));
+    const cb = vEl('div','cb'), cv = document.createElement('canvas'); cb.appendChild(cv); card.appendChild(cb);
+    const meanLine = {id:'mean', afterDatasetsDraw(ch){ const x = ch.scales.x, a = ch.chartArea; const px = x.getPixelForValue((mean-lo)/step - 0.5);
+      const c = ch.ctx; c.save(); c.strokeStyle='#7CFFA0'; c.setLineDash([4,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(px,a.top); c.lineTo(px,a.bottom); c.stroke(); c.restore(); }};
+    ampCharts.push(new Chart(cv,{type:'bar',data:{labels,datasets:[{data:cnt,backgroundColor:'rgba(148,70,224,.55)',hoverBackgroundColor:'#9446e0',borderRadius:2,barPercentage:1,categoryPercentage:.9}]},
+      options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{...th0.tip,callbacks:{title:c=>fmtN(lo+c[0].dataIndex*step,0)+' – '+fmtN(lo+(c[0].dataIndex+1)*step,0)+' '+V('amp.unit'),label:c=>V('amp.cnt')+' : '+c.raw}}},
+        scales:{y:{beginAtZero:true,grid:th0.grid,border:th0.border,ticks:{precision:0,padding:6,maxTicksLimit:4,font:{size:10}}},x:{grid:{display:false},border:th0.border,ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:4,font:{size:10}}}}},
+      plugins:[meanLine]}));
   });
-  ampPanel.appendChild(tabs);
-  const ks = (AMP_CATS.find(c=>c[0]===ampCat)||AMP_CATS[0])[1];
-  const box = vEl('div','cbox'); ampPanel.appendChild(box);
-  if(!ampRows){ box.appendChild(vEl('div','amp-empty',V('vip.loading'))); }
-  else if(!ks.some(k=>by[k])){ box.appendChild(vEl('div','amp-empty',V('amp.none'))); }
-  else {
-    const th = chartTheme(); const cv = document.createElement('canvas'); box.appendChild(cv);
-    const labels = ks.map(aName), avg = ks.map(k=>by[k] ? by[k].reduce((a,b)=>a+b,0)/by[k].length : 0), cnt = ks.map(k=>by[k]?by[k].length:0);
-    if(th) ampChart = new Chart(cv,{type:'bar',data:{labels,datasets:[{data:avg.map(v=>Math.round(v*10)/10),backgroundColor:'rgba(148,70,224,.55)',hoverBackgroundColor:'#9446e0',borderRadius:3,maxBarThickness:64}]},
-      options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...th.tip,callbacks:{label:c=>V('amp.avg')+' : '+fmtN(c.raw)+' '+V('amp.unit'),afterLabel:c=>cnt[c.dataIndex]===1?V('amp.n1'):V('amp.n').replace('{n}',cnt[c.dataIndex])}}},
-        scales:{y:{beginAtZero:true,grid:th.grid,border:th.border,ticks:{padding:8,callback:v=>fmtN(v,0)}},x:{grid:{display:false},border:th.border,ticks:{font:{family:"'Inter', sans-serif",size:12}}}}}});
-    const leg = vEl('div','amp-leg');
-    ks.forEach((k,i)=>{ if(!by[k]) return; const it = vEl('span'); it.appendChild(vEl('b','',fmtN(avg[i])+' '+V('amp.unit'))); it.appendChild(document.createTextNode(' · '+aName(k)+' · '+(cnt[i]===1?V('amp.n1'):V('amp.n').replace('{n}',cnt[i])))); leg.appendChild(it); });
-    ampPanel.appendChild(leg);
-  }
   /* --- 2) simulation gaussienne --- */
   simPanel.textContent = '';
   simPanel.append(vEl('h3','',V('sim.t')), vEl('div','sub',V('sim.s')), vEl('p','sim-exp',V('sim.exp')));
