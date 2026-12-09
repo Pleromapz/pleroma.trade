@@ -283,7 +283,7 @@ function weekLabel(mon){
   let a, b;
   if(L()==='en'){
     a = fD(mon, sy ? {month:'short', day:'numeric'} : {month:'short', day:'numeric', year:'numeric'});
-    b = fD(sun, sm ? {day:'numeric', year:'numeric'} : {month:'short', day:'numeric', year:'numeric'});
+    b = (sm ? fD(sun, {day:'numeric'}) : fD(sun, {month:'short', day:'numeric'})) + ', ' + sun.getUTCFullYear();
   }else{
     a = fD(mon, sm ? {day:'numeric'} : sy ? {day:'numeric', month:'short'} : {day:'numeric', month:'short', year:'numeric'});
     b = fD(sun, {day:'numeric', month:'short', year:'numeric'});
@@ -310,7 +310,11 @@ function periodBar(f, redraw){
   const dw = vEl('label','vp-date' + (f.d ? ' on' : ''));
   dw.appendChild(vEl('span','vp-l', V('per.date')));
   const inp = vEl('input'); inp.type='date'; inp.value = f.d || '';
-  inp.addEventListener('change', ()=>{ f.d = inp.value; redraw(); });
+  /* On n'applique la date qu'une fois l'année complète (sinon la saisie de l'année est interrompue à chaque chiffre) */
+  const apply = () => { const v = inp.value; if(v === f.d) return; if(v && +v.slice(0,4) < 2000) return; f.d = v; redraw(); };
+  inp.addEventListener('change', apply);
+  inp.addEventListener('blur', apply);
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); apply(); } });
   dw.appendChild(inp);
   if(f.d){ const x = vEl('button','vp-x','×'); x.type='button'; x.setAttribute('aria-label', V('per.clear')); x.addEventListener('click', e=>{ e.preventDefault(); f.d=''; redraw(); }); dw.appendChild(x); }
   bar.appendChild(dw);
