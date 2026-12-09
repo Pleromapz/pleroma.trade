@@ -3,8 +3,6 @@
 {
 const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
 const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
-let sb = null;
-try{ if(window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false, storageKey:'pleroma-stats'}}); }catch(e){ sb = null; }
 const VT = {fr:{"amp.t1": "Amplitude moyenne par actif", "amp.s1": "Amplitude maximale moyenne atteinte après la zone, en ticks, calculée sur l’historique des analyses terminées.", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Métaux", "amp.c.nrg": "Énergie", "amp.none": "Pas encore de données pour cette catégorie.", "amp.n": "{n} analyses", "amp.n1": "1 analyse", "amp.avg": "Amplitude moyenne", "amp.unit": "ticks", "sim.t": "Simulation : distribution des amplitudes", "sim.s": "Testez la loi normale sur les amplitudes réelles d’un actif.", "sim.exp": "Chaque analyse terminée a une amplitude maximale : le plus grand mouvement du prix, en ticks, après la réaction sur la zone. À partir de l’historique de l’actif choisi, on calcule l’amplitude moyenne (μ) et sa dispersion, l’écart-type (σ). On suppose ensuite que les amplitudes suivent une loi normale, la fameuse courbe en cloche, et on tire 1 000 trades fictifs. Choisissez un objectif en ticks : vous voyez la part des trades qui l’auraient atteint, selon la théorie et selon la simulation.", "sim.asset": "Actif", "sim.target": "Objectif", "sim.run": "Simuler 1 000 trades", "sim.again": "Relancer la simulation", "sim.mu": "Moyenne (μ)", "sim.sd": "Écart-type (σ)", "sim.real": "Amplitudes réelles", "sim.th": "Probabilité théorique", "sim.sim": "Résultat de la simulation", "sim.reach": "d’atteindre au moins {x} ticks", "sim.few": "Il faut au moins 3 amplitudes enregistrées sur un actif pour lancer la simulation.", "sim.none": "Les données arrivent : les amplitudes des analyses terminées s’afficheront ici dès qu’elles seront renseignées.", "sim.bars": "Trades simulés", "sim.curve": "Loi normale", "sim.warn": "Simulation statistique à but pédagogique : elle ne garantit en rien les résultats futurs."},
 en:{"amp.t1": "Average range by asset", "amp.s1": "Average maximum range reached after the zone, in ticks, computed from the history of closed analyses.", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Metals", "amp.c.nrg": "Energy", "amp.none": "No data for this category yet.", "amp.n": "{n} analyses", "amp.n1": "1 analysis", "amp.avg": "Average range", "amp.unit": "ticks", "sim.t": "Simulation: range distribution", "sim.s": "Test the normal distribution on an asset’s real ranges.", "sim.exp": "Each closed analysis has a maximum range: the largest price move, in ticks, after the reaction at the zone. From the chosen asset’s history we compute the average range (μ) and its spread, the standard deviation (σ). We then assume ranges follow a normal distribution, the well-known bell curve, and draw 1,000 simulated trades. Pick a target in ticks to see the share of trades that would have reached it, in theory and in the simulation.", "sim.asset": "Asset", "sim.target": "Target", "sim.run": "Simulate 1,000 trades", "sim.again": "Run again", "sim.mu": "Average (μ)", "sim.sd": "Std. deviation (σ)", "sim.real": "Real ranges", "sim.th": "Theoretical probability", "sim.sim": "Simulation result", "sim.reach": "of reaching at least {x} ticks", "sim.few": "At least 3 recorded ranges on an asset are needed to run the simulation.", "sim.none": "Data is on its way: ranges from closed analyses will appear here as soon as they are recorded.", "sim.bars": "Simulated trades", "sim.curve": "Normal distribution", "sim.warn": "Statistical simulation for educational purposes only: it does not guarantee future results."}};
 VT.fr['vip.loading'] = 'Chargement…'; VT.en['vip.loading'] = 'Loading…';
@@ -56,13 +54,23 @@ function ampByAsset(){
   (ampRows||[]).forEach(r=>{ const k = assetOf(r), v = +r.amplitude; if(!k || !isFinite(v)) return; (m[k] = m[k] || []).push(v); });
   return m;
 }
+/* Chargement rapide : requête directe (sans attendre la librairie), lancée dès l'ouverture du site,
+   et dernière version gardée dans le navigateur pour un affichage instantané aux visites suivantes */
+const AMP_KEY = 'pleroma-amp-v1';
+try{ const c = JSON.parse(localStorage.getItem(AMP_KEY) || 'null'); if(Array.isArray(c)) ampRows = c; }catch(e){}
 async function loadAmp(){
-  if(!sb || ampLoading || ampRows) return;
+  if(ampLoading) return;
   ampLoading = true;
-  const { data, error } = await sb.from('analyses').select('id,title,asset,amplitude').eq('status','terminee').not('amplitude','is',null);
+  try{
+    const r = await fetch(SB_URL + '/rest/v1/analyses?select=title,asset,amplitude&status=eq.terminee&amplitude=not.is.null', {headers:{apikey:SB_KEY}});
+    if(!r.ok) throw 0;
+    const data = await r.json();
+    const changed = JSON.stringify(data) !== JSON.stringify(ampRows);
+    ampRows = data;
+    try{ localStorage.setItem(AMP_KEY, JSON.stringify(data)); }catch(e){}
+    if(changed && location.hash === '#stats') renderAmp();
+  }catch(e){ if(!ampRows){ ampRows = []; if(location.hash === '#stats') renderAmp(); } }
   ampLoading = false;
-  ampRows = error ? [] : (data || []);
-  renderAmp();
 }
 const chartTheme = () => {
   if(!window.Chart) return null;
@@ -172,9 +180,9 @@ function simulate(mu, sd, N){
 function showStats(){
   if(location.hash !== '#stats') return;
   renderAmp();
-  if(!ampRows) loadAmp();
 }
 window.addEventListener('hashchange', ()=>setTimeout(showStats, 0));
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click', ()=>setTimeout(()=>{ if(location.hash==='#stats') renderAmp(); }, 0)));
+loadAmp();
 showStats();
 }
