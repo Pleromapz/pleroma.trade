@@ -56,9 +56,10 @@ a.mcard:hover{border-color:var(--violet);transform:translateY(-3px);box-shadow:0
 .mcard.locked .ov a{display:inline-flex;align-items:center;gap:8px;background:var(--violet);color:#fff;font-weight:600;font-size:14px;padding:11px 16px;border-radius:10px;text-decoration:none;box-shadow:0 6px 22px rgba(148,70,224,.45)}
 .mcard.locked .ov a svg{width:15px;height:15px}
 .mcard.locked .ov a:hover{background:#a35bf0}
-.mback{display:flex;width:fit-content;align-items:center;margin:0 0 22px;font-size:14px;color:var(--muted);background:none;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.mback{display:flex;width:fit-content;align-items:center;margin:-22px 0 16px;font-size:14px;color:var(--muted);background:none;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;cursor:pointer}
 .mback:hover{color:var(--text);border-color:var(--muted)}
 #p-vip.hub .mback{display:none}
+#p-vip .mback + .tuto-cta{margin-top:0!important}
 @media (max-width:1100px){.mgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.mgrid{grid-template-columns:1fr}.mcard{min-height:0}#mHub .mlogo{width:110px;height:110px}}
 `; document.head.appendChild(st); }
