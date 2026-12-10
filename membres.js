@@ -1,0 +1,131 @@
+/* ========= Espace membre : page d'accueil avec choix de l'espace (comme l'artéfact) =========
+   Analyses techniques → page actuelle (en cours + historique). Les autres espaces : Elite (contenu à venir).
+   Essential ou sans abonnement : titres visibles, reste flouté avec un lien vers l'offre Elite. */
+{
+const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
+const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
+const TOKEN_KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
+const MT = {
+fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', open:'Ouvrir', soon:'Bientôt', back:'← Espace membre',
+  up:'Passer à Elite', upT:'Inclus dans l’offre Elite', plan:'Votre formule : {p}', priv:'Accès privé',
+  ta:['Analyses techniques','Zones de probabilité en cours et historique complet.'],
+  macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
+  gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
+  roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'] },
+en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
+  up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
+  ta:['Technical analyses','Open probability zones and the full history.'],
+  macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
+  gex:['Gamma exposure','Options positioning and key market levels.'],
+  roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'] }};
+const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
+const M = k => MT[L()][k];
+const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
+const IC = {
+  ta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4v16M12 3v18M19 5v14"/><rect x="3.5" y="8" width="3" height="6" rx=".6" fill="currentColor"/><rect x="10.5" y="6" width="3" height="8" rx=".6"/><rect x="17.5" y="9" width="3" height="5" rx=".6" fill="currentColor"/></svg>',
+  macro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>',
+  gex:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18"/><path d="M4 16c3 0 3.5-9 8-9s5 9 8 9"/><path d="M12 7v13" stroke-dasharray="2 2"/></svg>',
+  roro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>'
+};
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>';
+
+{ const st = document.createElement('style'); st.textContent = `
+#p-vip.hub .head,#p-vip.hub .tuto-cta,#p-vip.hub #vipBox,#p-vip.hub .vip-disc{display:none!important}
+#p-vip:not(.hub) #mHub{display:none}
+#mHub{text-align:center;padding:10px 0 20px}
+#mHub .mlogo{width:150px;height:150px;margin:0 auto 6px;filter:drop-shadow(0 0 40px rgba(148,70,224,.35))}
+#mHub h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 8px}
+#mHub .ml{color:var(--muted);font-size:16px;margin:0 0 10px}
+#mHub .mp{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--violet-2);border:1px solid rgba(148,70,224,.5);background:var(--violet-soft);border-radius:999px;padding:5px 12px;margin-bottom:6px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;text-align:left}
+.mcard{position:relative;display:flex;flex-direction:column;min-height:230px;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);padding:24px;color:var(--text);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+a.mcard:hover{border-color:var(--violet);transform:translateY(-3px);box-shadow:0 14px 40px -16px rgba(148,70,224,.6)}
+.mcard .ic{width:38px;height:38px;color:var(--violet-2);margin-bottom:18px}
+.mcard .ic svg{width:100%;height:100%}
+.mcard h3{font:500 21px/1.2 var(--sans);margin:0 0 10px}
+.mcard p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 16px}
+.mcard .go{margin-top:auto;font-weight:600;font-size:14px;color:var(--violet-2)}
+.mcard .soon{position:absolute;top:18px;right:18px;font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:var(--text)}
+.mcard.main{border-color:rgba(148,70,224,.85);box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6)}
+.mcard.locked .blur{filter:blur(6px);opacity:.55;user-select:none;pointer-events:none}
+.mcard.locked .ov{position:absolute;inset:auto 0 0 0;top:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;
+  background:linear-gradient(180deg,rgba(13,15,21,0),rgba(13,15,21,.85) 35%)}
+.mcard.locked .ov small{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.mcard.locked .ov small svg{width:14px;height:14px;color:var(--violet-2)}
+.mcard.locked .ov a{display:inline-flex;align-items:center;gap:8px;background:var(--violet);color:#fff;font-weight:600;font-size:14px;padding:11px 16px;border-radius:10px;text-decoration:none;box-shadow:0 6px 22px rgba(148,70,224,.45)}
+.mcard.locked .ov a svg{width:15px;height:15px}
+.mcard.locked .ov a:hover{background:#a35bf0}
+.mback{display:flex;width:fit-content;align-items:center;margin:0 0 22px;font-size:14px;color:var(--muted);background:none;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.mback:hover{color:var(--text);border-color:var(--muted)}
+#p-vip.hub .mback{display:none}
+@media (max-width:1100px){.mgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.mgrid{grid-template-columns:1fr}.mcard{min-height:0}#mHub .mlogo{width:110px;height:110px}}
+`; document.head.appendChild(st); }
+
+const page = document.getElementById('p-vip');
+const wrap = page && page.querySelector('.wrap');
+let plan = null;   /* null = pas connecté / sans abonnement, 'essential', 'elite', 'private' */
+let hub = null, back = null;
+
+function token(){ try{ const t = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null'); return t && t.access_token ? t : null; }catch(e){ return null; } }
+async function loadPlan(retry){
+  const t = token();
+  if(!t){ plan = null; draw(); return; }
+  try{
+    const r = await fetch(SB_URL + '/rest/v1/subscriptions?select=plan,paid_until', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}});
+    if(r.status === 401 && !retry){ setTimeout(() => loadPlan(true), 1500); return; }   /* jeton en cours de renouvellement */
+    const d = r.ok ? (await r.json())[0] : null;
+    plan = d && Date.parse(d.paid_until) > Date.now() ? d.plan : null;
+  }catch(e){ plan = null; }
+  draw();
+}
+const full = () => plan === 'elite' || plan === 'private';
+
+function card(key, opts){
+  const [t, d] = M(key);
+  const c = E(opts.href ? 'a' : 'div', 'mcard' + (opts.main ? ' main' : '') + (opts.locked ? ' locked' : ''));
+  if(opts.href){ c.href = opts.href; if(opts.onClick) c.addEventListener('click', opts.onClick); }
+  const ic = E('div','ic'); ic.innerHTML = IC[key]; c.appendChild(ic);
+  c.appendChild(E('h3','', t));
+  if(opts.soon) c.appendChild(E('span','soon', M('soon')));
+  const b = E('div','blur'); b.appendChild(E('p','', d)); if(!opts.soon || opts.locked) b.appendChild(E('span','go', M('open') + ' →')); c.appendChild(b);
+  if(opts.locked){
+    const ov = E('div','ov'); const s = E('small'); s.innerHTML = LOCK; s.appendChild(document.createTextNode(M('upT'))); ov.appendChild(s);
+    const a = E('a'); a.href = '#offres'; a.innerHTML = STAR; a.appendChild(document.createTextNode(M('up'))); ov.appendChild(a);
+    c.appendChild(ov);
+  }
+  return c;
+}
+function draw(){
+  if(!hub) return;
+  hub.textContent = '';
+  const logo = document.querySelector('.hero-mark svg.mark');
+  if(logo){ const l = logo.cloneNode(true); l.setAttribute('class','mark mlogo'); hub.appendChild(l); }
+  hub.appendChild(E('h2','', M('title')));
+  hub.appendChild(E('p','ml', M('lead')));
+  if(plan) hub.appendChild(E('span','mp', M('plan').replace('{p}', plan === 'private' ? M('priv') : plan === 'elite' ? 'Elite' : 'Essential')));
+  const g = E('div','mgrid'); hub.appendChild(g);
+  g.appendChild(card('ta', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openTA(); }}));
+  ['macro','gex','roro'].forEach(k => g.appendChild(full() ? card(k, {soon:true}) : card(k, {locked:true})));
+  if(back) back.textContent = M('back');
+}
+const FLAG = 'pleroma-m-ta';
+function openTA(){ page.classList.remove('hub'); try{ sessionStorage.setItem(FLAG,'1'); }catch(e){} window.scrollTo(0, 0); }
+function openHub(){ page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
+
+if(page && wrap){
+  hub = E('div'); hub.id = 'mHub';
+  const head = wrap.querySelector('.head'); (head || wrap.firstChild).before(hub);
+  back = E('button','mback', M('back')); back.type = 'button'; back.addEventListener('click', openHub);
+  const tuto = wrap.querySelector('.tuto-cta'); (tuto || wrap.querySelector('#vipBox')).before(back);
+  const show = () => { if(location.hash === '#vip'){ openHub(); loadPlan(); } };
+  window.addEventListener('hashchange', show);
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(draw, 0)));
+  page.classList.add('hub'); draw();
+  /* au rechargement ou au retour de la connexion Google, on reste dans Analyses techniques si c'est là qu'on était */
+  let ta = false; try{ ta = sessionStorage.getItem(FLAG) === '1'; }catch(e){}
+  if(ta && location.hash === '#vip'){ page.classList.remove('hub'); loadPlan(); } else show();
+  window.addEventListener('storage', e => { if(e.key === TOKEN_KEY) loadPlan(); });
+}
+}
