@@ -7,25 +7,21 @@ const H = {apikey: SB_KEY};
 const PT = {
 fr:{
   title:'Les dernières analyses', lead:'Un aperçu des cinq dernières analyses publiées. L’historique complet vous attend dans l’espace membre.',
-  free:'100 % gratuit', bT1:'Accédez à l’historique complet ', bT2:'gratuitement', bP:'Les prochaines analyses arrivent dans l’espace membre. Connexion Google en un clic, sans carte bancaire.',
+  bT:'Accédez à l’historique complet gratuitement', bP:'Les prochaines analyses arrivent dans l’espace membre.',
   go:'Accéder aux analyses membres', last:'Les 5 dernières analyses', auto:'Mis à jour à chaque publication',
   amp:'ticks d’amplitude max', latest:'La plus récente', zoom:'Agrandir',
   lockN1:'1 analyse en cours en ce moment', lockN:'{n} analyses en cours en ce moment', lock0:'La prochaine analyse arrive dans l’espace membre',
   lockP:'Elles sont visibles uniquement par les membres, avant que le prix n’arrive sur la zone.', lockGo:'Voir l’espace membre',
-  endT:'Les {n} analyses publiées sont en accès libre', endT0:'Tout l’historique est en accès libre',
-  endP:'Créez votre compte gratuit pour consulter chaque analyse depuis le 1er novembre, avec son résultat. Les suivantes sont publiées en temps réel dans l’espace membre.',
-  endS:'Gratuit · Connexion Google en un clic', err:'Impossible de charger les analyses pour le moment.', load:'Chargement…'
+  err:'Impossible de charger les analyses pour le moment.', load:'Chargement…'
 },
 en:{
   title:'Latest analyses', lead:'A preview of the five latest published analyses. The full history is waiting for you in the member area.',
-  free:'100% free', bT1:'Get the full history ', bT2:'for free', bP:'The next analyses land in the member area. One-click Google sign-in, no credit card.',
+  bT:'Get the full history for free', bP:'The next analyses land in the member area.',
   go:'Access the member analyses', last:'The 5 latest analyses', auto:'Updated with every new post',
   amp:'ticks max range', latest:'Most recent', zoom:'Enlarge',
   lockN1:'1 analysis open right now', lockN:'{n} analyses open right now', lock0:'The next analysis lands in the member area',
   lockP:'Only members can see them, before price reaches the zone.', lockGo:'Open the member area',
-  endT:'All {n} published analyses are free to browse', endT0:'The full history is free to browse',
-  endP:'Create your free account to browse every analysis since November 1, with its outcome. The next ones are posted in real time in the member area.',
-  endS:'Free · One-click Google sign-in', err:'Analyses could not be loaded right now.', load:'Loading…'
+  err:'Analyses could not be loaded right now.', load:'Loading…'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const P = k => PT[L()][k];
@@ -45,12 +41,7 @@ if(typeof I18N !== 'undefined'){ ['fr','en'].forEach(l=>{ I18N[l]['proofs.title'
 .pf-free:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(148,70,224,.6),0 16px 50px -12px rgba(148,70,224,.75)}
 .pf-free .ic{width:54px;height:54px;border-radius:14px;background:var(--violet);display:grid;place-items:center;color:#fff;box-shadow:0 6px 24px rgba(148,70,224,.5)}
 .pf-free .ic svg{width:24px;height:24px}
-.pf-chip{display:inline-flex;align-items:center;gap:7px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7CFFA0;border:1px solid rgba(124,255,160,.4);background:rgba(124,255,160,.08);border-radius:999px;padding:4px 10px;margin-bottom:8px}
-.pf-chip i{width:6px;height:6px;border-radius:50%;background:#7CFFA0;animation:pfp 1.8s infinite}
-@keyframes pfp{0%{box-shadow:0 0 0 0 rgba(124,255,160,.55)}70%{box-shadow:0 0 0 8px rgba(124,255,160,0)}100%{box-shadow:0 0 0 0 rgba(124,255,160,0)}}
 .pf-free b{display:block;font:400 clamp(20px,2.4vw,26px)/1.2 var(--display)}
-.pf-free b em{font-style:normal;color:#7CFFA0;text-transform:uppercase;letter-spacing:.04em;font-weight:500;position:relative;white-space:nowrap}
-.pf-free b em::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;background:linear-gradient(90deg,#7CFFA0,rgba(124,255,160,0))}
 .pf-free small{display:block;color:var(--muted);font-size:14px;margin-top:6px;line-height:1.5}
 .pf-free .go{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1a1024;font-weight:600;font-size:14.5px;padding:14px 20px;border-radius:10px;white-space:nowrap}
 .pf-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
@@ -88,58 +79,66 @@ if(typeof I18N !== 'undefined'){ ['fr','en'].forEach(l=>{ I18N[l]['proofs.title'
 .pf-lock h4{font:400 clamp(20px,2.4vw,26px) var(--display);margin:0 0 6px}
 .pf-lock p{color:#c4c7d2;font-size:14px;margin:0 auto 16px;max-width:46ch}
 .pf-lock .btn{background:var(--violet);border-color:var(--violet);color:#fff}
-.pf-end{margin-top:44px;text-align:center;padding:clamp(32px,5vw,56px) 24px;border:1px solid rgba(148,70,224,.85);border-radius:18px;
-  background:radial-gradient(120% 140% at 50% 0%,rgba(148,70,224,.28),rgba(148,70,224,.05) 55%,var(--bg2));box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6)}
-.pf-end h3{font:300 clamp(24px,3vw,34px)/1.15 var(--display);margin:10px auto 12px;max-width:26ch;text-wrap:balance}
-.pf-end p{color:var(--muted);max-width:54ch;margin:0 auto 24px}
-.pf-end .btn{font-size:15px;padding:15px 24px}
-.pf-end .btn svg{width:18px;height:18px}
-.pf-end small{display:block;margin-top:12px;font-size:12.5px;color:var(--dim)}
 .pf-msg{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:14px}
 @media (max-width:760px){.pf-free{grid-template-columns:1fr;text-align:left;gap:14px;padding:20px}.pf-free .ic{display:none}.pf-free .go{justify-content:center}
   .pf-grid{grid-template-columns:1fr}.pf-card .bot{padding:28px 12px 10px}.pf-card .bot b,.pf-card.big .bot b{font-size:28px}.pf-card .bot span{font-size:12px}.pf-card .zm{display:none}.pf-card .top{left:10px;top:10px}}
 `; document.head.appendChild(st); }
 
 const box = document.getElementById('proofsBox');
-let rows = null, failed = false, loading = false, live = null, total = null;
-const imgs = {};          /* cache des images : id|langue -> data URL */
-let io = null;
-
+let rows = null, failed = false, loading = false, live = null;
+let imgs = {};            /* cache des images : id|langue -> data URL */
+let imgLoading = {};
+/* Cache navigateur : la page s'affiche instantanément aux visites suivantes, puis se met à jour */
+const CK = 'pleroma-pf-v1';
+try{ const c = JSON.parse(localStorage.getItem(CK) || 'null'); if(c && Array.isArray(c.rows)){ rows = c.rows; imgs = c.imgs || {}; live = c.live ?? null; } }catch(e){}
+function save(){
+  try{ const keep = {}; (rows || []).forEach(a => ['fr','en'].forEach(l => { const k = a.id + '|' + l; if(imgs[k]) keep[k] = imgs[k]; }));
+    localStorage.setItem(CK, JSON.stringify({rows, imgs:keep, live})); }
+  catch(e){ try{ localStorage.setItem(CK, JSON.stringify({rows, imgs:{}, live})); }catch(x){} }
+}
 async function load(){
   if(loading) return; loading = true; failed = false;
+  fetch(SB_URL + '/rest/v1/rpc/live_count', {method:'POST', headers:{...H,'Content-Type':'application/json'}, body:'{}'})
+    .then(r => r.ok ? r.json() : null).then(v => { if(v == null) return; const n = +v || 0; if(n !== live){ live = n; save(); const h = box && box.querySelector('.pf-lock h4'); if(h) h.textContent = lockTxt(); } }).catch(()=>{});
   try{
-    const [r1, r2, r3] = await Promise.all([
-      fetch(SB_URL + '/rest/v1/analyses?select=id,title,asset,timeframe,zones,amplitude,created_at&status=eq.terminee&order=created_at.desc&limit=5', {headers:H}),
-      fetch(SB_URL + '/rest/v1/rpc/live_count', {method:'POST', headers:{...H,'Content-Type':'application/json'}, body:'{}'}).catch(()=>null),
-      fetch(SB_URL + '/rest/v1/rpc/analyses_summary', {method:'POST', headers:{...H,'Content-Type':'application/json'}, body:'{}'}).catch(()=>null)
-    ]);
-    if(!r1.ok) throw 0;
-    rows = await r1.json();
-    if(r2 && r2.ok){ const v = await r2.json(); live = +v || 0; }
-    if(r3 && r3.ok){ const v = await r3.json(); total = +v.count || null; }
-  }catch(e){ failed = true; }
-  loading = false; render();
+    const r = await fetch(SB_URL + '/rest/v1/analyses?select=id,title,asset,timeframe,zones,amplitude,created_at&status=eq.terminee&order=created_at.desc&limit=5', {headers:H});
+    if(!r.ok) throw 0;
+    const nr = await r.json();
+    const changed = JSON.stringify(nr) !== JSON.stringify(rows);
+    rows = nr; save();
+    if(changed && location.hash === '#preuves') render();
+    loadImgs();
+  }catch(e){ if(!rows){ failed = true; if(location.hash === '#preuves') render(); } }
+  loading = false;
 }
-async function getImg(id){
-  const k = id + '|' + L();
-  if(imgs[k]) return imgs[k];
-  const col = L() === 'en' ? 'result_image_en,result_image' : 'result_image';
+/* toutes les images manquantes en une seule requête */
+async function loadImgs(){
+  if(!rows) return;
+  const l = L(), miss = rows.filter(a => !imgs[a.id + '|' + l] && !imgLoading[a.id + '|' + l]).map(a => a.id);
+  if(!miss.length){ paint(); return; }
+  miss.forEach(id => imgLoading[id + '|' + l] = true);
+  const col = l === 'en' ? 'id,result_image_en,result_image' : 'id,result_image';
   try{
-    const r = await fetch(SB_URL + '/rest/v1/analyses?select=' + col + '&id=eq.' + encodeURIComponent(id), {headers:H});
-    const d = (await r.json())[0] || {};
-    imgs[k] = (L() === 'en' && d.result_image_en) || d.result_image || null;
-  }catch(e){ imgs[k] = null; }
-  return imgs[k];
+    const r = await fetch(SB_URL + '/rest/v1/analyses?select=' + col + '&id=in.(' + miss.map(encodeURIComponent).join(',') + ')', {headers:H});
+    (await r.json()).forEach(d => { imgs[d.id + '|' + l] = (l === 'en' && d.result_image_en) || d.result_image || null; });
+    save();
+  }catch(e){}
+  miss.forEach(id => delete imgLoading[id + '|' + l]);
+  paint();
 }
-function fill(card, a){
-  getImg(a.id).then(src => {
-    if(!src || !card.isConnected) return;
-    const im = card.querySelector('img'); im.onload = () => { im.classList.add('ok'); const ph = card.querySelector('.ph'); ph && ph.remove(); }; im.src = src;
-    if(a === rows[0]){ const bg = box.querySelector('.pf-lock .bg'); if(bg){ bg.classList.remove('none'); bg.style.backgroundImage = 'url("' + src + '")'; } }
+function paint(){
+  if(!box || !rows) return;
+  box.querySelectorAll('.pf-card[data-id]').forEach(c => {
+    const src = imgs[c.dataset.id + '|' + L()], im = c.querySelector('img');
+    if(!src || im.src === src) return;
+    im.onload = () => { im.classList.add('ok'); const ph = c.querySelector('.ph'); ph && ph.remove(); }; im.src = src;
   });
+  const first = rows[0] && imgs[rows[0].id + '|' + L()], bg = box.querySelector('.pf-lock .bg');
+  if(first && bg){ bg.classList.remove('none'); bg.style.backgroundImage = 'url("' + first + '")'; }
 }
+const lockTxt = () => live ? (live === 1 ? P('lockN1') : P('lockN').replace('{n}', live)) : P('lock0');
 function card(a, big){
-  const c = E('a', 'pf-card' + (big ? ' big' : '')); c.href = '#preuves'; c.setAttribute('role','button'); c.title = P('zoom');
+  const c = E('a', 'pf-card' + (big ? ' big' : '')); c.dataset.id = a.id; c.href = '#preuves'; c.setAttribute('role','button'); c.title = P('zoom');
   c.appendChild(E('div','ph'));
   const im = E('img'); im.alt = a.title || P('last'); im.decoding = 'async'; c.appendChild(im);
   const top = E('div','top');
@@ -153,45 +152,34 @@ function card(a, big){
 function freeBanner(){
   const a = E('a','pf-free'); a.href = '#vip';
   const ic = E('span','ic'); ic.innerHTML = STAR; a.appendChild(ic);
-  const t = E('span'); const chip = E('span','pf-chip'); chip.appendChild(E('i')); chip.appendChild(document.createTextNode(P('free'))); t.appendChild(chip);
-  const b = E('b'); b.appendChild(document.createTextNode(P('bT1'))); b.appendChild(E('em','', P('bT2'))); t.appendChild(b);
+  const t = E('span'); t.appendChild(E('b','', P('bT')));
   t.appendChild(E('small','', P('bP'))); a.appendChild(t);
   a.appendChild(E('span','go', P('go') + ' →'));
   return a;
 }
 function render(){
   if(!box) return;
-  if(io){ io.disconnect(); io = null; }
   box.textContent = '';
   box.appendChild(freeBanner());
   if(failed){ box.appendChild(E('div','pf-msg', P('err'))); return; }
   if(!rows){ box.appendChild(E('div','pf-msg', P('load'))); return; }
   const hd = E('div','pf-hd'); hd.appendChild(E('h3','', P('last'))); const au = E('span'); au.appendChild(E('i')); au.appendChild(document.createTextNode(P('auto'))); hd.appendChild(au); box.appendChild(hd);
   const grid = E('div','pf-grid'); box.appendChild(grid);
-  const cards = rows.map((a, i) => { const c = card(a, i === 0); grid.appendChild(c); return [c, a]; });
+  rows.forEach((a, i) => grid.appendChild(card(a, i === 0)));
   /* carte verrouillée : la suite est déjà dans l'espace membre */
   const lk = E('a','pf-lock'); lk.href = '#vip';
   lk.appendChild(E('div','bg none'));
   const inn = E('div','in'); const ic = E('div','lk'); ic.innerHTML = LOCK; inn.appendChild(ic);
-  inn.appendChild(E('h4','', live ? (live === 1 ? P('lockN1') : P('lockN').replace('{n}', live)) : P('lock0')));
+  inn.appendChild(E('h4','', lockTxt()));
   inn.appendChild(E('p','', P('lockP')));
   const lb = E('span','btn', P('lockGo') + ' →'); inn.appendChild(lb); lk.appendChild(inn); box.appendChild(lk);
-  /* appel final */
-  const end = E('div','pf-end');
-  const chip = E('span','pf-chip'); chip.appendChild(E('i')); chip.appendChild(document.createTextNode(P('free'))); end.appendChild(chip);
-  const freeN = total ? total - (live || 0) : 0;  /* analyses terminées = en accès libre */
-  end.appendChild(E('h3','', freeN > 0 ? P('endT').replace('{n}', freeN) : P('endT0')));
-  end.appendChild(E('p','', P('endP')));
-  const go = E('a','btn primary'); go.href = '#vip'; go.innerHTML = STAR; go.appendChild(E('span','', P('go'))); end.appendChild(go);
-  end.appendChild(E('small','', P('endS')));
-  box.appendChild(end);
-  /* images chargées à l'approche de l'écran */
-  if('IntersectionObserver' in window){
-    io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ const it = cards.find(x => x[0] === e.target); if(it) fill(it[0], it[1]); io.unobserve(e.target); } }), {rootMargin:'600px'});
-    cards.forEach(([c]) => io.observe(c));
-  } else cards.forEach(([c, a]) => fill(c, a));
+  paint(); loadImgs();
 }
-function show(){ if(location.hash !== '#preuves') return; if(!rows && !loading) load(); else render(); }
+function show(){ if(location.hash !== '#preuves') return; render(); load(); }
+/* préchargement dès que la souris approche d'un lien vers Preuves (ou au toucher) */
+let pre = false;
+const prefetch = () => { if(pre) return; pre = true; load(); };
+document.querySelectorAll('a[href="#preuves"]').forEach(a => { a.addEventListener('pointerenter', prefetch, {passive:true}); a.addEventListener('touchstart', prefetch, {passive:true}); });
 window.addEventListener('hashchange', show);
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(() => { if(location.hash === '#preuves') render(); }, 0)));
 render(); show();
