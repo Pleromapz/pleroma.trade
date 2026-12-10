@@ -1,5 +1,5 @@
 /* Pleroma : rendu Gamma Exposure (identique dans l'outil de publication et dans l'espace membre).
-   PleromaGex.render(conteneur, donnees, 'fr' | 'en') */
+   PleromaGex.render(conteneur, donnees, 'fr' | 'en', {locked, href}) : locked floute les chiffres et graphiques avec un lien vers l'offre Elite. */
 window.PleromaGex = (() => {
   const T = {
     fr: {
@@ -29,6 +29,7 @@ window.PleromaGex = (() => {
       r2: ['Gamma négatif', 'Leur couverture va dans le sens du mouvement : les mouvements s’accélèrent et la volatilité augmente.'],
       r3: ['Call wall', 'Strike où le gamma des calls est élevé ou maximal : il freine souvent la hausse tant qu’il n’est pas franchi.'],
       r4: ['Put wall', 'Strike où le gamma des puts est élevé ou maximal : il attire le prix près de l’échéance et amortit les baisses en régime positif.'],
+      lkT: 'Niveaux réservés à l’offre Elite', lkB: 'Débloquer avec Elite', lkS: 'Les chiffres et graphiques de cette analyse sont réservés aux abonnés Elite.',
       disc: 'Cette analyse est fournie à titre indicatif. Elle ne constitue pas un conseil de PLEROMA sur l’évolution future de l’actif étudié. Il s’agit d’un outil d’aide à la décision. En tout état de cause, il vous appartient de procéder à une évaluation indépendante. En délivrant cette analyse, PLEROMA n’agit pas en tant que conseil.'
     },
     en: {
@@ -58,6 +59,7 @@ window.PleromaGex = (() => {
       r2: ['Negative gamma', 'Their hedging follows the move: moves accelerate and volatility rises.'],
       r3: ['Call wall', 'Strike where call gamma is high or at its maximum: it often caps upside until it breaks.'],
       r4: ['Put wall', 'Strike where put gamma is high or at its maximum: it pulls price near expiry and cushions drops in a positive regime.'],
+      lkT: 'Levels reserved for the Elite plan', lkB: 'Unlock with Elite', lkS: 'The figures and charts in this analysis are reserved for Elite subscribers.',
       disc: 'This analysis is provided for information only. It does not constitute advice from PLEROMA on the future performance of the asset studied. It is a decision-support tool. In any event, it is your responsibility to carry out an independent assessment. By providing this analysis, PLEROMA does not act as an adviser.'
     }
   };
@@ -91,33 +93,49 @@ window.PleromaGex = (() => {
 .gxp .rd b{display:block;font-weight:600;margin-bottom:2px;font-size:14px}
 .gxp .rd p{margin:0;color:${C.mute};font-size:13.5px;line-height:1.5}
 .gxp .ds{color:${C.mute};font-size:12.5px;line-height:1.6;margin:4px 0 0;font-style:italic;max-width:110ch}
+.gxp .tw{position:relative;display:grid;gap:12px}
+.gxp.lock .t .v,.gxp.lock .tk b,.gxp.lock .ch{filter:blur(8px);user-select:none;pointer-events:none}
+.gxp .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;padding:16px;background:radial-gradient(ellipse at center,rgba(13,15,21,.82),rgba(13,15,21,.25) 70%);border-radius:16px}
+.gxp .lk>div{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.gxp .lk b{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.gxp .lk b svg{width:16px;height:16px;color:${C.vio2}}
+.gxp .lk a,.gxp .bn a{display:inline-flex;align-items:center;gap:8px;background:${C.vio};color:#fff;font-weight:600;font-size:14px;padding:11px 18px;border-radius:10px;text-decoration:none;box-shadow:0 6px 22px rgba(148,70,224,.45);white-space:nowrap}
+.gxp .lk a:hover,.gxp .bn a:hover{background:#a35bf0}
+.gxp .bn{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;border:1px solid ${C.vio};border-radius:14px;padding:14px 18px;background:rgba(148,70,224,.12)}
+.gxp .bn span{font-size:14.5px;display:flex;align-items:center;gap:10px}
+.gxp .bn svg{width:18px;height:18px;color:${C.vio2};flex:none}
 @media(max-width:560px){.gxp .tl{grid-template-columns:1fr 1fr;gap:10px}.gxp .t{padding:12px}.gxp .t .v{font-size:20px;white-space:normal}.gxp .t .d{display:none}.gxp .tk{font-size:15.5px}}`;
   const NS = 'http://www.w3.org/2000/svg';
   const E = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const S = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; };
 
-  function render(root, d, lang) {
+  const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+  function render(root, d, lang, opt) {
     const t = T[lang === 'en' ? 'en' : 'fr'];
+    const locked = !!(opt && opt.locked), href = (opt && opt.href) || '#offres';
+    const cta = (txt) => { const a = E('a', '', txt || t.lkB); a.href = href; return a; };
+    const lockOver = (host) => { const o = E('div', 'lk'), i = E('div'), b = E('b'); b.innerHTML = LOCK; b.appendChild(document.createTextNode(t.lkT)); i.appendChild(b); i.appendChild(cta()); o.appendChild(i); host.appendChild(o); };
     if (!document.getElementById('gxp-css')) { const st = E('style'); st.id = 'gxp-css'; st.textContent = css; document.head.appendChild(st); }
     const loc = lang === 'en' ? 'en-US' : 'fr-FR', dec = d.dec || 0;
     const f = (v, dd) => (v == null || isNaN(v) ? '—' : Number(v).toLocaleString(loc, {minimumFractionDigits: dd == null ? dec : dd, maximumFractionDigits: dd == null ? dec : dd}));
     const fi = v => f(v == null ? v : Math.round(v) || 0, 0);
     root.textContent = '';
     if (root._ro) root._ro.disconnect();
-    const w = E('div', 'gxp'); root.appendChild(w);
+    const w = E('div', 'gxp' + (locked ? ' lock' : '')); root.appendChild(w);
 
     // lecture (en premier)
     const c3 = E('section', 'cd'); w.appendChild(c3);
     c3.appendChild(E('h3', '', t.read));
     const rd = E('div', 'rd'); c3.appendChild(rd);
     [t.r1, t.r2, t.r3, t.r4].forEach(([a, b]) => { const x = E('div'); x.appendChild(E('b', '', a)); x.appendChild(E('p', '', b)); rd.appendChild(x); });
+    if (locked) { const bn = E('div', 'bn'), sp = E('span'); sp.innerHTML = LOCK; sp.appendChild(document.createTextNode(t.lkS)); bn.appendChild(sp); bn.appendChild(cta()); w.appendChild(bn); }
 
     const hd = E('div', 'hd'); w.appendChild(hd);
     hd.appendChild(E('h2', '', d.label || d.asset || 'Gamma exposure'));
     const m = E('div', 'm'); hd.appendChild(m);
     if (d.postedAt) m.appendChild(E('span', '', t.upd.replace('{d}', new Date(d.postedAt).toLocaleDateString(loc, {day: 'numeric', month: 'long', year: 'numeric'}))));
-    if (d.und) m.appendChild(E('span', '', t.und.replace('{u}', d.und)));
-    if (d.near && d.near.length) m.appendChild(E('span', '', t.exps.replace('{e}', d.near.join(', ').replace(/ j\)/g, lang === 'en' ? ' d)' : ' j)'))));
+    if (d.und && !locked) m.appendChild(E('span', '', t.und.replace('{u}', d.und)));
+    if (d.near && d.near.length && !locked) m.appendChild(E('span', '', t.exps.replace('{e}', d.near.join(', ').replace(/ j\)/g, lang === 'en' ? ' d)' : ' j)'))));
 
     const pos = d.regime !== 'neg';
     const tk = E('p', 'tk'); w.appendChild(tk);
@@ -128,14 +146,15 @@ window.PleromaGex = (() => {
     });
 
     const tile = (grid, l, v, dsc, cls) => { const x = E('div', 't' + (cls ? ' ' + cls : '')); x.appendChild(E('div', 'l', l)); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); grid.appendChild(x); return x; };
-    const g1 = E('div', 'tl'); w.appendChild(g1);
+    const tw = E('div', 'tw'); w.appendChild(tw);
+    const g1 = E('div', 'tl'); tw.appendChild(g1);
     tile(g1, t.ref, f(d.ref, Math.max(dec, 1)), t.refD);
     tile(g1, t.reg, pos ? t.Pos : t.Neg, t.regD, pos ? 'up' : 'dn');
     tile(g1, t.flip, f(d.flip), d.flip == null ? t.flipNone : t.flipD, 'fl');
     tile(g1, t.cw, f(d.callWall), t.cwD, 'up');
     tile(g1, t.pw, f(d.putWall), t.pwD, 'dn');
     if (d.putWall2 != null) tile(g1, t.pw2, f(d.putWall2), t.pw2D, 'dn');
-    const g2 = E('div', 'tl'); w.appendChild(g2);
+    const g2 = E('div', 'tl'); tw.appendChild(g2);
     tile(g2, t.net, fi(d.gexNet), t.netD, d.gexNet >= 0 ? 'up' : 'dn');
     tile(g2, t.gc, fi(d.gexCall), t.gcD, 'up');
     tile(g2, t.gp, fi(d.gexPut), t.gpD, 'dn');
@@ -150,10 +169,12 @@ window.PleromaGex = (() => {
       const s = E('span'); const i = E('i', ln ? 'ln' : ''); i.style.background = col; s.appendChild(i); s.appendChild(document.createTextNode(lab)); lg.appendChild(s);
     });
     const ch1 = E('div', 'ch'); c1.appendChild(ch1);
+    if (locked) { c1.style.position = 'relative'; lockOver(c1); }
     // courbe
     const c2 = E('section', 'cd'); w.appendChild(c2);
     c2.appendChild(E('h3', '', t.cur)); c2.appendChild(E('p', 'c', t.curC));
     const ch2 = E('div', 'ch'); c2.appendChild(ch2);
+    if (locked) { c2.style.position = 'relative'; lockOver(c2); }
     w.appendChild(E('p', 'ds', t.disc));
 
     const tipOf = el => { let x = el.querySelector('.tip'); if (!x) { x = E('div', 'tip'); x.hidden = true; el.appendChild(x); } return x; };

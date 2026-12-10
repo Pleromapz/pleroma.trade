@@ -12,14 +12,14 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
   gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
   roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
-  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxLock:'Cet espace est inclus dans l’offre Elite.', gxSign:'Connectez-vous pour accéder à cet espace.', gxD:'mis à jour le {d}' },
+  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
   macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
   gex:['Gamma exposure','Options positioning and key market levels.'],
   roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
-  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxLock:'This space is included in the Elite plan.', gxSign:'Sign in to access this space.', gxD:'updated {d}' }};
+  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -45,6 +45,7 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 .gxa button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);border-radius:12px;padding:9px 16px;cursor:pointer;font:500 15px var(--sans);transition:border-color .2s,background .2s}
 .gxa button small{font:400 12px var(--sans);color:var(--muted)}
 .gxa button:hover{border-color:var(--violet)}
+.gxa button.off{color:var(--muted)}
 .gxa button.on{border-color:var(--violet);background:var(--violet-soft);box-shadow:0 0 0 1px rgba(148,70,224,.45),0 10px 30px -14px rgba(148,70,224,.7)}
 .gxm{color:var(--muted);padding:18px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2)}
 .gxm a{color:var(--violet-2)}
@@ -81,19 +82,20 @@ a.mcard:hover{border-color:var(--violet);transform:translateY(-3px);box-shadow:0
 
 const page = document.getElementById('p-vip');
 const wrap = page && page.querySelector('.wrap');
-let plan = null;   /* null = pas connecté / sans abonnement, 'essential', 'elite', 'private' */
+let plan = null, planKnown = false;   /* null = pas connecté / sans abonnement, 'essential', 'elite', 'private' */
 let hub = null, back = null;
 
 function token(){ try{ const t = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null'); return t && t.access_token ? t : null; }catch(e){ return null; } }
 async function loadPlan(retry){
   const t = token();
-  if(!t){ plan = null; draw(); return; }
+  if(!t){ plan = null; planKnown = true; draw(); return; }
   try{
     const r = await fetch(SB_URL + '/rest/v1/subscriptions?select=plan,paid_until', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}});
     if(r.status === 401 && !retry){ setTimeout(() => loadPlan(true), 1500); return; }   /* jeton en cours de renouvellement */
     const d = r.ok ? (await r.json())[0] : null;
     plan = d && Date.parse(d.paid_until) > Date.now() ? d.plan : null;
   }catch(e){ plan = null; }
+  planKnown = true;
   draw();
 }
 const full = () => plan === 'elite' || plan === 'private';
@@ -128,73 +130,92 @@ function draw(){
   if(plan) hub.appendChild(E('span','mp', M('plan').replace('{p}', plan === 'private' ? M('priv') : plan === 'elite' ? 'Elite' : 'Essential')));
   const g = E('div','mgrid'); hub.appendChild(g);
   g.appendChild(card('ta', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openTA(); }}));
-  ['macro','gex','roro'].forEach(k => g.appendChild(!full() ? card(k, {locked:true}) : k === 'gex' ? gexCard() : card(k, {soon:true})));
+  ['macro','gex','roro'].forEach(k => g.appendChild(k === 'gex' ? gexCard() : !full() ? card(k, {locked:true}) : card(k, {soon:true})));
   if(back) back.textContent = M('back');
   if(page.classList.contains('gx')) drawGex();
-  else if(full()) (window.requestIdleCallback || setTimeout)(prefetchGex);
+  else (window.requestIdleCallback || setTimeout)(prefetchGex);
 }
 const FLAG = 'pleroma-m-ta';
-/* ---- Gamma exposure : un rendu par actif, publié depuis l'outil Pleroma (table gex_posts, lecture réservée Elite / privé) ---- */
-let gxBox = null, gxPosts = null, gxSel = null, gxState = 'idle', gxReq = null;
-const GXC = 'pleroma-gex-v1';   /* cache local : affichage immédiat, puis mise à jour silencieuse */
+/* ---- Gamma exposure : visible par tous. Elite / privé : rendu complet (table gex_posts, protégée).
+   Les autres : la liste publique (actif + date, fonction gex_list) et un rendu flouté construit sur des données de démonstration,
+   pour que les vrais chiffres ne soient jamais envoyés à un non-abonné. ---- */
+const GXA = [['NQ','Nasdaq100 (NQ1)'],['ES','S&P500 (ES1)'],['GC','Gold (GC1)'],['CL','Crude Oil (CL1)'],['EU','EUR/USD (6E1)'],['GU','GBP/USD (6B1)']];
+let gxBox = null, gxPosts = null, gxList = null, gxSel = null, gxReq = null, gxLReq = null, gxData = 'idle';
+const GXC = 'pleroma-gex-v1', GXL = 'pleroma-gexl-v1';   /* caches locaux : affichage immédiat, puis mise à jour silencieuse */
 const uid = () => { const t = token(); return t && t.user ? t.user.id : null; };
-try{ const c = JSON.parse(localStorage.getItem(GXC) || 'null'); if(c && Array.isArray(c.p) && c.u && c.u === uid()){ gxPosts = c.p; gxState = 'ok'; } else localStorage.removeItem(GXC); }catch(e){}
-function gexLib(){ return window.PleromaGex ? Promise.resolve() : (gexLib.p = gexLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'gex-view.js?v=3'; s.onload = ok; s.onerror = () => { gexLib.p = null; ko(); }; document.head.appendChild(s); })); }
-function pickSel(){
-  try{ const k = sessionStorage.getItem('pleroma-m-gex'); if(k && k !== '1' && gxPosts.some(p => p.asset === k)) gxSel = k; }catch(e){}
-  if(!gxSel || !gxPosts.some(p => p.asset === gxSel)) gxSel = gxPosts[0] ? gxPosts[0].asset : null;
-}
-function fetchGex(retry){
+try{ const c = JSON.parse(localStorage.getItem(GXC) || 'null'); if(c && Array.isArray(c.p) && c.u && c.u === uid()) gxPosts = c.p; else localStorage.removeItem(GXC); }catch(e){}
+try{ const c = JSON.parse(localStorage.getItem(GXL) || 'null'); if(c && Array.isArray(c.l)) gxList = c.l; }catch(e){}
+function gexLib(){ return window.PleromaGex ? Promise.resolve() : (gexLib.p = gexLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'gex-view.js?v=4'; s.onload = ok; s.onerror = () => { gexLib.p = null; ko(); }; document.head.appendChild(s); })); }
+const once30 = (set) => setTimeout(() => set(null), 30000);   /* une seule requête par 30 s */
+function fetchList(){
+  if(gxLReq) return gxLReq;
   const t = token();
-  if(!t) return Promise.resolve('sign');
+  gxLReq = fetch(SB_URL + '/rest/v1/rpc/gex_list', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + (t ? t.access_token : SB_KEY), 'Content-Type':'application/json'}, body:'{}'})
+    .then(async r => { if(!r.ok) throw 0; gxList = await r.json(); try{ localStorage.setItem(GXL, JSON.stringify({l: gxList})); }catch(e){} })
+    .catch(() => {}).finally(() => once30(v => { gxLReq = v; }));
+  return gxLReq;
+}
+function fetchData(retry){
+  const t = token();
+  if(!t){ gxPosts = null; gxData = 'none'; return Promise.resolve(); }
   if(gxReq) return gxReq;
+  gxData = gxData === 'ok' ? 'ok' : 'load';
   gxReq = fetch(SB_URL + '/rest/v1/gex_posts?select=asset,label,posted_at,data&order=label', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}})
     .then(async r => {
-      if(r.status === 401 && !retry){ gxReq = null; await new Promise(z => setTimeout(z, 1200)); return fetchGex(true); }
+      if(r.status === 401 && !retry){ gxReq = null; await new Promise(z => setTimeout(z, 1200)); return fetchData(true); }
       if(!r.ok) throw 0;
-      const p = await r.json(); gxPosts = p; gxState = 'ok';
-      try{ localStorage.setItem(GXC, JSON.stringify({u: uid(), p})); }catch(e){}
-      return 'ok';
+      gxPosts = await r.json(); gxData = 'ok';
+      try{ if(gxPosts.length) localStorage.setItem(GXC, JSON.stringify({u: uid(), p: gxPosts})); else localStorage.removeItem(GXC); }catch(e){}
     })
-    .catch(() => (gxPosts ? 'ok' : 'err'))
-    .finally(() => { setTimeout(() => { gxReq = null; }, 30000); });   /* une seule requête par 30 s */
+    .catch(() => { gxData = gxPosts ? 'ok' : 'none'; }).finally(() => once30(v => { gxReq = v; }));
   return gxReq;
 }
-function prefetchGex(){ gexLib().catch(() => {}); fetchGex(); }
+function prefetchGex(){ gexLib().catch(() => {}); fetchList(); fetchData(); }
 async function loadGex(){
-  if(!token()){ gxPosts = null; try{ localStorage.removeItem(GXC); }catch(e){} gxState = 'sign'; drawGex(); return; }
-  if(gxPosts){ gxState = 'ok'; pickSel(); }
-  else { gxState = 'load'; }
-  gexLib().then(drawGex, () => {});   /* le rendu s'affiche dès que le script est là, avec le cache si disponible */
+  gexLib().then(drawGex, () => {});
   drawGex();
-  const st = await fetchGex();
-  if(st === 'err' && !gxPosts) gxState = 'err';
-  if(gxPosts) pickSel();
+  await Promise.all([fetchList(), fetchData()]);
   drawGex();
+}
+/* rendu de démonstration, uniquement pour l'aperçu flouté : formes réalistes, chiffres fictifs */
+function demo(){
+  const prof = [], curve = [];
+  for(let k = 900; k <= 1100; k += 5){
+    const c = Math.round(40 + 260 * Math.exp(-((k - 1060) ** 2) / 900) + 140 * Math.exp(-((k - 1010) ** 2) / 300) + 30 * Math.abs(Math.sin(k)));
+    const p = Math.round(30 + 240 * Math.exp(-((k - 980) ** 2) / 700) + 160 * Math.exp(-((k - 950) ** 2) / 300) + 30 * Math.abs(Math.cos(k)));
+    prof.push([k, c, p, c * 3, p * 3]);
+  }
+  for(let i = 0; i <= 120; i++){ const x = 920 + i * 160 / 120; curve.push([x, Math.round(900 * Math.tanh((x - 975) / 40) + 120)]); }
+  return {ref: 1000, dec: 0, flip: 975, regime: 'pos', gexNet: 1000, gexCall: 2500, gexPut: 1500, callWall: 1060, putWall: 980, putWall2: 950,
+    dayLow: 985, dayHigh: 1015, weekLow: 960, weekHigh: 1040, weekDte: 7, weekCode: '', profile: prof, curve};
 }
 function drawGex(){
   if(!gxBox) return;
   gxBox.textContent = '';
   const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); gxBox.appendChild(b);
   const h = E('div','gh'); h.appendChild(E('h2','', M('gxT'))); h.appendChild(E('p','', M('gxL'))); gxBox.appendChild(h);
-  const note = (txt, link) => { const m = E('div','gxm', txt); if(link){ m.appendChild(document.createTextNode(' ')); const a = E('a','', M('up')); a.href = '#offres'; m.appendChild(a); } gxBox.appendChild(m); };
-  if(gxState === 'sign') return note(M('gxSign'));
-  if(plan !== null && !full()) return note(M('gxLock'), true);
-  if(gxState === 'load' || gxState === 'idle') return note(M('gxLoad'));
-  if(gxState === 'err') return note(M('gxErr'));
-  if(!gxPosts.length) return note(plan === null ? M('gxLock') : M('gxNone'), plan === null);
+  const note = txt => gxBox.appendChild(E('div','gxm', txt));
+  const real = (planKnown && !full()) ? [] : (gxPosts || []);   /* abonnement terminé : on n'utilise plus le cache */
+  const pub = {}; (gxList || []).forEach(x => { pub[x.asset] = x; }); real.forEach(x => { pub[x.asset] = pub[x.asset] || x; });
+  if(!gxList && !real.length && (gxLReq || gxReq)) return note(M('gxLoad'));
+  try{ const k = sessionStorage.getItem('pleroma-m-gex'); if(k && k !== '1' && !gxSel) gxSel = k; }catch(e){}
+  if(!gxSel || !GXA.some(a => a[0] === gxSel)) gxSel = (GXA.find(a => pub[a[0]]) || GXA[0])[0];
   const loc = L() === 'en' ? 'en-US' : 'fr-FR';
   const bar = E('div','gxa'); gxBox.appendChild(bar);
-  gxPosts.forEach(p => {
-    const x = E('button', p.asset === gxSel ? 'on' : ''); x.type = 'button';
-    x.appendChild(document.createTextNode(p.label));
-    x.appendChild(E('small','', M('gxD').replace('{d}', new Date(p.posted_at).toLocaleDateString(loc, {day:'numeric', month:'short'}))));
-    x.addEventListener('click', () => { gxSel = p.asset; try{ sessionStorage.setItem('pleroma-m-gex', p.asset); }catch(e){} drawGex(); });
+  GXA.forEach(([k, lab]) => {
+    const x = E('button', (k === gxSel ? 'on' : '') + (pub[k] ? '' : ' off')); x.type = 'button';
+    x.appendChild(document.createTextNode(lab));
+    x.appendChild(E('small','', pub[k] ? M('gxD').replace('{d}', new Date(pub[k].posted_at).toLocaleDateString(loc, {day:'numeric', month:'short'})) : M('gxSoon')));
+    x.addEventListener('click', () => { gxSel = k; try{ sessionStorage.setItem('pleroma-m-gex', k); }catch(e){} drawGex(); });
     bar.appendChild(x);
   });
-  const p = gxPosts.find(x => x.asset === gxSel); const v = E('div'); gxBox.appendChild(v);
-  if(p && window.PleromaGex) window.PleromaGex.render(v, Object.assign({}, p.data, {label:p.label, postedAt:p.posted_at}), L());
-  else if(p) v.appendChild(E('div','gxm', M('gxLoad')));
+  const v = E('div'); gxBox.appendChild(v);
+  const p = pub[gxSel], r = real.find(x => x.asset === gxSel);
+  if(!p) return v.appendChild(E('div','gxm', M('gxNo')));
+  if(!window.PleromaGex) return v.appendChild(E('div','gxm', M('gxLoad')));
+  if(r && r.data) return window.PleromaGex.render(v, Object.assign({}, r.data, {label:r.label, postedAt:r.posted_at}), L());
+  if(token() && gxData === 'load' && !(planKnown && !full())) return v.appendChild(E('div','gxm', M('gxLoad')));   /* abonné : on attend les vrais chiffres */
+  window.PleromaGex.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres'});
 }
 function openGex(){ page.classList.remove('hub'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', gxSel || '1'); sessionStorage.removeItem(FLAG); }catch(e){} window.scrollTo(0, 0); loadGex(); }
 function openTA(){ page.classList.remove('hub','gx'); try{ sessionStorage.setItem(FLAG,'1'); }catch(e){} window.scrollTo(0, 0); }
