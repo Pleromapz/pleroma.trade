@@ -11,13 +11,15 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   ta:['Analyses techniques','Zones de probabilité en cours et historique complet.'],
   macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
   gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
-  roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'] },
+  roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
+  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxLock:'Cet espace est inclus dans l’offre Elite.', gxSign:'Connectez-vous pour accéder à cet espace.', gxD:'mis à jour le {d}' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
   macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
   gex:['Gamma exposure','Options positioning and key market levels.'],
-  roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'] }};
+  roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
+  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxLock:'This space is included in the Elite plan.', gxSign:'Sign in to access this space.', gxD:'updated {d}' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -33,6 +35,19 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 { const st = document.createElement('style'); st.textContent = `
 #p-vip.hub .head,#p-vip.hub .tuto-cta,#p-vip.hub #vipBox,#p-vip.hub .vip-disc{display:none!important}
 #p-vip:not(.hub) #mHub{display:none}
+#p-vip.gx .head,#p-vip.gx .tuto-cta,#p-vip.gx #vipBox,#p-vip.gx .vip-disc,#p-vip.gx #mHub,#p-vip.gx .wrap>.mback{display:none!important}
+#p-vip:not(.gx) #mGex{display:none}
+#mGex .gh{margin:6px 0 22px}
+#mGex .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
+#mGex .gh p{color:var(--muted);margin:0}
+#mGex .mback{margin:-22px 0 18px}
+.gxa{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.gxa button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);border-radius:12px;padding:9px 16px;cursor:pointer;font:500 15px var(--sans);transition:border-color .2s,background .2s}
+.gxa button small{font:400 12px var(--sans);color:var(--muted)}
+.gxa button:hover{border-color:var(--violet)}
+.gxa button.on{border-color:var(--violet);background:var(--violet-soft);box-shadow:0 0 0 1px rgba(148,70,224,.45),0 10px 30px -14px rgba(148,70,224,.7)}
+.gxm{color:var(--muted);padding:18px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2)}
+.gxm a{color:var(--violet-2)}
 #mHub{text-align:center;padding:10px 0 20px}
 #mHub .mlogo{width:150px;height:150px;margin:0 auto 6px;filter:drop-shadow(0 0 40px rgba(148,70,224,.35))}
 #mHub h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 8px}
@@ -108,17 +123,59 @@ function draw(){
   if(plan) hub.appendChild(E('span','mp', M('plan').replace('{p}', plan === 'private' ? M('priv') : plan === 'elite' ? 'Elite' : 'Essential')));
   const g = E('div','mgrid'); hub.appendChild(g);
   g.appendChild(card('ta', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openTA(); }}));
-  ['macro','gex','roro'].forEach(k => g.appendChild(full() ? card(k, {soon:true}) : card(k, {locked:true})));
+  ['macro','gex','roro'].forEach(k => g.appendChild(!full() ? card(k, {locked:true}) : k === 'gex' ? card(k, {href:'#vip', onClick: e => { e.preventDefault(); openGex(); }}) : card(k, {soon:true})));
   if(back) back.textContent = M('back');
+  if(page.classList.contains('gx')) drawGex();
 }
 const FLAG = 'pleroma-m-ta';
-function openTA(){ page.classList.remove('hub'); try{ sessionStorage.setItem(FLAG,'1'); }catch(e){} window.scrollTo(0, 0); }
-function openHub(){ page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
+/* ---- Gamma exposure : un rendu par actif, publié depuis l'outil Pleroma (table gex_posts, lecture réservée Elite / privé) ---- */
+let gxBox = null, gxPosts = null, gxSel = null, gxState = 'idle';
+function gexLib(){ return window.PleromaGex ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'gex-view.js?v=1'; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+async function loadGex(){
+  const t = token();
+  if(!t){ gxState = 'sign'; drawGex(); return; }
+  gxState = 'load'; drawGex();
+  try{
+    const [r] = await Promise.all([fetch(SB_URL + '/rest/v1/gex_posts?select=asset,label,posted_at,data&order=label', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}}), gexLib()]);
+    if(!r.ok) throw 0;
+    gxPosts = await r.json(); gxState = 'ok';
+    try{ const k = sessionStorage.getItem('pleroma-m-gex'); if(k && k !== '1' && gxPosts.some(p => p.asset === k)) gxSel = k; }catch(e){}
+    if(!gxSel || !gxPosts.some(p => p.asset === gxSel)) gxSel = gxPosts[0] ? gxPosts[0].asset : null;
+  }catch(e){ gxState = 'err'; }
+  drawGex();
+}
+function drawGex(){
+  if(!gxBox) return;
+  gxBox.textContent = '';
+  const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); gxBox.appendChild(b);
+  const h = E('div','gh'); h.appendChild(E('h2','', M('gxT'))); h.appendChild(E('p','', M('gxL'))); gxBox.appendChild(h);
+  const note = (txt, link) => { const m = E('div','gxm', txt); if(link){ m.appendChild(document.createTextNode(' ')); const a = E('a','', M('up')); a.href = '#offres'; m.appendChild(a); } gxBox.appendChild(m); };
+  if(gxState === 'sign') return note(M('gxSign'));
+  if(plan !== null && !full()) return note(M('gxLock'), true);
+  if(gxState === 'load' || gxState === 'idle') return note(M('gxLoad'));
+  if(gxState === 'err') return note(M('gxErr'));
+  if(!gxPosts.length) return note(plan === null ? M('gxLock') : M('gxNone'), plan === null);
+  const loc = L() === 'en' ? 'en-US' : 'fr-FR';
+  const bar = E('div','gxa'); gxBox.appendChild(bar);
+  gxPosts.forEach(p => {
+    const x = E('button', p.asset === gxSel ? 'on' : ''); x.type = 'button';
+    x.appendChild(document.createTextNode(p.label));
+    x.appendChild(E('small','', M('gxD').replace('{d}', new Date(p.posted_at).toLocaleDateString(loc, {day:'numeric', month:'short'}))));
+    x.addEventListener('click', () => { gxSel = p.asset; try{ sessionStorage.setItem('pleroma-m-gex', p.asset); }catch(e){} drawGex(); });
+    bar.appendChild(x);
+  });
+  const p = gxPosts.find(x => x.asset === gxSel); const v = E('div'); gxBox.appendChild(v);
+  if(p && window.PleromaGex) window.PleromaGex.render(v, Object.assign({}, p.data, {label:p.label, postedAt:p.posted_at}), L());
+}
+function openGex(){ page.classList.remove('hub'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', gxSel || '1'); sessionStorage.removeItem(FLAG); }catch(e){} window.scrollTo(0, 0); loadGex(); }
+function openTA(){ page.classList.remove('hub','gx'); try{ sessionStorage.setItem(FLAG,'1'); }catch(e){} window.scrollTo(0, 0); }
+function openHub(){ page.classList.remove('gx'); try{ sessionStorage.removeItem('pleroma-m-gex'); }catch(e){} page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
 
 if(page && wrap){
   hub = E('div'); hub.id = 'mHub';
   const head = wrap.querySelector('.head'); (head || wrap.firstChild).before(hub);
   back = E('button','mback', M('back')); back.type = 'button'; back.addEventListener('click', openHub);
+  gxBox = E('div'); gxBox.id = 'mGex'; hub.after(gxBox);
   const tuto = wrap.querySelector('.tuto-cta'); (tuto || wrap.querySelector('#vipBox')).before(back);
   const show = () => { if(location.hash === '#vip'){ openHub(); loadPlan(); } };
   window.addEventListener('hashchange', show);
@@ -126,7 +183,10 @@ if(page && wrap){
   page.classList.add('hub'); draw();
   /* au rechargement ou au retour de la connexion Google, on reste dans Analyses techniques si c'est là qu'on était */
   let ta = false; try{ ta = sessionStorage.getItem(FLAG) === '1'; }catch(e){}
-  if(ta && location.hash === '#vip'){ page.classList.remove('hub'); loadPlan(); } else show();
-  window.addEventListener('storage', e => { if(e.key === TOKEN_KEY) loadPlan(); });
+  let gx = false; try{ gx = !!sessionStorage.getItem('pleroma-m-gex'); }catch(e){}
+  if(ta && location.hash === '#vip'){ page.classList.remove('hub'); loadPlan(); }
+  else if(gx && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('gx'); loadPlan(); loadGex(); }
+  else show();
+  window.addEventListener('storage', e => { if(e.key === TOKEN_KEY){ loadPlan(); if(page.classList.contains('gx')) loadGex(); } });
 }
 }

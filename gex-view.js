@@ -1,0 +1,258 @@
+/* Pleroma : rendu Gamma Exposure (identique dans l'outil de publication et dans l'espace membre).
+   PleromaGex.render(conteneur, donnees, 'fr' | 'en') */
+window.PleromaGex = (() => {
+  const T = {
+    fr: {
+      upd: 'Mis à jour le {d}', und: 'Future {u}', exps: 'Échéances : {e}',
+      take: 'Les dealers sont en gamma {r} tant que le prix reste au-dessus de {f}. Le call wall est à {c} et le put wall à {p}.',
+      takeNeg: 'Les dealers sont en gamma {r} : sous {f}, leurs couvertures amplifient les mouvements. Le call wall est à {c} et le put wall à {p}.',
+      pos: 'positif', neg: 'négatif', Pos: 'Positif', Neg: 'Négatif',
+      ref: 'Prix de référence', refD: 'au moment de l’export',
+      reg: 'Régime gamma', regD: 'gamma net des dealers au prix actuel',
+      flip: 'Gamma flip', flipD: 'sous ce prix, le régime devient négatif', flipNone: 'pas de passage par zéro proche',
+      cw: 'Call wall', cwD: 'plus forte concentration de calls',
+      pw: 'Put wall', pwD: 'plus forte concentration de puts',
+      pw2: 'Put wall sous le prix', pw2D: 'plus forte concentration de puts sous le prix',
+      net: 'GEX net total', netD: 'calls − puts, contrats futures pour 1 %',
+      gc: 'GEX calls total', gcD: 'gamma de tous les calls',
+      gp: 'GEX puts total', gpD: 'gamma de tous les puts',
+      emD: 'Expected move du jour (±1σ)', emW: 'Expected move {n} jours (±1σ)', emDD: 'environ 68 % de chances d’y rester', emWD: 'échéance {c}',
+      lad: 'Les niveaux de prix : où sont les murs',
+      ladC: 'Chaque ligne est un strike. À droite le gamma des calls, à gauche celui des puts. Plus une barre est longue, plus le prix a tendance à réagir à ce niveau.',
+      calls: 'Calls', puts: 'Puts', price: 'Prix', em: 'Expected move ±1σ (jour, puis {n} jours)',
+      cur: 'Le régime selon le prix',
+      curC: 'Gamma net des dealers si le prix bougeait. Au-dessus de zéro ils freinent les mouvements, en dessous ils les amplifient.',
+      damp: 'Amorti', ampl: 'Amplifié',
+      strike: 'Strike', gCall: 'Gamma calls', gPut: 'Gamma puts', gNet: 'Gamma net', oi: 'Open interest calls / puts',
+      read: 'Comment lire ces niveaux',
+      r1: ['Gamma positif', 'Les teneurs de marché se couvrent à contre-courant : le prix a tendance à osciller entre les murs.'],
+      r2: ['Gamma négatif', 'Leur couverture va dans le sens du mouvement : les mouvements s’accélèrent et la volatilité augmente.'],
+      r3: ['Call wall', 'Strike où le gamma des calls est maximal : il freine souvent la hausse tant qu’il n’est pas franchi.'],
+      r4: ['Put wall', 'Strike où le gamma des puts est maximal : il attire le prix près de l’échéance et amortit les baisses en régime positif.'],
+      disc: 'Données de positionnement des options, fournies à titre informatif. Elles décrivent un instant du marché et ne constituent ni un conseil en investissement ni une promesse de résultat.'
+    },
+    en: {
+      upd: 'Updated {d}', und: 'Future {u}', exps: 'Expiries: {e}',
+      take: 'Dealers are in {r} gamma as long as price holds above {f}. The call wall is at {c} and the put wall at {p}.',
+      takeNeg: 'Dealers are in {r} gamma: below {f}, their hedging amplifies moves. The call wall is at {c} and the put wall at {p}.',
+      pos: 'positive', neg: 'negative', Pos: 'Positive', Neg: 'Negative',
+      ref: 'Reference price', refD: 'at export time',
+      reg: 'Gamma regime', regD: 'dealers’ net gamma at current price',
+      flip: 'Gamma flip', flipD: 'below this price, the regime turns negative', flipNone: 'no zero crossing nearby',
+      cw: 'Call wall', cwD: 'largest call concentration',
+      pw: 'Put wall', pwD: 'largest put concentration',
+      pw2: 'Put wall below price', pw2D: 'largest put concentration below price',
+      net: 'Total net GEX', netD: 'calls − puts, futures contracts per 1%',
+      gc: 'Total call GEX', gcD: 'gamma of all calls',
+      gp: 'Total put GEX', gpD: 'gamma of all puts',
+      emD: 'Daily expected move (±1σ)', emW: '{n}-day expected move (±1σ)', emDD: 'about a 68% chance of staying inside', emWD: '{c} expiry',
+      lad: 'Price levels: where the walls are',
+      ladC: 'Each row is a strike. Call gamma on the right, put gamma on the left. The longer the bar, the more price tends to react at that level.',
+      calls: 'Calls', puts: 'Puts', price: 'Price', em: 'Expected move ±1σ (day, then {n} days)',
+      cur: 'Regime by price',
+      curC: 'Dealers’ net gamma if price moved. Above zero they dampen moves, below zero they amplify them.',
+      damp: 'Dampened', ampl: 'Amplified',
+      strike: 'Strike', gCall: 'Call gamma', gPut: 'Put gamma', gNet: 'Net gamma', oi: 'Open interest calls / puts',
+      read: 'How to read these levels',
+      r1: ['Positive gamma', 'Market makers hedge against the move: price tends to oscillate between the walls.'],
+      r2: ['Negative gamma', 'Their hedging follows the move: moves accelerate and volatility rises.'],
+      r3: ['Call wall', 'Strike with the largest call gamma: it often caps upside until it breaks.'],
+      r4: ['Put wall', 'Strike with the largest put gamma: it pulls price near expiry and cushions drops in a positive regime.'],
+      disc: 'Options positioning data, for information only. It describes one moment of the market and is neither investment advice nor a promise of results.'
+    }
+  };
+  const C = {bg: '#0d0f15', panel: '#12141c', line: '#1f2230', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', dim: '#5d6070',
+    vio: '#9446e0', vio2: '#b07cf0', up: '#4cc38a', down: '#e0645c', flip: '#c9a54a'};
+  const css = `
+.gxp{--v:${C.vio};color:${C.text};font-family:Inter,system-ui,sans-serif;display:grid;gap:18px}
+.gxp *{box-sizing:border-box}
+.gxp .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gxp .hd h2{font:300 clamp(28px,3.6vw,40px)/1.05 Jost,Inter,sans-serif;margin:0}
+.gxp .hd .m{color:${C.mute};font-size:13px;display:flex;gap:6px 14px;flex-wrap:wrap}
+.gxp .tk{margin:0;font-size:17px;line-height:1.55;max-width:75ch;color:${C.text}}
+.gxp .tk b{font-weight:600}
+.gxp .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.gxp .t{border:1px solid rgba(148,70,224,.45);border-radius:14px;background:${C.panel};padding:14px 16px;box-shadow:0 0 0 1px rgba(148,70,224,.12),0 10px 34px -18px rgba(148,70,224,.6)}
+.gxp .t .l{font-size:12.5px;color:${C.mute}}
+.gxp .t .v{font:400 26px/1.2 Jost,Inter,sans-serif;margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gxp .t .d{font-size:12px;color:${C.dim};margin-top:2px}
+.gxp .t.up .v{color:${C.up}}.gxp .t.dn .v{color:${C.down}}.gxp .t.fl .v{color:${C.flip}}
+.gxp .cd{border:1px solid rgba(148,70,224,.45);border-radius:16px;background:${C.panel};padding:18px;box-shadow:0 0 0 1px rgba(148,70,224,.12),0 14px 40px -20px rgba(148,70,224,.6)}
+.gxp .cd h3{font-size:17px;font-weight:600;margin:0}
+.gxp .cd .c{color:${C.mute};font-size:14px;margin:4px 0 12px;max-width:85ch;line-height:1.5}
+.gxp .lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:${C.mute};margin-bottom:8px}
+.gxp .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.gxp .lg i.ln{height:2px;width:14px;vertical-align:3px}
+.gxp .ch{position:relative;width:100%}
+.gxp .ch svg{display:block;width:100%;overflow:visible}
+.gxp .tip{position:absolute;pointer-events:none;background:#171a24;border:1px solid ${C.line2};border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;white-space:nowrap;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.gxp .rd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:10px}
+.gxp .rd div{border-left:3px solid var(--v);padding:2px 0 2px 12px}
+.gxp .rd b{display:block;font-weight:600;margin-bottom:2px;font-size:14px}
+.gxp .rd p{margin:0;color:${C.mute};font-size:13.5px;line-height:1.5}
+.gxp .ds{color:${C.dim};font-size:12px;line-height:1.5;margin:0}
+@media(max-width:560px){.gxp .tl{grid-template-columns:1fr 1fr;gap:10px}.gxp .t{padding:12px}.gxp .t .v{font-size:20px;white-space:normal}.gxp .t .d{display:none}.gxp .tk{font-size:15.5px}}`;
+  const NS = 'http://www.w3.org/2000/svg';
+  const E = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const S = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; };
+
+  function render(root, d, lang) {
+    const t = T[lang === 'en' ? 'en' : 'fr'];
+    if (!document.getElementById('gxp-css')) { const st = E('style'); st.id = 'gxp-css'; st.textContent = css; document.head.appendChild(st); }
+    const loc = lang === 'en' ? 'en-US' : 'fr-FR', dec = d.dec || 0;
+    const f = (v, dd) => (v == null || isNaN(v) ? '—' : Number(v).toLocaleString(loc, {minimumFractionDigits: dd == null ? dec : dd, maximumFractionDigits: dd == null ? dec : dd}));
+    const fi = v => f(v == null ? v : Math.round(v) || 0, 0);
+    root.textContent = '';
+    if (root._ro) root._ro.disconnect();
+    const w = E('div', 'gxp'); root.appendChild(w);
+
+    const hd = E('div', 'hd'); w.appendChild(hd);
+    hd.appendChild(E('h2', '', d.label || d.asset || 'Gamma exposure'));
+    const m = E('div', 'm'); hd.appendChild(m);
+    if (d.postedAt) m.appendChild(E('span', '', t.upd.replace('{d}', new Date(d.postedAt).toLocaleDateString(loc, {day: 'numeric', month: 'long', year: 'numeric'}))));
+    if (d.und) m.appendChild(E('span', '', t.und.replace('{u}', d.und)));
+    if (d.near && d.near.length) m.appendChild(E('span', '', t.exps.replace('{e}', d.near.join(', ').replace(/ j\)/g, lang === 'en' ? ' d)' : ' j)'))));
+
+    const pos = d.regime !== 'neg';
+    const tk = E('p', 'tk'); w.appendChild(tk);
+    const parts = (pos ? t.take : t.takeNeg).split(/(\{[rfcp]\})/);
+    parts.forEach(p => {
+      const map = {'{r}': [pos ? t.pos : t.neg, pos ? C.up : C.down], '{f}': [f(d.flip), C.flip], '{c}': [f(d.callWall), C.up], '{p}': [f(d.putWall), C.down]};
+      if (map[p]) { const b = E('b', '', map[p][0]); b.style.color = map[p][1]; tk.appendChild(b); } else tk.appendChild(document.createTextNode(p));
+    });
+
+    const tile = (grid, l, v, dsc, cls) => { const x = E('div', 't' + (cls ? ' ' + cls : '')); x.appendChild(E('div', 'l', l)); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); grid.appendChild(x); return x; };
+    const g1 = E('div', 'tl'); w.appendChild(g1);
+    tile(g1, t.ref, f(d.ref, Math.max(dec, 1)), t.refD);
+    tile(g1, t.reg, pos ? t.Pos : t.Neg, t.regD, pos ? 'up' : 'dn');
+    tile(g1, t.flip, f(d.flip), d.flip == null ? t.flipNone : t.flipD, 'fl');
+    tile(g1, t.cw, f(d.callWall), t.cwD, 'up');
+    tile(g1, t.pw, f(d.putWall), t.pwD, 'dn');
+    if (d.putWall2 != null) tile(g1, t.pw2, f(d.putWall2), t.pw2D, 'dn');
+    const g2 = E('div', 'tl'); w.appendChild(g2);
+    tile(g2, t.net, fi(d.gexNet), t.netD, d.gexNet >= 0 ? 'up' : 'dn');
+    tile(g2, t.gc, fi(d.gexCall), t.gcD, 'up');
+    tile(g2, t.gp, fi(d.gexPut), t.gpD, 'dn');
+    tile(g2, t.emD, f(d.dayLow) + ' – ' + f(d.dayHigh), t.emDD);
+    if (d.weekLow != null) tile(g2, t.emW.replace('{n}', d.weekDte), f(d.weekLow) + ' – ' + f(d.weekHigh), t.emWD.replace('{c}', d.weekCode || ''));
+
+    // échelle des niveaux
+    const c1 = E('section', 'cd'); w.appendChild(c1);
+    c1.appendChild(E('h3', '', t.lad)); c1.appendChild(E('p', 'c', t.ladC));
+    const lg = E('div', 'lg'); c1.appendChild(lg);
+    [[C.up, t.calls], [C.down, t.puts], [C.text, t.price, 1], [C.flip, t.flip, 1], ['rgba(148,70,224,.35)', t.em.replace('{n}', d.weekDte || 7)]].forEach(([col, lab, ln]) => {
+      const s = E('span'); const i = E('i', ln ? 'ln' : ''); i.style.background = col; s.appendChild(i); s.appendChild(document.createTextNode(lab)); lg.appendChild(s);
+    });
+    const ch1 = E('div', 'ch'); c1.appendChild(ch1);
+    // courbe
+    const c2 = E('section', 'cd'); w.appendChild(c2);
+    c2.appendChild(E('h3', '', t.cur)); c2.appendChild(E('p', 'c', t.curC));
+    const ch2 = E('div', 'ch'); c2.appendChild(ch2);
+    // lecture
+    const c3 = E('section', 'cd'); w.appendChild(c3);
+    c3.appendChild(E('h3', '', t.read));
+    const rd = E('div', 'rd'); c3.appendChild(rd);
+    [t.r1, t.r2, t.r3, t.r4].forEach(([a, b]) => { const x = E('div'); x.appendChild(E('b', '', a)); x.appendChild(E('p', '', b)); rd.appendChild(x); });
+    w.appendChild(E('p', 'ds', t.disc));
+
+    const tipOf = el => { let x = el.querySelector('.tip'); if (!x) { x = E('div', 'tip'); x.hidden = true; el.appendChild(x); } return x; };
+    const showTip = (el, x, px, py, lines) => {
+      x.textContent = ''; lines.forEach((l, i) => { const r = E('div'); if (i === 0) { const b = E('b', '', l); r.appendChild(b); } else r.textContent = l; x.appendChild(r); });
+      x.hidden = false; const W = el.clientWidth, tw = x.offsetWidth; x.style.left = Math.max(0, Math.min(W - tw, px + 14)) + 'px'; x.style.top = Math.max(0, py - 10) + 'px';
+    };
+
+    function drawLadder() {
+      const el = ch1; const W = el.clientWidth; if (!W) return;
+      el.textContent = '';
+      const levels = [d.ref, d.flip, d.callWall, d.putWall, d.putWall2, d.dayLow, d.dayHigh].filter(v => v != null);
+      const wl = d.weekLow != null ? d.weekLow : d.ref * .97, wh = d.weekHigh != null ? d.weekHigh : d.ref * 1.03;
+      let lo = Math.min(...levels, wl), hi = Math.max(...levels, wh);
+      const pad = (hi - lo) * .06; lo -= pad; hi += pad;
+      const rows = d.profile.filter(r => r[0] >= lo && r[0] <= hi);
+      const step = rows.length > 1 ? Math.min(...rows.slice(1).map((r, i) => r[0] - rows[i][0])) : 1;
+      const narrow = W < 560;
+      const nRows = Math.max(1, Math.round((hi - lo) / step));
+      const rowH = Math.max(3, Math.min(14, 640 / nRows));
+      const mg = {t: 18, r: narrow ? 84 : 120, b: 10, l: narrow ? 46 : 58};
+      const H = Math.max(360, nRows * rowH + mg.t + mg.b);
+      const svg = S('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': t.lad}); el.appendChild(svg);
+      const y = v => mg.t + (hi - v) / (hi - lo) * (H - mg.t - mg.b);
+      const cx = mg.l + (W - mg.l - mg.r) * .45;
+      const mx = Math.max(1, ...rows.map(r => Math.max(r[1], r[2])));
+      const xs = v => v / mx * Math.min(cx - mg.l, W - mg.r - cx);
+      const band = (a, b, op) => svg.appendChild(S('rect', {x: mg.l, width: W - mg.l - mg.r, y: y(Math.min(hi, b)), height: Math.max(0, y(Math.max(lo, a)) - y(Math.min(hi, b))), fill: C.vio, 'fill-opacity': op}));
+      if (d.weekLow != null) band(d.weekLow, d.weekHigh, .08);
+      band(d.dayLow, d.dayHigh, .16);
+      // graduations
+      const nice = (() => { const raw = (hi - lo) / 8, p = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= raw); })();
+      for (let v = Math.ceil(lo / nice) * nice; v <= hi; v += nice) {
+        svg.appendChild(S('line', {x1: mg.l, x2: W - mg.r, y1: y(v), y2: y(v), stroke: C.line}));
+        svg.appendChild(S('text', {x: mg.l - 8, y: y(v) + 4, 'text-anchor': 'end', fill: C.mute, 'font-size': 11, 'font-family': 'Inter'}, f(v)));
+      }
+      svg.appendChild(S('line', {x1: cx, x2: cx, y1: mg.t, y2: H - mg.b, stroke: C.line2}));
+      const bh = Math.max(1.5, rowH * .72);
+      rows.forEach(r => {
+        if (r[1]) svg.appendChild(S('rect', {x: cx, y: y(r[0]) - bh / 2, width: xs(r[1]), height: bh, rx: 1.5, fill: C.up}));
+        if (r[2]) svg.appendChild(S('rect', {x: cx - xs(r[2]), y: y(r[0]) - bh / 2, width: xs(r[2]), height: bh, rx: 1.5, fill: C.down}));
+      });
+      const lines = [[d.callWall, t.cw + ' ' + f(d.callWall), C.up, '6 3'], [d.putWall, t.pw + ' ' + f(d.putWall), C.down, '6 3'],
+        [d.ref, t.price + ' ' + f(d.ref, Math.max(dec, 1)), C.text, null], [d.flip, 'Flip ' + f(d.flip), C.flip, null]];
+      if (d.putWall2 != null) lines.push([d.putWall2, t.pw + ' 2 ' + f(d.putWall2), C.down, '3 3']);
+      let last = -99;
+      lines.filter(l => l[0] != null).sort((a, b) => b[0] - a[0]).forEach(([v, lab, col, da]) => {
+        const yy = y(v);
+        const ln = S('line', {x1: mg.l, x2: W - mg.r + 4, y1: yy, y2: yy, stroke: col, 'stroke-width': da ? 1.3 : 2}); if (da) ln.setAttribute('stroke-dasharray', da); svg.appendChild(ln);
+        const ty = Math.max(yy + 4, last + 14); last = ty;
+        svg.appendChild(S('text', {x: W - mg.r + 8, y: ty, fill: col, 'font-size': narrow ? 10.5 : 11.5, 'font-weight': 600, 'font-family': 'Inter'}, lab));
+      });
+      svg.appendChild(S('text', {x: cx + 6, y: mg.t - 5, fill: C.mute, 'font-size': 11, 'font-family': 'Inter'}, t.calls + ' →'));
+      svg.appendChild(S('text', {x: cx - 6, y: mg.t - 5, 'text-anchor': 'end', fill: C.mute, 'font-size': 11, 'font-family': 'Inter'}, '← ' + t.puts));
+      const tip = tipOf(el);
+      const hit = S('rect', {x: mg.l, y: mg.t, width: W - mg.l - mg.r, height: H - mg.t - mg.b, fill: 'transparent'}); svg.appendChild(hit);
+      hit.addEventListener('mousemove', ev => {
+        const b = el.getBoundingClientRect(), py = ev.clientY - b.top, v = hi - (py - mg.t) / (H - mg.t - mg.b) * (hi - lo);
+        const r = rows.reduce((a, x) => (Math.abs(x[0] - v) < Math.abs(a[0] - v) ? x : a), rows[0]); if (!r) return;
+        showTip(el, tip, ev.clientX - b.left, py, [t.strike + ' ' + f(r[0]), t.gCall + ' : ' + fi(r[1]), t.gPut + ' : ' + fi(r[2]), t.gNet + ' : ' + fi(r[1] - r[2]), t.oi + ' : ' + fi(r[3]) + ' / ' + fi(r[4])]);
+      });
+      hit.addEventListener('mouseleave', () => { tip.hidden = true; });
+    }
+
+    function drawCurve() {
+      const el = ch2; const W = el.clientWidth; if (!W) return;
+      el.textContent = '';
+      const pts = d.curve, H = 300, mg = {t: 22, r: 14, b: 28, l: 54};
+      const x0 = pts[0][0], x1 = pts[pts.length - 1][0];
+      let y0 = Math.min(0, ...pts.map(p => p[1])), y1 = Math.max(0, ...pts.map(p => p[1])); const py = (y1 - y0) * .08; y0 -= py; y1 += py;
+      const X = v => mg.l + (v - x0) / (x1 - x0) * (W - mg.l - mg.r), Y = v => mg.t + (y1 - v) / (y1 - y0) * (H - mg.t - mg.b);
+      const svg = S('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': t.cur}); el.appendChild(svg);
+      const nice = r => { const p = Math.pow(10, Math.floor(Math.log10(r))); return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= r); };
+      const sy = nice((y1 - y0) / 5); for (let v = Math.ceil(y0 / sy) * sy; v <= y1; v += sy) { svg.appendChild(S('line', {x1: mg.l, x2: W - mg.r, y1: Y(v), y2: Y(v), stroke: C.line})); svg.appendChild(S('text', {x: mg.l - 8, y: Y(v) + 4, 'text-anchor': 'end', fill: C.mute, 'font-size': 11, 'font-family': 'Inter'}, fi(v))); }
+      const sx = nice((x1 - x0) / Math.max(3, Math.floor(W / 110))); for (let v = Math.ceil(x0 / sx) * sx; v <= x1; v += sx) svg.appendChild(S('text', {x: X(v), y: H - 8, 'text-anchor': 'middle', fill: C.mute, 'font-size': 11, 'font-family': 'Inter'}, f(v)));
+      const area = sgn => 'M' + X(x0) + ',' + Y(0) + pts.map(p => 'L' + X(p[0]).toFixed(1) + ',' + Y(sgn > 0 ? Math.max(0, p[1]) : Math.min(0, p[1])).toFixed(1)).join('') + 'L' + X(x1) + ',' + Y(0) + 'Z';
+      svg.appendChild(S('path', {d: area(1), fill: C.up, 'fill-opacity': .16}));
+      svg.appendChild(S('path', {d: area(-1), fill: C.down, 'fill-opacity': .16}));
+      svg.appendChild(S('line', {x1: mg.l, x2: W - mg.r, y1: Y(0), y2: Y(0), stroke: C.mute, 'stroke-opacity': .6}));
+      svg.appendChild(S('path', {d: 'M' + pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('L'), fill: 'none', stroke: C.vio2, 'stroke-width': 2.2}));
+      const mark = (v, lab, col, right) => { if (v == null || v < x0 || v > x1) return; svg.appendChild(S('line', {x1: X(v), x2: X(v), y1: mg.t, y2: H - mg.b, stroke: col, 'stroke-dasharray': '4 3'})); svg.appendChild(S('text', {x: X(v) + (right ? 5 : -5), y: mg.t - 6, 'text-anchor': right ? 'start' : 'end', fill: col, 'font-size': 11.5, 'font-weight': 600, 'font-family': 'Inter'}, lab)); };
+      mark(d.flip, 'Flip ' + f(d.flip), C.flip, false);
+      mark(d.ref, t.price + ' ' + f(d.ref, Math.max(dec, 1)), C.text, true);
+      svg.appendChild(S('text', {x: W - mg.r - 4, y: Y(0) - 7, 'text-anchor': 'end', fill: C.up, 'font-size': 11, 'font-family': 'Inter'}, t.damp));
+      svg.appendChild(S('text', {x: mg.l + 6, y: Y(0) + 16, fill: C.down, 'font-size': 11, 'font-family': 'Inter'}, t.ampl));
+      const dot = S('circle', {r: 4, fill: C.vio2, style: 'display:none'}); svg.appendChild(dot);
+      const tip = tipOf(el);
+      const hit = S('rect', {x: mg.l, y: mg.t, width: W - mg.l - mg.r, height: H - mg.t - mg.b, fill: 'transparent'}); svg.appendChild(hit);
+      hit.addEventListener('mousemove', ev => {
+        const b = el.getBoundingClientRect(), px = ev.clientX - b.left, v = x0 + (px - mg.l) / (W - mg.l - mg.r) * (x1 - x0);
+        const p = pts.reduce((a, q) => (Math.abs(q[0] - v) < Math.abs(a[0] - v) ? q : a), pts[0]);
+        dot.setAttribute('cx', X(p[0])); dot.setAttribute('cy', Y(p[1])); dot.style.display = '';
+        showTip(el, tip, px, ev.clientY - b.top, [t.price + ' ' + f(p[0]), t.gNet + ' : ' + fi(p[1]), p[1] >= 0 ? t.damp : t.ampl]);
+      });
+      hit.addEventListener('mouseleave', () => { tip.hidden = true; dot.style.display = 'none'; });
+    }
+    let lastW = 0;
+    const redraw = () => { const W = w.clientWidth; if (W && W !== lastW) { lastW = W; drawLadder(); drawCurve(); } };
+    if (typeof ResizeObserver !== 'undefined') { root._ro = new ResizeObserver(redraw); root._ro.observe(w); }
+    requestAnimationFrame(redraw);
+  }
+  return {render};
+})();
