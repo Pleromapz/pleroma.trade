@@ -24,12 +24,12 @@ window.PleromaGex = (() => {
       curC: 'Gamma net des dealers si le prix bougeait. Au-dessus de zéro ils freinent les mouvements, en dessous ils les amplifient.',
       damp: 'Amorti', ampl: 'Amplifié',
       strike: 'Strike', gCall: 'Gamma calls', gPut: 'Gamma puts', gNet: 'Gamma net', oi: 'Open interest calls / puts',
-      read: 'Comment lire ces niveaux',
+      read: 'Comment lire les niveaux',
       r1: ['Gamma positif', 'Les teneurs de marché se couvrent à contre-courant : le prix a tendance à osciller entre les murs.'],
       r2: ['Gamma négatif', 'Leur couverture va dans le sens du mouvement : les mouvements s’accélèrent et la volatilité augmente.'],
-      r3: ['Call wall', 'Strike où le gamma des calls est maximal : il freine souvent la hausse tant qu’il n’est pas franchi.'],
-      r4: ['Put wall', 'Strike où le gamma des puts est maximal : il attire le prix près de l’échéance et amortit les baisses en régime positif.'],
-      disc: 'Données de positionnement des options, fournies à titre informatif. Elles décrivent un instant du marché et ne constituent ni un conseil en investissement ni une promesse de résultat.'
+      r3: ['Call wall', 'Strike où le gamma des calls est élevé ou maximal : il freine souvent la hausse tant qu’il n’est pas franchi.'],
+      r4: ['Put wall', 'Strike où le gamma des puts est élevé ou maximal : il attire le prix près de l’échéance et amortit les baisses en régime positif.'],
+      disc: 'Cette analyse est fournie à titre indicatif. Elle ne constitue pas un conseil de PLEROMA sur l’évolution future de l’actif étudié. Il s’agit d’un outil d’aide à la décision. En tout état de cause, il vous appartient de procéder à une évaluation indépendante. En délivrant cette analyse, PLEROMA n’agit pas en tant que conseil.'
     },
     en: {
       upd: 'Updated {d}', und: 'Future {u}', exps: 'Expiries: {e}',
@@ -53,12 +53,12 @@ window.PleromaGex = (() => {
       curC: 'Dealers’ net gamma if price moved. Above zero they dampen moves, below zero they amplify them.',
       damp: 'Dampened', ampl: 'Amplified',
       strike: 'Strike', gCall: 'Call gamma', gPut: 'Put gamma', gNet: 'Net gamma', oi: 'Open interest calls / puts',
-      read: 'How to read these levels',
+      read: 'How to read the levels',
       r1: ['Positive gamma', 'Market makers hedge against the move: price tends to oscillate between the walls.'],
       r2: ['Negative gamma', 'Their hedging follows the move: moves accelerate and volatility rises.'],
-      r3: ['Call wall', 'Strike with the largest call gamma: it often caps upside until it breaks.'],
-      r4: ['Put wall', 'Strike with the largest put gamma: it pulls price near expiry and cushions drops in a positive regime.'],
-      disc: 'Options positioning data, for information only. It describes one moment of the market and is neither investment advice nor a promise of results.'
+      r3: ['Call wall', 'Strike where call gamma is high or at its maximum: it often caps upside until it breaks.'],
+      r4: ['Put wall', 'Strike where put gamma is high or at its maximum: it pulls price near expiry and cushions drops in a positive regime.'],
+      disc: 'This analysis is provided for information only. It does not constitute advice from PLEROMA on the future performance of the asset studied. It is a decision-support tool. In any event, it is your responsibility to carry out an independent assessment. By providing this analysis, PLEROMA does not act as an adviser.'
     }
   };
   const C = {bg: '#0d0f15', panel: '#12141c', line: '#1f2230', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', dim: '#5d6070',
@@ -90,7 +90,7 @@ window.PleromaGex = (() => {
 .gxp .rd div{border-left:3px solid var(--v);padding:2px 0 2px 12px}
 .gxp .rd b{display:block;font-weight:600;margin-bottom:2px;font-size:14px}
 .gxp .rd p{margin:0;color:${C.mute};font-size:13.5px;line-height:1.5}
-.gxp .ds{color:${C.dim};font-size:12px;line-height:1.5;margin:0}
+.gxp .ds{color:${C.mute};font-size:12.5px;line-height:1.6;margin:4px 0 0;font-style:italic;max-width:110ch}
 @media(max-width:560px){.gxp .tl{grid-template-columns:1fr 1fr;gap:10px}.gxp .t{padding:12px}.gxp .t .v{font-size:20px;white-space:normal}.gxp .t .d{display:none}.gxp .tk{font-size:15.5px}}`;
   const NS = 'http://www.w3.org/2000/svg';
   const E = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -105,6 +105,12 @@ window.PleromaGex = (() => {
     root.textContent = '';
     if (root._ro) root._ro.disconnect();
     const w = E('div', 'gxp'); root.appendChild(w);
+
+    // lecture (en premier)
+    const c3 = E('section', 'cd'); w.appendChild(c3);
+    c3.appendChild(E('h3', '', t.read));
+    const rd = E('div', 'rd'); c3.appendChild(rd);
+    [t.r1, t.r2, t.r3, t.r4].forEach(([a, b]) => { const x = E('div'); x.appendChild(E('b', '', a)); x.appendChild(E('p', '', b)); rd.appendChild(x); });
 
     const hd = E('div', 'hd'); w.appendChild(hd);
     hd.appendChild(E('h2', '', d.label || d.asset || 'Gamma exposure'));
@@ -148,11 +154,6 @@ window.PleromaGex = (() => {
     const c2 = E('section', 'cd'); w.appendChild(c2);
     c2.appendChild(E('h3', '', t.cur)); c2.appendChild(E('p', 'c', t.curC));
     const ch2 = E('div', 'ch'); c2.appendChild(ch2);
-    // lecture
-    const c3 = E('section', 'cd'); w.appendChild(c3);
-    c3.appendChild(E('h3', '', t.read));
-    const rd = E('div', 'rd'); c3.appendChild(rd);
-    [t.r1, t.r2, t.r3, t.r4].forEach(([a, b]) => { const x = E('div'); x.appendChild(E('b', '', a)); x.appendChild(E('p', '', b)); rd.appendChild(x); });
     w.appendChild(E('p', 'ds', t.disc));
 
     const tipOf = el => { let x = el.querySelector('.tip'); if (!x) { x = E('div', 'tip'); x.hidden = true; el.appendChild(x); } return x; };
