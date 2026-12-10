@@ -62,7 +62,7 @@ window.PleromaGex = (() => {
     }
   };
   const C = {bg: '#0d0f15', panel: '#12141c', line: '#1f2230', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', dim: '#5d6070',
-    vio: '#9446e0', vio2: '#b07cf0', up: '#4cc38a', down: '#e0645c', flip: '#c9a54a'};
+    vio: '#9446e0', vio2: '#b07cf0', up: '#4cc38a', down: '#e0645c', flip: '#5aa9e6'};
   const css = `
 .gxp{--v:${C.vio};color:${C.text};font-family:Inter,system-ui,sans-serif;display:grid;gap:18px}
 .gxp *{box-sizing:border-box}

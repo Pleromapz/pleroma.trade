@@ -113,6 +113,11 @@ function card(key, opts){
   }
   return c;
 }
+function gexCard(){
+  const c = card('gex', {href:'#vip', onClick: e => { e.preventDefault(); openGex(); }});
+  ['pointerenter','touchstart','focus'].forEach(ev => c.addEventListener(ev, prefetchGex, {once:true, passive:true}));
+  return c;
+}
 function draw(){
   if(!hub) return;
   hub.textContent = '';
@@ -123,25 +128,48 @@ function draw(){
   if(plan) hub.appendChild(E('span','mp', M('plan').replace('{p}', plan === 'private' ? M('priv') : plan === 'elite' ? 'Elite' : 'Essential')));
   const g = E('div','mgrid'); hub.appendChild(g);
   g.appendChild(card('ta', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openTA(); }}));
-  ['macro','gex','roro'].forEach(k => g.appendChild(!full() ? card(k, {locked:true}) : k === 'gex' ? card(k, {href:'#vip', onClick: e => { e.preventDefault(); openGex(); }}) : card(k, {soon:true})));
+  ['macro','gex','roro'].forEach(k => g.appendChild(!full() ? card(k, {locked:true}) : k === 'gex' ? gexCard() : card(k, {soon:true})));
   if(back) back.textContent = M('back');
   if(page.classList.contains('gx')) drawGex();
+  else if(full()) (window.requestIdleCallback || setTimeout)(prefetchGex);
 }
 const FLAG = 'pleroma-m-ta';
 /* ---- Gamma exposure : un rendu par actif, publié depuis l'outil Pleroma (table gex_posts, lecture réservée Elite / privé) ---- */
-let gxBox = null, gxPosts = null, gxSel = null, gxState = 'idle';
-function gexLib(){ return window.PleromaGex ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'gex-view.js?v=1'; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
-async function loadGex(){
+let gxBox = null, gxPosts = null, gxSel = null, gxState = 'idle', gxReq = null;
+const GXC = 'pleroma-gex-v1';   /* cache local : affichage immédiat, puis mise à jour silencieuse */
+const uid = () => { const t = token(); return t && t.user ? t.user.id : null; };
+try{ const c = JSON.parse(localStorage.getItem(GXC) || 'null'); if(c && Array.isArray(c.p) && c.u && c.u === uid()){ gxPosts = c.p; gxState = 'ok'; } else localStorage.removeItem(GXC); }catch(e){}
+function gexLib(){ return window.PleromaGex ? Promise.resolve() : (gexLib.p = gexLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'gex-view.js?v=3'; s.onload = ok; s.onerror = () => { gexLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function pickSel(){
+  try{ const k = sessionStorage.getItem('pleroma-m-gex'); if(k && k !== '1' && gxPosts.some(p => p.asset === k)) gxSel = k; }catch(e){}
+  if(!gxSel || !gxPosts.some(p => p.asset === gxSel)) gxSel = gxPosts[0] ? gxPosts[0].asset : null;
+}
+function fetchGex(retry){
   const t = token();
-  if(!t){ gxState = 'sign'; drawGex(); return; }
-  gxState = 'load'; drawGex();
-  try{
-    const [r] = await Promise.all([fetch(SB_URL + '/rest/v1/gex_posts?select=asset,label,posted_at,data&order=label', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}}), gexLib()]);
-    if(!r.ok) throw 0;
-    gxPosts = await r.json(); gxState = 'ok';
-    try{ const k = sessionStorage.getItem('pleroma-m-gex'); if(k && k !== '1' && gxPosts.some(p => p.asset === k)) gxSel = k; }catch(e){}
-    if(!gxSel || !gxPosts.some(p => p.asset === gxSel)) gxSel = gxPosts[0] ? gxPosts[0].asset : null;
-  }catch(e){ gxState = 'err'; }
+  if(!t) return Promise.resolve('sign');
+  if(gxReq) return gxReq;
+  gxReq = fetch(SB_URL + '/rest/v1/gex_posts?select=asset,label,posted_at,data&order=label', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}})
+    .then(async r => {
+      if(r.status === 401 && !retry){ gxReq = null; await new Promise(z => setTimeout(z, 1200)); return fetchGex(true); }
+      if(!r.ok) throw 0;
+      const p = await r.json(); gxPosts = p; gxState = 'ok';
+      try{ localStorage.setItem(GXC, JSON.stringify({u: uid(), p})); }catch(e){}
+      return 'ok';
+    })
+    .catch(() => (gxPosts ? 'ok' : 'err'))
+    .finally(() => { setTimeout(() => { gxReq = null; }, 30000); });   /* une seule requête par 30 s */
+  return gxReq;
+}
+function prefetchGex(){ gexLib().catch(() => {}); fetchGex(); }
+async function loadGex(){
+  if(!token()){ gxPosts = null; try{ localStorage.removeItem(GXC); }catch(e){} gxState = 'sign'; drawGex(); return; }
+  if(gxPosts){ gxState = 'ok'; pickSel(); }
+  else { gxState = 'load'; }
+  gexLib().then(drawGex, () => {});   /* le rendu s'affiche dès que le script est là, avec le cache si disponible */
+  drawGex();
+  const st = await fetchGex();
+  if(st === 'err' && !gxPosts) gxState = 'err';
+  if(gxPosts) pickSel();
   drawGex();
 }
 function drawGex(){
@@ -166,6 +194,7 @@ function drawGex(){
   });
   const p = gxPosts.find(x => x.asset === gxSel); const v = E('div'); gxBox.appendChild(v);
   if(p && window.PleromaGex) window.PleromaGex.render(v, Object.assign({}, p.data, {label:p.label, postedAt:p.posted_at}), L());
+  else if(p) v.appendChild(E('div','gxm', M('gxLoad')));
 }
 function openGex(){ page.classList.remove('hub'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', gxSel || '1'); sessionStorage.removeItem(FLAG); }catch(e){} window.scrollTo(0, 0); loadGex(); }
 function openTA(){ page.classList.remove('hub','gx'); try{ sessionStorage.setItem(FLAG,'1'); }catch(e){} window.scrollTo(0, 0); }
