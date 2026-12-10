@@ -24,8 +24,9 @@ const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); c
 .statgrid.two{grid-template-columns:repeat(2,1fr)}
 #tCount,#tAssets,#ampPanel,#simPanel{border-color:rgba(148,70,224,.85);box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6)}
 .st2{display:flex;gap:22px;align-items:stretch;height:100%}
-.st2 .lft{flex:0 0 auto;display:flex;flex-direction:column;min-width:120px}
-.st2 .lft .v{margin:auto 0 0}
+.st2 .lft{flex:0 0 auto;display:flex;flex-direction:column;min-width:150px}
+.st2 .lft .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 0 4px}
+.st2 .lft .v{margin:0}
 .st2 .lft .d{margin-top:6px}
 .st2 .v small{font-size:.42em;color:var(--muted);margin-left:6px;letter-spacing:0}
 .st2 .rgt{flex:1;min-width:0;border-left:1px solid var(--line);padding-left:22px;display:flex;flex-direction:column;justify-content:center}
@@ -228,7 +229,7 @@ function renderCnt(){
   if(t){
     t.textContent='';
     const w=vEl('div','st2'), l=vEl('div','lft'), r=vEl('div','rgt');
-    l.append(vEl('div','l',V('cnt.l')), vEl('div','v', sum ? sum.count.toLocaleString(loc) : '–'), vEl('div','d',V('cnt.d')));
+    const m1=vEl('div','mid'); m1.append(vEl('div','v', sum ? sum.count.toLocaleString(loc) : '–'), vEl('div','d',V('cnt.d'))); l.append(vEl('div','l',V('cnt.l')), m1);
     w.append(l, r); t.appendChild(w);
     /* histogramme par semaine (12 dernières semaines max, semaines vides comprises) */
     const wk = {}; (sum&&sum.weeks||[]).forEach(x=>{ wk[x.w]=+x.n; });
@@ -254,7 +255,7 @@ function renderCnt(){
     u.textContent='';
     const w=vEl('div','st2'), l=vEl('div','lft'), r=vEl('div','rgt');
     const v=vEl('div','v', sum ? String(ks.length) : '–'); if(sum) v.appendChild(vEl('small','',V('as.u')));
-    l.append(vEl('div','l',V('as.l')), v);
+    const m2=vEl('div','mid'); m2.appendChild(v); l.append(vEl('div','l',V('as.l')), m2);
     w.append(l, r); u.appendChild(w);
     if(ks.length){
       r.appendChild(vEl('div','cap',V('as.c')));
