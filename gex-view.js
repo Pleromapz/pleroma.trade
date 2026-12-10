@@ -69,7 +69,7 @@ window.PleromaGex = (() => {
 .gxp .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .gxp .hd h2{font:300 clamp(28px,3.6vw,40px)/1.05 Jost,Inter,sans-serif;margin:0}
 .gxp .hd .m{color:${C.mute};font-size:13px;display:flex;gap:6px 14px;flex-wrap:wrap}
-.gxp .tk{margin:0;font-size:17px;line-height:1.55;max-width:75ch;color:${C.text}}
+.gxp .tk{margin:0;font-size:17px;line-height:1.55;color:${C.text}}
 .gxp .tk b{font-weight:600}
 .gxp .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .gxp .t{border:1px solid rgba(148,70,224,.45);border-radius:14px;background:${C.panel};padding:14px 16px;box-shadow:0 0 0 1px rgba(148,70,224,.12),0 10px 34px -18px rgba(148,70,224,.6)}
