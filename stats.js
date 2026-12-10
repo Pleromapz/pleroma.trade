@@ -3,8 +3,8 @@
 {
 const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
 const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
-const VT = {fr:{"amp.t1": "Amplitude par actif", "amp.s1": "Chaque point est une analyse terminée, placé selon l’amplitude maximale atteinte après la zone, en ticks. La bande couvre la moitié centrale des trades, le trait vert marque la médiane.", "amp.mean": "moyenne", "amp.med": "Médiane", "amp.p80": "8 trades sur 10 ≥", "amp.max": "Record", "amp.cnt": "Analyses", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Métaux", "amp.c.nrg": "Énergie", "amp.none": "Pas encore de données pour cette catégorie.", "amp.n": "{n} analyses", "amp.n1": "1 analyse", "amp.avg": "Amplitude moyenne", "amp.unit": "ticks", "sim.t": "Simulation : distribution des amplitudes", "sim.s": "Testez la loi normale sur les amplitudes réelles d’un actif.", "sim.exp": "Chaque analyse terminée a une amplitude maximale : le plus grand mouvement du prix, en ticks, après la réaction sur la zone. À partir de l’historique de l’actif choisi, on calcule l’amplitude moyenne (μ) et sa dispersion, l’écart-type (σ). On suppose ensuite que les amplitudes suivent une loi normale, la fameuse courbe en cloche, et on tire 1 000 trades fictifs. Choisissez un objectif en ticks : vous voyez la part des trades qui l’auraient atteint, selon la théorie et selon la simulation.", "sim.asset": "Actif", "sim.target": "Objectif", "sim.run": "Simuler 1 000 trades", "sim.again": "Relancer la simulation", "sim.mu": "Moyenne (μ)", "sim.sd": "Écart-type (σ)", "sim.real": "Amplitudes réelles", "sim.th": "Probabilité théorique", "sim.sim": "Résultat de la simulation", "sim.reach": "d’atteindre au moins {x} ticks", "sim.few": "Il faut au moins 3 amplitudes enregistrées sur un actif pour lancer la simulation.", "sim.none": "Les données arrivent : les amplitudes des analyses terminées s’afficheront ici dès qu’elles seront renseignées.", "sim.bars": "Trades simulés", "sim.curve": "Loi normale", "cnt.l": "Analyses partagées", "cnt.d": "Depuis le 01/11/2026", "as.l": "Marchés suivis", "as.u": "actifs", "cnt.w": "Par semaine", "cnt.wk": "Semaine du {d} : {n}", "as.n": "{n}", "as.c": "Analyses par actif", "sim.warn": "Simulation statistique à but pédagogique : elle ne garantit en rien les résultats futurs."},
-en:{"amp.t1": "Range by asset", "amp.s1": "Each dot is a closed analysis, placed at the maximum range reached after the zone, in ticks. The band covers the middle half of the trades, the green mark shows the median.", "amp.mean": "average", "amp.med": "Median", "amp.p80": "8 in 10 trades ≥", "amp.max": "Max", "amp.cnt": "Analyses", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Metals", "amp.c.nrg": "Energy", "amp.none": "No data for this category yet.", "amp.n": "{n} analyses", "amp.n1": "1 analysis", "amp.avg": "Average range", "amp.unit": "ticks", "sim.t": "Simulation: range distribution", "sim.s": "Test the normal distribution on an asset’s real ranges.", "sim.exp": "Each closed analysis has a maximum range: the largest price move, in ticks, after the reaction at the zone. From the chosen asset’s history we compute the average range (μ) and its spread, the standard deviation (σ). We then assume ranges follow a normal distribution, the well-known bell curve, and draw 1,000 simulated trades. Pick a target in ticks to see the share of trades that would have reached it, in theory and in the simulation.", "sim.asset": "Asset", "sim.target": "Target", "sim.run": "Simulate 1,000 trades", "sim.again": "Run again", "sim.mu": "Average (μ)", "sim.sd": "Std. deviation (σ)", "sim.real": "Real ranges", "sim.th": "Theoretical probability", "sim.sim": "Simulation result", "sim.reach": "of reaching at least {x} ticks", "sim.few": "At least 3 recorded ranges on an asset are needed to run the simulation.", "sim.none": "Data is on its way: ranges from closed analyses will appear here as soon as they are recorded.", "sim.bars": "Simulated trades", "sim.curve": "Normal distribution", "cnt.l": "Analyses shared", "cnt.d": "Since 11/01/2026", "as.l": "Markets covered", "as.u": "assets", "cnt.w": "Per week", "cnt.wk": "Week of {d}: {n}", "as.n": "{n}", "as.c": "Analyses per asset", "sim.warn": "Statistical simulation for educational purposes only: it does not guarantee future results."}};
+const VT = {fr:{"amp.t1": "Amplitude par actif", "amp.s1": "Chaque point est une analyse terminée, placé selon l’amplitude maximale atteinte après la zone, en ticks. La bande couvre la moitié centrale des trades, le trait vert marque la médiane.", "amp.mean": "moyenne", "amp.med": "Médiane", "amp.p80": "8 trades sur 10 ≥", "amp.max": "Record", "amp.cnt": "Analyses", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Métaux", "amp.c.nrg": "Énergie", "amp.none": "Pas encore de données pour cette catégorie.", "amp.n": "{n} analyses", "amp.n1": "1 analyse", "amp.avg": "Amplitude moyenne", "amp.unit": "ticks", "sim.t": "Simulation : distribution des amplitudes", "sim.s": "Testez la loi normale sur les amplitudes réelles d’un actif.", "sim.exp": "Chaque analyse terminée a une amplitude maximale : le plus grand mouvement du prix, en ticks, après la réaction sur la zone. À partir de l’historique de l’actif choisi, on calcule l’amplitude moyenne (μ) et sa dispersion, l’écart-type (σ). On suppose ensuite que les amplitudes suivent une loi normale, la fameuse courbe en cloche, et on tire 1 000 trades fictifs. Choisissez un objectif en ticks : vous voyez la part des trades qui l’auraient atteint, selon la théorie et selon la simulation.", "sim.asset": "Actif", "sim.target": "Objectif", "sim.run": "Simuler 1 000 trades", "sim.again": "Relancer la simulation", "sim.mu": "Moyenne (μ)", "sim.sd": "Écart-type (σ)", "sim.real": "Amplitudes réelles", "sim.th": "Probabilité théorique", "sim.sim": "Résultat de la simulation", "sim.reach": "d’atteindre au moins {x} ticks", "sim.few": "Il faut au moins 3 amplitudes enregistrées sur un actif pour lancer la simulation.", "sim.none": "Les données arrivent : les amplitudes des analyses terminées s’afficheront ici dès qu’elles seront renseignées.", "sim.bars": "Trades simulés", "sim.curve": "Loi normale", "cnt.l": "Analyses partagées", "cnt.d": "Depuis le 01/11/2026", "as.l": "Marchés suivis", "as.u": "actifs", "cnt.w": "Par mois", "cnt.wk": "{d} : {n}", "as.n": "{n}", "as.c": "Analyses par actif", "sim.warn": "Simulation statistique à but pédagogique : elle ne garantit en rien les résultats futurs."},
+en:{"amp.t1": "Range by asset", "amp.s1": "Each dot is a closed analysis, placed at the maximum range reached after the zone, in ticks. The band covers the middle half of the trades, the green mark shows the median.", "amp.mean": "average", "amp.med": "Median", "amp.p80": "8 in 10 trades ≥", "amp.max": "Max", "amp.cnt": "Analyses", "amp.c.idx": "Indices", "amp.c.fx": "Forex", "amp.c.met": "Metals", "amp.c.nrg": "Energy", "amp.none": "No data for this category yet.", "amp.n": "{n} analyses", "amp.n1": "1 analysis", "amp.avg": "Average range", "amp.unit": "ticks", "sim.t": "Simulation: range distribution", "sim.s": "Test the normal distribution on an asset’s real ranges.", "sim.exp": "Each closed analysis has a maximum range: the largest price move, in ticks, after the reaction at the zone. From the chosen asset’s history we compute the average range (μ) and its spread, the standard deviation (σ). We then assume ranges follow a normal distribution, the well-known bell curve, and draw 1,000 simulated trades. Pick a target in ticks to see the share of trades that would have reached it, in theory and in the simulation.", "sim.asset": "Asset", "sim.target": "Target", "sim.run": "Simulate 1,000 trades", "sim.again": "Run again", "sim.mu": "Average (μ)", "sim.sd": "Std. deviation (σ)", "sim.real": "Real ranges", "sim.th": "Theoretical probability", "sim.sim": "Simulation result", "sim.reach": "of reaching at least {x} ticks", "sim.few": "At least 3 recorded ranges on an asset are needed to run the simulation.", "sim.none": "Data is on its way: ranges from closed analyses will appear here as soon as they are recorded.", "sim.bars": "Simulated trades", "sim.curve": "Normal distribution", "cnt.l": "Analyses shared", "cnt.d": "Since 11/01/2026", "as.l": "Markets covered", "as.u": "assets", "cnt.w": "Per month", "cnt.wk": "{d}: {n}", "as.n": "{n}", "as.c": "Analyses per asset", "sim.warn": "Statistical simulation for educational purposes only: it does not guarantee future results."}};
 VT.fr['vip.loading'] = 'Chargement…'; VT.en['vip.loading'] = 'Loading…';
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const V = k => VT[L()][k];
@@ -31,9 +31,9 @@ const assetOf = a => { const t = [a.title, a.asset].filter(Boolean).join(' '); c
 .st2 .v small{font-size:.42em;color:var(--muted);margin-left:6px;letter-spacing:0}
 .st2 .rgt{flex:1;min-width:0;border-left:1px solid var(--line);padding-left:22px;display:flex;flex-direction:column;justify-content:center}
 .st2 .cap{font:11.5px var(--sans);color:var(--dim);margin-bottom:8px}
-.wk{display:flex;align-items:flex-end;gap:6px;height:74px}
+.wk{display:flex;align-items:flex-end;gap:14px;height:74px}
 .wk div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
-.wk i{display:block;width:100%;max-width:30px;border-radius:3px 3px 1px 1px;background:rgba(148,70,224,.55);min-height:2px}
+.wk i{display:block;width:100%;max-width:64px;border-radius:3px 3px 1px 1px;background:rgba(148,70,224,.55);min-height:2px}
 .wk div:last-child i{background:#b07cf0}
 .wk b{font:500 11px var(--sans);color:var(--muted);margin-bottom:3px}
 .wk span{font:10.5px var(--sans);color:var(--dim);margin-top:5px;white-space:nowrap}
@@ -221,7 +221,7 @@ function simulate(mu, sd, N){
 }
 
 /* Tuiles : nombre d'analyses partagées depuis le 01/11/2026 (en cours + terminées) et marchés suivis — mis à jour automatiquement */
-const CNT_KEY='pleroma-sum-v2';
+const CNT_KEY='pleroma-sum-v3';
 let sum=null; try{ const c=JSON.parse(localStorage.getItem(CNT_KEY)||'null'); if(c && typeof c.count==='number') sum=c; }catch(e){}
 function renderCnt(){
   const loc = L()==='en'?'en-US':'fr-FR';
@@ -231,20 +231,17 @@ function renderCnt(){
     const w=vEl('div','st2'), l=vEl('div','lft'), r=vEl('div','rgt');
     const m1=vEl('div','mid'); m1.append(vEl('div','v', sum ? sum.count.toLocaleString(loc) : '–'), vEl('div','d',V('cnt.d'))); l.append(vEl('div','l',V('cnt.l')), m1);
     w.append(l, r); t.appendChild(w);
-    /* histogramme par semaine (12 dernières semaines max, semaines vides comprises) */
-    const wk = {}; (sum&&sum.weeks||[]).forEach(x=>{ wk[x.w]=+x.n; });
-    const mon = d => { const x=new Date(d); const k=(x.getDay()+6)%7; x.setDate(x.getDate()-k); x.setHours(12,0,0,0); return x; };
-    const key = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-    const list=[]; for(let d=mon(new Date(2026,10,1)), end=mon(new Date()); d<=end; d.setDate(d.getDate()+7)) list.push([new Date(d), wk[key(d)]||0]);
-    while(list.length>1 && !list[0][1]) list.shift();
+    /* histogramme par mois (12 derniers mois max, mois vides compris) */
+    const mm = {}; (sum&&sum.months||[]).forEach(x=>{ mm[x.m]=+x.n; });
+    const list=[]; const now=new Date(); for(let d=new Date(2026,10,1,12); d<=now; d.setMonth(d.getMonth()+1)) list.push([new Date(d), mm[d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')]||0]);
     const show = list.slice(-12), mx = Math.max(1, ...show.map(x=>x[1]));
     if(sum && show.length){
       r.appendChild(vEl('div','cap',V('cnt.w')));
       const bars=vEl('div','wk');
-      show.forEach(([d,n],i)=>{ const c=vEl('div'); const lab=d.toLocaleDateString(loc,{day:'2-digit',month:'2-digit'});
-        c.title=V('cnt.wk').replace('{d}',lab).replace('{n}',n);
+      show.forEach(([d,n],i)=>{ const c=vEl('div'); const lab=d.toLocaleDateString(loc,{month: show.length<=4 ? 'long' : 'short'}).replace(/^./,c=>c.toUpperCase()); const full=d.toLocaleDateString(loc,{month:'long',year:'numeric'});
+        c.title=V('cnt.wk').replace('{d}',full).replace('{n}',n);
         c.appendChild(vEl('b','',n?String(n):'')); const bar=vEl('i'); bar.style.height=Math.round(n/mx*48)+'px'; c.appendChild(bar);
-        c.appendChild(vEl('span','', (show.length<=8 || i%2===show.length%2 || i===show.length-1) ? lab : '')); bars.appendChild(c); });
+        c.appendChild(vEl('span','', lab)); bars.appendChild(c); });
       r.appendChild(bars);
     } else r.remove();
   }
@@ -270,7 +267,7 @@ async function loadCnt(){
   try{
     const r=await fetch(SB_URL+'/rest/v1/rpc/analyses_summary',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:'{}'});
     if(!r.ok) throw 0;
-    const j=await r.json(); sum={count:+j.count||0, assets:Array.isArray(j.assets)?j.assets:[], per_asset:j.per_asset||{}, weeks:Array.isArray(j.weeks)?j.weeks:[]};
+    const j=await r.json(); sum={count:+j.count||0, assets:Array.isArray(j.assets)?j.assets:[], per_asset:j.per_asset||{}, months:Array.isArray(j.months)?j.months:[]};
     try{ localStorage.setItem(CNT_KEY,JSON.stringify(sum)); }catch(e){}
   }catch(e){}
   renderCnt();
