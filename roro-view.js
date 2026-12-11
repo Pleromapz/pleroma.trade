@@ -7,12 +7,14 @@ window.PleromaRoro = (() => {
       eu: 'Euphorie excessive', onx: 'Risk-on extrême', on: 'Risk-on', lon: 'Léger risk-on', neu: 'Neutre', loff: 'Léger risk-off', off: 'Risk-off', offx: 'Risk-off extrême', pa: 'Panique',
       onD: 'Favorable aux actions', offD: 'Rotation vers les actifs défensifs', empty: 'Les premières données arriveront dès la prochaine mise à jour.',
       r: {m: '1 mois', q: '3 mois', h: '6 mois', y: '1 an', a: 'Tout'},
-      why: ['Pourquoi +1,75 et −2 ?', 'En général, les marchés baissent plus fort et plus vite qu’ils ne montent : l’indice descend donc plus souvent et plus loin dans le négatif qu’il ne grimpe dans le positif. Les deux seuils extrêmes ne sont pas symétriques pour en tenir compte. Depuis 2022, l’indice n’a dépassé +1,75 (Euphorie excessive) que 0,8 % des jours, et n’est passé sous −2 (Panique) que 0,9 % des jours : ces deux niveaux signalent des situations aussi rares l’une que l’autre.']},
+      why: ['Pourquoi l’euphorie excessive est à +1,75 et la panique à −2 ?', 'En général, les marchés baissent plus fort et plus vite qu’ils ne montent : l’indice descend donc plus souvent et plus loin dans le négatif qu’il ne grimpe dans le positif. Les deux seuils extrêmes ne sont pas symétriques pour en tenir compte : la panique est placée plus loin que l’euphorie, afin que chacun de ces niveaux ne soit atteint que dans des situations exceptionnelles.'],
+      st: {t: 'Statistiques', s: 'Fréquence de chaque niveau sur les clôtures journalières depuis {y}, et temps de retour en zone neutre (entre −1 et +1) après l’avoir atteint.', d: 'des jours', ep: '{n} fois', ep1: '1 fois', back: 'retour en zone neutre en {d} j en moyenne', back1: 'retour en zone neutre en 1 j en moyenne', none: 'jamais atteint', mk: 'Extrême atteint'}},
     en: {now: 'Current RORO Index', upd: 'Updated {d}', curve: 'History', dyn: 'Live score', wk: 'Weekly score',
       eu: 'Excessive euphoria', onx: 'Extreme risk-on', on: 'Risk-on', lon: 'Mild risk-on', neu: 'Neutral', loff: 'Mild risk-off', off: 'Risk-off', offx: 'Extreme risk-off', pa: 'Panic',
       onD: 'Supportive for equities', offD: 'Rotation into defensive assets', empty: 'The first data will arrive with the next update.',
       r: {m: '1 mo', q: '3 mo', h: '6 mo', y: '1 yr', a: 'All'},
-      why: ['Why +1.75 and −2?', 'Markets usually fall harder and faster than they rise, so the index drops more often and further into negative territory than it climbs into positive territory. The two extreme thresholds are not symmetrical to reflect this. Since 2022, the index has been above +1.75 (Excessive euphoria) on only 0.8% of days, and below −2 (Panic) on only 0.9% of days: both levels flag equally rare situations.']}
+      why: ['Why is excessive euphoria at +1.75 and panic at −2?', 'Markets usually fall harder and faster than they rise, so the index drops more often and further into negative territory than it climbs into positive territory. The two extreme thresholds are not symmetrical to reflect this: panic sits further out than euphoria, so that each level is only reached in exceptional situations.'],
+      st: {t: 'Statistics', s: 'How often each level was reached on daily closes since {y}, and how long the index took to return to the neutral zone (between −1 and +1) afterwards.', d: 'of days', ep: '{n} times', ep1: 'once', back: 'back to neutral in {d} days on average', back1: 'back to neutral in 1 day on average', none: 'never reached', mk: 'Extreme reached'}}
   };
   const C = {panel: '#12141c', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', vio: '#9446e0', vio2: '#b07cf0', on: '#5b8cff', off: '#f0566c', neu: '#8a8d99'};
   const css = `
@@ -44,6 +46,15 @@ window.PleromaRoro = (() => {
 .pro .prwhy{margin-top:16px;padding-top:14px;border-top:1px solid ${C.line2}}
 .pro .prwhy b{display:block;font:600 14px Inter,sans-serif;margin-bottom:6px}
 .pro .prwhy p{margin:0;color:#c4c7d2;font-size:14px;line-height:1.6;max-width:90ch}
+.pro .prsh{font:600 18px Inter,sans-serif;margin:0 0 6px}
+.pro .prss{color:${C.mute};font-size:13.5px;margin:0 0 16px;line-height:1.5}
+.pro .prst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.pro .prst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pro .prsb{border:1px solid ${C.line2};border-radius:12px;padding:14px 16px;background:#0d0f15}
+.pro .prsl{font:600 13px Inter,sans-serif;margin-bottom:8px}
+.pro .prsv{font:300 32px/1 Jost,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.pro .prsd{color:${C.mute};font-size:12px;margin:4px 0 8px}
+.pro .prse{color:#c4c7d2;font-size:12.5px;line-height:1.45}
 .pro .pre{color:${C.mute};padding:18px;border:1px solid ${C.line2};border-radius:12px;background:${C.panel}}`;
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const NS = 'http://www.w3.org/2000/svg';
@@ -104,8 +115,32 @@ window.PleromaRoro = (() => {
       tx.textContent = new Date(tt).toLocaleDateString(loc, t1 - t0 > 200 * 864e5 ? {month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short'}); svg.appendChild(tx); }
     const path = (key, step) => { let d = ''; P.forEach((p, i) => { if (p[key] == null) return; const x = X(p.ts).toFixed(1), y = Y(+p[key]).toFixed(1); d += d ? (step ? `H${x}V${y}` : `L${x},${y}`) : `M${x},${y}`; }); return d; };
     svg.appendChild(S('path', {d: path('score_w', true), fill: 'none', stroke: C.vio2, 'stroke-width': 2.2}));
+    /* repère à chaque entrée dans un extrême (Euphorie excessive / Panique) */
+    let inX = 0; P.forEach(p => { const val = p.score_w != null ? +p.score_w : +p.score, xz = val >= 1.75 ? 1 : val <= -2 ? -1 : 0;
+      if (xz && xz !== inX) { const m = S('circle', {cx: X(p.ts), cy: Y(val), r: 5.5, fill: xz > 0 ? C.on : C.off, stroke: '#fff', 'stroke-width': 1.5}); const ti = S('title', {}); ti.textContent = t.st.mk + ' : ' + t[xz > 0 ? 'eu' : 'pa']; m.appendChild(ti); svg.appendChild(m); }
+      inX = xz; });
     if (pr <= 40) LV.forEach(([v, k]) => { const sp = E('span', '', (v > 0 ? '+' : '') + String(v).replace('.', L === 'en' ? '.' : ',') + ' ' + t[k]); sp.style.color = v > 0 ? C.on : C.off; lvTxt.appendChild(sp); });
     const wy = E('div', 'prwhy'); wy.appendChild(E('b', '', t.why[0])); wy.appendChild(E('p', '', t.why[1])); c2.appendChild(wy);
+    /* statistiques sur l'historique journalier : fréquence de chaque niveau et retour en zone neutre */
+    const D = (opts.daily || []).map(r => [r[0], r[1] != null ? +r[1] : +r[2]]).filter(r => isFinite(r[1]));
+    if (D.length > 20) {
+      const c3 = E('div', 'prc'); w.appendChild(c3);
+      c3.appendChild(E('h3', 'prsh', t.st.t)); c3.appendChild(E('p', 'prss', t.st.s.replace('{y}', D[0][0].slice(0, 4))));
+      const grid = E('div', 'prst'); c3.appendChild(grid);
+      const pct = x => x.toLocaleString(loc, {maximumFractionDigits: 1}) + ' %';
+      LV.forEach(([lv, key]) => {
+        const beyond = x => lv > 0 ? x >= lv : x <= lv, out = x => lv > 0 ? x > 1 : x < -1;
+        const n = D.filter(r => beyond(r[1])).length;
+        let eps = 0, waits = [];
+        for (let i = 0; i < D.length; i++) if (beyond(D[i][1]) && !(i && beyond(D[i - 1][1]))) { eps++; let j = i; while (j < D.length && out(D[j][1])) j++; if (j < D.length) waits.push(j - i); }
+        const box = E('div', 'prsb'); box.style.borderColor = (lv > 0 ? C.on : C.off) + '66';
+        const hd = E('div', 'prsl'); hd.textContent = (lv > 0 ? '+' : '') + String(lv).replace('.', L === 'en' ? '.' : ',') + ' · ' + t[key]; hd.style.color = lv > 0 ? C.on : C.off; box.appendChild(hd);
+        const big = E('div', 'prsv', pct(100 * n / D.length)); box.appendChild(big); box.appendChild(E('div', 'prsd', t.st.d));
+        if (!eps) box.appendChild(E('div', 'prse', t.st.none));
+        else { box.appendChild(E('div', 'prse', eps === 1 ? t.st.ep1 : t.st.ep.replace('{n}', eps)));
+          if (waits.length && Math.abs(lv) > 1) { const avg = Math.round(waits.reduce((a, b) => a + b, 0) / waits.length * 10) / 10; box.appendChild(E('div', 'prse', avg <= 1 ? t.st.back1 : t.st.back.replace('{d}', avg.toLocaleString(loc)))); } }
+        grid.appendChild(box); });
+    }
     const cur = S('circle', {r: 4, fill: '#fff', stroke: C.vio, 'stroke-width': 2, cx: X(last.ts), cy: Y(last.score_w != null ? +last.score_w : s)}); svg.appendChild(cur);
     /* info au survol */
     const tip = E('div', 'prtip'); wr.appendChild(tip);
