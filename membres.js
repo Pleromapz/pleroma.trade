@@ -326,6 +326,7 @@ function drawMac(){
   const tabs = E('div','mtabs'); mcBox.appendChild(tabs);
   const t1 = E('button','on', M('mcTab1')); t1.type = 'button'; tabs.appendChild(t1);
   const t2 = E('button','', M('mcTab2')); t2.type = 'button'; t2.disabled = true; tabs.appendChild(t2);
+  return;   /* contenu du calendrier retiré en attendant la nouvelle version */
   const box = E('div','mcal'); mcBox.appendChild(box);
   /* filtres + fuseau + Save */
   const fb = E('div','mcf'); box.appendChild(fb);
@@ -433,12 +434,7 @@ function drawMac(){
     box.appendChild(tb);
   });
 }
-async function loadMac(){
-  drawMac();
-  await fetchEcon(); if(page.classList.contains('mc')) drawMac();
-  clearInterval(mcTimer);
-  mcTimer = setInterval(() => { if(!page.classList.contains('mc') || document.hidden) return; fetchEcon().then(() => { if(page.classList.contains('mc')) drawMac(); }); }, 5 * 60 * 1000);
-}
+function loadMac(){ clearInterval(mcTimer); drawMac(); }
 function openMac(){ page.classList.remove('hub','gx'); page.classList.add('mc'); try{ sessionStorage.setItem('pleroma-m-mac','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
 function openGex(){ page.classList.remove('hub','mc'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', gxSel || '1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); loadGex(); }
 function openTA(){ page.classList.remove('hub','gx','mc'); try{ sessionStorage.setItem(FLAG,'1'); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); }
