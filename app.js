@@ -255,8 +255,12 @@ function route(){
   if(current==='stats')renderCharts();
 }
 window.addEventListener('hashchange',route);
-document.querySelectorAll('a[href="#"]:not(.discord-link):not(.lnk-yt2):not(.lnk-tt2):not(.lnk-ig2):not([id^="lnk-"])').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash){history.pushState('',document.title,location.pathname+location.search);}route();}));
-window.addEventListener('popstate',route);
+document.querySelectorAll('a[href="#"]:not(.discord-link):not(.lnk-yt2):not(.lnk-tt2):not(.lnk-ig2):not([id^="lnk-"])').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash){history.pushState('',document.title,location.pathname+location.search);}lastHash='';route();}));
+/* un clic sur le lien de la page déjà ouverte (ex. « Membre » deux fois) ne déclenche que popstate, pas hashchange :
+   on relance alors la navigation complète pour que chaque page (VIP, tuto…) se réaffiche, sans repasser par l'accueil */
+let lastHash=location.hash;
+window.addEventListener('hashchange',()=>{lastHash=location.hash;});
+window.addEventListener('popstate',()=>{if(location.hash===lastHash)window.dispatchEvent(new HashChangeEvent('hashchange'));});
 
 /* ========= Explorer en bas de chaque page ========= */
 const tilesTpl=document.querySelector('#p-home .tiles');
