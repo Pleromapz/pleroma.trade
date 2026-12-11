@@ -93,7 +93,7 @@ window.PleromaRoro = (() => {
     const c2 = E('div', 'prc'); w.appendChild(c2);
     const k = E('div', 'prk'); k.appendChild(E('h3', '', t.curve)); c2.appendChild(k);
     const rb = E('div', 'prb'); k.appendChild(rb);
-    const range = t.r[opts.range] ? opts.range : 'h';
+    const range = t.r[opts.range] ? opts.range : 'y';
     ['m', 'q', 'h', 'y', 'a'].forEach(r => { const x = E('button', r === range ? 'on' : '', t.r[r]); x.type = 'button'; x.addEventListener('click', () => opts.onRange && opts.onRange(r)); rb.appendChild(x); });
     const lg = E('div', 'prlg'); [[t.wk, C.vio2]].forEach(([n, cc]) => { const sp = E('span'); const i = E('i'); i.style.background = cc; sp.append(i, document.createTextNode(n)); lg.appendChild(sp); }); c2.appendChild(lg);
     const from = range === 'a' ? 0 : Date.parse(last.ts) - ({m: 31, q: 92, h: 183, y: 366})[range] * 864e5;
@@ -102,7 +102,9 @@ window.PleromaRoro = (() => {
     const lvTxt = E('div', 'prlv'); c2.appendChild(lvTxt);
     const W = Math.max(300, Math.round(wr.clientWidth || 900)), H = W < 600 ? 340 : 460, pl = 34, pr = W < 600 ? 8 : 132, pt = 12, pb = 26;
     const svg = S('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.curve}); wr.appendChild(svg);
-    const t0 = Date.parse(P[0].ts), t1 = Math.max(Date.parse(P[P.length - 1].ts), t0 + 1);
+    const t0 = Date.parse(P[0].ts), tL = Math.max(Date.parse(P[P.length - 1].ts), t0 + 1);
+    /* petit espace libre après le dernier point, pour bien voir la valeur en cours */
+    const gap = W < 600 ? 36 : 90, t1 = tL + (tL - t0) * gap / Math.max(1, W - pl - pr - gap);
     const X = ts => pl + (Date.parse(ts) - t0) / (t1 - t0) * (W - pl - pr);
     /* échelle resserrée (±2,5) pour bien lire les niveaux, élargie seulement si une valeur dépasse */
     const YM = Math.max(2.5, Math.ceil(Math.max(...P.map(p => Math.abs(+(p.score_w != null ? p.score_w : p.score) || 0))) * 2) / 2);
