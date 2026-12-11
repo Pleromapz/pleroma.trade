@@ -72,7 +72,7 @@ window.PleromaMacro = (() => {
     [['week', t.week, t.weekS], ['macro', t.macro, t.macroS]].forEach(([k, title, sub], i) => {
       const sec = data[k] || {}, paras = (sec[L] && sec[L].length ? sec[L] : sec.fr || sec.en || []);
       if (!paras.length && !edit) return;
-      const c = E('section', 'pmc' + (i === 0 ? ' first' : '')); w.appendChild(c);
+      const c = E('section', 'pmc first'); w.appendChild(c);
       const th = E('div', 'pmt'); const ic = E('i'); ic.innerHTML = IC[k]; th.appendChild(ic);
       const tt = E('div'); tt.appendChild(E('h3', '', title)); tt.appendChild(E('small', '', sub)); th.appendChild(tt); c.appendChild(th);
       paras.forEach((txt, j) => {
@@ -85,5 +85,132 @@ window.PleromaMacro = (() => {
       });
     });
   }
-  return {render};
+
+  /* ---- Banques centrales ----
+     banque = {date, tone:{s:-2|-1|1|2, fr:[raisons], en:[...]}, now:{fr:[...], en:[...]}, ind:[{fr,en}], tools:{rates|omo|rrr|qe|qt:{on, fr, en}}, src:{proj|min|press|mpr|dec: 'YYYY-MM-DD'}} */
+  const BK = {
+    ecb: {fr: 'Banque centrale européenne (BCE)', en: 'European Central Bank (ECB)'},
+    fed: {fr: 'Réserve fédérale américaine (Fed)', en: 'US Federal Reserve (Fed)'},
+    boe: {fr: 'Banque d’Angleterre (BoE)', en: 'Bank of England (BoE)'}
+  };
+  const TL = {
+    rates: {fr: 'Taux directeurs', en: 'Policy rates'},
+    omo: {fr: 'Opérations d’open market (OMO)', en: 'Open market operations (OMO)'},
+    rrr: {fr: 'Réserves obligatoires (RRR)', en: 'Reserve requirements (RRR)'},
+    qe: {fr: 'Assouplissement quantitatif (QE)', en: 'Quantitative easing (QE)'},
+    qt: {fr: 'Resserrement quantitatif (QT)', en: 'Quantitative tightening (QT)'}
+  };
+  const BT = {
+    fr: {sec: 'Banques centrales', tone: 'Ton de la banque centrale', now: 'Où en est-on', dec: 'Dernière décision', ind: 'Indicateurs surveillés', tools: 'Outils utilisés',
+      hawk: 'Hawkish', dove: 'Dovish', s1: 'plutôt', s2: 'nettement', on: 'Utilisé', off: 'Non utilisé', none: 'Analyse bientôt disponible pour cette banque centrale.',
+      src: {proj: 'Projections économiques du {d}', min: 'Minutes du {d}', press: 'Conférence de presse du {d}', mpr: 'Monetary Policy Report du {d}', dec: 'Décision du {d}'},
+      hint: 'Hawkish : plutôt favorable à des taux élevés pour freiner l’inflation. Dovish : plutôt favorable à des taux bas pour soutenir l’économie.'},
+    en: {sec: 'Central banks', tone: 'Central bank stance', now: 'Where things stand', dec: 'Latest decision', ind: 'Indicators they watch', tools: 'Tools in use',
+      hawk: 'Hawkish', dove: 'Dovish', s1: 'leaning', s2: 'clearly', on: 'In use', off: 'Not in use', none: 'Analysis coming soon for this central bank.',
+      src: {proj: 'Economic projections of {d}', min: 'Minutes of {d}', press: 'Press conference of {d}', mpr: 'Monetary Policy Report of {d}', dec: 'Decision of {d}'},
+      hint: 'Hawkish: leaning towards high rates to curb inflation. Dovish: leaning towards low rates to support the economy.'}
+  };
+  const bcss = `
+.pbk{display:grid;gap:14px}
+.pbk .pbf{display:flex;gap:8px;flex-wrap:wrap}
+.pbk .pbf button{border:1px solid ${C.line2};background:${C.panel};color:${C.mute};border-radius:999px;padding:9px 16px;font:500 14px Inter,sans-serif;cursor:pointer}
+.pbk .pbf button.on{border-color:${C.vio};color:${C.text};background:rgba(148,70,224,.18);box-shadow:0 0 0 1px rgba(148,70,224,.4)}
+.pbk .pbc{border:1px solid rgba(148,70,224,.55);border-radius:16px;background:${C.panel};box-shadow:0 0 0 1px rgba(148,70,224,.14),0 14px 40px -20px rgba(148,70,224,.6);padding:clamp(18px,2.6vw,28px);display:grid;gap:22px}
+.pbk .pbg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+@media(max-width:820px){.pbk .pbg{grid-template-columns:1fr}}
+.pbk h4{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${C.vio2};margin:0 0 10px}
+.pbk ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.pbk li{font-size:15px;line-height:1.6;color:#d6d6de}
+.pbk li b{color:#fff;font-weight:600}
+.pbk .pbt{display:grid;gap:12px}
+.pbk .pbv{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pbk .pbv strong{font:600 22px Inter,sans-serif}
+.pbk .pbv strong.h{color:#f08a6c}.pbk .pbv strong.d{color:#5aa9e6}
+.pbk .pbv small{color:${C.mute};font-size:13px}
+.pbk .pbz{position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,#5aa9e6,#2a2e3e 50%,#f08a6c);max-width:420px}
+.pbk .pbz i{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid ${C.vio};transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(148,70,224,.25)}
+.pbk .pbz + div{display:flex;justify-content:space-between;max-width:420px;font-size:12px;color:${C.mute};margin-top:6px}
+.pbk .pbo{display:grid;gap:8px}
+.pbk .pbo div{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start}
+.pbk .pbo span{font:600 11px Inter,sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap;margin-top:2px}
+.pbk .pbo span.on{background:rgba(76,195,138,.16);color:#6fd7a4;border:1px solid rgba(76,195,138,.45)}
+.pbk .pbo span.off{background:none;color:${C.mute};border:1px solid ${C.line2}}
+.pbk .pbo p{margin:0;font-size:14.5px;line-height:1.5;color:#d6d6de}
+.pbk .pbo p b{color:#fff}
+.pbk .pbo div.off p{color:${C.mute}}
+.pbk .pbs{color:${C.mute};font-size:12.5px;margin:0}
+.pbk .pbn{color:${C.mute};font-size:12.5px;font-style:italic;margin:0}
+.pbk .pbe{color:${C.mute};padding:18px;border:1px solid ${C.line2};border-radius:12px;background:${C.panel}}
+.pbk.ed [contenteditable]{outline:1px dashed transparent;border-radius:6px;cursor:text}
+.pbk.ed [contenteditable]:hover{outline-color:${C.line2}}
+.pbk.ed [contenteditable]:focus{outline-color:${C.vio};background:#0d0f15}
+.pbk.ed .pbv strong,.pbk.ed .pbo span{cursor:pointer}`;
+  /* une banque : carte complète. edit = textes modifiables, clic sur le ton / un outil pour le changer */
+  function renderBank(root, bank, d, lang, opts) {
+    opts = opts || {};
+    const L = lang === 'en' ? 'en' : 'fr', t = BT[L], loc = L === 'en' ? 'en-GB' : 'fr-FR', edit = !!opts.edit;
+    if (!document.getElementById('pma-css')) { const x = E('style'); x.id = 'pma-css'; x.textContent = css; document.head.appendChild(x); }
+    if (!document.getElementById('pbk-css')) { const x = E('style'); x.id = 'pbk-css'; x.textContent = bcss; document.head.appendChild(x); }
+    root.textContent = '';
+    const w = E('div', 'pbk' + (edit ? ' ed' : '')); root.appendChild(w);
+    if (!d || !(d.tone || d.now)) { w.appendChild(E('div', 'pbe', t.none)); return; }
+    const ch = () => { if (opts.onChange) opts.onChange(d); };
+    const redraw = () => { ch(); renderBank(root, bank, d, lang, opts); };
+    const fmt = x => new Date(x + 'T12:00:00Z').toLocaleDateString(loc, {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+    const list = (arr, obj, key) => { const ul = E('ul'); (arr || []).forEach((txt, j) => { const li = E('li');
+      if (edit) { li.textContent = txt; li.contentEditable = 'plaintext-only'; li.addEventListener('blur', () => { obj[key][j] = li.textContent.trim(); ch(); }); } else rich(li, txt);
+      ul.appendChild(li); }); return ul; };
+    const loc2 = o => (o && (o[L] && o[L].length ? o[L] : o.fr || o.en)) || [];
+    const c = E('div', 'pbc'); w.appendChild(c);
+    /* ton */
+    if (d.tone) {
+      const box = E('div', 'pbt'); c.appendChild(box); box.appendChild(E('h4', '', t.tone));
+      const s = [-2, -1, 1, 2].includes(+d.tone.s) ? +d.tone.s : 1;
+      const v = E('div', 'pbv'); box.appendChild(v);
+      const st = E('strong', s > 0 ? 'h' : 'd', (s > 0 ? t.hawk : t.dove)); v.appendChild(st);
+      v.appendChild(E('small', '', Math.abs(s) === 2 ? t.s2 : t.s1));
+      if (edit) st.addEventListener('click', () => { const order = [-2, -1, 1, 2]; d.tone.s = order[(order.indexOf(s) + 1) % 4]; redraw(); });
+      const z = E('div', 'pbz'); const dot = E('i'); dot.style.left = ({'-2': 8, '-1': 32, '1': 68, '2': 92})[s] + '%'; z.appendChild(dot); box.appendChild(z);
+      const lab = E('div'); lab.appendChild(E('span', '', t.dove)); lab.appendChild(E('span', '', t.hawk)); box.appendChild(lab);
+      const why = loc2(d.tone); if (!d.tone[L] || !d.tone[L].length) d.tone[L] = why.slice();
+      if (why.length) box.appendChild(list(d.tone[L], d.tone, L));
+    }
+    const g = E('div', 'pbg'); c.appendChild(g);
+    const nowA = loc2(d.now);
+    if (nowA.length) { const b = E('div'); b.appendChild(E('h4', '', bank === 'boe' ? t.dec : t.now)); if (!d.now[L] || !d.now[L].length) d.now[L] = nowA.slice(); b.appendChild(list(d.now[L], d.now, L)); g.appendChild(b); }
+    if (d.ind && d.ind.length) { const b = E('div'); b.appendChild(E('h4', '', t.ind)); const arr = d.ind.map(x => x[L] || x.fr || x.en || '');
+      const ul = E('ul'); arr.forEach((txt, j) => { const li = E('li'); if (edit) { li.textContent = txt; li.contentEditable = 'plaintext-only'; li.addEventListener('blur', () => { d.ind[j][L] = li.textContent.trim(); ch(); }); } else rich(li, txt); ul.appendChild(li); });
+      b.appendChild(ul); g.appendChild(b); }
+    if (d.tools) {
+      const b = E('div'); b.appendChild(E('h4', '', t.tools)); const o = E('div', 'pbo'); b.appendChild(o);
+      ['rates', 'omo', 'rrr', 'qe', 'qt'].forEach(k => { const x = d.tools[k] || {on: false}; const row = E('div', x.on ? 'on' : 'off');
+        const tag = E('span', x.on ? 'on' : 'off', x.on ? t.on : t.off); row.appendChild(tag);
+        if (edit) tag.addEventListener('click', () => { d.tools[k] = Object.assign({}, x, {on: !x.on}); redraw(); });
+        const p = E('p'); const bb = E('b', '', TL[k][L]); p.appendChild(bb);
+        const note = x[L] || x.fr || x.en || '';
+        if (edit) { p.appendChild(document.createTextNode(' : ')); const sp = E('span', '', note); sp.contentEditable = 'plaintext-only'; sp.style.cssText = 'font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;white-space:normal';
+          sp.addEventListener('blur', () => { d.tools[k] = Object.assign({}, d.tools[k] || x, {[L]: sp.textContent.trim()}); ch(); }); p.appendChild(sp); }
+        else if (note) p.appendChild(document.createTextNode(' : ' + note));
+        row.appendChild(p); o.appendChild(row); });
+      g.appendChild(b);
+    }
+    const src = d.src || {}, parts = ['proj', 'min', 'press', 'mpr', 'dec'].filter(k => src[k]).map(k => t.src[k].replace('{d}', fmt(src[k])));
+    if (parts.length) c.appendChild(E('p', 'pbs', parts.join(' · ')));
+    c.appendChild(E('p', 'pbn', t.hint));
+  }
+  /* section du site : titre, 3 filtres, carte de la banque choisie */
+  let bSel = null;
+  function renderBanks(root, banks, lang) {
+    const L = lang === 'en' ? 'en' : 'fr', t = BT[L];
+    if (!document.getElementById('pbk-css')) { const x = E('style'); x.id = 'pbk-css'; x.textContent = bcss; document.head.appendChild(x); }
+    root.textContent = '';
+    const w = E('div', 'pbk'); root.appendChild(w);
+    if (!bSel) { try { bSel = localStorage.getItem('pleroma-bank') || 'ecb'; } catch (e) { bSel = 'ecb'; } }
+    const f = E('div', 'pbf'); w.appendChild(f);
+    const body = E('div'); w.appendChild(body);
+    ['ecb', 'fed', 'boe'].forEach(k => { const b = E('button', k === bSel ? 'on' : '', BK[k][L]); b.type = 'button';
+      b.addEventListener('click', () => { bSel = k; try { localStorage.setItem('pleroma-bank', k); } catch (e) {} renderBanks(root, banks, lang); }); f.appendChild(b); });
+    renderBank(body, bSel, banks && banks[bSel], lang);
+  }
+  return {render, renderBank, renderBanks, BANKS: BK, sectionTitle: l => BT[l === 'en' ? 'en' : 'fr'].sec};
 })();

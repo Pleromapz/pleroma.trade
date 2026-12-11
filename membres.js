@@ -13,7 +13,7 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
   roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
   cal:['Calendrier économique','Les annonces économiques importantes du mois, avec prévision et chiffre précédent.'],
-  mana:['Analyse macroéconomique','L’essentiel de la semaine et le décryptage des données macro.'],
+  mana:['Analyse macroéconomique','L’essentiel de la semaine, le décryptage macro et le ton des banques centrales.'],
   gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
@@ -22,7 +22,7 @@ en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Ope
   gex:['Gamma exposure','Options positioning and key market levels.'],
   roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
   cal:['Economic calendar','This month’s key economic releases, with forecast and previous figure.'],
-  mana:['Macroeconomic analysis','The week in brief and our read of the macro data.'],
+  mana:['Macroeconomic analysis','The week in brief, our macro read and central bank stances.'],
   gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
@@ -49,6 +49,7 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 #mMac .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
 #mMac .gh p{color:var(--muted);margin:0}
 #mMac .mback{margin:-22px 0 18px}
+.mbh{font:300 clamp(26px,3.2vw,36px) var(--display);margin:44px 0 16px;color:var(--text)}
 .mgrid.two{grid-template-columns:repeat(2,1fr);max-width:820px;margin-top:8px}
 @media (max-width:560px){.mgrid.two{grid-template-columns:1fr}}
 #mGex .gh{margin:6px 0 22px}
@@ -239,13 +240,13 @@ function drawGex(){
 }
 /* ---- Analyses macroéconomiques : onglet 1 = calendrier économique posté depuis l'outil (table econ_calendar, lisible par tous) ---- */
 let mcView = 'choice', mcBox = null, mcCal = null, mcErr = false, mcReq = null, mcSel = null;
-const MCK = 'pleroma-econcal-v1', ANK = 'pleroma-macro-v1';
+const MCK = 'pleroma-econcal-v1', ANK = 'pleroma-macro-v2';
 let anData = null, anErr = false, anReq = null;
 try{ const c = JSON.parse(localStorage.getItem(ANK) || 'null'); if(c && Array.isArray(c.r)) anData = c.r; }catch(e){}
-function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=2'; s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=3'; s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchAna(){
   if(anReq) return anReq;
-  anReq = fetch(SB_URL + '/rest/v1/macro_posts?select=data,posted_at&kind=eq.sdm', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY}})
+  anReq = fetch(SB_URL + '/rest/v1/macro_posts?select=kind,data,posted_at', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY}})
     .then(async r => { if(!r.ok) throw 0; anData = await r.json(); anErr = false; try{ localStorage.setItem(ANK, JSON.stringify({r: anData})); }catch(e){} })
     .catch(() => { anErr = !anData; }).finally(() => { anReq = null; });
   return anReq;
@@ -274,9 +275,12 @@ function drawMac(){
   }
   if(mcView === 'ana'){
     if(!anData || !window.PleromaMacro){ mcBox.appendChild(E('div','gxm', M(anErr ? 'mcErr' : 'mcLoad'))); return; }
-    if(!anData.length){ mcBox.appendChild(E('div','gxm', M('anNone'))); return; }
-    const v = E('div'); mcBox.appendChild(v);
-    window.PleromaMacro.render(v, Object.assign({}, anData[0].data, {postedAt: anData[0].posted_at}), L());
+    const sdm = anData.find(x => x.kind === 'sdm' || !x.kind), banks = {};
+    anData.forEach(x => { if(x.kind && x.kind.indexOf('bc_') === 0) banks[x.kind.slice(3)] = x.data; });
+    if(sdm){ const v = E('div'); mcBox.appendChild(v); window.PleromaMacro.render(v, Object.assign({}, sdm.data, {postedAt: sdm.posted_at}), L()); }
+    else mcBox.appendChild(E('div','gxm', M('anNone')));
+    mcBox.appendChild(E('h3','mbh', window.PleromaMacro.sectionTitle(L())));
+    const bv = E('div'); mcBox.appendChild(bv); window.PleromaMacro.renderBanks(bv, banks, L());
     return;
   }
   if(!mcCal || !window.PleromaEcon){ mcBox.appendChild(E('div','gxm', M(mcErr ? 'mcErr' : 'mcLoad'))); return; }
