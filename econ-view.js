@@ -170,7 +170,6 @@ window.PleromaEcon = (() => {
       });
       box.appendChild(tb);
     });
-    w.appendChild(E('p', 'ecn', t.note));
   }
   return {render};
 })();
