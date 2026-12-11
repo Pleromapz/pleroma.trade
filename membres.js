@@ -13,8 +13,8 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
   roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
   cal:['Calendrier économique','Les annonces économiques importantes du mois, avec prévision et chiffre précédent.'],
-  mana:['Analyse macroéconomique','Lecture des marchés et données clés.'],
-  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  mana:['Analyse macroéconomique','L’essentiel de la semaine et le décryptage des données macro.'],
+  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
@@ -22,8 +22,8 @@ en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Ope
   gex:['Gamma exposure','Options positioning and key market levels.'],
   roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
   cal:['Economic calendar','This month’s key economic releases, with forecast and previous figure.'],
-  mana:['Macroeconomic analysis','Market reading and key data.'],
-  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  mana:['Macroeconomic analysis','The week in brief and our read of the macro data.'],
+  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -234,7 +234,17 @@ function drawGex(){
 }
 /* ---- Analyses macroéconomiques : onglet 1 = calendrier économique posté depuis l'outil (table econ_calendar, lisible par tous) ---- */
 let mcView = 'choice', mcBox = null, mcCal = null, mcErr = false, mcReq = null, mcSel = null;
-const MCK = 'pleroma-econcal-v1';
+const MCK = 'pleroma-econcal-v1', ANK = 'pleroma-macro-v1';
+let anData = null, anErr = false, anReq = null;
+try{ const c = JSON.parse(localStorage.getItem(ANK) || 'null'); if(c && Array.isArray(c.r)) anData = c.r; }catch(e){}
+function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=1'; s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function fetchAna(){
+  if(anReq) return anReq;
+  anReq = fetch(SB_URL + '/rest/v1/macro_posts?select=data,posted_at&kind=eq.sdm', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY}})
+    .then(async r => { if(!r.ok) throw 0; anData = await r.json(); anErr = false; try{ localStorage.setItem(ANK, JSON.stringify({r: anData})); }catch(e){} })
+    .catch(() => { anErr = !anData; }).finally(() => { anReq = null; });
+  return anReq;
+}
 try{ const c = JSON.parse(localStorage.getItem(MCK) || 'null'); if(c && Array.isArray(c.r)) mcCal = c.r; }catch(e){}
 function econLib(){ return window.PleromaEcon ? Promise.resolve() : (econLib.p = econLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'econ-view.js?v=1'; s.onload = ok; s.onerror = () => { econLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchCal(){
@@ -247,14 +257,21 @@ function fetchCal(){
 function drawMac(){
   if(!mcBox) return;
   mcBox.textContent = '';
-  const inCal = mcView === 'cal';
+  const inCal = mcView !== 'choice';
   const b = E('button','mback', M(inCal ? 'mcBack' : 'back')); b.type = 'button';
   b.addEventListener('click', inCal ? () => { mcView = 'choice'; try{ sessionStorage.setItem('pleroma-m-mac','1'); }catch(e){} drawMac(); window.scrollTo(0, 0); } : openHub); mcBox.appendChild(b);
   const h = E('div','gh'); h.appendChild(E('h2','', M('mcT'))); h.appendChild(E('p','', M('mcL'))); mcBox.appendChild(h);
   if(!inCal){
     const g = E('div','mgrid two'); mcBox.appendChild(g);
     g.appendChild(card('cal', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openCal(); }}));
-    g.appendChild(card('mana', {soon:true}));
+    g.appendChild(card('mana', {href:'#vip', onClick: e => { e.preventDefault(); openAna(); }}));
+    return;
+  }
+  if(mcView === 'ana'){
+    if(!anData || !window.PleromaMacro){ mcBox.appendChild(E('div','gxm', M(anErr ? 'mcErr' : 'mcLoad'))); return; }
+    if(!anData.length){ mcBox.appendChild(E('div','gxm', M('anNone'))); return; }
+    const v = E('div'); mcBox.appendChild(v);
+    window.PleromaMacro.render(v, Object.assign({}, anData[0].data, {postedAt: anData[0].posted_at}), L());
     return;
   }
   if(!mcCal || !window.PleromaEcon){ mcBox.appendChild(E('div','gxm', M(mcErr ? 'mcErr' : 'mcLoad'))); return; }
@@ -272,9 +289,11 @@ function drawMac(){
   const r = mcCal.find(x => x.month === mcSel), v = E('div'); mcBox.appendChild(v);
   window.PleromaEcon.render(v, Object.assign({}, r.data, {month: r.month, postedAt: r.posted_at}), L());
 }
+function openAna(){ mcView = 'ana'; try{ sessionStorage.setItem('pleroma-m-mac','ana'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
 function openCal(){ mcView = 'cal'; try{ sessionStorage.setItem('pleroma-m-mac','cal'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
 async function loadMac(){
-  if(mcView !== 'cal'){ drawMac(); econLib().catch(() => {}); fetchCal(); return; }
+  if(mcView === 'choice'){ drawMac(); econLib().catch(() => {}); macroLib().catch(() => {}); fetchCal(); fetchAna(); return; }
+  if(mcView === 'ana'){ macroLib().then(drawMac, () => { anErr = true; drawMac(); }); drawMac(); await fetchAna(); if(page.classList.contains('mc')) drawMac(); return; }
   econLib().then(drawMac, () => { mcErr = true; drawMac(); });
   drawMac();
   await fetchCal(); if(page.classList.contains('mc')) drawMac();
@@ -298,7 +317,7 @@ if(page && wrap){
   /* au rechargement ou au retour de la connexion Google, on reste dans Analyses techniques si c'est là qu'on était */
   let ta = false; try{ ta = sessionStorage.getItem(FLAG) === '1'; }catch(e){}
   let gx = false; try{ gx = !!sessionStorage.getItem('pleroma-m-gex'); }catch(e){}
-  let mc = false; try{ const v = sessionStorage.getItem('pleroma-m-mac'); mc = !!v; if(v === 'cal') mcView = 'cal'; }catch(e){}
+  let mc = false; try{ const v = sessionStorage.getItem('pleroma-m-mac'); mc = !!v; if(v === 'cal' || v === 'ana') mcView = v; }catch(e){}
   if(ta && location.hash === '#vip'){ page.classList.remove('hub'); loadPlan(); }
   else if(mc && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('mc'); loadPlan(); loadMac(); }
   else if(gx && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('gx'); loadPlan(); loadGex(); }
