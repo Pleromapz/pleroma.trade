@@ -68,8 +68,8 @@ en:{
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const O = k => OT[L()][k];
-const FT = {fr:{'off.f1':'Accès à toutes les analyses membres','off.f2':'Accès aux analyses macroéconomiques','off.f3':'Accès au Gamma exposure','off.f4':'RORO Index Indicator'},
-            en:{'off.f1':'Access to all member analyses','off.f2':'Access to macroeconomic analyses','off.f3':'Access to Gamma exposure','off.f4':'RORO Index Indicator'}};
+const FT = {fr:{'off.f1':'Accès à toutes les analyses techniques membres','off.f2':'Accès aux analyses macroéconomiques','off.f3':'Accès au Gamma exposure','off.f4':'RORO Index Indicator'},
+            en:{'off.f1':'Access to all member technical analyses','off.f2':'Access to macroeconomic analyses','off.f3':'Access to Gamma exposure','off.f4':'RORO Index Indicator'}};
 const F = k => FT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>';

@@ -8,7 +8,7 @@ const PT = {
 fr:{
   title:'Les dernières analyses', lead:'Un aperçu des cinq dernières analyses publiées. L’historique complet vous attend dans l’espace membre.',
   bT:'Accédez à l’historique complet gratuitement', bP:'Les prochaines analyses arrivent dans l’espace membre.',
-  go:'Accéder aux analyses membres', last:'Les 5 dernières analyses', auto:'Mis à jour à chaque publication',
+  go:'Accéder aux analyses techniques membres', last:'Les 5 dernières analyses', auto:'Mis à jour à chaque publication',
   amp:'ticks d’amplitude max', latest:'La plus récente', zoom:'Agrandir',
   lockN1:'1 analyse en cours en ce moment', lockN:'{n} analyses en cours en ce moment', lock0:'La prochaine analyse arrive dans l’espace membre',
   lockP:'Elles sont visibles uniquement par les membres, avant que le prix n’arrive sur la zone.', lockGo:'Voir l’espace membre',
@@ -17,7 +17,7 @@ fr:{
 en:{
   title:'Latest analyses', lead:'A preview of the five latest published analyses. The full history is waiting for you in the member area.',
   bT:'Get the full history for free', bP:'The next analyses land in the member area.',
-  go:'Access the member analyses', last:'The 5 latest analyses', auto:'Updated with every new post',
+  go:'Access the member technical analyses', last:'The 5 latest analyses', auto:'Updated with every new post',
   amp:'ticks max range', latest:'Most recent', zoom:'Enlarge',
   lockN1:'1 analysis open right now', lockN:'{n} analyses open right now', lock0:'The next analysis lands in the member area',
   lockP:'Only members can see them, before price reaches the zone.', lockGo:'Open the member area',
