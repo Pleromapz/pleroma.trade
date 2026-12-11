@@ -342,7 +342,7 @@ const ROC = 'pleroma-roro-v1';
 let roCache = {};
 try{ const c = JSON.parse(localStorage.getItem(ROC) || 'null'); if(c && c.u && c.u === uid()){ roCache = c.s || {}; roDaily = c.d || null; roPts = roCache.y || null; if(roPts) roFor = 'y'; } else localStorage.removeItem(ROC); }catch(e){}
 const roSave = () => { try{ localStorage.setItem(ROC, JSON.stringify({u: uid(), s: roCache, d: roDaily})); }catch(e){} };
-function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p = roroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'roro-view.js?v=7'; s.onload = ok; s.onerror = () => { roroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p = roroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'roro-view.js?v=8'; s.onload = ok; s.onerror = () => { roroLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchRoro(){
   const t = token();
   if(!t){ roPts = []; return Promise.resolve(); }

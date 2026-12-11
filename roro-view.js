@@ -49,7 +49,7 @@ window.PleromaRoro = (() => {
 .pro .prsh{font:600 18px Inter,sans-serif;margin:0 0 6px}
 .pro .prss{color:${C.mute};font-size:13.5px;margin:0 0 16px;line-height:1.5}
 .pro .prst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:700px){.pro .prst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pro .prst{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column}}
 .pro .prsb{border:1px solid ${C.line2};border-radius:12px;padding:14px 16px;background:#0d0f15}
 .pro .prsl{font:600 13px Inter,sans-serif;margin-bottom:8px}
 .pro .prsv{font:300 32px/1 Jost,Inter,sans-serif;font-variant-numeric:tabular-nums}
@@ -134,7 +134,8 @@ window.PleromaRoro = (() => {
       c3.appendChild(E('h3', 'prsh', t.st.t)); c3.appendChild(E('p', 'prss', t.st.s.replace('{y}', D[0][0].slice(0, 4))));
       const grid = E('div', 'prst'); c3.appendChild(grid);
       const pct = x => x.toLocaleString(loc, {maximumFractionDigits: 1}) + ' %';
-      LV.forEach(([lv, key]) => {
+      /* même ordre en haut et en bas : +1 face à −1, +1,5 face à −1,5, +1,75 face à −2 */
+      [[1, 'on'], [1.5, 'onx'], [1.75, 'eu'], [-1, 'off'], [-1.5, 'offx'], [-2, 'pa']].forEach(([lv, key]) => {
         const beyond = x => lv > 0 ? x >= lv : x <= lv, out = x => lv > 0 ? x > 1 : x < -1;
         const n = D.filter(r => beyond(r[1])).length;
         let eps = 0, waits = [];
