@@ -80,7 +80,7 @@ window.PleromaRoro = (() => {
     const rb = E('div', 'prb'); k.appendChild(rb);
     const range = t.r[opts.range] ? opts.range : 'h';
     ['m', 'q', 'h', 'y', 'a'].forEach(r => { const x = E('button', r === range ? 'on' : '', t.r[r]); x.type = 'button'; x.addEventListener('click', () => opts.onRange && opts.onRange(r)); rb.appendChild(x); });
-    const lg = E('div', 'prlg'); [[t.wk, C.vio2], [t.dyn, 'rgba(232,232,236,.45)']].forEach(([n, cc]) => { const sp = E('span'); const i = E('i'); i.style.background = cc; sp.append(i, document.createTextNode(n)); lg.appendChild(sp); }); c2.appendChild(lg);
+    const lg = E('div', 'prlg'); [[t.wk, C.vio2]].forEach(([n, cc]) => { const sp = E('span'); const i = E('i'); i.style.background = cc; sp.append(i, document.createTextNode(n)); lg.appendChild(sp); }); c2.appendChild(lg);
     const from = range === 'a' ? 0 : Date.parse(last.ts) - ({m: 31, q: 92, h: 183, y: 366})[range] * 864e5;
     const P = pts.filter(p => Date.parse(p.ts) >= from);
     const wr = E('div', 'prw'); c2.appendChild(wr);
@@ -90,7 +90,7 @@ window.PleromaRoro = (() => {
     const t0 = Date.parse(P[0].ts), t1 = Math.max(Date.parse(P[P.length - 1].ts), t0 + 1);
     const X = ts => pl + (Date.parse(ts) - t0) / (t1 - t0) * (W - pl - pr);
     /* échelle resserrée (±2,5) pour bien lire les niveaux, élargie seulement si une valeur dépasse */
-    const YM = Math.max(2.5, Math.ceil(Math.max(...P.map(p => Math.max(Math.abs(+p.score || 0), Math.abs(+p.score_w || 0)))) * 2) / 2);
+    const YM = Math.max(2.5, Math.ceil(Math.max(...P.map(p => Math.abs(+(p.score_w != null ? p.score_w : p.score) || 0))) * 2) / 2);
     const Y = val => pt + (YM - Math.max(-YM, Math.min(YM, val))) / (2 * YM) * (H - pt - pb);
     /* bandes de plus en plus marquées vers les extrêmes */
     [[1, 1.5, .05], [1.5, 1.75, .09], [1.75, YM, .15]].forEach(([lo, hi, op]) => svg.appendChild(S('rect', {x: pl, y: Y(hi), width: W - pl - pr, height: Y(lo) - Y(hi), fill: C.on, opacity: op})));
@@ -103,19 +103,18 @@ window.PleromaRoro = (() => {
     const nT = W < 600 ? 3 : 5; for (let i = 0; i < nT; i++) { const tt = t0 + (t1 - t0) * i / (nT - 1); const tx = S('text', {x: pl + (W - pl - pr) * i / (nT - 1), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === nT - 1 ? 'end' : 'middle', fill: C.mute, 'font-size': 11});
       tx.textContent = new Date(tt).toLocaleDateString(loc, t1 - t0 > 200 * 864e5 ? {month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short'}); svg.appendChild(tx); }
     const path = (key, step) => { let d = ''; P.forEach((p, i) => { if (p[key] == null) return; const x = X(p.ts).toFixed(1), y = Y(+p[key]).toFixed(1); d += d ? (step ? `H${x}V${y}` : `L${x},${y}`) : `M${x},${y}`; }); return d; };
-    svg.appendChild(S('path', {d: path('score', false), fill: 'none', stroke: 'rgba(232,232,236,.45)', 'stroke-width': 1.2}));
     svg.appendChild(S('path', {d: path('score_w', true), fill: 'none', stroke: C.vio2, 'stroke-width': 2.2}));
     if (pr <= 40) LV.forEach(([v, k]) => { const sp = E('span', '', (v > 0 ? '+' : '') + String(v).replace('.', L === 'en' ? '.' : ',') + ' ' + t[k]); sp.style.color = v > 0 ? C.on : C.off; lvTxt.appendChild(sp); });
     const wy = E('div', 'prwhy'); wy.appendChild(E('b', '', t.why[0])); wy.appendChild(E('p', '', t.why[1])); c2.appendChild(wy);
-    const cur = S('circle', {r: 4, fill: '#fff', stroke: C.vio, 'stroke-width': 2, cx: X(last.ts), cy: Y(s)}); svg.appendChild(cur);
+    const cur = S('circle', {r: 4, fill: '#fff', stroke: C.vio, 'stroke-width': 2, cx: X(last.ts), cy: Y(last.score_w != null ? +last.score_w : s)}); svg.appendChild(cur);
     /* info au survol */
     const tip = E('div', 'prtip'); wr.appendChild(tip);
     const vl = S('line', {y1: pt, y2: H - pb, stroke: '#555a6c', display: 'none'}); svg.appendChild(vl);
     const move = ev => { const rc = svg.getBoundingClientRect(); const x = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - rc.left) / rc.width * W;
       let best = P[0], bd = 1e9; P.forEach(p => { const dd = Math.abs(X(p.ts) - x); if (dd < bd) { bd = dd; best = p; } });
       const bx = X(best.ts); vl.setAttribute('x1', bx); vl.setAttribute('x2', bx); vl.setAttribute('display', '');
-      tip.style.display = 'block'; tip.style.left = bx / W * 100 + '%'; tip.style.top = Y(+best.score) / H * 100 + '%';
-      tip.textContent = new Date(best.ts).toLocaleString(loc, t1 - t0 > 200 * 864e5 ? {day: 'numeric', month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) + ' · ' + fmtN(+best.score, L) + (best.score_w != null ? ' (' + t.wk.toLowerCase() + ' ' + fmtN(+best.score_w, L) + ')' : ''); };
+      tip.style.display = 'block'; tip.style.left = bx / W * 100 + '%'; const bv = best.score_w != null ? +best.score_w : +best.score; tip.style.top = Y(bv) / H * 100 + '%';
+      tip.textContent = new Date(best.ts).toLocaleString(loc, t1 - t0 > 200 * 864e5 ? {day: 'numeric', month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) + ' · ' + fmtN(bv, L); };
     const out = () => { tip.style.display = 'none'; vl.setAttribute('display', 'none'); };
     svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, {passive: true}); svg.addEventListener('mouseleave', out); svg.addEventListener('touchend', out);
   }
