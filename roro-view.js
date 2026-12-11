@@ -3,13 +3,13 @@
    points = [{ts, score, score_w}] triés par date. */
 window.PleromaRoro = (() => {
   const T = {
-    fr: {now: 'RORO Index actuel', upd: 'Mis à jour le {d}', curve: 'Historique', dyn: 'Score dynamique', wk: 'Score hebdomadaire',
+    fr: {now: 'RORO Index actuel', upd: 'Mis à jour le {d}', curve: 'Historique', dyn: 'Score dynamique', wk: 'RORO Index', live: 'En direct · actualisé toutes les 15 minutes',
       eu: 'Euphorie excessive', onx: 'Risk-on extrême', on: 'Risk-on', lon: 'Léger risk-on', neu: 'Neutre', loff: 'Léger risk-off', off: 'Risk-off', offx: 'Risk-off extrême', pa: 'Panique',
       onD: 'Favorable aux actions', offD: 'Rotation vers les actifs défensifs', empty: 'Les premières données arriveront dès la prochaine mise à jour.',
       r: {m: '1 mois', q: '3 mois', h: '6 mois', y: '1 an', a: 'Tout'},
       why: ['Pourquoi l’euphorie excessive est à +1,75 et la panique à −2 ?', 'En général, les marchés baissent plus fort et plus vite qu’ils ne montent : l’indice descend donc plus souvent et plus loin dans le négatif qu’il ne grimpe dans le positif. Les deux seuils extrêmes ne sont pas symétriques pour en tenir compte : la panique est placée plus loin que l’euphorie, afin que chacun de ces niveaux ne soit atteint que dans des situations exceptionnelles.'],
       st: {t: 'Statistiques', s: 'Fréquence de chaque niveau sur les clôtures journalières depuis {y}, et temps de retour en zone neutre (entre −1 et +1) après l’avoir atteint.', d: 'des jours', ep: '{n} fois', ep1: '1 fois', back: 'retour en zone neutre en {d} j en moyenne', back1: 'retour en zone neutre en 1 j en moyenne', none: 'jamais atteint', mk: 'Extrême atteint'}},
-    en: {now: 'Current RORO Index', upd: 'Updated {d}', curve: 'History', dyn: 'Live score', wk: 'Weekly score',
+    en: {now: 'Current RORO Index', upd: 'Updated {d}', curve: 'History', dyn: 'Live score', wk: 'RORO Index', live: 'Live · updated every 15 minutes',
       eu: 'Excessive euphoria', onx: 'Extreme risk-on', on: 'Risk-on', lon: 'Mild risk-on', neu: 'Neutral', loff: 'Mild risk-off', off: 'Risk-off', offx: 'Extreme risk-off', pa: 'Panic',
       onD: 'Supportive for equities', offD: 'Rotation into defensive assets', empty: 'The first data will arrive with the next update.',
       r: {m: '1 mo', q: '3 mo', h: '6 mo', y: '1 yr', a: 'All'},
@@ -55,6 +55,9 @@ window.PleromaRoro = (() => {
 .pro .prsv{font:300 32px/1 Jost,Inter,sans-serif;font-variant-numeric:tabular-nums}
 .pro .prsd{color:${C.mute};font-size:12px;margin:4px 0 8px}
 .pro .prse{color:#c4c7d2;font-size:12.5px;line-height:1.45}
+.pro .prlive{display:inline-flex;align-items:center;gap:8px;font:600 12.5px Inter,sans-serif;color:#7CFFA0;border:1px solid rgba(124,255,160,.35);background:rgba(124,255,160,.07);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.pro .prlive i{width:8px;height:8px;border-radius:50%;background:#7CFFA0;animation:prp 1.8s infinite}
+@keyframes prp{0%{box-shadow:0 0 0 0 rgba(124,255,160,.55)}70%{box-shadow:0 0 0 8px rgba(124,255,160,0)}100%{box-shadow:0 0 0 0 rgba(124,255,160,0)}}
 .pro .pre{color:${C.mute};padding:18px;border:1px solid ${C.line2};border-radius:12px;background:${C.panel}}`;
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const NS = 'http://www.w3.org/2000/svg';
@@ -76,6 +79,7 @@ window.PleromaRoro = (() => {
     const c1 = E('div', 'prc'); w.appendChild(c1);
     const h = E('div', 'prh'); c1.appendChild(h);
     const a = E('div'); h.appendChild(a);
+    const lb = E('div', 'prlive'); lb.appendChild(E('i')); lb.appendChild(document.createTextNode(t.live)); c1.insertBefore(lb, h);
     a.appendChild(E('div', 'prl', t.now));
     const v = E('div', 'prv', fmtN(s, L)); v.style.color = col(s); a.appendChild(v);
     const tag = E('div', 'prt', t[z]); tag.style.background = col(s) + '22'; tag.style.color = col(s); tag.style.border = '1px solid ' + col(s) + '66';
