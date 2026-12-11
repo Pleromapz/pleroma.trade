@@ -61,7 +61,7 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 .mcd button.today{border-color:rgba(148,70,224,.6)}
 .mcd button.on{border-color:var(--violet);background:var(--violet-soft);color:var(--text);box-shadow:0 0 0 1px rgba(148,70,224,.45)}
 .mcd button i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e0645c;margin-left:4px;vertical-align:1px}
-.mcday{padding:12px 16px 4px;font:600 16px var(--sans);color:var(--text);border-top:1px solid var(--line2);background:rgba(148,70,224,.06)}
+.mcday{scroll-margin-top:90px;padding:12px 16px 4px;font:600 16px var(--sans);color:var(--text);border-top:1px solid var(--line2);background:rgba(148,70,224,.06)}
 .mcday:first-child{border-top:0}
 .mct{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
 .mct col.t{width:84px}.mct col.c{width:72px}.mct col.i{width:104px}.mct col.v{width:104px}
@@ -370,11 +370,11 @@ function drawMac(){
     x.appendChild(top); x.appendChild(E('b','', lbl(k, {day:'numeric'}))); x.appendChild(E('small','', lbl(k, {month:'short'})));
     x.addEventListener('click', () => { mcDay = k; drawMac(); }); db.appendChild(x); });
   db.appendChild(E('span','sep'));
-  [['week', M('mcWeek')], ['month', M('mcMonth')]].forEach(([v, lab]) => { const x = E('button', mcDay === v ? 'on' : ''); x.type = 'button';
+  [['month', M('mcMonth')]].forEach(([v, lab]) => { const x = E('button', mcDay === v ? 'on' : ''); x.type = 'button';
     x.appendChild(E('small','', '')); x.appendChild(E('b','', lab)); x.appendChild(E('small','', v === 'month' ? lbl(today, {month:'long', year:'numeric'}) : ''));
     x.addEventListener('click', () => { mcDay = v; if(v === 'month') mcMo = 0; drawMac(); }); db.appendChild(x); });
+  const mAdd = (m, n) => { const d = new Date(m + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
   if(mcDay === 'month'){
-    const mAdd = (m, n) => { const d = new Date(m + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
     const allK = mcEv.map(e => { const t = new Date(e.date); return isNaN(t) ? '' : keyIn(t, tz); }).filter(Boolean).sort();
     const minM = (allK[0] || today).slice(0, 7), maxM = (allK[allK.length - 1] || today).slice(0, 7);
     const shown = mAdd(month, mcMo);
@@ -398,19 +398,18 @@ function drawMac(){
           const dots = E('span','dots'); de.filter(e => e.imp >= 2).slice(0, 8).forEach(e => dots.appendChild(E('i', e.imp === 3 ? 'h' : 'm'))); bt.appendChild(dots);
           bt.appendChild(E('small','', M('mcEvents').replace('{n}', de.length)));
         }
-        bt.addEventListener('click', () => { mcDay = k; drawMac(); });
+        bt.addEventListener('click', () => { const t = document.getElementById('mcd-' + k); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); else { mcDay = k; drawMac(); } });
       }
     }
     box.appendChild(g);
-    return;
   }
-  const list = mcDay === 'week' ? ev.filter(e => e.k >= today && e.k <= keyAdd(today, 6)) : ev.filter(e => e.k === mcDay);
+  const list = mcDay === 'month' ? ev.filter(e => e.k.slice(0, 7) === mAdd(month, mcMo)) : ev.filter(e => e.k === mcDay);
   if(!list.length){ box.appendChild(E('div','mcm', M('mcNone'))); return; }
   const next = ev.find(e => e.t.getTime() > now && e.imp > 0);
   const byDay = {}; list.forEach(e => { (byDay[e.k] = byDay[e.k] || []).push(e); });
   Object.keys(byDay).sort().forEach(k => {
     const lab = lbl(k, {weekday:'long', day:'numeric', month:'long'});
-    const r = rel(k); box.appendChild(E('div','mcday', (r ? r + ' · ' : '') + lab.charAt(0).toUpperCase() + lab.slice(1)));
+    const r = rel(k); const hd = E('div','mcday', (r ? r + ' · ' : '') + lab.charAt(0).toUpperCase() + lab.slice(1)); hd.id = 'mcd-' + k; box.appendChild(hd);
     const tb = E('table','mct'), th = E('tr'); const cg = E('colgroup'); ['t','c','i','e','v','v pv'].forEach(c => cg.appendChild(E('col', c))); tb.appendChild(cg);
     [['mcTime',''],['mcCtry',''],['mcImp','i'],['mcEv',''],['mcFc','v'],['mcPr','v pv']].forEach(([key, cls]) => th.appendChild(E('th', cls, M(key))));
     const thead = E('thead'); thead.appendChild(th); tb.appendChild(thead); const body = E('tbody'); tb.appendChild(body);
