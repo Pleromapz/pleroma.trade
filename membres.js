@@ -12,14 +12,14 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
   gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
   roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
-  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés, en direct.', mcTab1:'Calendrier économique', mcTab2:'Bientôt', mcPrevM:'Mois précédent', mcNextM:'Mois suivant', mcEvents:'{n} publ.', mcMonth:'Tout le mois', mcTz:'Fuseau horaire', mcSave:'Save', mcSaved:'Choix enregistrés ✓', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Aucune publication ce jour-là avec ces filtres.', mcWeek:'7 prochains jours', mcToday:'Aujourd’hui', mcTom:'Demain', mcYest:'Hier', mcTime:'Heure', mcCtry:'Pays', mcImp:'Importance', mcEv:'Publication', mcFc:'Prévision', mcPr:'Précédent', mcNext:'Prochaine', mcIn:'dans {t}', mcAll:'Journée', mcHigh:'Forte', mcMed:'Moyenne', mcLow:'Faible', mcHol:'Férié', mcCountries:'Pays', mcImps:'Importance', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcTab1:'Calendrier économique', mcTab2:'Bientôt', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
   macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
   gex:['Gamma exposure','Options positioning and key market levels.'],
   roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
-  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets, live.', mcTab1:'Economic calendar', mcTab2:'Coming soon', mcPrevM:'Previous month', mcNextM:'Next month', mcEvents:'{n} rel.', mcMonth:'Whole month', mcTz:'Time zone', mcSave:'Save', mcSaved:'Choices saved ✓', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'No release that day with these filters.', mcWeek:'Next 7 days', mcToday:'Today', mcTom:'Tomorrow', mcYest:'Yesterday', mcTime:'Time', mcCtry:'Country', mcImp:'Impact', mcEv:'Release', mcFc:'Forecast', mcPr:'Previous', mcNext:'Next', mcIn:'in {t}', mcAll:'All day', mcHigh:'High', mcMed:'Medium', mcLow:'Low', mcHol:'Holiday', mcCountries:'Countries', mcImps:'Impact', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcTab1:'Economic calendar', mcTab2:'Coming soon', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -47,69 +47,6 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 .mtabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:500 15px var(--sans);padding:10px 14px;margin-bottom:-1px;cursor:pointer}
 .mtabs button.on{color:var(--text);border-bottom-color:var(--violet)}
 .mtabs button:disabled{cursor:default;opacity:.55}
-.mcal{border:1px solid rgba(148,70,224,.45);border-radius:16px;background:var(--bg2);box-shadow:0 0 0 1px rgba(148,70,224,.12),0 14px 40px -20px rgba(148,70,224,.6);overflow:hidden}
-.mcnote{color:var(--muted);font-size:13px;margin:10px 2px 0}
-.mcf{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line2)}
-.mcf .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.mcf .grp>span{font-size:12px;color:var(--muted);margin-right:4px;text-transform:uppercase;letter-spacing:.06em}
-.mcf button{border:1px solid var(--line2);background:none;color:var(--muted);border-radius:999px;padding:5px 11px;font:500 13px var(--sans);cursor:pointer}
-.mcf button.on{border-color:var(--violet);color:var(--text);background:var(--violet-soft)}
-.mcd{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--line2);scrollbar-width:thin}
-.mcd button{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;border:1px solid var(--line2);background:none;color:var(--muted);border-radius:12px;padding:8px 10px;cursor:pointer;font:500 13px var(--sans)}
-.mcd button b{font-size:15px;color:var(--text);font-weight:600}
-.mcd button small{font-size:11px}
-.mcd button.today{border-color:rgba(148,70,224,.6)}
-.mcd button.on{border-color:var(--violet);background:var(--violet-soft);color:var(--text);box-shadow:0 0 0 1px rgba(148,70,224,.45)}
-.mcd button i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e0645c;margin-left:4px;vertical-align:1px}
-.mcday{scroll-margin-top:90px;padding:12px 16px 4px;font:600 16px var(--sans);color:var(--text);border-top:1px solid var(--line2);background:rgba(148,70,224,.06)}
-.mcday:first-child{border-top:0}
-.mct{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
-.mct col.t{width:84px}.mct col.c{width:72px}.mct col.i{width:104px}.mct col.v{width:104px}
-.mct td.e{overflow-wrap:anywhere}
-.mct .mi{display:none}
-.mct th{text-align:left;font:500 12px var(--sans);color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line2);white-space:nowrap}
-.mct td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
-.mct td.t{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text);width:70px}
-.mct tr.grp td.t{color:transparent}
-.mct td.c{white-space:nowrap;width:80px}
-.mct td.c span.cc{display:inline-block;font:600 11px var(--mono);border:1px solid var(--line2);border-radius:6px;padding:2px 6px;color:var(--text)}
-.mct td.v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);width:96px}
-.mct th.v{text-align:right}
-.mct tr.past td{opacity:.5}
-.mct tr.next td{background:rgba(148,70,224,.10)}
-.mct tr.next td.e b{display:inline-block;margin-left:8px;font:600 11px var(--sans);color:#fff;background:var(--violet);border-radius:999px;padding:2px 8px;vertical-align:1px}
-.mct tr.hi td.e{font-weight:600}
-.imp{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
-.imp i{width:4px;border-radius:1px;background:var(--line2)}
-.imp i:nth-child(1){height:6px}.imp i:nth-child(2){height:10px}.imp i:nth-child(3){height:14px}
-.imp.l3 i{background:#e0645c}.imp.l2 i:nth-child(-n+2){background:#e8a33d}.imp.l1 i:nth-child(1){background:#8a8d99}
-.imp.h{font:500 11px var(--sans);color:var(--muted);align-items:center}
-.mcm{padding:22px 16px;color:var(--muted)}
-.mcf select{background:var(--bg);border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:5px 8px;font:500 13px var(--sans);max-width:250px}
-.mcf .sv{margin-left:auto;display:flex;align-items:center;gap:10px}
-.mcf .sv small{color:#4cc38a;font-size:12.5px}
-.mcf button.save{border-radius:8px;border-color:var(--violet);background:var(--violet);color:#fff;font-weight:600;padding:6px 16px}
-.mcf button.save:disabled{background:none;color:var(--muted);border-color:var(--line2);cursor:default}
-.mcd .sep{flex:none;width:1px;background:var(--line2);margin:4px 2px}
-.mcgh{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line2)}
-.mcgh b{font:600 16px var(--sans);min-width:180px;text-align:center;text-transform:capitalize}
-.mcgh button{border:1px solid var(--line2);background:none;color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px}
-.mcgh button:disabled{opacity:.3;cursor:default}
-.mcg{width:100%;border-collapse:collapse;table-layout:fixed}
-.mcg th{font:500 12px var(--sans);color:var(--muted);padding:10px 6px;text-align:left;border-bottom:1px solid var(--line2)}
-.mcg td{height:92px;vertical-align:top;border:1px solid var(--line);padding:0}
-.mcg td button{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:none;border:0;color:var(--text);padding:8px 10px;cursor:pointer;font:500 13px var(--sans);text-align:left}
-.mcg td button:hover{background:rgba(148,70,224,.10)}
-.mcg td b{font-size:15px;font-weight:600}
-.mcg td small{font-size:11.5px;color:var(--muted)}
-.mcg td .dots{display:flex;gap:4px;flex-wrap:wrap}
-.mcg td .dots i{width:7px;height:7px;border-radius:50%}
-.mcg td .dots i.h{background:#e0645c}.mcg td .dots i.m{background:#e8a33d}
-.mcg td.out{background:rgba(0,0,0,.18)}.mcg td.out button{opacity:.35}
-.mcg td.past button{opacity:.55}
-.mcg td.today{box-shadow:inset 0 0 0 2px var(--violet)}
-@media (max-width:640px){.mcg td{height:64px}.mcg td button{padding:5px;gap:3px}.mcg td small{display:none}.mcg th{padding:8px 3px;font-size:11px}}
-@media (max-width:640px){.mct th.pv,.mct td.pv,.mct col.pv,.mct th.i,.mct td.i,.mct col.i{display:none}.mct col.t{width:52px}.mct col.c{width:46px}.mct col.v{width:64px}.mct td,.mct th{padding:9px 6px;font-size:13px}.mct .mi{display:flex;margin-top:5px}.mct td.c span.cc{padding:1px 4px}.mct tr.next td.e b{display:block;width:fit-content;margin:4px 0 0}}
 #mGex .gh{margin:6px 0 22px}
 #mGex .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
 #mGex .gh p{color:var(--muted);margin:0}
@@ -291,150 +228,46 @@ function drawGex(){
   if(token() && gxData === 'load' && !(planKnown && !full())) return v.appendChild(E('div','gxm', M('gxLoad')));   /* abonné : on attend les vrais chiffres */
   window.PleromaGex.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres'});
 }
-/* ---- Analyses macroéconomiques : onglet 1 = calendrier économique (fonction econ_events : mois en cours, mis en cache côté serveur) ---- */
-const MC_CTRY = [['USD','US','États-Unis','United States'],['EUR','EU','Zone euro','Euro area'],['GBP','UK','Royaume-Uni','United Kingdom'],['JPY','JP','Japon','Japan'],['CNY','CN','Chine','China'],['CHF','CH','Suisse','Switzerland'],['CAD','CA','Canada','Canada'],['AUD','AU','Australie','Australia'],['NZD','NZ','Nouvelle-Zélande','New Zealand']];
-const MC_IMP = {High:3, Medium:2, Low:1, Holiday:0};
-const MC_TZ = [['Pacific/Honolulu','Honolulu'],['America/Los_Angeles','Los Angeles'],['America/Denver','Denver'],['America/Chicago','Chicago'],['America/New_York','New York, Montréal'],['America/Martinique','Martinique, Guadeloupe'],['America/Sao_Paulo','São Paulo'],['UTC','UTC'],['Africa/Abidjan','Dakar, Abidjan'],['Europe/London','Londres|London'],['Africa/Casablanca','Casablanca'],['Europe/Paris','Paris, Bruxelles, Berlin'],['Africa/Lagos','Lagos, Kinshasa'],['Europe/Athens','Athènes|Athens'],['Africa/Johannesburg','Johannesburg'],['Europe/Moscow','Moscou|Moscow'],['Asia/Dubai','Dubaï|Dubai'],['Indian/Reunion','La Réunion, Maurice|Réunion, Mauritius'],['Asia/Kolkata','Bombay|Mumbai'],['Asia/Bangkok','Bangkok'],['Asia/Singapore','Singapour, Hong Kong|Singapore, Hong Kong'],['Asia/Tokyo','Tokyo'],['Australia/Sydney','Sydney'],['Pacific/Noumea','Nouméa|Noumea'],['Pacific/Auckland','Auckland']];
-const MCK = 'pleroma-econ-v2', MCF = 'pleroma-econ-f2';
-const browserTz = (() => { try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; }catch(e){ return 'UTC'; } })();
-let mcMo = 0;
-let mcBox = null, mcEv = null, mcErr = false, mcDay = null, mcTimer = null, mcReq = null, mcSavedMsg = false;
-let mcSaved = {c:['USD','EUR','GBP'], i:[3,2,1,0], tz: browserTz};
-try{ const f = JSON.parse(localStorage.getItem(MCF) || 'null'); if(f && Array.isArray(f.c) && Array.isArray(f.i)) mcSaved = {c:f.c, i:f.i, tz:f.tz || browserTz}; }catch(e){}
-let mcF = JSON.parse(JSON.stringify(mcSaved));
-try{ const c = JSON.parse(localStorage.getItem(MCK) || 'null'); if(c && Array.isArray(c.e)) mcEv = c.e; }catch(e){}
-const tzOk = tz => { try{ new Intl.DateTimeFormat('en', {timeZone: tz}); return true; }catch(e){ return false; } };
-if(!tzOk(mcF.tz)) mcF.tz = 'UTC';
-const keyIn = (d, tz) => { const p = new Intl.DateTimeFormat('en-CA', {timeZone: tz, year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(d); const g = t => p.find(x => x.type === t).value; return g('year') + '-' + g('month') + '-' + g('day'); };
-const keyAdd = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const offOf = tz => { try{ const p = new Intl.DateTimeFormat('en-US', {timeZone: tz, timeZoneName:'longOffset'}).formatToParts(new Date()); const v = (p.find(x => x.type === 'timeZoneName') || {}).value || 'GMT'; const m = v.match(/GMT([+-]\d{2}:\d{2})?/); return m && m[1] ? m[1] : '+00:00'; }catch(e){ return '+00:00'; } };
-const offMin = o => (o[0] === '-' ? -1 : 1) * (parseInt(o.slice(1, 3)) * 60 + parseInt(o.slice(4, 6)));
-function fetchEcon(){
+/* ---- Analyses macroéconomiques : onglet 1 = calendrier économique posté depuis l'outil (table econ_calendar, lisible par tous) ---- */
+let mcBox = null, mcCal = null, mcErr = false, mcReq = null, mcSel = null;
+const MCK = 'pleroma-econcal-v1';
+try{ const c = JSON.parse(localStorage.getItem(MCK) || 'null'); if(c && Array.isArray(c.r)) mcCal = c.r; }catch(e){}
+function econLib(){ return window.PleromaEcon ? Promise.resolve() : (econLib.p = econLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'econ-view.js?v=1'; s.onload = ok; s.onerror = () => { econLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function fetchCal(){
   if(mcReq) return mcReq;
-  mcReq = fetch(SB_URL + '/rest/v1/rpc/econ_events', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json'}, body:'{}'})
-    .then(async r => { if(!r.ok) throw 0; const j = await r.json(); mcEv = (j && j.events) || []; mcErr = false; try{ localStorage.setItem(MCK, JSON.stringify({e: mcEv})); }catch(e){} })
-    .catch(() => { mcErr = !mcEv; }).finally(() => { mcReq = null; });
+  mcReq = fetch(SB_URL + '/rest/v1/econ_calendar?select=month,data,posted_at&order=month', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY}})
+    .then(async r => { if(!r.ok) throw 0; mcCal = await r.json(); mcErr = false; try{ localStorage.setItem(MCK, JSON.stringify({r: mcCal})); }catch(e){} })
+    .catch(() => { mcErr = !mcCal; }).finally(() => { mcReq = null; });
   return mcReq;
 }
-const sameF = () => JSON.stringify(mcF) === JSON.stringify(mcSaved);
 function drawMac(){
   if(!mcBox) return;
   mcBox.textContent = '';
-  const loc = L() === 'en' ? 'en-GB' : 'fr-FR', en = L() === 'en', tz = mcF.tz;
   const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); mcBox.appendChild(b);
   const h = E('div','gh'); h.appendChild(E('h2','', M('mcT'))); h.appendChild(E('p','', M('mcL'))); mcBox.appendChild(h);
   const tabs = E('div','mtabs'); mcBox.appendChild(tabs);
   const t1 = E('button','on', M('mcTab1')); t1.type = 'button'; tabs.appendChild(t1);
   const t2 = E('button','', M('mcTab2')); t2.type = 'button'; t2.disabled = true; tabs.appendChild(t2);
-  return;   /* contenu du calendrier retiré en attendant la nouvelle version */
-  const box = E('div','mcal'); mcBox.appendChild(box);
-  /* filtres + fuseau + Save */
-  const fb = E('div','mcf'); box.appendChild(fb);
-  const change = () => { mcSavedMsg = false; drawMac(); };
-  const g1 = E('div','grp'); g1.appendChild(E('span','', M('mcCountries'))); fb.appendChild(g1);
-  MC_CTRY.forEach(([cur, code, fr, enn]) => { const x = E('button', mcF.c.includes(cur) ? 'on' : '', code); x.type = 'button'; x.title = en ? enn : fr;
-    x.addEventListener('click', () => { mcF.c = mcF.c.includes(cur) ? mcF.c.filter(v => v !== cur) : mcF.c.concat(cur); change(); }); g1.appendChild(x); });
-  const g2 = E('div','grp'); g2.appendChild(E('span','', M('mcImps'))); fb.appendChild(g2);
-  [[3, M('mcHigh')], [2, M('mcMed')], [1, M('mcLow')], [0, M('mcHol')]].forEach(([lv, lab]) => { const x = E('button', mcF.i.includes(lv) ? 'on' : '', lab); x.type = 'button';
-    x.addEventListener('click', () => { mcF.i = mcF.i.includes(lv) ? mcF.i.filter(v => v !== lv) : mcF.i.concat(lv); change(); }); g2.appendChild(x); });
-  const g3 = E('div','grp'); g3.appendChild(E('span','', M('mcTz'))); fb.appendChild(g3);
-  const sel = E('select'); sel.setAttribute('aria-label', M('mcTz'));
-  const zones = MC_TZ.filter(z => tzOk(z[0])).map(z => z.slice());
-  if(!zones.some(z => z[0] === tz)) zones.push([tz, tz.split('/').pop().replace(/_/g, ' ')]);
-  if(tz !== browserTz && tzOk(browserTz) && !zones.some(z => z[0] === browserTz)) zones.push([browserTz, browserTz.split('/').pop().replace(/_/g, ' ')]);
-  zones.map(z => ({id: z[0], city: (z[1].split('|')[en ? 1 : 0] || z[1].split('|')[0]), off: offOf(z[0])}))
-    .sort((a, b2) => offMin(a.off) - offMin(b2.off) || (a.id === 'UTC' ? -1 : b2.id === 'UTC' ? 1 : 0))
-    .forEach(z => { const o = E('option','', (z.id === 'UTC' ? 'UTC' : 'UTC' + z.off) + (z.id === 'UTC' ? '' : ' (' + z.city + ')')); o.value = z.id; if(z.id === tz) o.selected = true; sel.appendChild(o); });
-  sel.addEventListener('change', () => { mcF.tz = sel.value; mcDay = null; change(); });
-  g3.appendChild(sel);
-  const sv = E('div','sv'); fb.appendChild(sv);
-  if(mcSavedMsg) sv.appendChild(E('small','', M('mcSaved')));
-  const sb = E('button','save', M('mcSave')); sb.type = 'button'; sb.disabled = sameF();
-  sb.addEventListener('click', () => { mcSaved = JSON.parse(JSON.stringify(mcF)); try{ localStorage.setItem(MCF, JSON.stringify(mcSaved)); }catch(e){} mcSavedMsg = true; drawMac(); });
-  sv.appendChild(sb);
-  if(!mcEv){ box.appendChild(E('div','mcm', M(mcErr ? 'mcErr' : 'mcLoad'))); return; }
-  /* événements filtrés, dans le fuseau choisi, triés par heure puis importance */
-  const now = Date.now();
-  const ev = mcEv.map(e => { const t = new Date(e.date); return {t, k: isNaN(t) ? '' : keyIn(t, tz), imp: MC_IMP[e.impact] != null ? MC_IMP[e.impact] : 1, cur: e.country, title: e.title, fc: (e.forecast || '').replace(/\|/g, ' · '), pr: (e.previous || '').replace(/\|/g, ' · ')}; })
-    .filter(e => e.k && mcF.c.includes(e.cur) && mcF.i.includes(e.imp))
-    .sort((a, b2) => a.t - b2.t || b2.imp - a.imp || a.title.localeCompare(b2.title));
-  /* semaine du lundi au dimanche, dans le fuseau choisi */
-  const today = keyIn(new Date(), tz);
-  const days = [-2,-1,0,1,2,3,4].map(n => keyAdd(today, n)), month = today.slice(0, 7);
-  if(!mcDay) mcDay = today;
-  const lbl = (k, o) => new Date(k + 'T12:00:00Z').toLocaleDateString(loc, Object.assign({timeZone:'UTC'}, o));
-  const rel = k => k === today ? M('mcToday') : k === keyAdd(today, 1) ? M('mcTom') : k === keyAdd(today, -1) ? M('mcYest') : null;
-  const db = E('div','mcd'); box.appendChild(db);
-  days.forEach(k => { const x = E('button', (k === mcDay ? 'on' : '') + (k === today ? ' today' : '')); x.type = 'button';
-    const top = E('small','', rel(k) || lbl(k, {weekday:'short'}));
-    if(ev.some(e => e.k === k && e.imp === 3)) top.appendChild(E('i'));
-    x.appendChild(top); x.appendChild(E('b','', lbl(k, {day:'numeric'}))); x.appendChild(E('small','', lbl(k, {month:'short'})));
-    x.addEventListener('click', () => { mcDay = k; drawMac(); }); db.appendChild(x); });
-  db.appendChild(E('span','sep'));
-  [['month', M('mcMonth')]].forEach(([v, lab]) => { const x = E('button', mcDay === v ? 'on' : ''); x.type = 'button';
-    x.appendChild(E('small','', '')); x.appendChild(E('b','', lab)); x.appendChild(E('small','', v === 'month' ? lbl(today, {month:'long', year:'numeric'}) : ''));
-    x.addEventListener('click', () => { mcDay = v; if(v === 'month') mcMo = 0; drawMac(); }); db.appendChild(x); });
-  const mAdd = (m, n) => { const d = new Date(m + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
-  if(mcDay === 'month'){
-    const allK = mcEv.map(e => { const t = new Date(e.date); return isNaN(t) ? '' : keyIn(t, tz); }).filter(Boolean).sort();
-    const minM = (allK[0] || today).slice(0, 7), maxM = (allK[allK.length - 1] || today).slice(0, 7);
-    const shown = mAdd(month, mcMo);
-    const nav = E('div','mcgh'); box.appendChild(nav);
-    const pb = E('button','', '‹'); pb.type = 'button'; pb.title = M('mcPrevM'); pb.disabled = shown <= minM; pb.addEventListener('click', () => { mcMo--; drawMac(); });
-    const nb = E('button','', '›'); nb.type = 'button'; nb.title = M('mcNextM'); nb.disabled = shown >= maxM; nb.addEventListener('click', () => { mcMo++; drawMac(); });
-    nav.appendChild(pb); nav.appendChild(E('b','', lbl(shown + '-15', {month:'long', year:'numeric'}))); nav.appendChild(nb);
-    const monthS = shown, first = shown + '-01', fdow = (new Date(first + 'T12:00:00Z').getUTCDay() + 6) % 7, start = keyAdd(first, -fdow);
-    const g = E('table','mcg'), hr = E('tr'), th0 = E('thead'); th0.appendChild(hr); g.appendChild(th0);
-    [0,1,2,3,4,5,6].forEach(n => hr.appendChild(E('th','', lbl(keyAdd(start, n), {weekday:'short'}))));
-    const tbody = E('tbody'); g.appendChild(tbody);
-    for(let w = 0; w < 6; w++){
-      const wk0 = keyAdd(start, w * 7); if(w > 3 && wk0.slice(0, 7) !== monthS) break;
-      const tr = E('tr'); tbody.appendChild(tr);
-      for(let n = 0; n < 7; n++){
-        const k = keyAdd(start, w * 7 + n), de = ev.filter(e => e.k === k);
-        const td = E('td', (k.slice(0, 7) !== monthS ? 'out ' : '') + (k < today ? 'past ' : '') + (k === today ? 'today' : '')); tr.appendChild(td);
-        const bt = E('button'); bt.type = 'button'; td.appendChild(bt);
-        bt.appendChild(E('b','', lbl(k, {day:'numeric'})));
-        if(de.length){
-          const dots = E('span','dots'); de.filter(e => e.imp >= 2).slice(0, 8).forEach(e => dots.appendChild(E('i', e.imp === 3 ? 'h' : 'm'))); bt.appendChild(dots);
-          bt.appendChild(E('small','', M('mcEvents').replace('{n}', de.length)));
-        }
-        bt.addEventListener('click', () => { const t = document.getElementById('mcd-' + k); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); else { mcDay = k; drawMac(); } });
-      }
-    }
-    box.appendChild(g);
+  if(!mcCal || !window.PleromaEcon){ mcBox.appendChild(E('div','gxm', M(mcErr ? 'mcErr' : 'mcLoad'))); return; }
+  if(!mcCal.length){ mcBox.appendChild(E('div','gxm', M('mcNone'))); return; }
+  const now = new Date().toISOString().slice(0, 7), months = mcCal.map(x => x.month);
+  if(!mcSel || !months.includes(mcSel)) mcSel = months.includes(now) ? now : (months.find(m => m > now) || months[months.length - 1]);
+  if(months.length > 1){
+    const bar = E('div','gxa'); mcBox.appendChild(bar);
+    const loc = L() === 'en' ? 'en-GB' : 'fr-FR';
+    months.forEach(m => { const x = E('button', m === mcSel ? 'on' : ''); x.type = 'button';
+      const lab = new Date(m + '-15T12:00:00Z').toLocaleDateString(loc, {month:'long', year:'numeric', timeZone:'UTC'});
+      x.appendChild(document.createTextNode(lab.charAt(0).toUpperCase() + lab.slice(1)));
+      x.addEventListener('click', () => { mcSel = m; drawMac(); }); bar.appendChild(x); });
   }
-  const list = mcDay === 'month' ? ev.filter(e => e.k.slice(0, 7) === mAdd(month, mcMo)) : ev.filter(e => e.k === mcDay);
-  if(!list.length){ box.appendChild(E('div','mcm', M('mcNone'))); return; }
-  const next = ev.find(e => e.t.getTime() > now && e.imp > 0);
-  const byDay = {}; list.forEach(e => { (byDay[e.k] = byDay[e.k] || []).push(e); });
-  Object.keys(byDay).sort().forEach(k => {
-    const lab = lbl(k, {weekday:'long', day:'numeric', month:'long'});
-    const r = rel(k); const hd = E('div','mcday', (r ? r + ' · ' : '') + lab.charAt(0).toUpperCase() + lab.slice(1)); hd.id = 'mcd-' + k; box.appendChild(hd);
-    const tb = E('table','mct'), th = E('tr'); const cg = E('colgroup'); ['t','c','i','e','v','v pv'].forEach(c => cg.appendChild(E('col', c))); tb.appendChild(cg);
-    [['mcTime',''],['mcCtry',''],['mcImp','i'],['mcEv',''],['mcFc','v'],['mcPr','v pv']].forEach(([key, cls]) => th.appendChild(E('th', cls, M(key))));
-    const thead = E('thead'); thead.appendChild(th); tb.appendChild(thead); const body = E('tbody'); tb.appendChild(body);
-    let lastT = null;
-    byDay[k].forEach(e => {
-      const tt = e.imp === 0 ? M('mcAll') : e.t.toLocaleTimeString(loc, {timeZone: tz, hour:'2-digit', minute:'2-digit'});
-      const tr = E('tr', (tt === lastT ? 'grp ' : '') + (e.t.getTime() < now - 60000 ? 'past ' : '') + (e === next ? 'next ' : '') + (e.imp === 3 ? 'hi' : ''));
-      lastT = tt;
-      tr.appendChild(E('td','t', tt));
-      const c = E('td','c'), cd = (MC_CTRY.find(x => x[0] === e.cur) || [0, e.cur])[1]; c.appendChild(E('span','cc', cd)); tr.appendChild(c);
-      const ic = E('td','i'); const im = E('span', 'imp ' + (e.imp ? 'l' + e.imp : 'h')); if(e.imp){ im.appendChild(E('i')); im.appendChild(E('i')); im.appendChild(E('i')); } else im.textContent = M('mcHol');
-      im.title = [M('mcHol'), M('mcLow'), M('mcMed'), M('mcHigh')][e.imp]; ic.appendChild(im); tr.appendChild(ic);
-      const mi = im.cloneNode(true); mi.classList.add('mi'); c.appendChild(mi);
-      const te = E('td','e', e.title);
-      if(e === next){ const mins = Math.max(1, Math.round((e.t - now) / 60000)); const tx = mins < 60 ? mins + ' min' : mins < 1440 ? Math.floor(mins / 60) + ' h ' + String(mins % 60).padStart(2, '0') : Math.round(mins / 1440) + ' j';
-        te.appendChild(E('b','', M('mcNext') + ' · ' + M('mcIn').replace('{t}', tx))); }
-      tr.appendChild(te);
-      tr.appendChild(E('td','v', e.fc || '—')); tr.appendChild(E('td','v pv', e.pr || '—'));
-      body.appendChild(tr);
-    });
-    box.appendChild(tb);
-  });
+  const r = mcCal.find(x => x.month === mcSel), v = E('div'); mcBox.appendChild(v);
+  window.PleromaEcon.render(v, Object.assign({}, r.data, {month: r.month, postedAt: r.posted_at}), L());
 }
-function loadMac(){ clearInterval(mcTimer); drawMac(); }
+async function loadMac(){
+  econLib().then(drawMac, () => { mcErr = true; drawMac(); });
+  drawMac();
+  await fetchCal(); if(page.classList.contains('mc')) drawMac();
+}
 function openMac(){ page.classList.remove('hub','gx'); page.classList.add('mc'); try{ sessionStorage.setItem('pleroma-m-mac','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
 function openGex(){ page.classList.remove('hub','mc'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', gxSel || '1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); loadGex(); }
 function openTA(){ page.classList.remove('hub','gx','mc'); try{ sessionStorage.setItem(FLAG,'1'); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); }
