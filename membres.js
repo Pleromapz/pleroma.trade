@@ -134,6 +134,11 @@ function gexCard(){
   ['pointerenter','touchstart','focus'].forEach(ev => c.addEventListener(ev, prefetchGex, {once:true, passive:true}));
   return c;
 }
+function macroCard(){
+  const c = card('macro', {href:'#vip', onClick: e => { e.preventDefault(); openMac(); }});
+  ['pointerenter','touchstart','focus'].forEach(ev => c.addEventListener(ev, prefetchMac, {once:true, passive:true}));
+  return c;
+}
 function draw(){
   if(!hub) return;
   hub.textContent = '';
@@ -144,11 +149,11 @@ function draw(){
   if(plan) hub.appendChild(E('span','mp', M('plan').replace('{p}', plan === 'private' ? M('priv') : plan === 'elite' ? 'Elite' : 'Essential')));
   const g = E('div','mgrid'); hub.appendChild(g);
   g.appendChild(card('ta', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openTA(); }}));
-  ['macro','gex','roro'].forEach(k => g.appendChild(k === 'gex' ? gexCard() : k === 'macro' ? card('macro', {href:'#vip', onClick: e => { e.preventDefault(); openMac(); }}) : !full() ? card(k, {locked:true}) : card(k, {soon:true})));
+  ['macro','gex','roro'].forEach(k => g.appendChild(k === 'gex' ? gexCard() : k === 'macro' ? macroCard() : !full() ? card(k, {locked:true}) : card(k, {soon:true})));
   if(back) back.textContent = M('back');
   if(page.classList.contains('gx')) drawGex();
   if(page.classList.contains('mc')) drawMac();
-  else (window.requestIdleCallback || setTimeout)(prefetchGex);
+  else (window.requestIdleCallback || setTimeout)(() => { prefetchGex(); prefetchMac(); });
 }
 const FLAG = 'pleroma-m-ta';
 /* ---- Gamma exposure : visible par tous. Elite / privé : rendu complet (table gex_posts, protégée).
@@ -237,7 +242,7 @@ let mcView = 'choice', mcBox = null, mcCal = null, mcErr = false, mcReq = null, 
 const MCK = 'pleroma-econcal-v1', ANK = 'pleroma-macro-v1';
 let anData = null, anErr = false, anReq = null;
 try{ const c = JSON.parse(localStorage.getItem(ANK) || 'null'); if(c && Array.isArray(c.r)) anData = c.r; }catch(e){}
-function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=1'; s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=2'; s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchAna(){
   if(anReq) return anReq;
   anReq = fetch(SB_URL + '/rest/v1/macro_posts?select=data,posted_at&kind=eq.sdm', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY}})
@@ -289,6 +294,7 @@ function drawMac(){
   const r = mcCal.find(x => x.month === mcSel), v = E('div'); mcBox.appendChild(v);
   window.PleromaEcon.render(v, Object.assign({}, r.data, {month: r.month, postedAt: r.posted_at}), L());
 }
+function prefetchMac(){ macroLib().catch(() => {}); econLib().catch(() => {}); fetchAna(); fetchCal(); }
 function openAna(){ mcView = 'ana'; try{ sessionStorage.setItem('pleroma-m-mac','ana'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
 function openCal(){ mcView = 'cal'; try{ sessionStorage.setItem('pleroma-m-mac','cal'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
 async function loadMac(){

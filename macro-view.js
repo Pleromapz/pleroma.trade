@@ -1,7 +1,7 @@
 /* Pleroma : rendu de l'analyse « salle des marchés » (identique dans l'outil de publication et sur le site).
    PleromaMacro.render(conteneur, donnees, 'fr' | 'en', {edit, onChange})
    donnees = {date:'2026-12-07', postedAt, week:{fr:[paragraphes], en:[...]}, macro:{fr:[...], en:[...]}}
-   edit = paragraphes modifiables (langue affichée), date modifiable. */
+   edit = paragraphes modifiables (langue affichée), date modifiable. title = afficher le titre (outil uniquement, pas sur le site). */
 window.PleromaMacro = (() => {
   const T = {
     fr: {title: 'Analyse salle des marchés', of: 'Note du {d}', upd: 'Publiée le {d}', week: 'L’essentiel de la semaine', macro: 'Décryptage macroéconomique',
@@ -12,7 +12,7 @@ window.PleromaMacro = (() => {
   const C = {panel: '#12141c', line: '#1f2230', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', vio: '#9446e0', vio2: '#b07cf0', soft: '#d4bcf4'};
   const css = `
 .pma{color:${C.text};font-family:Inter,system-ui,sans-serif;display:grid;gap:18px}
-.pma .pmh{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.pma .pmh{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
 .pma .pmh h2{font:300 clamp(28px,3.6vw,40px)/1.05 Jost,Inter,sans-serif;margin:0}
 .pma .pmd{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:${C.soft};border:1px solid rgba(148,70,224,.55);background:rgba(148,70,224,.14);border-radius:999px;padding:6px 14px}
 .pma .pmd svg{width:15px;height:15px}
@@ -59,7 +59,8 @@ window.PleromaMacro = (() => {
     if (!data) { w.appendChild(E('div', 'pme', t.empty)); return; }
     const hd = E('div', 'pmh'); w.appendChild(hd);
     const left = E('div'); hd.appendChild(left);
-    left.appendChild(E('h2', '', t.title));
+    if (opts.title) left.appendChild(E('h2', '', t.title));
+    else hd.style.justifyContent = 'flex-start';
     const right = E('div'); right.style.cssText = 'display:flex;gap:12px;align-items:center;flex-wrap:wrap'; hd.appendChild(right);
     const dd = E('span', 'pmd'); dd.innerHTML = IC.cal; right.appendChild(dd);
     const fmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString(loc, {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
@@ -68,7 +69,6 @@ window.PleromaMacro = (() => {
       inp.addEventListener('change', () => { data.date = inp.value; if (opts.onChange) opts.onChange(data); });
       dd.appendChild(inp);
     } else dd.appendChild(document.createTextNode(data.date ? t.of.replace('{d}', fmt(data.date)) : ''));
-    if (data.postedAt && !edit) right.appendChild(E('span', 'pmu', t.upd.replace('{d}', new Date(data.postedAt).toLocaleDateString(loc, {day: 'numeric', month: 'long'}))));
     [['week', t.week, t.weekS], ['macro', t.macro, t.macroS]].forEach(([k, title, sub], i) => {
       const sec = data[k] || {}, paras = (sec[L] && sec[L].length ? sec[L] : sec.fr || sec.en || []);
       if (!paras.length && !edit) return;
