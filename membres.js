@@ -12,14 +12,18 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
   gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
   roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
-  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcTab1:'Calendrier économique', mcTab2:'Bientôt', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  cal:['Calendrier économique','Les annonces économiques importantes du mois, avec prévision et chiffre précédent.'],
+  mana:['Analyse macroéconomique','Lecture des marchés et données clés.'],
+  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
   macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
   gex:['Gamma exposure','Options positioning and key market levels.'],
   roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
-  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcTab1:'Economic calendar', mcTab2:'Coming soon', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  cal:['Economic calendar','This month’s key economic releases, with forecast and previous figure.'],
+  mana:['Macroeconomic analysis','Market reading and key data.'],
+  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -27,8 +31,10 @@ const IC = {
   ta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4v16M12 3v18M19 5v14"/><rect x="3.5" y="8" width="3" height="6" rx=".6" fill="currentColor"/><rect x="10.5" y="6" width="3" height="8" rx=".6"/><rect x="17.5" y="9" width="3" height="5" rx=".6" fill="currentColor"/></svg>',
   macro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>',
   gex:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18"/><path d="M4 16c3 0 3.5-9 8-9s5 9 8 9"/><path d="M12 7v13" stroke-dasharray="2 2"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><rect x="7" y="12" width="3" height="2.5" rx=".5" fill="currentColor"/><rect x="14" y="15.5" width="3" height="2.5" rx=".5" fill="currentColor"/></svg>',
   roro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>'
 };
+IC.mana = IC.macro;
 const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>';
 
@@ -43,10 +49,8 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 #mMac .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
 #mMac .gh p{color:var(--muted);margin:0}
 #mMac .mback{margin:-22px 0 18px}
-.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;border-bottom:1px solid var(--line2)}
-.mtabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:500 15px var(--sans);padding:10px 14px;margin-bottom:-1px;cursor:pointer}
-.mtabs button.on{color:var(--text);border-bottom-color:var(--violet)}
-.mtabs button:disabled{cursor:default;opacity:.55}
+.mgrid.two{grid-template-columns:repeat(2,1fr);max-width:820px;margin-top:8px}
+@media (max-width:560px){.mgrid.two{grid-template-columns:1fr}}
 #mGex .gh{margin:6px 0 22px}
 #mGex .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
 #mGex .gh p{color:var(--muted);margin:0}
@@ -229,7 +233,7 @@ function drawGex(){
   window.PleromaGex.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres'});
 }
 /* ---- Analyses macroéconomiques : onglet 1 = calendrier économique posté depuis l'outil (table econ_calendar, lisible par tous) ---- */
-let mcBox = null, mcCal = null, mcErr = false, mcReq = null, mcSel = null;
+let mcView = 'choice', mcBox = null, mcCal = null, mcErr = false, mcReq = null, mcSel = null;
 const MCK = 'pleroma-econcal-v1';
 try{ const c = JSON.parse(localStorage.getItem(MCK) || 'null'); if(c && Array.isArray(c.r)) mcCal = c.r; }catch(e){}
 function econLib(){ return window.PleromaEcon ? Promise.resolve() : (econLib.p = econLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'econ-view.js?v=1'; s.onload = ok; s.onerror = () => { econLib.p = null; ko(); }; document.head.appendChild(s); })); }
@@ -243,11 +247,16 @@ function fetchCal(){
 function drawMac(){
   if(!mcBox) return;
   mcBox.textContent = '';
-  const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); mcBox.appendChild(b);
+  const inCal = mcView === 'cal';
+  const b = E('button','mback', M(inCal ? 'mcBack' : 'back')); b.type = 'button';
+  b.addEventListener('click', inCal ? () => { mcView = 'choice'; try{ sessionStorage.setItem('pleroma-m-mac','1'); }catch(e){} drawMac(); window.scrollTo(0, 0); } : openHub); mcBox.appendChild(b);
   const h = E('div','gh'); h.appendChild(E('h2','', M('mcT'))); h.appendChild(E('p','', M('mcL'))); mcBox.appendChild(h);
-  const tabs = E('div','mtabs'); mcBox.appendChild(tabs);
-  const t1 = E('button','on', M('mcTab1')); t1.type = 'button'; tabs.appendChild(t1);
-  const t2 = E('button','', M('mcTab2')); t2.type = 'button'; t2.disabled = true; tabs.appendChild(t2);
+  if(!inCal){
+    const g = E('div','mgrid two'); mcBox.appendChild(g);
+    g.appendChild(card('cal', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openCal(); }}));
+    g.appendChild(card('mana', {soon:true}));
+    return;
+  }
   if(!mcCal || !window.PleromaEcon){ mcBox.appendChild(E('div','gxm', M(mcErr ? 'mcErr' : 'mcLoad'))); return; }
   if(!mcCal.length){ mcBox.appendChild(E('div','gxm', M('mcNone'))); return; }
   const now = new Date().toISOString().slice(0, 7), months = mcCal.map(x => x.month);
@@ -263,12 +272,14 @@ function drawMac(){
   const r = mcCal.find(x => x.month === mcSel), v = E('div'); mcBox.appendChild(v);
   window.PleromaEcon.render(v, Object.assign({}, r.data, {month: r.month, postedAt: r.posted_at}), L());
 }
+function openCal(){ mcView = 'cal'; try{ sessionStorage.setItem('pleroma-m-mac','cal'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
 async function loadMac(){
+  if(mcView !== 'cal'){ drawMac(); econLib().catch(() => {}); fetchCal(); return; }
   econLib().then(drawMac, () => { mcErr = true; drawMac(); });
   drawMac();
   await fetchCal(); if(page.classList.contains('mc')) drawMac();
 }
-function openMac(){ page.classList.remove('hub','gx'); page.classList.add('mc'); try{ sessionStorage.setItem('pleroma-m-mac','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
+function openMac(){ mcView = 'choice'; page.classList.remove('hub','gx'); page.classList.add('mc'); try{ sessionStorage.setItem('pleroma-m-mac','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
 function openGex(){ page.classList.remove('hub','mc'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', gxSel || '1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); loadGex(); }
 function openTA(){ page.classList.remove('hub','gx','mc'); try{ sessionStorage.setItem(FLAG,'1'); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); }
 function openHub(){ page.classList.remove('gx','mc'); try{ sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
@@ -287,7 +298,7 @@ if(page && wrap){
   /* au rechargement ou au retour de la connexion Google, on reste dans Analyses techniques si c'est là qu'on était */
   let ta = false; try{ ta = sessionStorage.getItem(FLAG) === '1'; }catch(e){}
   let gx = false; try{ gx = !!sessionStorage.getItem('pleroma-m-gex'); }catch(e){}
-  let mc = false; try{ mc = sessionStorage.getItem('pleroma-m-mac') === '1'; }catch(e){}
+  let mc = false; try{ const v = sessionStorage.getItem('pleroma-m-mac'); mc = !!v; if(v === 'cal') mcView = 'cal'; }catch(e){}
   if(ta && location.hash === '#vip'){ page.classList.remove('hub'); loadPlan(); }
   else if(mc && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('mc'); loadPlan(); loadMac(); }
   else if(gx && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('gx'); loadPlan(); loadGex(); }
