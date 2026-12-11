@@ -243,7 +243,7 @@ let mcView = 'choice', mcBox = null, mcCal = null, mcErr = false, mcReq = null, 
 const MCK = 'pleroma-econcal-v1', ANK = 'pleroma-macro-v2';
 let anData = null, anErr = false, anReq = null;
 try{ const c = JSON.parse(localStorage.getItem(ANK) || 'null'); if(c && Array.isArray(c.r)) anData = c.r; }catch(e){}
-function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=3'; s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=4'; s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchAna(){
   if(anReq) return anReq;
   anReq = fetch(SB_URL + '/rest/v1/macro_posts?select=kind,data,posted_at', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY}})
@@ -324,6 +324,7 @@ if(page && wrap){
   window.addEventListener('hashchange', show);
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(draw, 0)));
   page.classList.add('hub'); draw();
+  prefetchMac();   /* analyse macro et calendrier chargés dès l'ouverture du site : affichage immédiat au clic */
   /* au rechargement ou au retour de la connexion Google, on reste dans Analyses techniques si c'est là qu'on était */
   let ta = false; try{ ta = sessionStorage.getItem(FLAG) === '1'; }catch(e){}
   let gx = false; try{ gx = !!sessionStorage.getItem('pleroma-m-gex'); }catch(e){}

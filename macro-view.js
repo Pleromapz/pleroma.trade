@@ -102,11 +102,11 @@ window.PleromaMacro = (() => {
   };
   const BT = {
     fr: {sec: 'Banques centrales', tone: 'Ton de la banque centrale', now: 'Où en est-on', dec: 'Dernière décision', ind: 'Indicateurs surveillés', tools: 'Outils utilisés',
-      hawk: 'Hawkish', dove: 'Dovish', s1: 'plutôt', s2: 'nettement', on: 'Utilisé', off: 'Non utilisé', none: 'Analyse bientôt disponible pour cette banque centrale.',
+      hawk: 'Hawkish', dove: 'Dovish', s1: 'plutôt', s2: 'nettement', on: 'Utilisé', off: 'Non utilisé', rm: 'Cliquer pour retirer cet outil', add: 'Ajouter un outil :', none: 'Analyse bientôt disponible pour cette banque centrale.',
       src: {proj: 'Projections économiques du {d}', min: 'Minutes du {d}', press: 'Conférence de presse du {d}', mpr: 'Monetary Policy Report du {d}', dec: 'Décision du {d}'},
       hint: 'Hawkish : plutôt favorable à des taux élevés pour freiner l’inflation. Dovish : plutôt favorable à des taux bas pour soutenir l’économie.'},
     en: {sec: 'Central banks', tone: 'Central bank stance', now: 'Where things stand', dec: 'Latest decision', ind: 'Indicators they watch', tools: 'Tools in use',
-      hawk: 'Hawkish', dove: 'Dovish', s1: 'leaning', s2: 'clearly', on: 'In use', off: 'Not in use', none: 'Analysis coming soon for this central bank.',
+      hawk: 'Hawkish', dove: 'Dovish', s1: 'leaning', s2: 'clearly', on: 'In use', off: 'Not in use', rm: 'Click to remove this tool', add: 'Add a tool:', none: 'Analysis coming soon for this central bank.',
       src: {proj: 'Economic projections of {d}', min: 'Minutes of {d}', press: 'Press conference of {d}', mpr: 'Monetary Policy Report of {d}', dec: 'Decision of {d}'},
       hint: 'Hawkish: leaning towards high rates to curb inflation. Dovish: leaning towards low rates to support the economy.'}
   };
@@ -144,7 +144,11 @@ window.PleromaMacro = (() => {
 .pbk.ed [contenteditable]{outline:1px dashed transparent;border-radius:6px;cursor:text}
 .pbk.ed [contenteditable]:hover{outline-color:${C.line2}}
 .pbk.ed [contenteditable]:focus{outline-color:${C.vio};background:#0d0f15}
-.pbk.ed .pbv strong,.pbk.ed .pbo span{cursor:pointer}`;
+.pbk.ed .pbv strong,.pbk.ed .pbo span{cursor:pointer}
+.pbk .pba{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.pbk .pba small{color:${C.mute};font-size:12px}
+.pbk .pba button{border:1px dashed ${C.line2};background:none;color:${C.mute};border-radius:999px;padding:3px 10px;font:500 12px Inter,sans-serif;cursor:pointer}
+.pbk .pba button:hover{color:${C.text};border-color:${C.vio}}`;
   /* une banque : carte complète. edit = textes modifiables, clic sur le ton / un outil pour le changer */
   function renderBank(root, bank, d, lang, opts) {
     opts = opts || {};
@@ -182,17 +186,24 @@ window.PleromaMacro = (() => {
       const ul = E('ul'); arr.forEach((txt, j) => { const li = E('li'); if (edit) { li.textContent = txt; li.contentEditable = 'plaintext-only'; li.addEventListener('blur', () => { d.ind[j][L] = li.textContent.trim(); ch(); }); } else rich(li, txt); ul.appendChild(li); });
       b.appendChild(ul); g.appendChild(b); }
     if (d.tools) {
-      const b = E('div'); b.appendChild(E('h4', '', t.tools)); const o = E('div', 'pbo'); b.appendChild(o);
-      ['rates', 'omo', 'rrr', 'qe', 'qt'].forEach(k => { const x = d.tools[k] || {on: false}; const row = E('div', x.on ? 'on' : 'off');
-        const tag = E('span', x.on ? 'on' : 'off', x.on ? t.on : t.off); row.appendChild(tag);
-        if (edit) tag.addEventListener('click', () => { d.tools[k] = Object.assign({}, x, {on: !x.on}); redraw(); });
-        const p = E('p'); const bb = E('b', '', TL[k][L]); p.appendChild(bb);
-        const note = x[L] || x.fr || x.en || '';
-        if (edit) { p.appendChild(document.createTextNode(' : ')); const sp = E('span', '', note); sp.contentEditable = 'plaintext-only'; sp.style.cssText = 'font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;white-space:normal';
-          sp.addEventListener('blur', () => { d.tools[k] = Object.assign({}, d.tools[k] || x, {[L]: sp.textContent.trim()}); ch(); }); p.appendChild(sp); }
-        else if (note) p.appendChild(document.createTextNode(' : ' + note));
-        row.appendChild(p); o.appendChild(row); });
-      g.appendChild(b);
+      const keys = ['rates', 'omo', 'rrr', 'qe', 'qt'], used = keys.filter(k => d.tools[k] && d.tools[k].on), unused = keys.filter(k => !used.includes(k));
+      if (used.length || edit) {
+        const b = E('div'); b.appendChild(E('h4', '', t.tools)); const o = E('div', 'pbo'); b.appendChild(o);
+        used.forEach(k => { const x = d.tools[k]; const row = E('div', 'on');
+          const tag = E('span', 'on', t.on); row.appendChild(tag);
+          if (edit) { tag.title = t.rm; tag.addEventListener('click', () => { d.tools[k] = Object.assign({}, x, {on: false}); redraw(); }); }
+          const p = E('p'); p.appendChild(E('b', '', TL[k][L]));
+          const note = x[L] || x.fr || x.en || '';
+          if (edit) { p.appendChild(document.createTextNode(' : ')); const sp = E('span', '', note); sp.contentEditable = 'plaintext-only'; sp.style.cssText = 'font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;white-space:normal';
+            sp.addEventListener('blur', () => { d.tools[k] = Object.assign({}, d.tools[k] || x, {[L]: sp.textContent.trim()}); ch(); }); p.appendChild(sp); }
+          else if (note) p.appendChild(document.createTextNode(' : ' + note));
+          row.appendChild(p); o.appendChild(row); });
+        /* outil : uniquement les outils utilisés ; dans l'outil d'édition, les autres peuvent être ajoutés d'un clic */
+        if (edit && unused.length) { const add = E('div', 'pba'); add.appendChild(E('small', '', t.add));
+          unused.forEach(k => { const bt = E('button', '', '+ ' + TL[k][L]); bt.type = 'button'; bt.addEventListener('click', () => { d.tools[k] = Object.assign({}, d.tools[k] || {}, {on: true}); redraw(); }); add.appendChild(bt); });
+          b.appendChild(add); }
+        g.appendChild(b);
+      }
     }
     const src = d.src || {}, parts = ['proj', 'min', 'press', 'mpr', 'dec'].filter(k => src[k]).map(k => t.src[k].replace('{d}', fmt(src[k])));
     if (parts.length) c.appendChild(E('p', 'pbs', parts.join(' · ')));
