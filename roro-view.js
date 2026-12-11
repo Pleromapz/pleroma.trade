@@ -4,13 +4,13 @@
 window.PleromaRoro = (() => {
   const T = {
     fr: {now: 'RORO Index actuel', upd: 'Mis à jour le {d}', curve: 'Historique', dyn: 'Score dynamique', wk: 'Score hebdomadaire',
-      on: 'Risk-on', lon: 'Léger risk-on', neu: 'Neutre', loff: 'Léger risk-off', off: 'Risk-off',
+      eu: 'Euphorie excessive', onx: 'Risk-on extrême', on: 'Risk-on', lon: 'Léger risk-on', neu: 'Neutre', loff: 'Léger risk-off', off: 'Risk-off', offx: 'Risk-off extrême', pa: 'Panique',
       onD: 'Favorable aux actions', offD: 'Rotation vers les actifs défensifs', empty: 'Les premières données arriveront dès la prochaine mise à jour.',
-      r: {w: '1 sem.', m: '1 mois', q: '3 mois', y: '1 an', a: 'Tout'}},
+      r: {m: '1 mois', q: '3 mois', h: '6 mois', y: '1 an', a: 'Tout'}},
     en: {now: 'Current RORO Index', upd: 'Updated {d}', curve: 'History', dyn: 'Live score', wk: 'Weekly score',
-      on: 'Risk-on', lon: 'Mild risk-on', neu: 'Neutral', loff: 'Mild risk-off', off: 'Risk-off',
+      eu: 'Excessive euphoria', onx: 'Extreme risk-on', on: 'Risk-on', lon: 'Mild risk-on', neu: 'Neutral', loff: 'Mild risk-off', off: 'Risk-off', offx: 'Extreme risk-off', pa: 'Panic',
       onD: 'Supportive for equities', offD: 'Rotation into defensive assets', empty: 'The first data will arrive with the next update.',
-      r: {w: '1 wk', m: '1 mo', q: '3 mo', y: '1 yr', a: 'All'}}
+      r: {m: '1 mo', q: '3 mo', h: '6 mo', y: '1 yr', a: 'All'}}
   };
   const C = {panel: '#12141c', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', vio: '#9446e0', vio2: '#b07cf0', on: '#5b8cff', off: '#f0566c', neu: '#8a8d99'};
   const css = `
@@ -37,12 +37,15 @@ window.PleromaRoro = (() => {
 .pro .prw{position:relative}
 .pro svg{display:block;width:100%;height:auto;overflow:visible}
 .pro .prtip{position:absolute;pointer-events:none;background:#0d0f15;border:1px solid ${C.line2};border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.pro .prlv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:8px}
+.pro .prlv:empty{display:none}
 .pro .pre{color:${C.mute};padding:18px;border:1px solid ${C.line2};border-radius:12px;background:${C.panel}}`;
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const NS = 'http://www.w3.org/2000/svg';
   const S = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
   /* mêmes paliers que l'indicateur */
-  const zone = s => s >= 1 ? 'on' : s >= 0.5 ? 'lon' : s >= -0.5 ? 'neu' : s > -1 ? 'loff' : 'off';
+  const zone = s => s >= 2 ? 'eu' : s >= 1.5 ? 'onx' : s >= 1 ? 'on' : s >= 0.5 ? 'lon' : s >= -0.5 ? 'neu' : s > -1 ? 'loff' : s > -1.5 ? 'off' : s > -2 ? 'offx' : 'pa';
+  const LV = [[2, 'eu'], [1.5, 'onx'], [1, 'on'], [-1, 'off'], [-1.5, 'offx'], [-2, 'pa']];
   const col = s => s > 0 ? C.on : s < 0 ? C.off : C.neu;
   const fmtN = (v, L) => (v > 0 ? '+' : '') + v.toLocaleString(L === 'en' ? 'en-US' : 'fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   function render(root, pts, lang, opts) {
@@ -60,7 +63,7 @@ window.PleromaRoro = (() => {
     a.appendChild(E('div', 'prl', t.now));
     const v = E('div', 'prv', fmtN(s, L)); v.style.color = col(s); a.appendChild(v);
     const tag = E('div', 'prt', t[z]); tag.style.background = col(s) + '22'; tag.style.color = col(s); tag.style.border = '1px solid ' + col(s) + '66';
-    if (z === 'on' || z === 'off') tag.appendChild(E('small', '', z === 'on' ? t.onD : t.offD));
+    if (s >= 1 || s <= -1) tag.appendChild(E('small', '', s > 0 ? t.onD : t.offD));
     a.appendChild(tag);
     const b = E('div'); h.appendChild(b);
     const g = E('div', 'prg'); const dot = E('i'); dot.style.left = (Math.max(-3, Math.min(3, s)) + 3) / 6 * 100 + '%'; g.appendChild(dot); b.appendChild(g);
@@ -70,27 +73,35 @@ window.PleromaRoro = (() => {
     const c2 = E('div', 'prc'); w.appendChild(c2);
     const k = E('div', 'prk'); k.appendChild(E('h3', '', t.curve)); c2.appendChild(k);
     const rb = E('div', 'prb'); k.appendChild(rb);
-    const range = opts.range || 'm';
-    ['w', 'm', 'q', 'y', 'a'].forEach(r => { const x = E('button', r === range ? 'on' : '', t.r[r]); x.type = 'button'; x.addEventListener('click', () => opts.onRange && opts.onRange(r)); rb.appendChild(x); });
+    const range = t.r[opts.range] ? opts.range : 'h';
+    ['m', 'q', 'h', 'y', 'a'].forEach(r => { const x = E('button', r === range ? 'on' : '', t.r[r]); x.type = 'button'; x.addEventListener('click', () => opts.onRange && opts.onRange(r)); rb.appendChild(x); });
     const lg = E('div', 'prlg'); [[t.wk, C.vio2], [t.dyn, 'rgba(232,232,236,.45)']].forEach(([n, cc]) => { const sp = E('span'); const i = E('i'); i.style.background = cc; sp.append(i, document.createTextNode(n)); lg.appendChild(sp); }); c2.appendChild(lg);
-    const from = range === 'a' ? 0 : Date.parse(last.ts) - ({w: 7, m: 31, q: 92, y: 366})[range] * 864e5;
+    const from = range === 'a' ? 0 : Date.parse(last.ts) - ({m: 31, q: 92, h: 183, y: 366})[range] * 864e5;
     const P = pts.filter(p => Date.parse(p.ts) >= from);
     const wr = E('div', 'prw'); c2.appendChild(wr);
-    const W = Math.max(300, Math.round(wr.clientWidth || 900)), H = W < 600 ? 240 : 280, pl = 34, pr = 8, pt = 10, pb = 26;
+    const lvTxt = E('div', 'prlv'); c2.appendChild(lvTxt);
+    const W = Math.max(300, Math.round(wr.clientWidth || 900)), H = W < 600 ? 340 : 460, pl = 34, pr = W < 600 ? 8 : 132, pt = 12, pb = 26;
     const svg = S('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.curve}); wr.appendChild(svg);
     const t0 = Date.parse(P[0].ts), t1 = Math.max(Date.parse(P[P.length - 1].ts), t0 + 1);
     const X = ts => pl + (Date.parse(ts) - t0) / (t1 - t0) * (W - pl - pr);
-    const Y = val => pt + (3 - Math.max(-3, Math.min(3, val))) / 6 * (H - pt - pb);
-    [-3, -2, -1, 0, 1, 2, 3].forEach(y => { svg.appendChild(S('line', {x1: pl, x2: W - pr, y1: Y(y), y2: Y(y), stroke: y === 0 ? '#555a6c' : '#1f2230', 'stroke-dasharray': y === 0 ? '4 4' : ''}));
-      const tx = S('text', {x: pl - 8, y: Y(y) + 4, 'text-anchor': 'end', fill: C.mute, 'font-size': 11}); tx.textContent = y > 0 ? '+' + y : y; svg.appendChild(tx); });
-    /* zones risk-on / risk-off */
-    svg.appendChild(S('rect', {x: pl, y: Y(3), width: W - pl - pr, height: Y(1) - Y(3), fill: C.on, opacity: .05}));
-    svg.appendChild(S('rect', {x: pl, y: Y(-1), width: W - pl - pr, height: Y(-3) - Y(-1), fill: C.off, opacity: .05}));
+    /* échelle resserrée (±2,5) pour bien lire les niveaux, élargie seulement si une valeur dépasse */
+    const YM = Math.max(2.5, Math.ceil(Math.max(...P.map(p => Math.max(Math.abs(+p.score || 0), Math.abs(+p.score_w || 0)))) * 2) / 2);
+    const Y = val => pt + (YM - Math.max(-YM, Math.min(YM, val))) / (2 * YM) * (H - pt - pb);
+    /* bandes de plus en plus marquées vers les extrêmes */
+    [[1, 1.5, .05], [1.5, 2, .09], [2, YM, .15]].forEach(([lo, hi, op]) => {
+      svg.appendChild(S('rect', {x: pl, y: Y(hi), width: W - pl - pr, height: Y(lo) - Y(hi), fill: C.on, opacity: op}));
+      svg.appendChild(S('rect', {x: pl, y: Y(-lo), width: W - pl - pr, height: Y(-hi) - Y(-lo), fill: C.off, opacity: op})); });
+    [-YM, -2, -1.5, -1, 0, 1, 1.5, 2, YM].filter((y, i, a) => a.indexOf(y) === i).forEach(y => {
+      const lvl = LV.find(l => l[0] === y);
+      svg.appendChild(S('line', {x1: pl, x2: W - pr, y1: Y(y), y2: Y(y), stroke: y === 0 ? '#555a6c' : lvl ? (y > 0 ? C.on : C.off) : '#1f2230', 'stroke-opacity': lvl ? .55 : 1, 'stroke-dasharray': y === 0 || lvl ? '5 5' : ''}));
+      const tx = S('text', {x: pl - 8, y: Y(y) + 4, 'text-anchor': 'end', fill: lvl ? (y > 0 ? C.on : C.off) : C.mute, 'font-size': 11}); tx.textContent = (y > 0 ? '+' : '') + String(y).replace('.', L === 'en' ? '.' : ','); svg.appendChild(tx);
+      if (lvl && pr > 40) { const nm = S('text', {x: W - pr + 10, y: Y(y) + 4, fill: y > 0 ? C.on : C.off, 'font-size': 12, 'font-weight': 600}); nm.textContent = t[lvl[1]]; svg.appendChild(nm); } });
     const nT = W < 600 ? 3 : 5; for (let i = 0; i < nT; i++) { const tt = t0 + (t1 - t0) * i / (nT - 1); const tx = S('text', {x: pl + (W - pl - pr) * i / (nT - 1), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === nT - 1 ? 'end' : 'middle', fill: C.mute, 'font-size': 11});
       tx.textContent = new Date(tt).toLocaleDateString(loc, t1 - t0 > 200 * 864e5 ? {month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short'}); svg.appendChild(tx); }
     const path = (key, step) => { let d = ''; P.forEach((p, i) => { if (p[key] == null) return; const x = X(p.ts).toFixed(1), y = Y(+p[key]).toFixed(1); d += d ? (step ? `H${x}V${y}` : `L${x},${y}`) : `M${x},${y}`; }); return d; };
     svg.appendChild(S('path', {d: path('score', false), fill: 'none', stroke: 'rgba(232,232,236,.45)', 'stroke-width': 1.2}));
     svg.appendChild(S('path', {d: path('score_w', true), fill: 'none', stroke: C.vio2, 'stroke-width': 2.2}));
+    if (pr <= 40) LV.forEach(([v, k]) => { const sp = E('span', '', (v > 0 ? '+' : '') + String(v).replace('.', L === 'en' ? '.' : ',') + ' ' + t[k]); sp.style.color = v > 0 ? C.on : C.off; lvTxt.appendChild(sp); });
     const cur = S('circle', {r: 4, fill: '#fff', stroke: C.vio, 'stroke-width': 2, cx: X(last.ts), cy: Y(s)}); svg.appendChild(cur);
     /* info au survol */
     const tip = E('div', 'prtip'); wr.appendChild(tip);

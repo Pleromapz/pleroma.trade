@@ -328,10 +328,11 @@ async function loadMac(){
   await fetchCal(); if(page.classList.contains('mc')) drawMac();
 }
 /* ---- RORO Index : Elite / privé. Points reçus de l'indicateur (table roro_points, protégée) ---- */
-let roBox = null, roPts = null, roErr = false, roReq = null, roRange = 'm', roTimer = null, roFor = null;
-const RO_DAYS = {w: 7, m: 31, q: 92, y: 366, a: 0};
-try{ roRange = localStorage.getItem('pleroma-roro-r') || 'm'; }catch(e){}
-function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p = roroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'roro-view.js?v=2'; s.onload = ok; s.onerror = () => { roroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+let roBox = null, roPts = null, roErr = false, roReq = null, roRange = 'h', roTimer = null, roFor = null;
+const RO_DAYS = {m: 31, q: 92, h: 183, y: 366, a: 0};
+try{ roRange = localStorage.getItem('pleroma-roro-r') || 'h'; }catch(e){}
+if(!RO_DAYS.hasOwnProperty(roRange)) roRange = 'h';
+function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p = roroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'roro-view.js?v=3'; s.onload = ok; s.onerror = () => { roroLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchRoro(){
   const t = token();
   if(!t){ roPts = []; return Promise.resolve(); }
