@@ -12,14 +12,14 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
   gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
   roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
-  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés, en direct.', mcTab1:'Calendrier économique', mcTab2:'Bientôt', mcNote:'Heures affichées dans votre fuseau horaire. Données en direct fournies par TradingView.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
   macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
   gex:['Gamma exposure','Options positioning and key market levels.'],
   roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
-  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets, live.', mcTab1:'Economic calendar', mcTab2:'Coming soon', mcNote:'Times shown in your time zone. Live data provided by TradingView.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -37,6 +37,20 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 #p-vip:not(.hub) #mHub{display:none}
 #p-vip.gx .head,#p-vip.gx .tuto-cta,#p-vip.gx #vipBox,#p-vip.gx .vip-disc,#p-vip.gx #mHub,#p-vip.gx .wrap>.mback{display:none!important}
 #p-vip:not(.gx) #mGex{display:none}
+#p-vip.mc .head,#p-vip.mc .tuto-cta,#p-vip.mc #vipBox,#p-vip.mc .vip-disc,#p-vip.mc #mHub,#p-vip.mc .wrap>.mback{display:none!important}
+#p-vip:not(.mc) #mMac{display:none}
+#mMac .gh{margin:6px 0 22px}
+#mMac .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
+#mMac .gh p{color:var(--muted);margin:0}
+#mMac .mback{margin:-22px 0 18px}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;border-bottom:1px solid var(--line2)}
+.mtabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:500 15px var(--sans);padding:10px 14px;margin-bottom:-1px;cursor:pointer}
+.mtabs button.on{color:var(--text);border-bottom-color:var(--violet)}
+.mtabs button:disabled{cursor:default;opacity:.55}
+.mcal{border:1px solid rgba(148,70,224,.45);border-radius:16px;background:var(--bg2);padding:8px;box-shadow:0 0 0 1px rgba(148,70,224,.12),0 14px 40px -20px rgba(148,70,224,.6);min-height:680px}
+.mcal .tradingview-widget-copyright{font-size:12px;color:var(--muted);padding:6px 8px 2px}
+.mcal .tradingview-widget-copyright a{color:var(--muted)}
+.mcnote{color:var(--muted);font-size:13px;margin:10px 2px 0}
 #mGex .gh{margin:6px 0 22px}
 #mGex .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
 #mGex .gh p{color:var(--muted);margin:0}
@@ -130,9 +144,10 @@ function draw(){
   if(plan) hub.appendChild(E('span','mp', M('plan').replace('{p}', plan === 'private' ? M('priv') : plan === 'elite' ? 'Elite' : 'Essential')));
   const g = E('div','mgrid'); hub.appendChild(g);
   g.appendChild(card('ta', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openTA(); }}));
-  ['macro','gex','roro'].forEach(k => g.appendChild(k === 'gex' ? gexCard() : !full() ? card(k, {locked:true}) : card(k, {soon:true})));
+  ['macro','gex','roro'].forEach(k => g.appendChild(k === 'gex' ? gexCard() : k === 'macro' ? card('macro', {href:'#vip', onClick: e => { e.preventDefault(); openMac(); }}) : !full() ? card(k, {locked:true}) : card(k, {soon:true})));
   if(back) back.textContent = M('back');
   if(page.classList.contains('gx')) drawGex();
+  if(page.classList.contains('mc')) drawMac();
   else (window.requestIdleCallback || setTimeout)(prefetchGex);
 }
 const FLAG = 'pleroma-m-ta';
@@ -217,15 +232,37 @@ function drawGex(){
   if(token() && gxData === 'load' && !(planKnown && !full())) return v.appendChild(E('div','gxm', M('gxLoad')));   /* abonné : on attend les vrais chiffres */
   window.PleromaGex.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres'});
 }
-function openGex(){ page.classList.remove('hub'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', gxSel || '1'); sessionStorage.removeItem(FLAG); }catch(e){} window.scrollTo(0, 0); loadGex(); }
-function openTA(){ page.classList.remove('hub','gx'); try{ sessionStorage.setItem(FLAG,'1'); }catch(e){} window.scrollTo(0, 0); }
-function openHub(){ page.classList.remove('gx'); try{ sessionStorage.removeItem('pleroma-m-gex'); }catch(e){} page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
+/* ---- Analyses macroéconomiques : onglet 1 = calendrier économique en direct (widget gratuit TradingView), visible par tous ---- */
+let mcBox = null, mcLang = null;
+function drawMac(){
+  if(!mcBox) return;
+  if(mcLang === L() && mcBox.childNodes.length) return;   /* ne recharge le calendrier que si la langue change */
+  mcLang = L(); mcBox.textContent = '';
+  const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); mcBox.appendChild(b);
+  const h = E('div','gh'); h.appendChild(E('h2','', M('mcT'))); h.appendChild(E('p','', M('mcL'))); mcBox.appendChild(h);
+  const tabs = E('div','mtabs'); mcBox.appendChild(tabs);
+  const t1 = E('button','on', M('mcTab1')); t1.type = 'button'; tabs.appendChild(t1);
+  const t2 = E('button','', M('mcTab2')); t2.type = 'button'; t2.disabled = true; tabs.appendChild(t2);
+  const box = E('div','mcal tradingview-widget-container'); mcBox.appendChild(box);
+  box.appendChild(E('div','tradingview-widget-container__widget'));
+  const cr = E('div','tradingview-widget-copyright'); const a = E('a','', 'TradingView'); a.href = 'https://www.tradingview.com/'; a.target = '_blank'; a.rel = 'noopener nofollow'; cr.appendChild(a); box.appendChild(cr);
+  const sc = document.createElement('script'); sc.type = 'text/javascript'; sc.async = true;
+  sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js';
+  sc.textContent = JSON.stringify({colorTheme:'dark', isTransparent:true, width:'100%', height:660, locale: L() === 'en' ? 'en' : 'fr', importanceFilter:'-1,0,1', countryFilter:'us,eu,gb'});
+  box.appendChild(sc);
+  mcBox.appendChild(E('p','mcnote', M('mcNote')));
+}
+function openMac(){ page.classList.remove('hub','gx'); page.classList.add('mc'); try{ sessionStorage.setItem('pleroma-m-mac','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); }catch(e){} window.scrollTo(0, 0); drawMac(); }
+function openGex(){ page.classList.remove('hub','mc'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', gxSel || '1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); loadGex(); }
+function openTA(){ page.classList.remove('hub','gx','mc'); try{ sessionStorage.setItem(FLAG,'1'); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); }
+function openHub(){ page.classList.remove('gx','mc'); try{ sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
 
 if(page && wrap){
   hub = E('div'); hub.id = 'mHub';
   const head = wrap.querySelector('.head'); (head || wrap.firstChild).before(hub);
   back = E('button','mback', M('back')); back.type = 'button'; back.addEventListener('click', openHub);
   gxBox = E('div'); gxBox.id = 'mGex'; hub.after(gxBox);
+  mcBox = E('div'); mcBox.id = 'mMac'; gxBox.after(mcBox);
   const tuto = wrap.querySelector('.tuto-cta'); (tuto || wrap.querySelector('#vipBox')).before(back);
   const show = () => { if(location.hash === '#vip'){ openHub(); loadPlan(); } };
   window.addEventListener('hashchange', show);
@@ -234,7 +271,9 @@ if(page && wrap){
   /* au rechargement ou au retour de la connexion Google, on reste dans Analyses techniques si c'est là qu'on était */
   let ta = false; try{ ta = sessionStorage.getItem(FLAG) === '1'; }catch(e){}
   let gx = false; try{ gx = !!sessionStorage.getItem('pleroma-m-gex'); }catch(e){}
+  let mc = false; try{ mc = sessionStorage.getItem('pleroma-m-mac') === '1'; }catch(e){}
   if(ta && location.hash === '#vip'){ page.classList.remove('hub'); loadPlan(); }
+  else if(mc && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('mc'); loadPlan(); drawMac(); }
   else if(gx && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('gx'); loadPlan(); loadGex(); }
   else show();
   window.addEventListener('storage', e => { if(e.key === TOKEN_KEY){ loadPlan(); if(page.classList.contains('gx')) loadGex(); } });
