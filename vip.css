@@ -1,5 +1,6 @@
 /* ===== Espace VIP et connexion ===== */
-.auth-btn{white-space:nowrap}
+.auth-btn{white-space:nowrap;border-color:rgba(148,70,224,.85)!important;box-shadow:0 0 0 1px rgba(148,70,224,.4),0 6px 22px -8px rgba(148,70,224,.6)}
+.auth-btn:hover{border-color:var(--violet-2)!important}
 .auth-btn .av{width:22px;height:22px;border-radius:50%;background:var(--violet-soft);color:var(--violet-2);display:inline-grid;place-items:center;font-size:11px;font-weight:600}
 .auth-btn svg{width:16px;height:16px}
 .tiles .tile-link:last-child{grid-column:auto}
@@ -102,7 +103,13 @@
 }
 @media (max-width:520px){
   nav .auth-btn{padding:8px 10px}
-  nav .auth-btn .lbl{display:none}
+  nav .auth-btn{gap:6px;padding:6px 9px}
+  nav .auth-btn .lbl{font-size:11.5px;line-height:1.15;white-space:normal;width:52px;text-align:left}
+  nav .wrap{gap:9px;padding-left:12px;padding-right:12px}
+  nav .brand{gap:6px}
+  nav .brand .wm{width:76px;height:auto}
+  nav .brand .mark{width:32px;height:32px}
+  nav .lang button{padding-left:8px;padding-right:8px}
   .vip-gate{padding:34px 20px}
   .vip-bar{flex-direction:column-reverse;align-items:stretch}
   .vip-user{justify-content:space-between}
@@ -232,3 +239,5 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 .vl-hist{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font:14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
 .vl-hist:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){.vl-n::before{animation:none}}
+@media (max-width:380px){nav .brand .wm{display:none}}
+footer .flinks{flex-wrap:wrap;row-gap:10px}
