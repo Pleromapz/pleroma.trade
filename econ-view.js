@@ -8,12 +8,12 @@ window.PleromaEcon = (() => {
       ev: 'Publication', fc: 'Prévision', pr: 'Précédent', ac: 'Réel', all: 'Journée', today: 'Aujourd’hui', tom: 'Demain', yest: 'Hier',
       next: 'Prochaine', inn: 'dans {t}', none: 'Aucune publication avec ces filtres.', countries: 'Pays', imps: 'Importance',
       high: 'Forte', med: 'Moyenne', low: 'Faible', hol: 'Férié', del: 'Supprimer la ligne', cyc: 'Cliquer pour changer l’importance',
-      note: 'Horaires indicatifs : les instituts peuvent modifier leurs dates de publication.', empty: 'Aucune publication pour ce mois.'},
+      go: 'Aller à aujourd’hui', note: 'Horaires indicatifs : les instituts peuvent modifier leurs dates de publication.', empty: 'Aucune publication pour ce mois.'},
     en: {title: 'Economic calendar', upd: 'Updated {d}', tz: 'Times shown in', time: 'Time', ctry: 'Country', imp: 'Impact',
       ev: 'Release', fc: 'Forecast', pr: 'Previous', ac: 'Actual', all: 'All day', today: 'Today', tom: 'Tomorrow', yest: 'Yesterday',
       next: 'Next', inn: 'in {t}', none: 'No release with these filters.', countries: 'Countries', imps: 'Impact',
       high: 'High', med: 'Medium', low: 'Low', hol: 'Holiday', del: 'Delete row', cyc: 'Click to change the impact',
-      note: 'Indicative times: agencies may change their release dates.', empty: 'No release for this month.'}
+      go: 'Jump to today', note: 'Indicative times: agencies may change their release dates.', empty: 'No release for this month.'}
   };
   const CT = {USD: ['US', 'États-Unis', 'United States'], EUR: ['EU', 'Zone euro', 'Euro area'], GBP: ['UK', 'Royaume-Uni', 'United Kingdom'],
     JPY: ['JP', 'Japon', 'Japan'], CNY: ['CN', 'Chine', 'China'], CHF: ['CH', 'Suisse', 'Switzerland'], CAD: ['CA', 'Canada', 'Canada'],
@@ -76,6 +76,13 @@ window.PleromaEcon = (() => {
 .pec.ed [contenteditable]{outline:1px dashed transparent;border-radius:4px;cursor:text}
 .pec.ed [contenteditable]:hover{outline-color:${C.line2}}
 .pec.ed [contenteditable]:focus{outline-color:${C.vio};background:#0d0f15}
+.pec .ecd{scroll-margin-top:90px}
+.pec .ecd.flash{animation:ecfl 1.6s ease-out}
+@keyframes ecfl{0%{background:rgba(148,70,224,.45)}100%{background:rgba(148,70,224,.07)}}
+.pec .ect{position:sticky;bottom:18px;justify-self:center;z-index:5;display:inline-flex;align-items:center;gap:8px;border:0;background:${C.vio};color:#fff;font:600 14px Inter,sans-serif;padding:11px 20px;border-radius:999px;cursor:pointer;box-shadow:0 8px 26px rgba(148,70,224,.55),0 0 0 1px rgba(255,255,255,.12)}
+.pec .ect:hover{background:#a35bf0}
+.pec .ect svg{width:16px;height:16px}
+@media(max-width:980px){.pec .ect{bottom:calc(80px + env(safe-area-inset-bottom))}}
 .pec .ecx{background:none;border:0;color:${C.dim};cursor:pointer;font-size:16px;padding:2px 6px;border-radius:6px}
 .pec .ecx:hover{color:#f3c4d3;background:rgba(224,100,92,.15)}
 @media(max-width:640px){.pec th.ecp,.pec td.ecp,.pec col.ecp,.pec th.i,.pec td.i,.pec col.i{display:none}.pec col.t{width:50px}.pec col.c{width:46px}.pec col.ecv{width:66px}
@@ -145,7 +152,7 @@ window.PleromaEcon = (() => {
       el.addEventListener('blur', () => { const v = el.textContent.trim().replace(/^—$/, ''); if (v !== (r.e[field] || '')) { r.e[field] = v; if (opts.onChange) opts.onChange(data); } }); };
     byDay.forEach((list, k) => {
       const lab = lbl(k, {weekday: 'long', day: 'numeric', month: 'long'}), rl = rel(k);
-      const dh = E('div', 'ecd' + (k < today ? ' past' : '')); dh.appendChild(document.createTextNode(lab.charAt(0).toUpperCase() + lab.slice(1))); if (rl) dh.appendChild(E('small', '', rl)); box.appendChild(dh);
+      const dh = E('div', 'ecd' + (k < today ? ' past' : '')); dh.dataset.k = k; dh.appendChild(document.createTextNode(lab.charAt(0).toUpperCase() + lab.slice(1))); if (rl) dh.appendChild(E('small', '', rl)); box.appendChild(dh);
       const tb = E('table'), cg = E('colgroup'); ['t', 'c', 'i', 'e', 'ecv', 'ecv ecp'].concat(edit ? ['ecx'] : []).forEach(c => cg.appendChild(E('col', c))); tb.appendChild(cg);
       const th = E('tr'); [[t.time, ''], [t.ctry, ''], [t.imp, 'i'], [t.ev, ''], [t.fc, 'ecv'], [t.pr, 'ecv ecp']].concat(edit ? [['', '']] : []).forEach(([x, c]) => th.appendChild(E('th', c, x)));
       const thead = E('thead'); thead.appendChild(th); tb.appendChild(thead);
@@ -170,6 +177,16 @@ window.PleromaEcon = (() => {
       });
       box.appendChild(tb);
     });
+    /* bouton « Aujourd'hui » : uniquement sur le mois en cours, vers le jour même ou la prochaine date publiée */
+    if (!edit && (!data.month || data.month === today.slice(0, 7))) {
+      const days = [...byDay.keys()], tk = days.find(k => k >= today) || days[days.length - 1];
+      const go = E('button', 'ect'); go.type = 'button';
+      go.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>';
+      go.appendChild(document.createTextNode(t.go));
+      go.addEventListener('click', () => { const el = box.querySelector('.ecd[data-k="' + tk + '"]'); if (!el) return;
+        el.scrollIntoView({behavior: 'smooth', block: 'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+      w.appendChild(go);
+    }
   }
   return {render};
 })();

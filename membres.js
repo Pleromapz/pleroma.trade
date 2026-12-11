@@ -259,7 +259,7 @@ function fetchAna(){
   return anReq;
 }
 try{ const c = JSON.parse(localStorage.getItem(MCK) || 'null'); if(c && Array.isArray(c.r)) mcCal = c.r; }catch(e){}
-function econLib(){ return window.PleromaEcon ? Promise.resolve() : (econLib.p = econLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'econ-view.js?v=1'; s.onload = ok; s.onerror = () => { econLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function econLib(){ return window.PleromaEcon ? Promise.resolve() : (econLib.p = econLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'econ-view.js?v=2'; s.onload = ok; s.onerror = () => { econLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchCal(){
   if(mcReq) return mcReq;
   mcReq = fetch(SB_URL + '/rest/v1/econ_calendar?select=month,data,posted_at&order=month', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY}})
@@ -334,6 +334,9 @@ if(page && wrap){
   const tuto = wrap.querySelector('.tuto-cta'); (tuto || wrap.querySelector('#vipBox')).before(back);
   const show = () => { if(location.hash === '#vip'){ openHub(); loadPlan(); } };
   window.addEventListener('hashchange', show);
+  /* bouton du compte (en haut à droite) : toujours la page de choix de l'espace membre, même depuis une sous-page */
+  const acct = document.getElementById('authBtn');
+  if(acct) acct.addEventListener('click', () => { if(location.hash === '#vip'){ openHub(); loadPlan(); } });
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(draw, 0)));
   page.classList.add('hub'); draw();
   prefetchMac();   /* analyse macro et calendrier chargés dès l'ouverture du site : affichage immédiat au clic */
