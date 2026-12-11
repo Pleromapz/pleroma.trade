@@ -1,6 +1,6 @@
 /* Pleroma : rendu du calendrier économique (identique dans l'outil de publication et sur le site).
    PleromaEcon.render(conteneur, donnees, 'fr' | 'en', {edit, onChange})
-   donnees = {month:'2026-12', postedAt, events:[{day:'2026-12-16', t:'2026-12-16T13:30:00Z' | null, c:'USD', fr, en, imp:0-3, fc, pr, ac}]}
+   donnees = {month:'2026-12', postedAt, events:[{day:'2026-12-16', t:'2026-12-16T13:30:00Z' | null, c:'USD', fr, en, imp:0-3, fc, pr}]}
    t = heure exacte en UTC (null = toute la journée ou heure non fixée). edit = cellules modifiables et suppression de lignes. */
 window.PleromaEcon = (() => {
   const T = {
@@ -19,6 +19,11 @@ window.PleromaEcon = (() => {
     JPY: ['JP', 'Japon', 'Japan'], CNY: ['CN', 'Chine', 'China'], CHF: ['CH', 'Suisse', 'Switzerland'], CAD: ['CA', 'Canada', 'Canada'],
     AUD: ['AU', 'Australie', 'Australia'], NZD: ['NZ', 'Nouvelle-Zélande', 'New Zealand']};
   const ORDER = Object.keys(CT);
+  const FLAG = {
+    USD: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.6h30M0 14.7h30M0 17.8h30" stroke="#fff" stroke-width="1.55"/><rect width="13" height="10.8" fill="#3c3b6e"/></svg>',
+    EUR: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#039"/><g fill="#fc0"><circle cx="21.00" cy="10.00" r=".95"/><circle cx="20.20" cy="13.00" r=".95"/><circle cx="18.00" cy="15.20" r=".95"/><circle cx="15.00" cy="16.00" r=".95"/><circle cx="12.00" cy="15.20" r=".95"/><circle cx="9.80" cy="13.00" r=".95"/><circle cx="9.00" cy="10.00" r=".95"/><circle cx="9.80" cy="7.00" r=".95"/><circle cx="12.00" cy="4.80" r=".95"/><circle cx="15.00" cy="4.00" r=".95"/><circle cx="18.00" cy="4.80" r=".95"/><circle cx="20.20" cy="7.00" r=".95"/></g></svg>',
+    GBP: '<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="7"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="2.5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="11"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="6.5"/></svg>'
+  };
   const TZ = [['Pacific/Honolulu', 'Honolulu'], ['America/Los_Angeles', 'Los Angeles'], ['America/Chicago', 'Chicago'], ['America/New_York', 'New York, Montréal'],
     ['America/Martinique', 'Martinique, Guadeloupe'], ['America/Sao_Paulo', 'São Paulo'], ['UTC', 'UTC'], ['Africa/Abidjan', 'Dakar, Abidjan'], ['Europe/London', 'Londres|London'],
     ['Africa/Casablanca', 'Casablanca'], ['Europe/Paris', 'Paris, Bruxelles, Berlin'], ['Africa/Lagos', 'Lagos, Kinshasa'], ['Europe/Athens', 'Athènes|Athens'],
@@ -43,16 +48,19 @@ window.PleromaEcon = (() => {
 .pec .ecd.past{color:${C.mute}}
 .pec .ecd small{font:600 11px Inter,sans-serif;color:#fff;background:${C.vio};border-radius:999px;padding:2px 9px}
 .pec table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
-.pec col.t{width:76px}.pec col.c{width:64px}.pec col.i{width:92px}.pec col.ecv{width:98px}.pec col.ecx{width:36px}
+.pec col.t{width:76px}.pec col.c{width:84px}.pec col.i{width:92px}.pec col.ecv{width:98px}.pec col.ecx{width:36px}
 .pec th{text-align:left;font:500 12px Inter,sans-serif;color:${C.mute};padding:9px 12px;border-bottom:1px solid ${C.line2};white-space:nowrap}
 .pec th.ecv,.pec td.ecv{text-align:right}
 .pec td{padding:10px 12px;border-bottom:1px solid ${C.line};vertical-align:middle}
 .pec td.t{font-variant-numeric:tabular-nums;white-space:nowrap}
 .pec tr.grp td.t{color:transparent}
+.pec .fl{display:inline-block;width:21px;height:14px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.18);flex:none}
+.pec .fl svg{display:block;width:100%;height:100%}
+.pec td.c .cw{display:inline-flex;align-items:center;gap:7px}
+.pec .ecf button .fl{width:18px;height:12px;margin-right:6px;vertical-align:-1px}
 .pec td.c span.cc{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;border:1px solid ${C.line2};border-radius:6px;padding:2px 6px}
 .pec td.e{overflow-wrap:anywhere}
 .pec td.ecv{font-variant-numeric:tabular-nums;color:${C.mute};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pec td.ecv.ac{color:${C.text};font-weight:600}
 .pec tr.past td{opacity:.5}
 .pec tr.nx td{background:rgba(148,70,224,.12)}
 .pec tr.nx td.e b{display:inline-block;margin-left:8px;font:600 11px Inter,sans-serif;color:#fff;background:${C.vio};border-radius:999px;padding:2px 8px;vertical-align:1px}
@@ -68,11 +76,11 @@ window.PleromaEcon = (() => {
 .pec.ed [contenteditable]{outline:1px dashed transparent;border-radius:4px;cursor:text}
 .pec.ed [contenteditable]:hover{outline-color:${C.line2}}
 .pec.ed [contenteditable]:focus{outline-color:${C.vio};background:#0d0f15}
-.pec.ed td.i{cursor:pointer}
 .pec .ecx{background:none;border:0;color:${C.dim};cursor:pointer;font-size:16px;padding:2px 6px;border-radius:6px}
 .pec .ecx:hover{color:#f3c4d3;background:rgba(224,100,92,.15)}
-@media(max-width:640px){.pec th.ecp,.pec td.ecp,.pec col.ecp,.pec th.i,.pec td.i,.pec col.i{display:none}.pec col.t{width:50px}.pec col.c{width:44px}.pec col.ecv{width:66px}
-.pec td,.pec th{padding:9px 6px;font-size:13px}.pec .ecm{display:flex;margin-top:5px}.pec td.c span.cc{padding:1px 4px}.pec tr.nx td.e b{display:block;width:fit-content;margin:4px 0 0}}`;
+@media(max-width:640px){.pec th.ecp,.pec td.ecp,.pec col.ecp,.pec th.i,.pec td.i,.pec col.i{display:none}.pec col.t{width:50px}.pec col.c{width:46px}.pec col.ecv{width:66px}
+.pec td,.pec th{padding:9px 6px;font-size:13px}.pec td.c .cw{flex-direction:column;align-items:flex-start;gap:4px}.pec .ecm{display:flex;margin-top:5px}.pec td.c span.cc{padding:1px 4px}.pec tr.nx td.e b{display:block;width:fit-content;margin:4px 0 0}}`;
+  const flagEl = c => { if (!FLAG[c]) return null; const f = document.createElement('span'); f.className = 'fl'; f.innerHTML = FLAG[c]; return f; };
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const tzOk = z => { try { new Intl.DateTimeFormat('en', {timeZone: z}); return true; } catch (e) { return false; } };
   const browserTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } })();
@@ -111,11 +119,8 @@ window.PleromaEcon = (() => {
     const cSel = s.c ? s.c.filter(c => present.includes(c)) : present.slice();
     const f = E('div', 'ecf'); box.appendChild(f);
     const g1 = E('div', 'ecg'); g1.appendChild(E('span', '', t.countries)); f.appendChild(g1);
-    present.forEach(c => { const b = E('button', cSel.includes(c) ? 'on' : '', (CT[c] || [c])[0]); b.type = 'button'; if (CT[c]) b.title = CT[c][en ? 2 : 1];
+    present.forEach(c => { const b = E('button', cSel.includes(c) ? 'on' : ''); b.type = 'button'; const fe = flagEl(c); if (fe) b.appendChild(fe); b.appendChild(document.createTextNode((CT[c] || [c])[0])); if (CT[c]) b.title = CT[c][en ? 2 : 1];
       b.addEventListener('click', () => { const cur = s.c ? s.c.slice() : present.slice(); s.c = cur.includes(c) ? cur.filter(v => v !== c) : cur.concat(c); keep(); redraw(); }); g1.appendChild(b); });
-    const g2 = E('div', 'ecg'); g2.appendChild(E('span', '', t.imps)); f.appendChild(g2);
-    [[3, t.high], [2, t.med], [1, t.low], [0, t.hol]].forEach(([lv, lab]) => { const b = E('button', s.i.includes(lv) ? 'on' : '', lab); b.type = 'button';
-      b.addEventListener('click', () => { s.i = s.i.includes(lv) ? s.i.filter(v => v !== lv) : s.i.concat(lv); keep(); redraw(); }); g2.appendChild(b); });
     const g3 = E('div', 'ecg'); g3.appendChild(E('span', '', t.tz)); f.appendChild(g3);
     const sel = E('select'); sel.setAttribute('aria-label', t.tz); g3.appendChild(sel);
     const zones = TZ.filter(z => tzOk(z[0])).map(z => z.slice());
@@ -128,11 +133,10 @@ window.PleromaEcon = (() => {
     /* lignes : jour et heure dans le fuseau choisi, tri par heure puis importance */
     const tz = s.tz, now = Date.now(), today = keyIn(new Date(), tz);
     const rows = evs.map(x => { const d = x.e.t ? new Date(x.e.t) : null; return Object.assign({}, x, {d, k: d && !isNaN(d) ? keyIn(d, tz) : x.e.day, imp: x.e.imp == null ? 1 : +x.e.imp}); })
-      .filter(r => r.k && (cSel.includes(r.e.c) || !present.includes(r.e.c)) && s.i.includes(r.imp))
+      .filter(r => r.k && (cSel.includes(r.e.c) || !present.includes(r.e.c)) )
       .sort((a, b) => a.k.localeCompare(b.k) || (a.d ? 1 : 0) - (b.d ? 1 : 0) || (a.d && b.d ? a.d - b.d : 0) || b.imp - a.imp || (a.e.en || '').localeCompare(b.e.en || ''));
     if (!rows.length) { box.appendChild(E('div', 'ece', t.none)); return; }
     const next = rows.find(r => r.d && r.d.getTime() > now && r.imp > 0);
-    const hasAc = rows.some(r => r.e.ac);
     const lbl = (k, o) => new Date(k + 'T12:00:00Z').toLocaleDateString(loc, Object.assign({timeZone: 'UTC'}, o));
     const rel = k => k === today ? t.today : k === keyAdd(today, 1) ? t.tom : k === keyAdd(today, -1) ? t.yest : null;
     const byDay = new Map(); rows.forEach(r => { if (!byDay.has(r.k)) byDay.set(r.k, []); byDay.get(r.k).push(r); });
@@ -142,8 +146,8 @@ window.PleromaEcon = (() => {
     byDay.forEach((list, k) => {
       const lab = lbl(k, {weekday: 'long', day: 'numeric', month: 'long'}), rl = rel(k);
       const dh = E('div', 'ecd' + (k < today ? ' past' : '')); dh.appendChild(document.createTextNode(lab.charAt(0).toUpperCase() + lab.slice(1))); if (rl) dh.appendChild(E('small', '', rl)); box.appendChild(dh);
-      const tb = E('table'), cg = E('colgroup'); ['t', 'c', 'i', 'e', 'ecv', 'ecv ecp'].concat(hasAc ? ['ecv'] : [], edit ? ['ecx'] : []).forEach(c => cg.appendChild(E('col', c))); tb.appendChild(cg);
-      const th = E('tr'); [[t.time, ''], [t.ctry, ''], [t.imp, 'i'], [t.ev, ''], [t.fc, 'ecv'], [t.pr, 'ecv ecp']].concat(hasAc ? [[t.ac, 'ecv']] : [], edit ? [['', '']] : []).forEach(([x, c]) => th.appendChild(E('th', c, x)));
+      const tb = E('table'), cg = E('colgroup'); ['t', 'c', 'i', 'e', 'ecv', 'ecv ecp'].concat(edit ? ['ecx'] : []).forEach(c => cg.appendChild(E('col', c))); tb.appendChild(cg);
+      const th = E('tr'); [[t.time, ''], [t.ctry, ''], [t.imp, 'i'], [t.ev, ''], [t.fc, 'ecv'], [t.pr, 'ecv ecp']].concat(edit ? [['', '']] : []).forEach(([x, c]) => th.appendChild(E('th', c, x)));
       const thead = E('thead'); thead.appendChild(th); tb.appendChild(thead);
       const body = E('tbody'); tb.appendChild(body);
       let last = null;
@@ -151,17 +155,16 @@ window.PleromaEcon = (() => {
         const tt = r.d ? r.d.toLocaleTimeString(loc, {timeZone: tz, hour: '2-digit', minute: '2-digit'}) : t.all;
         const tr = E('tr', (tt === last ? 'grp ' : '') + (r.d && r.d.getTime() < now - 60000 ? 'past ' : '') + (r === next && !edit ? 'nx ' : '') + 'h' + r.imp); last = tt;
         tr.appendChild(E('td', 't', tt));
-        const c = E('td', 'c'); const cs = E('span', 'cc', (CT[r.e.c] || [r.e.c || '?'])[0]); if (CT[r.e.c]) cs.title = CT[r.e.c][en ? 2 : 1]; c.appendChild(cs); tr.appendChild(c);
+        const c = E('td', 'c'), cw = E('span', 'cw'); const fe = flagEl(r.e.c); if (fe) cw.appendChild(fe); const cs = E('span', 'cc', (CT[r.e.c] || [r.e.c || '?'])[0]); if (CT[r.e.c]) cw.title = CT[r.e.c][en ? 2 : 1]; cw.appendChild(cs); c.appendChild(cw); tr.appendChild(c);
         const im = E('span', 'imp ' + (r.imp ? 'l' + r.imp : 'h0')); if (r.imp) { im.appendChild(E('i')); im.appendChild(E('i')); im.appendChild(E('i')); } else im.textContent = t.hol;
         im.title = [t.hol, t.low, t.med, t.high][r.imp] || '';
         const ic = E('td', 'i'); ic.appendChild(im); tr.appendChild(ic);
-        if (edit) { ic.title = t.cyc; ic.addEventListener('click', () => { r.e.imp = (r.imp + 3) % 4; changed(); }); }
         const mi = im.cloneNode(true); mi.classList.add('ecm'); c.appendChild(mi);
         const te = E('td', 'e'); const tx = E('span', '', (en ? r.e.en || r.e.fr : r.e.fr || r.e.en) || ''); ed(tx, en ? 'en' : 'fr', r); te.appendChild(tx);
         if (r === next && !edit) { const m = Math.max(1, Math.round((r.d - now) / 60000)); const d = m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : Math.round(m / 1440) + (en ? ' d' : ' j');
           te.appendChild(E('b', '', t.next + ' · ' + t.inn.replace('{t}', d))); }
         tr.appendChild(te);
-        [['fc', 'ecv'], ['pr', 'ecv ecp']].concat(hasAc ? [['ac', 'ecv ac']] : []).forEach(([fl, cl]) => { const td = E('td', cl); const sp = E('span', '', r.e[fl] || '—'); ed(sp, fl, r); td.appendChild(sp); tr.appendChild(td); });
+        [['fc', 'ecv'], ['pr', 'ecv ecp']].forEach(([fl, cl]) => { const td = E('td', cl); const sp = E('span', '', r.e[fl] || '—'); ed(sp, fl, r); td.appendChild(sp); tr.appendChild(td); });
         if (edit) { const xd = E('td'); const xb = E('button', 'ecx', '×'); xb.type = 'button'; xb.title = t.del; xb.addEventListener('click', () => { data.events.splice(data.events.indexOf(r.e), 1); changed(); }); xd.appendChild(xb); tr.appendChild(xd); }
         body.appendChild(tr);
       });
