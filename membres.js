@@ -328,15 +328,17 @@ async function loadMac(){
   await fetchCal(); if(page.classList.contains('mc')) drawMac();
 }
 /* ---- RORO Index : Elite / privé. Points reçus de l'indicateur (table roro_points, protégée) ---- */
-let roBox = null, roPts = null, roErr = false, roReq = null, roRange = 'h', roTimer = null, roFor = null;
+let roDaily = null, roBox = null, roPts = null, roErr = false, roReq = null, roRange = 'h', roTimer = null, roFor = null;
 const RO_DAYS = {m: 31, q: 92, h: 183, y: 366, a: 0};
 try{ roRange = localStorage.getItem('pleroma-roro-r') || 'h'; }catch(e){}
 if(!RO_DAYS.hasOwnProperty(roRange)) roRange = 'h';
-function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p = roroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'roro-view.js?v=3'; s.onload = ok; s.onerror = () => { roroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p = roroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'roro-view.js?v=5'; s.onload = ok; s.onerror = () => { roroLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchRoro(){
   const t = token();
   if(!t){ roPts = []; return Promise.resolve(); }
   if(roReq) return roReq;
+  if(!roDaily) fetch(SB_URL + '/rest/v1/rpc/roro_daily', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token, 'Content-Type':'application/json'}, body:'{}'})
+    .then(r => r.ok ? r.json() : null).then(d => { if(Array.isArray(d)){ roDaily = d; if(page.classList.contains('ro')) drawRoro(); } }).catch(() => {});
   /* courbe adaptée à la période : détail en 15 min sur les périodes courtes, historique journalier sur « Tout » */
   const rg = roRange, d = RO_DAYS[rg] || 0, from = d ? new Date(Date.now() - (d + 3) * 864e5).toISOString() : null;
   roReq = fetch(SB_URL + '/rest/v1/rpc/roro_series', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token, 'Content-Type':'application/json'}, body: JSON.stringify({p_from: from})})
@@ -352,7 +354,7 @@ function drawRoro(){
   if(planKnown && !full()){ roBox.appendChild(card('roro', {locked:true})); return; }
   if(!roPts || !window.PleromaRoro){ roBox.appendChild(E('div','gxm', M(roErr ? 'gxErr' : 'gxLoad'))); return; }
   const v = E('div'); roBox.appendChild(v);
-  window.PleromaRoro.render(v, roPts, L(), {range: roRange, onRange: r => { roRange = r; try{ localStorage.setItem('pleroma-roro-r', r); }catch(e){} drawRoro(); if(roFor !== r) fetchRoro().then(() => { if(page.classList.contains('ro')) drawRoro(); }); }});
+  window.PleromaRoro.render(v, roPts, L(), {daily: roDaily, range: roRange, onRange: r => { roRange = r; try{ localStorage.setItem('pleroma-roro-r', r); }catch(e){} drawRoro(); if(roFor !== r) fetchRoro().then(() => { if(page.classList.contains('ro')) drawRoro(); }); }});
 }
 async function loadRoro(){
   roroLib().then(drawRoro, () => { roErr = true; drawRoro(); });
