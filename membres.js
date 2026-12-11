@@ -12,14 +12,14 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
   gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
   roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
-  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés, en direct.', mcTab1:'Calendrier économique', mcTab2:'Bientôt', mcSoon:'à venir', mcEvents:'{n} publ.', mcMonth:'Tout le mois', mcTz:'Fuseau horaire', mcSave:'Save', mcSaved:'Choix enregistrés ✓', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Aucune publication ce jour-là avec ces filtres.', mcWeek:'Ces 7 jours', mcToday:'Aujourd’hui', mcTom:'Demain', mcYest:'Hier', mcTime:'Heure', mcCtry:'Pays', mcImp:'Importance', mcEv:'Publication', mcFc:'Prévision', mcPr:'Précédent', mcNext:'Prochaine', mcIn:'dans {t}', mcAll:'Journée', mcHigh:'Forte', mcMed:'Moyenne', mcLow:'Faible', mcHol:'Férié', mcCountries:'Pays', mcImps:'Importance', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés, en direct.', mcTab1:'Calendrier économique', mcTab2:'Bientôt', mcPrevM:'Mois précédent', mcNextM:'Mois suivant', mcEvents:'{n} publ.', mcMonth:'Tout le mois', mcTz:'Fuseau horaire', mcSave:'Save', mcSaved:'Choix enregistrés ✓', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Aucune publication ce jour-là avec ces filtres.', mcWeek:'7 prochains jours', mcToday:'Aujourd’hui', mcTom:'Demain', mcYest:'Hier', mcTime:'Heure', mcCtry:'Pays', mcImp:'Importance', mcEv:'Publication', mcFc:'Prévision', mcPr:'Précédent', mcNext:'Prochaine', mcIn:'dans {t}', mcAll:'Journée', mcHigh:'Forte', mcMed:'Moyenne', mcLow:'Faible', mcHol:'Férié', mcCountries:'Pays', mcImps:'Importance', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
   macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
   gex:['Gamma exposure','Options positioning and key market levels.'],
   roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
-  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets, live.', mcTab1:'Economic calendar', mcTab2:'Coming soon', mcSoon:'upcoming', mcEvents:'{n} rel.', mcMonth:'Whole month', mcTz:'Time zone', mcSave:'Save', mcSaved:'Choices saved ✓', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'No release that day with these filters.', mcWeek:'These 7 days', mcToday:'Today', mcTom:'Tomorrow', mcYest:'Yesterday', mcTime:'Time', mcCtry:'Country', mcImp:'Impact', mcEv:'Release', mcFc:'Forecast', mcPr:'Previous', mcNext:'Next', mcIn:'in {t}', mcAll:'All day', mcHigh:'High', mcMed:'Medium', mcLow:'Low', mcHol:'Holiday', mcCountries:'Countries', mcImps:'Impact', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets, live.', mcTab1:'Economic calendar', mcTab2:'Coming soon', mcPrevM:'Previous month', mcNextM:'Next month', mcEvents:'{n} rel.', mcMonth:'Whole month', mcTz:'Time zone', mcSave:'Save', mcSaved:'Choices saved ✓', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'No release that day with these filters.', mcWeek:'Next 7 days', mcToday:'Today', mcTom:'Tomorrow', mcYest:'Yesterday', mcTime:'Time', mcCtry:'Country', mcImp:'Impact', mcEv:'Release', mcFc:'Forecast', mcPr:'Previous', mcNext:'Next', mcIn:'in {t}', mcAll:'All day', mcHigh:'High', mcMed:'Medium', mcLow:'Low', mcHol:'Holiday', mcCountries:'Countries', mcImps:'Impact', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -91,6 +91,10 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 .mcf button.save{border-radius:8px;border-color:var(--violet);background:var(--violet);color:#fff;font-weight:600;padding:6px 16px}
 .mcf button.save:disabled{background:none;color:var(--muted);border-color:var(--line2);cursor:default}
 .mcd .sep{flex:none;width:1px;background:var(--line2);margin:4px 2px}
+.mcgh{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.mcgh b{font:600 16px var(--sans);min-width:180px;text-align:center;text-transform:capitalize}
+.mcgh button{border:1px solid var(--line2);background:none;color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px}
+.mcgh button:disabled{opacity:.3;cursor:default}
 .mcg{width:100%;border-collapse:collapse;table-layout:fixed}
 .mcg th{font:500 12px var(--sans);color:var(--muted);padding:10px 6px;text-align:left;border-bottom:1px solid var(--line2)}
 .mcg td{height:92px;vertical-align:top;border:1px solid var(--line);padding:0}
@@ -293,6 +297,7 @@ const MC_IMP = {High:3, Medium:2, Low:1, Holiday:0};
 const MC_TZ = [['Pacific/Honolulu','Honolulu'],['America/Los_Angeles','Los Angeles'],['America/Denver','Denver'],['America/Chicago','Chicago'],['America/New_York','New York, Montréal'],['America/Martinique','Martinique, Guadeloupe'],['America/Sao_Paulo','São Paulo'],['UTC','UTC'],['Africa/Abidjan','Dakar, Abidjan'],['Europe/London','Londres|London'],['Africa/Casablanca','Casablanca'],['Europe/Paris','Paris, Bruxelles, Berlin'],['Africa/Lagos','Lagos, Kinshasa'],['Europe/Athens','Athènes|Athens'],['Africa/Johannesburg','Johannesburg'],['Europe/Moscow','Moscou|Moscow'],['Asia/Dubai','Dubaï|Dubai'],['Indian/Reunion','La Réunion, Maurice|Réunion, Mauritius'],['Asia/Kolkata','Bombay|Mumbai'],['Asia/Bangkok','Bangkok'],['Asia/Singapore','Singapour, Hong Kong|Singapore, Hong Kong'],['Asia/Tokyo','Tokyo'],['Australia/Sydney','Sydney'],['Pacific/Noumea','Nouméa|Noumea'],['Pacific/Auckland','Auckland']];
 const MCK = 'pleroma-econ-v2', MCF = 'pleroma-econ-f2';
 const browserTz = (() => { try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; }catch(e){ return 'UTC'; } })();
+let mcMo = 0;
 let mcBox = null, mcEv = null, mcErr = false, mcDay = null, mcTimer = null, mcReq = null, mcSavedMsg = false;
 let mcSaved = {c:['USD','EUR','GBP'], i:[3,2,1,0], tz: browserTz};
 try{ const f = JSON.parse(localStorage.getItem(MCF) || 'null'); if(f && Array.isArray(f.c) && Array.isArray(f.i)) mcSaved = {c:f.c, i:f.i, tz:f.tz || browserTz}; }catch(e){}
@@ -367,24 +372,29 @@ function drawMac(){
   db.appendChild(E('span','sep'));
   [['week', M('mcWeek')], ['month', M('mcMonth')]].forEach(([v, lab]) => { const x = E('button', mcDay === v ? 'on' : ''); x.type = 'button';
     x.appendChild(E('small','', '')); x.appendChild(E('b','', lab)); x.appendChild(E('small','', v === 'month' ? lbl(today, {month:'long', year:'numeric'}) : ''));
-    x.addEventListener('click', () => { mcDay = v; drawMac(); }); db.appendChild(x); });
+    x.addEventListener('click', () => { mcDay = v; if(v === 'month') mcMo = 0; drawMac(); }); db.appendChild(x); });
   if(mcDay === 'month'){
-    const known = new Set(mcEv.map(e => { const t = new Date(e.date); return isNaN(t) ? '' : keyIn(t, tz); }));
-    const lastKnown = [...known].sort().pop() || today;
-    const first = month + '-01', fdow = (new Date(first + 'T12:00:00Z').getUTCDay() + 6) % 7, start = keyAdd(first, -fdow);
+    const mAdd = (m, n) => { const d = new Date(m + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
+    const allK = mcEv.map(e => { const t = new Date(e.date); return isNaN(t) ? '' : keyIn(t, tz); }).filter(Boolean).sort();
+    const minM = (allK[0] || today).slice(0, 7), maxM = (allK[allK.length - 1] || today).slice(0, 7);
+    const shown = mAdd(month, mcMo);
+    const nav = E('div','mcgh'); box.appendChild(nav);
+    const pb = E('button','', '‹'); pb.type = 'button'; pb.title = M('mcPrevM'); pb.disabled = shown <= minM; pb.addEventListener('click', () => { mcMo--; drawMac(); });
+    const nb = E('button','', '›'); nb.type = 'button'; nb.title = M('mcNextM'); nb.disabled = shown >= maxM; nb.addEventListener('click', () => { mcMo++; drawMac(); });
+    nav.appendChild(pb); nav.appendChild(E('b','', lbl(shown + '-15', {month:'long', year:'numeric'}))); nav.appendChild(nb);
+    const monthS = shown, first = shown + '-01', fdow = (new Date(first + 'T12:00:00Z').getUTCDay() + 6) % 7, start = keyAdd(first, -fdow);
     const g = E('table','mcg'), hr = E('tr'), th0 = E('thead'); th0.appendChild(hr); g.appendChild(th0);
     [0,1,2,3,4,5,6].forEach(n => hr.appendChild(E('th','', lbl(keyAdd(start, n), {weekday:'short'}))));
     const tbody = E('tbody'); g.appendChild(tbody);
     for(let w = 0; w < 6; w++){
-      const wk0 = keyAdd(start, w * 7); if(w > 3 && wk0.slice(0, 7) !== month) break;
+      const wk0 = keyAdd(start, w * 7); if(w > 3 && wk0.slice(0, 7) !== monthS) break;
       const tr = E('tr'); tbody.appendChild(tr);
       for(let n = 0; n < 7; n++){
         const k = keyAdd(start, w * 7 + n), de = ev.filter(e => e.k === k);
-        const td = E('td', (k.slice(0, 7) !== month ? 'out ' : '') + (k < today ? 'past ' : '') + (k === today ? 'today' : '')); tr.appendChild(td);
+        const td = E('td', (k.slice(0, 7) !== monthS ? 'out ' : '') + (k < today ? 'past ' : '') + (k === today ? 'today' : '')); tr.appendChild(td);
         const bt = E('button'); bt.type = 'button'; td.appendChild(bt);
         bt.appendChild(E('b','', lbl(k, {day:'numeric'})));
-        if(k > lastKnown) bt.appendChild(E('small','', M('mcSoon')));
-        else if(de.length){
+        if(de.length){
           const dots = E('span','dots'); de.filter(e => e.imp >= 2).slice(0, 8).forEach(e => dots.appendChild(E('i', e.imp === 3 ? 'h' : 'm'))); bt.appendChild(dots);
           bt.appendChild(E('small','', M('mcEvents').replace('{n}', de.length)));
         }
@@ -394,7 +404,7 @@ function drawMac(){
     box.appendChild(g);
     return;
   }
-  const list = mcDay === 'week' ? ev.filter(e => days.includes(e.k)) : ev.filter(e => e.k === mcDay);
+  const list = mcDay === 'week' ? ev.filter(e => e.k >= today && e.k <= keyAdd(today, 6)) : ev.filter(e => e.k === mcDay);
   if(!list.length){ box.appendChild(E('div','mcm', M('mcNone'))); return; }
   const next = ev.find(e => e.t.getTime() > now && e.imp > 0);
   const byDay = {}; list.forEach(e => { (byDay[e.k] = byDay[e.k] || []).push(e); });
