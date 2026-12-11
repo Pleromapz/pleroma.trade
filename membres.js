@@ -78,7 +78,7 @@ a.mcard:hover{border-color:var(--violet);transform:translateY(-3px);box-shadow:0
 .mcard p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 16px}
 .mcard .go{margin-top:auto;font-weight:600;font-size:14px;color:var(--violet-2)}
 .mcard .soon{position:absolute;top:18px;right:18px;font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:var(--text)}
-.mcard.main{border-color:rgba(148,70,224,.85);box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6)}
+#mHub .mcard,.mcard.main{border-color:rgba(148,70,224,.85);box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6)}
 .mcard.locked .blur{filter:blur(6px);opacity:.55;user-select:none;pointer-events:none}
 .mcard.locked .ov{position:absolute;inset:auto 0 0 0;top:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;
   background:linear-gradient(180deg,rgba(13,15,21,0),rgba(13,15,21,.85) 35%)}
