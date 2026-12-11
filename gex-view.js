@@ -175,7 +175,8 @@ window.PleromaGex = (() => {
     c2.appendChild(E('h3', '', t.cur)); c2.appendChild(E('p', 'c', t.curC));
     const ch2 = E('div', 'ch'); c2.appendChild(ch2);
     if (locked) { c2.style.position = 'relative'; lockOver(c2); }
-    w.appendChild(E('p', 'ds', t.disc));
+    /* la mention légale est affichée en bas de la page par le site */
+    if (opt && opt.disc) w.appendChild(E('p', 'ds', t.disc));
 
     const tipOf = el => { let x = el.querySelector('.tip'); if (!x) { x = E('div', 'tip'); x.hidden = true; el.appendChild(x); } return x; };
     const showTip = (el, x, px, py, lines) => {

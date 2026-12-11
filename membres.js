@@ -41,11 +41,11 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 { const st = document.createElement('style'); st.textContent = `
 #p-vip.hub .head,#p-vip.hub .tuto-cta,#p-vip.hub #vipBox,#p-vip.hub .vip-disc{display:none!important}
 #p-vip:not(.hub) #mHub{display:none}
-#p-vip.gx .head,#p-vip.gx .tuto-cta,#p-vip.gx #vipBox,#p-vip.gx .vip-disc,#p-vip.gx #mHub,#p-vip.gx .wrap>.mback{display:none!important}
+#p-vip.gx .head,#p-vip.gx .tuto-cta,#p-vip.gx #vipBox,#p-vip.gx #mHub,#p-vip.gx .wrap>.mback{display:none!important}
 #p-vip:not(.gx) #mGex{display:none}
-#p-vip.mc .head,#p-vip.mc .tuto-cta,#p-vip.mc #vipBox,#p-vip.mc .vip-disc,#p-vip.mc #mHub,#p-vip.mc .wrap>.mback{display:none!important}
+#p-vip.mc .head,#p-vip.mc .tuto-cta,#p-vip.mc #vipBox,#p-vip.mc #mHub,#p-vip.mc .wrap>.mback{display:none!important}
 #p-vip:not(.mc) #mMac{display:none}
-#p-vip.ro .head,#p-vip.ro .tuto-cta,#p-vip.ro #vipBox,#p-vip.ro .vip-disc,#p-vip.ro #mHub,#p-vip.ro .wrap>.mback{display:none!important}
+#p-vip.ro .head,#p-vip.ro .tuto-cta,#p-vip.ro #vipBox,#p-vip.ro #mHub,#p-vip.ro .wrap>.mback{display:none!important}
 #p-vip:not(.ro) #mRoro{display:none}
 #mRoro .gh{margin:6px 0 22px}
 #mRoro .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
@@ -179,7 +179,7 @@ const GXC = 'pleroma-gex-v1', GXL = 'pleroma-gexl-v1';   /* caches locaux : affi
 const uid = () => { const t = token(); return t && t.user ? t.user.id : null; };
 try{ const c = JSON.parse(localStorage.getItem(GXC) || 'null'); if(c && Array.isArray(c.p) && c.u && c.u === uid()) gxPosts = c.p; else localStorage.removeItem(GXC); }catch(e){}
 try{ const c = JSON.parse(localStorage.getItem(GXL) || 'null'); if(c && Array.isArray(c.l)) gxList = c.l; }catch(e){}
-function gexLib(){ return window.PleromaGex ? Promise.resolve() : (gexLib.p = gexLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'gex-view.js?v=4'; s.onload = ok; s.onerror = () => { gexLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function gexLib(){ return window.PleromaGex ? Promise.resolve() : (gexLib.p = gexLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'gex-view.js?v=5'; s.onload = ok; s.onerror = () => { gexLib.p = null; ko(); }; document.head.appendChild(s); })); }
 const once30 = (set) => setTimeout(() => set(null), 30000);   /* une seule requête par 30 s */
 function fetchList(){
   if(gxLReq) return gxLReq;
