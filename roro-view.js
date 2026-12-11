@@ -6,11 +6,13 @@ window.PleromaRoro = (() => {
     fr: {now: 'RORO Index actuel', upd: 'Mis à jour le {d}', curve: 'Historique', dyn: 'Score dynamique', wk: 'Score hebdomadaire',
       eu: 'Euphorie excessive', onx: 'Risk-on extrême', on: 'Risk-on', lon: 'Léger risk-on', neu: 'Neutre', loff: 'Léger risk-off', off: 'Risk-off', offx: 'Risk-off extrême', pa: 'Panique',
       onD: 'Favorable aux actions', offD: 'Rotation vers les actifs défensifs', empty: 'Les premières données arriveront dès la prochaine mise à jour.',
-      r: {m: '1 mois', q: '3 mois', h: '6 mois', y: '1 an', a: 'Tout'}},
+      r: {m: '1 mois', q: '3 mois', h: '6 mois', y: '1 an', a: 'Tout'},
+      why: ['Pourquoi +1,75 et −2 ?', 'En général, les marchés baissent plus fort et plus vite qu’ils ne montent : l’indice descend donc plus souvent et plus loin dans le négatif qu’il ne grimpe dans le positif. Les deux seuils extrêmes ne sont pas symétriques pour en tenir compte. Depuis 2022, l’indice n’a dépassé +1,75 (Euphorie excessive) que 0,8 % des jours, et n’est passé sous −2 (Panique) que 0,9 % des jours : ces deux niveaux signalent des situations aussi rares l’une que l’autre.']},
     en: {now: 'Current RORO Index', upd: 'Updated {d}', curve: 'History', dyn: 'Live score', wk: 'Weekly score',
       eu: 'Excessive euphoria', onx: 'Extreme risk-on', on: 'Risk-on', lon: 'Mild risk-on', neu: 'Neutral', loff: 'Mild risk-off', off: 'Risk-off', offx: 'Extreme risk-off', pa: 'Panic',
       onD: 'Supportive for equities', offD: 'Rotation into defensive assets', empty: 'The first data will arrive with the next update.',
-      r: {m: '1 mo', q: '3 mo', h: '6 mo', y: '1 yr', a: 'All'}}
+      r: {m: '1 mo', q: '3 mo', h: '6 mo', y: '1 yr', a: 'All'},
+      why: ['Why +1.75 and −2?', 'Markets usually fall harder and faster than they rise, so the index drops more often and further into negative territory than it climbs into positive territory. The two extreme thresholds are not symmetrical to reflect this. Since 2022, the index has been above +1.75 (Excessive euphoria) on only 0.8% of days, and below −2 (Panic) on only 0.9% of days: both levels flag equally rare situations.']}
   };
   const C = {panel: '#12141c', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', vio: '#9446e0', vio2: '#b07cf0', on: '#5b8cff', off: '#f0566c', neu: '#8a8d99'};
   const css = `
@@ -39,13 +41,16 @@ window.PleromaRoro = (() => {
 .pro .prtip{position:absolute;pointer-events:none;background:#0d0f15;border:1px solid ${C.line2};border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
 .pro .prlv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:8px}
 .pro .prlv:empty{display:none}
+.pro .prwhy{margin-top:16px;padding-top:14px;border-top:1px solid ${C.line2}}
+.pro .prwhy b{display:block;font:600 14px Inter,sans-serif;margin-bottom:6px}
+.pro .prwhy p{margin:0;color:#c4c7d2;font-size:14px;line-height:1.6;max-width:90ch}
 .pro .pre{color:${C.mute};padding:18px;border:1px solid ${C.line2};border-radius:12px;background:${C.panel}}`;
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const NS = 'http://www.w3.org/2000/svg';
   const S = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
   /* mêmes paliers que l'indicateur */
-  const zone = s => s >= 2 ? 'eu' : s >= 1.5 ? 'onx' : s >= 1 ? 'on' : s >= 0.5 ? 'lon' : s >= -0.5 ? 'neu' : s > -1 ? 'loff' : s > -1.5 ? 'off' : s > -2 ? 'offx' : 'pa';
-  const LV = [[2, 'eu'], [1.5, 'onx'], [1, 'on'], [-1, 'off'], [-1.5, 'offx'], [-2, 'pa']];
+  const zone = s => s >= 1.75 ? 'eu' : s >= 1.5 ? 'onx' : s >= 1 ? 'on' : s >= 0.5 ? 'lon' : s >= -0.5 ? 'neu' : s > -1 ? 'loff' : s > -1.5 ? 'off' : s > -2 ? 'offx' : 'pa';
+  const LV = [[1.75, 'eu'], [1.5, 'onx'], [1, 'on'], [-1, 'off'], [-1.5, 'offx'], [-2, 'pa']];
   const col = s => s > 0 ? C.on : s < 0 ? C.off : C.neu;
   const fmtN = (v, L) => (v > 0 ? '+' : '') + v.toLocaleString(L === 'en' ? 'en-US' : 'fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   function render(root, pts, lang, opts) {
@@ -88,10 +93,9 @@ window.PleromaRoro = (() => {
     const YM = Math.max(2.5, Math.ceil(Math.max(...P.map(p => Math.max(Math.abs(+p.score || 0), Math.abs(+p.score_w || 0)))) * 2) / 2);
     const Y = val => pt + (YM - Math.max(-YM, Math.min(YM, val))) / (2 * YM) * (H - pt - pb);
     /* bandes de plus en plus marquées vers les extrêmes */
-    [[1, 1.5, .05], [1.5, 2, .09], [2, YM, .15]].forEach(([lo, hi, op]) => {
-      svg.appendChild(S('rect', {x: pl, y: Y(hi), width: W - pl - pr, height: Y(lo) - Y(hi), fill: C.on, opacity: op}));
-      svg.appendChild(S('rect', {x: pl, y: Y(-lo), width: W - pl - pr, height: Y(-hi) - Y(-lo), fill: C.off, opacity: op})); });
-    [-YM, -2, -1.5, -1, 0, 1, 1.5, 2, YM].filter((y, i, a) => a.indexOf(y) === i).forEach(y => {
+    [[1, 1.5, .05], [1.5, 1.75, .09], [1.75, YM, .15]].forEach(([lo, hi, op]) => svg.appendChild(S('rect', {x: pl, y: Y(hi), width: W - pl - pr, height: Y(lo) - Y(hi), fill: C.on, opacity: op})));
+    [[1, 1.5, .05], [1.5, 2, .09], [2, YM, .15]].forEach(([lo, hi, op]) => svg.appendChild(S('rect', {x: pl, y: Y(-lo), width: W - pl - pr, height: Y(-hi) - Y(-lo), fill: C.off, opacity: op})));
+    [-YM, -2, -1.5, -1, 0, 1, 1.5, 1.75, YM].filter((y, i, a) => a.indexOf(y) === i).forEach(y => {
       const lvl = LV.find(l => l[0] === y);
       svg.appendChild(S('line', {x1: pl, x2: W - pr, y1: Y(y), y2: Y(y), stroke: y === 0 ? '#555a6c' : lvl ? (y > 0 ? C.on : C.off) : '#1f2230', 'stroke-opacity': lvl ? .55 : 1, 'stroke-dasharray': y === 0 || lvl ? '5 5' : ''}));
       const tx = S('text', {x: pl - 8, y: Y(y) + 4, 'text-anchor': 'end', fill: lvl ? (y > 0 ? C.on : C.off) : C.mute, 'font-size': 11}); tx.textContent = (y > 0 ? '+' : '') + String(y).replace('.', L === 'en' ? '.' : ','); svg.appendChild(tx);
@@ -102,6 +106,7 @@ window.PleromaRoro = (() => {
     svg.appendChild(S('path', {d: path('score', false), fill: 'none', stroke: 'rgba(232,232,236,.45)', 'stroke-width': 1.2}));
     svg.appendChild(S('path', {d: path('score_w', true), fill: 'none', stroke: C.vio2, 'stroke-width': 2.2}));
     if (pr <= 40) LV.forEach(([v, k]) => { const sp = E('span', '', (v > 0 ? '+' : '') + String(v).replace('.', L === 'en' ? '.' : ',') + ' ' + t[k]); sp.style.color = v > 0 ? C.on : C.off; lvTxt.appendChild(sp); });
+    const wy = E('div', 'prwhy'); wy.appendChild(E('b', '', t.why[0])); wy.appendChild(E('p', '', t.why[1])); c2.appendChild(wy);
     const cur = S('circle', {r: 4, fill: '#fff', stroke: C.vio, 'stroke-width': 2, cx: X(last.ts), cy: Y(s)}); svg.appendChild(cur);
     /* info au survol */
     const tip = E('div', 'prtip'); wr.appendChild(tip);
