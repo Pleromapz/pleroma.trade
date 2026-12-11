@@ -240,15 +240,22 @@ function drawGex(){
 }
 /* ---- Analyses macroéconomiques : onglet 1 = calendrier économique posté depuis l'outil (table econ_calendar, lisible par tous) ---- */
 let mcView = 'choice', mcBox = null, mcCal = null, mcErr = false, mcReq = null, mcSel = null;
-const MCK = 'pleroma-econcal-v1', ANK = 'pleroma-macro-v2';
-let anData = null, anErr = false, anReq = null;
-try{ const c = JSON.parse(localStorage.getItem(ANK) || 'null'); if(c && Array.isArray(c.r)) anData = c.r; }catch(e){}
-function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=4'; s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+const MCK = 'pleroma-econcal-v1', ANK = 'pleroma-macro-v3', ANL = 'pleroma-macrol-v1';
+/* analyse macro : contenu complet réservé Elite / privé (table protégée) ; les autres ne reçoivent que la liste (type + date) et voient un aperçu flouté */
+let anData = null, anList = null, anErr = false, anReq = null, anLReq = null;
+try{ const c = JSON.parse(localStorage.getItem(ANK) || 'null'); if(c && Array.isArray(c.r) && c.u && c.u === uid()) anData = c.r; else localStorage.removeItem(ANK); }catch(e){}
+try{ const c = JSON.parse(localStorage.getItem(ANL) || 'null'); if(c && Array.isArray(c.l)) anList = c.l; }catch(e){}
+function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=5'; s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchAna(){
   if(anReq) return anReq;
-  anReq = fetch(SB_URL + '/rest/v1/macro_posts?select=kind,data,posted_at', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY}})
-    .then(async r => { if(!r.ok) throw 0; anData = await r.json(); anErr = false; try{ localStorage.setItem(ANK, JSON.stringify({r: anData})); }catch(e){} })
-    .catch(() => { anErr = !anData; }).finally(() => { anReq = null; });
+  const t = token();
+  anLReq = anLReq || fetch(SB_URL + '/rest/v1/rpc/macro_list', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + (t ? t.access_token : SB_KEY), 'Content-Type':'application/json'}, body:'{}'})
+    .then(async r => { if(!r.ok) throw 0; anList = await r.json(); try{ localStorage.setItem(ANL, JSON.stringify({l: anList})); }catch(e){} })
+    .catch(() => {}).finally(() => { anLReq = null; });
+  const real = !t ? Promise.resolve() : fetch(SB_URL + '/rest/v1/macro_posts?select=kind,data,posted_at', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}})
+    .then(async r => { if(!r.ok) throw 0; anData = await r.json(); try{ if(anData.length) localStorage.setItem(ANK, JSON.stringify({u: uid(), r: anData})); else localStorage.removeItem(ANK); }catch(e){} })
+    .catch(() => {});
+  anReq = Promise.all([anLReq, real]).then(() => { anErr = !anList && !anData; }).finally(() => { anReq = null; });
   return anReq;
 }
 try{ const c = JSON.parse(localStorage.getItem(MCK) || 'null'); if(c && Array.isArray(c.r)) mcCal = c.r; }catch(e){}
@@ -274,13 +281,18 @@ function drawMac(){
     return;
   }
   if(mcView === 'ana'){
-    if(!anData || !window.PleromaMacro){ mcBox.appendChild(E('div','gxm', M(anErr ? 'mcErr' : 'mcLoad'))); return; }
-    const sdm = anData.find(x => x.kind === 'sdm' || !x.kind), banks = {};
-    anData.forEach(x => { if(x.kind && x.kind.indexOf('bc_') === 0) banks[x.kind.slice(3)] = x.data; });
-    if(sdm){ const v = E('div'); mcBox.appendChild(v); window.PleromaMacro.render(v, Object.assign({}, sdm.data, {postedAt: sdm.posted_at}), L()); }
+    const elite = full(), waitPlan = token() && !planKnown;
+    const rows = elite ? (anData || []) : [];
+    if(!window.PleromaMacro || waitPlan || (elite ? !anData : !anList)){ mcBox.appendChild(E('div','gxm', M(anErr ? 'mcErr' : 'mcLoad'))); return; }
+    const has = k => elite ? rows.find(x => x.kind === k) : (anList || []).find(x => x.kind === k);
+    const lk = elite ? null : {locked: true, href: '#offres'};
+    const sdm = has('sdm');
+    if(sdm){ const v = E('div'); mcBox.appendChild(v);
+      window.PleromaMacro.render(v, elite ? Object.assign({}, sdm.data, {postedAt: sdm.posted_at}) : window.PleromaMacro.demoSdm(sdm.date), L(), lk || {}); }
     else mcBox.appendChild(E('div','gxm', M('anNone')));
     mcBox.appendChild(E('h3','mbh', window.PleromaMacro.sectionTitle(L())));
-    const bv = E('div'); mcBox.appendChild(bv); window.PleromaMacro.renderBanks(bv, banks, L());
+    const banks = {}; ['ecb','fed','boe'].forEach(k => { const x = has('bc_' + k); if(x) banks[k] = elite ? x.data : true; });
+    const bv = E('div'); mcBox.appendChild(bv); window.PleromaMacro.renderBanks(bv, banks, L(), lk || {});
     return;
   }
   if(!mcCal || !window.PleromaEcon){ mcBox.appendChild(E('div','gxm', M(mcErr ? 'mcErr' : 'mcLoad'))); return; }
@@ -333,6 +345,6 @@ if(page && wrap){
   else if(mc && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('mc'); loadPlan(); loadMac(); }
   else if(gx && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('gx'); loadPlan(); loadGex(); }
   else show();
-  window.addEventListener('storage', e => { if(e.key === TOKEN_KEY){ loadPlan(); if(page.classList.contains('gx')) loadGex(); } });
+  window.addEventListener('storage', e => { if(e.key === TOKEN_KEY){ loadPlan(); fetchAna().then(() => { if(page.classList.contains('mc')) drawMac(); }); if(page.classList.contains('gx')) loadGex(); } });
 }
 }

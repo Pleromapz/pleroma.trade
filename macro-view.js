@@ -5,9 +5,9 @@
 window.PleromaMacro = (() => {
   const T = {
     fr: {title: 'Analyse salle des marchés', of: 'Note du {d}', upd: 'Publiée le {d}', week: 'L’essentiel de la semaine', macro: 'Décryptage macroéconomique',
-      weekS: 'Ce qui a marqué les marchés ces derniers jours', macroS: 'Les données et les messages à retenir', empty: 'Pas encore d’analyse publiée.'},
+      weekS: 'Ce qui a marqué les marchés ces derniers jours', macroS: 'Les données et les messages à retenir', empty: 'Pas encore d’analyse publiée.', lock: 'Analyse réservée aux membres Elite', cta: 'Débloquer avec Elite'},
     en: {title: 'Trading floor analysis', of: 'Note of {d}', upd: 'Published {d}', week: 'Week in brief', macro: 'Macro insight',
-      weekS: 'What moved markets over the past few days', macroS: 'The data and messages to remember', empty: 'No analysis published yet.'}
+      weekS: 'What moved markets over the past few days', macroS: 'The data and messages to remember', empty: 'No analysis published yet.', lock: 'Analysis reserved for Elite members', cta: 'Unlock with Elite'}
   };
   const C = {panel: '#12141c', line: '#1f2230', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', vio: '#9446e0', vio2: '#b07cf0', soft: '#d4bcf4'};
   const css = `
@@ -30,12 +30,24 @@ window.PleromaMacro = (() => {
 .pma.ed [contenteditable]{outline:1px dashed transparent;border-radius:6px;cursor:text}
 .pma.ed [contenteditable]:hover{outline-color:${C.line2}}
 .pma.ed [contenteditable]:focus{outline-color:${C.vio};background:#0d0f15}
+.pma .lk,.pbk .lk{filter:blur(6px);opacity:.75;user-select:none;pointer-events:none}
+.pmk{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;border:1px solid rgba(148,70,224,.55);background:rgba(148,70,224,.12);border-radius:12px;padding:12px 16px}
+.pmk span{display:flex;align-items:center;gap:8px;color:${C.text};font:500 14px Inter,sans-serif}
+.pmk span svg{width:16px;height:16px;color:${C.vio2}}
+.pmk a{display:inline-flex;align-items:center;gap:8px;background:${C.vio};color:#fff;font:600 14px Inter,sans-serif;padding:10px 16px;border-radius:10px;text-decoration:none;box-shadow:0 6px 22px rgba(148,70,224,.45)}
+.pmk a:hover{background:#a35bf0}
+.pmk a svg{width:15px;height:15px}
 .pma.ed .pmd input{background:none;border:0;color:inherit;font:inherit;color-scheme:dark;padding:0}`;
   const IC = {
     week: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg>',
     macro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>',
     cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>'
   };
+  const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+  const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>';
+  /* bandeau « réservé Elite » avec lien vers les offres */
+  function lockBar(t, href) { const b = E('div', 'pmk'); const s = E('span'); s.innerHTML = LOCK; s.appendChild(document.createTextNode(t.lock)); b.appendChild(s);
+    const a = E('a'); a.href = href || '#offres'; a.innerHTML = STAR; a.appendChild(document.createTextNode(t.cta)); b.appendChild(a); return b; }
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   /* chiffres et pourcentages mis en valeur, sans jamais interpréter le texte comme du HTML */
   function rich(p, text) {
@@ -69,6 +81,7 @@ window.PleromaMacro = (() => {
       inp.addEventListener('change', () => { data.date = inp.value; if (opts.onChange) opts.onChange(data); });
       dd.appendChild(inp);
     } else dd.appendChild(document.createTextNode(data.date ? t.of.replace('{d}', fmt(data.date)) : ''));
+    if (opts.locked) w.appendChild(lockBar(t, opts.href));
     [['week', t.week, t.weekS], ['macro', t.macro, t.macroS]].forEach(([k, title, sub], i) => {
       const sec = data[k] || {}, paras = (sec[L] && sec[L].length ? sec[L] : sec.fr || sec.en || []);
       if (!paras.length && !edit) return;
@@ -81,6 +94,7 @@ window.PleromaMacro = (() => {
           p.textContent = txt; p.contentEditable = 'plaintext-only'; p.spellcheck = true;
           p.addEventListener('blur', () => { const v = p.textContent.trim(); sec[L] = sec[L] && sec[L].length ? sec[L] : paras.slice(); sec[L][j] = v; data[k] = sec; if (opts.onChange) opts.onChange(data); });
         } else rich(p, txt);
+        if (opts.locked) p.classList.add('lk');
         c.appendChild(p);
       });
     });
@@ -104,11 +118,11 @@ window.PleromaMacro = (() => {
     fr: {sec: 'Banques centrales', tone: 'Ton de la banque centrale', now: 'Où en est-on', dec: 'Dernière décision', ind: 'Indicateurs surveillés', tools: 'Outils utilisés',
       hawk: 'Hawkish', dove: 'Dovish', s1: 'plutôt', s2: 'nettement', on: 'Utilisé', off: 'Non utilisé', rm: 'Cliquer pour retirer cet outil', add: 'Ajouter un outil :', none: 'Analyse bientôt disponible pour cette banque centrale.',
       src: {proj: 'Projections économiques du {d}', min: 'Minutes du {d}', press: 'Conférence de presse du {d}', mpr: 'Monetary Policy Report du {d}', dec: 'Décision du {d}'},
-      hint: 'Hawkish : plutôt favorable à des taux élevés pour freiner l’inflation. Dovish : plutôt favorable à des taux bas pour soutenir l’économie.'},
+      hint: 'Hawkish : plutôt favorable à des taux élevés pour freiner l’inflation. Dovish : plutôt favorable à des taux bas pour soutenir l’économie.', lock: 'Analyse réservée aux membres Elite', cta: 'Débloquer avec Elite'},
     en: {sec: 'Central banks', tone: 'Central bank stance', now: 'Where things stand', dec: 'Latest decision', ind: 'Indicators they watch', tools: 'Tools in use',
       hawk: 'Hawkish', dove: 'Dovish', s1: 'leaning', s2: 'clearly', on: 'In use', off: 'Not in use', rm: 'Click to remove this tool', add: 'Add a tool:', none: 'Analysis coming soon for this central bank.',
       src: {proj: 'Economic projections of {d}', min: 'Minutes of {d}', press: 'Press conference of {d}', mpr: 'Monetary Policy Report of {d}', dec: 'Decision of {d}'},
-      hint: 'Hawkish: leaning towards high rates to curb inflation. Dovish: leaning towards low rates to support the economy.'}
+      hint: 'Hawkish: leaning towards high rates to curb inflation. Dovish: leaning towards low rates to support the economy.', lock: 'Analysis reserved for Elite members', cta: 'Unlock with Elite'}
   };
   const bcss = `
 .pbk{display:grid;gap:14px}
@@ -166,6 +180,7 @@ window.PleromaMacro = (() => {
       ul.appendChild(li); }); return ul; };
     const loc2 = o => (o && (o[L] && o[L].length ? o[L] : o.fr || o.en)) || [];
     const c = E('div', 'pbc'); w.appendChild(c);
+    if (opts.locked) c.appendChild(lockBar(t, opts.href));
     /* ton */
     if (d.tone) {
       const box = E('div', 'pbt'); c.appendChild(box); box.appendChild(E('h4', '', t.tone));
@@ -208,10 +223,13 @@ window.PleromaMacro = (() => {
     const src = d.src || {}, parts = ['proj', 'min', 'press', 'mpr', 'dec'].filter(k => src[k]).map(k => t.src[k].replace('{d}', fmt(src[k])));
     if (parts.length) c.appendChild(E('p', 'pbs', parts.join(' · ')));
     c.appendChild(E('p', 'pbn', t.hint));
+    /* flouté : tout sauf les titres en violet */
+    if (opts.locked) c.querySelectorAll('.pbv,.pbz,.pbz + div,ul,.pbo,.pbs,.pbn').forEach(x => x.classList.add('lk'));
   }
   /* section du site : titre, 3 filtres, carte de la banque choisie */
   let bSel = null;
-  function renderBanks(root, banks, lang) {
+  function renderBanks(root, banks, lang, opts) {
+    opts = opts || {};
     const L = lang === 'en' ? 'en' : 'fr', t = BT[L];
     if (!document.getElementById('pbk-css')) { const x = E('style'); x.id = 'pbk-css'; x.textContent = bcss; document.head.appendChild(x); }
     root.textContent = '';
@@ -220,8 +238,15 @@ window.PleromaMacro = (() => {
     const f = E('div', 'pbf'); w.appendChild(f);
     const body = E('div'); w.appendChild(body);
     ['ecb', 'fed', 'boe'].forEach(k => { const b = E('button', k === bSel ? 'on' : '', BK[k][L]); b.type = 'button';
-      b.addEventListener('click', () => { bSel = k; try { localStorage.setItem('pleroma-bank', k); } catch (e) {} renderBanks(root, banks, lang); }); f.appendChild(b); });
-    renderBank(body, bSel, banks && banks[bSel], lang);
+      b.addEventListener('click', () => { bSel = k; try { localStorage.setItem('pleroma-bank', k); } catch (e) {} renderBanks(root, banks, lang, opts); }); f.appendChild(b); });
+    renderBank(body, bSel, opts.locked ? (banks && banks[bSel] ? demoBank() : null) : banks && banks[bSel], lang, opts);
   }
-  return {render, renderBank, renderBanks, BANKS: BK, sectionTitle: l => BT[l === 'en' ? 'en' : 'fr'].sec};
+  /* textes de démonstration, uniquement pour l'aperçu flouté : le vrai contenu n'est jamais envoyé aux non-membres */
+  const LOREM = 'Les marchés ont réagi aux dernières publications économiques, avec des écarts marqués selon les régions et des attentes qui évoluent sur la suite des décisions monétaires.';
+  const demoSdm = date => ({date, week: {fr: [LOREM, LOREM.slice(0, 90) + '.', LOREM], en: [LOREM, LOREM, LOREM]}, macro: {fr: [LOREM + ' ' + LOREM, LOREM, LOREM + ' ' + LOREM.slice(0, 80) + '.'], en: [LOREM, LOREM, LOREM]}});
+  const demoBank = () => ({tone: {s: 1, fr: [LOREM.slice(0, 110) + '.', LOREM.slice(0, 95) + '.'], en: [LOREM.slice(0, 110) + '.']}, now: {fr: [LOREM.slice(0, 100) + '.', LOREM.slice(0, 80) + '.'], en: [LOREM.slice(0, 100) + '.']},
+    ind: [{fr: LOREM.slice(0, 85) + '.', en: LOREM.slice(0, 85) + '.'}, {fr: LOREM.slice(0, 70) + '.', en: LOREM.slice(0, 70) + '.'}, {fr: LOREM.slice(0, 90) + '.', en: LOREM.slice(0, 90) + '.'}],
+    tools: {rates: {on: true, fr: LOREM.slice(0, 60) + '.', en: LOREM.slice(0, 60) + '.'}, omo: {on: true, fr: LOREM.slice(0, 55) + '.', en: LOREM.slice(0, 55) + '.'}, qt: {on: true, fr: LOREM.slice(0, 50) + '.', en: LOREM.slice(0, 50) + '.'}},
+    src: {proj: '2026-01-01'}});
+  return {render, renderBank, renderBanks, demoSdm, demoBank, BANKS: BK, sectionTitle: l => BT[l === 'en' ? 'en' : 'fr'].sec};
 })();
