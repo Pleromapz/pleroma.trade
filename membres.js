@@ -12,14 +12,14 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
   gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
   roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
-  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés, en direct.', mcTab1:'Calendrier économique', mcTab2:'Bientôt', mcNote:'Heures affichées dans votre fuseau horaire. Mise à jour automatique.', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Aucune publication ce jour-là avec ces filtres.', mcWeek:'Toute la semaine', mcToday:'Aujourd’hui', mcTom:'Demain', mcYest:'Hier', mcTime:'Heure', mcCtry:'Pays', mcImp:'Importance', mcEv:'Publication', mcFc:'Prévision', mcPr:'Précédent', mcNext:'Prochaine', mcIn:'dans {t}', mcAll:'Journée', mcHigh:'Forte', mcMed:'Moyenne', mcLow:'Faible', mcHol:'Férié', mcCountries:'Pays', mcImps:'Importance', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés, en direct.', mcTab1:'Calendrier économique', mcTab2:'Bientôt', mcNote:'Mise à jour automatique. Le mois se complète au fil des semaines : les publications sont annoncées une semaine à l’avance.', mcMonth:'Tout le mois', mcTz:'Fuseau horaire', mcSave:'Save', mcSaved:'Choix enregistrés ✓', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Aucune publication ce jour-là avec ces filtres.', mcWeek:'Toute la semaine', mcToday:'Aujourd’hui', mcTom:'Demain', mcYest:'Hier', mcTime:'Heure', mcCtry:'Pays', mcImp:'Importance', mcEv:'Publication', mcFc:'Prévision', mcPr:'Précédent', mcNext:'Prochaine', mcIn:'dans {t}', mcAll:'Journée', mcHigh:'Forte', mcMed:'Moyenne', mcLow:'Faible', mcHol:'Férié', mcCountries:'Pays', mcImps:'Importance', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
   macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
   gex:['Gamma exposure','Options positioning and key market levels.'],
   roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
-  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets, live.', mcTab1:'Economic calendar', mcTab2:'Coming soon', mcNote:'Times shown in your time zone. Updates automatically.', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'No release that day with these filters.', mcWeek:'Whole week', mcToday:'Today', mcTom:'Tomorrow', mcYest:'Yesterday', mcTime:'Time', mcCtry:'Country', mcImp:'Impact', mcEv:'Release', mcFc:'Forecast', mcPr:'Previous', mcNext:'Next', mcIn:'in {t}', mcAll:'All day', mcHigh:'High', mcMed:'Medium', mcLow:'Low', mcHol:'Holiday', mcCountries:'Countries', mcImps:'Impact', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets, live.', mcTab1:'Economic calendar', mcTab2:'Coming soon', mcNote:'Updates automatically. The month fills in week by week: releases are announced one week ahead.', mcMonth:'Whole month', mcTz:'Time zone', mcSave:'Save', mcSaved:'Choices saved ✓', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'No release that day with these filters.', mcWeek:'Whole week', mcToday:'Today', mcTom:'Tomorrow', mcYest:'Yesterday', mcTime:'Time', mcCtry:'Country', mcImp:'Impact', mcEv:'Release', mcFc:'Forecast', mcPr:'Previous', mcNext:'Next', mcIn:'in {t}', mcAll:'All day', mcHigh:'High', mcMed:'Medium', mcLow:'Low', mcHol:'Holiday', mcCountries:'Countries', mcImps:'Impact', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -85,6 +85,12 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 .imp.l3 i{background:#e0645c}.imp.l2 i:nth-child(-n+2){background:#e8a33d}.imp.l1 i:nth-child(1){background:#8a8d99}
 .imp.h{font:500 11px var(--sans);color:var(--muted);align-items:center}
 .mcm{padding:22px 16px;color:var(--muted)}
+.mcf select{background:var(--bg);border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:5px 8px;font:500 13px var(--sans);max-width:250px}
+.mcf .sv{margin-left:auto;display:flex;align-items:center;gap:10px}
+.mcf .sv small{color:#4cc38a;font-size:12.5px}
+.mcf button.save{border-radius:8px;border-color:var(--violet);background:var(--violet);color:#fff;font-weight:600;padding:6px 16px}
+.mcf button.save:disabled{background:none;color:var(--muted);border-color:var(--line2);cursor:default}
+.mcd .sep{flex:none;width:1px;background:var(--line2);margin:4px 2px}
 @media (max-width:640px){.mct th.pv,.mct td.pv,.mct col.pv,.mct th.i,.mct td.i,.mct col.i{display:none}.mct col.t{width:52px}.mct col.c{width:46px}.mct col.v{width:64px}.mct td,.mct th{padding:9px 6px;font-size:13px}.mct .mi{display:flex;margin-top:5px}.mct td.c span.cc{padding:1px 4px}.mct tr.next td.e b{display:block;width:fit-content;margin:4px 0 0}}
 #mGex .gh{margin:6px 0 22px}
 #mGex .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
@@ -267,15 +273,23 @@ function drawGex(){
   if(token() && gxData === 'load' && !(planKnown && !full())) return v.appendChild(E('div','gxm', M('gxLoad')));   /* abonné : on attend les vrais chiffres */
   window.PleromaGex.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres'});
 }
-/* ---- Analyses macroéconomiques : onglet 1 = calendrier économique (fonction econ_events : semaine en cours, mise en cache côté serveur) ---- */
+/* ---- Analyses macroéconomiques : onglet 1 = calendrier économique (fonction econ_events : mois en cours, mis en cache côté serveur) ---- */
 const MC_CTRY = [['USD','US','États-Unis','United States'],['EUR','EU','Zone euro','Euro area'],['GBP','UK','Royaume-Uni','United Kingdom'],['JPY','JP','Japon','Japan'],['CNY','CN','Chine','China'],['CHF','CH','Suisse','Switzerland'],['CAD','CA','Canada','Canada'],['AUD','AU','Australie','Australia'],['NZD','NZ','Nouvelle-Zélande','New Zealand']];
 const MC_IMP = {High:3, Medium:2, Low:1, Holiday:0};
-const MCK = 'pleroma-econ-v1', MCF = 'pleroma-econ-f1';
-let mcBox = null, mcEv = null, mcErr = false, mcDay = null, mcTimer = null, mcReq = null;
-let mcF = {c:['USD','EUR','GBP'], i:[3,2,1,0]};
-try{ const f = JSON.parse(localStorage.getItem(MCF) || 'null'); if(f && Array.isArray(f.c) && Array.isArray(f.i)) mcF = f; }catch(e){}
+const MC_TZ = [['Pacific/Honolulu','Honolulu'],['America/Los_Angeles','Los Angeles'],['America/Denver','Denver'],['America/Chicago','Chicago'],['America/New_York','New York, Montréal'],['America/Martinique','Martinique, Guadeloupe'],['America/Sao_Paulo','São Paulo'],['UTC','UTC'],['Africa/Abidjan','Dakar, Abidjan'],['Europe/London','Londres|London'],['Africa/Casablanca','Casablanca'],['Europe/Paris','Paris, Bruxelles, Berlin'],['Africa/Lagos','Lagos, Kinshasa'],['Europe/Athens','Athènes|Athens'],['Africa/Johannesburg','Johannesburg'],['Europe/Moscow','Moscou|Moscow'],['Asia/Dubai','Dubaï|Dubai'],['Indian/Reunion','La Réunion, Maurice|Réunion, Mauritius'],['Asia/Kolkata','Bombay|Mumbai'],['Asia/Bangkok','Bangkok'],['Asia/Singapore','Singapour, Hong Kong|Singapore, Hong Kong'],['Asia/Tokyo','Tokyo'],['Australia/Sydney','Sydney'],['Pacific/Noumea','Nouméa|Noumea'],['Pacific/Auckland','Auckland']];
+const MCK = 'pleroma-econ-v2', MCF = 'pleroma-econ-f2';
+const browserTz = (() => { try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; }catch(e){ return 'UTC'; } })();
+let mcBox = null, mcEv = null, mcErr = false, mcDay = null, mcTimer = null, mcReq = null, mcSavedMsg = false;
+let mcSaved = {c:['USD','EUR','GBP'], i:[3,2,1,0], tz: browserTz};
+try{ const f = JSON.parse(localStorage.getItem(MCF) || 'null'); if(f && Array.isArray(f.c) && Array.isArray(f.i)) mcSaved = {c:f.c, i:f.i, tz:f.tz || browserTz}; }catch(e){}
+let mcF = JSON.parse(JSON.stringify(mcSaved));
 try{ const c = JSON.parse(localStorage.getItem(MCK) || 'null'); if(c && Array.isArray(c.e)) mcEv = c.e; }catch(e){}
-const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const tzOk = tz => { try{ new Intl.DateTimeFormat('en', {timeZone: tz}); return true; }catch(e){ return false; } };
+if(!tzOk(mcF.tz)) mcF.tz = 'UTC';
+const keyIn = (d, tz) => { const p = new Intl.DateTimeFormat('en-CA', {timeZone: tz, year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(d); const g = t => p.find(x => x.type === t).value; return g('year') + '-' + g('month') + '-' + g('day'); };
+const keyAdd = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const offOf = tz => { try{ const p = new Intl.DateTimeFormat('en-US', {timeZone: tz, timeZoneName:'longOffset'}).formatToParts(new Date()); const v = (p.find(x => x.type === 'timeZoneName') || {}).value || 'GMT'; const m = v.match(/GMT([+-]\d{2}:\d{2})?/); return m && m[1] ? m[1] : '+00:00'; }catch(e){ return '+00:00'; } };
+const offMin = o => (o[0] === '-' ? -1 : 1) * (parseInt(o.slice(1, 3)) * 60 + parseInt(o.slice(4, 6)));
 function fetchEcon(){
   if(mcReq) return mcReq;
   mcReq = fetch(SB_URL + '/rest/v1/rpc/econ_events', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json'}, body:'{}'})
@@ -283,11 +297,11 @@ function fetchEcon(){
     .catch(() => { mcErr = !mcEv; }).finally(() => { mcReq = null; });
   return mcReq;
 }
-function saveF(){ try{ localStorage.setItem(MCF, JSON.stringify(mcF)); }catch(e){} }
+const sameF = () => JSON.stringify(mcF) === JSON.stringify(mcSaved);
 function drawMac(){
   if(!mcBox) return;
   mcBox.textContent = '';
-  const loc = L() === 'en' ? 'en-GB' : 'fr-FR', en = L() === 'en';
+  const loc = L() === 'en' ? 'en-GB' : 'fr-FR', en = L() === 'en', tz = mcF.tz;
   const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); mcBox.appendChild(b);
   const h = E('div','gh'); h.appendChild(E('h2','', M('mcT'))); h.appendChild(E('p','', M('mcL'))); mcBox.appendChild(h);
   const tabs = E('div','mtabs'); mcBox.appendChild(tabs);
@@ -295,51 +309,65 @@ function drawMac(){
   const t2 = E('button','', M('mcTab2')); t2.type = 'button'; t2.disabled = true; tabs.appendChild(t2);
   const box = E('div','mcal'); mcBox.appendChild(box);
   mcBox.appendChild(E('p','mcnote', M('mcNote')));
-  /* filtres */
+  /* filtres + fuseau + Save */
   const fb = E('div','mcf'); box.appendChild(fb);
+  const change = () => { mcSavedMsg = false; drawMac(); };
   const g1 = E('div','grp'); g1.appendChild(E('span','', M('mcCountries'))); fb.appendChild(g1);
   MC_CTRY.forEach(([cur, code, fr, enn]) => { const x = E('button', mcF.c.includes(cur) ? 'on' : '', code); x.type = 'button'; x.title = en ? enn : fr;
-    x.addEventListener('click', () => { mcF.c = mcF.c.includes(cur) ? mcF.c.filter(v => v !== cur) : mcF.c.concat(cur); saveF(); drawMac(); }); g1.appendChild(x); });
+    x.addEventListener('click', () => { mcF.c = mcF.c.includes(cur) ? mcF.c.filter(v => v !== cur) : mcF.c.concat(cur); change(); }); g1.appendChild(x); });
   const g2 = E('div','grp'); g2.appendChild(E('span','', M('mcImps'))); fb.appendChild(g2);
   [[3, M('mcHigh')], [2, M('mcMed')], [1, M('mcLow')], [0, M('mcHol')]].forEach(([lv, lab]) => { const x = E('button', mcF.i.includes(lv) ? 'on' : '', lab); x.type = 'button';
-    x.addEventListener('click', () => { mcF.i = mcF.i.includes(lv) ? mcF.i.filter(v => v !== lv) : mcF.i.concat(lv); saveF(); drawMac(); }); g2.appendChild(x); });
+    x.addEventListener('click', () => { mcF.i = mcF.i.includes(lv) ? mcF.i.filter(v => v !== lv) : mcF.i.concat(lv); change(); }); g2.appendChild(x); });
+  const g3 = E('div','grp'); g3.appendChild(E('span','', M('mcTz'))); fb.appendChild(g3);
+  const sel = E('select'); sel.setAttribute('aria-label', M('mcTz'));
+  const zones = MC_TZ.filter(z => tzOk(z[0])).map(z => z.slice());
+  if(!zones.some(z => z[0] === tz)) zones.push([tz, tz.split('/').pop().replace(/_/g, ' ')]);
+  if(tz !== browserTz && tzOk(browserTz) && !zones.some(z => z[0] === browserTz)) zones.push([browserTz, browserTz.split('/').pop().replace(/_/g, ' ')]);
+  zones.map(z => ({id: z[0], city: (z[1].split('|')[en ? 1 : 0] || z[1].split('|')[0]), off: offOf(z[0])}))
+    .sort((a, b2) => offMin(a.off) - offMin(b2.off) || (a.id === 'UTC' ? -1 : b2.id === 'UTC' ? 1 : 0))
+    .forEach(z => { const o = E('option','', (z.id === 'UTC' ? 'UTC' : 'UTC' + z.off) + (z.id === 'UTC' ? '' : ' (' + z.city + ')')); o.value = z.id; if(z.id === tz) o.selected = true; sel.appendChild(o); });
+  sel.addEventListener('change', () => { mcF.tz = sel.value; mcDay = null; change(); });
+  g3.appendChild(sel);
+  const sv = E('div','sv'); fb.appendChild(sv);
+  if(mcSavedMsg) sv.appendChild(E('small','', M('mcSaved')));
+  const sb = E('button','save', M('mcSave')); sb.type = 'button'; sb.disabled = sameF();
+  sb.addEventListener('click', () => { mcSaved = JSON.parse(JSON.stringify(mcF)); try{ localStorage.setItem(MCF, JSON.stringify(mcSaved)); }catch(e){} mcSavedMsg = true; drawMac(); });
+  sv.appendChild(sb);
   if(!mcEv){ box.appendChild(E('div','mcm', M(mcErr ? 'mcErr' : 'mcLoad'))); return; }
-  /* événements filtrés, triés par heure puis importance */
+  /* événements filtrés, dans le fuseau choisi, triés par heure puis importance */
   const now = Date.now();
-  const ev = mcEv.map(e => ({t: new Date(e.date), imp: MC_IMP[e.impact] != null ? MC_IMP[e.impact] : 1, cur: e.country, title: e.title, fc: (e.forecast || '').replace(/\|/g, ' · '), pr: (e.previous || '').replace(/\|/g, ' · ')}))
-    .filter(e => !isNaN(e.t) && mcF.c.includes(e.cur) && mcF.i.includes(e.imp))
-    .sort((a, b) => a.t - b.t || b.imp - a.imp || a.title.localeCompare(b.title));
-  /* jours de la semaine couverte */
-  const all = mcEv.map(e => new Date(e.date)).filter(d => !isNaN(d));
-  const days = [];
-  if(all.length){ const d0 = new Date(Math.min(...all)), d1 = new Date(Math.max(...all)); d0.setHours(0,0,0,0);
-    for(const d = new Date(d0); d <= d1; d.setDate(d.getDate() + 1)) days.push(new Date(d)); }
-  const today = dayKey(new Date());
-  if(!mcDay) mcDay = days.some(d => dayKey(d) === today) ? today : (days[0] ? dayKey(days[0]) : 'all');
-  const rel = k => { const t = new Date(); const y = new Date(t); y.setDate(t.getDate() - 1); const n = new Date(t); n.setDate(t.getDate() + 1);
-    return k === today ? M('mcToday') : k === dayKey(n) ? M('mcTom') : k === dayKey(y) ? M('mcYest') : null; };
+  const ev = mcEv.map(e => { const t = new Date(e.date); return {t, k: isNaN(t) ? '' : keyIn(t, tz), imp: MC_IMP[e.impact] != null ? MC_IMP[e.impact] : 1, cur: e.country, title: e.title, fc: (e.forecast || '').replace(/\|/g, ' · '), pr: (e.previous || '').replace(/\|/g, ' · ')}; })
+    .filter(e => e.k && mcF.c.includes(e.cur) && mcF.i.includes(e.imp))
+    .sort((a, b2) => a.t - b2.t || b2.imp - a.imp || a.title.localeCompare(b2.title));
+  /* semaine du lundi au dimanche, dans le fuseau choisi */
+  const today = keyIn(new Date(), tz), dow = (new Date(today + 'T12:00:00Z').getUTCDay() + 6) % 7, mon = keyAdd(today, -dow);
+  const days = [0,1,2,3,4,5,6].map(n => keyAdd(mon, n)), month = today.slice(0, 7);
+  if(!mcDay) mcDay = today;
+  const lbl = (k, o) => new Date(k + 'T12:00:00Z').toLocaleDateString(loc, Object.assign({timeZone:'UTC'}, o));
+  const rel = k => k === today ? M('mcToday') : k === keyAdd(today, 1) ? M('mcTom') : k === keyAdd(today, -1) ? M('mcYest') : null;
   const db = E('div','mcd'); box.appendChild(db);
-  days.forEach(d => { const k = dayKey(d), x = E('button', (k === mcDay ? 'on' : '') + (k === today ? ' today' : '')); x.type = 'button';
-    const top = E('small','', rel(k) || d.toLocaleDateString(loc, {weekday:'short'}));
-    const hi = ev.some(e => dayKey(e.t) === k && e.imp === 3); if(hi) top.appendChild(E('i'));
-    x.appendChild(top); x.appendChild(E('b','', d.toLocaleDateString(loc, {day:'numeric'}))); x.appendChild(E('small','', d.toLocaleDateString(loc, {month:'short'})));
+  days.forEach(k => { const x = E('button', (k === mcDay ? 'on' : '') + (k === today ? ' today' : '')); x.type = 'button';
+    const top = E('small','', rel(k) || lbl(k, {weekday:'short'}));
+    if(ev.some(e => e.k === k && e.imp === 3)) top.appendChild(E('i'));
+    x.appendChild(top); x.appendChild(E('b','', lbl(k, {day:'numeric'}))); x.appendChild(E('small','', lbl(k, {month:'short'})));
     x.addEventListener('click', () => { mcDay = k; drawMac(); }); db.appendChild(x); });
-  const wk = E('button', mcDay === 'all' ? 'on' : ''); wk.type = 'button'; wk.appendChild(E('small','', '')); wk.appendChild(E('b','', M('mcWeek'))); wk.appendChild(E('small','', ''));
-  wk.addEventListener('click', () => { mcDay = 'all'; drawMac(); }); db.appendChild(wk);
-  const list = mcDay === 'all' ? ev : ev.filter(e => dayKey(e.t) === mcDay);
+  db.appendChild(E('span','sep'));
+  [['week', M('mcWeek')], ['month', M('mcMonth')]].forEach(([v, lab]) => { const x = E('button', mcDay === v ? 'on' : ''); x.type = 'button';
+    x.appendChild(E('small','', '')); x.appendChild(E('b','', lab)); x.appendChild(E('small','', v === 'month' ? lbl(today, {month:'long', year:'numeric'}) : ''));
+    x.addEventListener('click', () => { mcDay = v; drawMac(); }); db.appendChild(x); });
+  const list = mcDay === 'week' ? ev.filter(e => days.includes(e.k)) : mcDay === 'month' ? ev.filter(e => e.k.slice(0, 7) === month) : ev.filter(e => e.k === mcDay);
   if(!list.length){ box.appendChild(E('div','mcm', M('mcNone'))); return; }
   const next = ev.find(e => e.t.getTime() > now && e.imp > 0);
-  const byDay = {}; list.forEach(e => { (byDay[dayKey(e.t)] = byDay[dayKey(e.t)] || []).push(e); });
+  const byDay = {}; list.forEach(e => { (byDay[e.k] = byDay[e.k] || []).push(e); });
   Object.keys(byDay).sort().forEach(k => {
-    const d = new Date(k + 'T12:00:00'), lab = d.toLocaleDateString(loc, {weekday:'long', day:'numeric', month:'long'});
+    const lab = lbl(k, {weekday:'long', day:'numeric', month:'long'});
     const r = rel(k); box.appendChild(E('div','mcday', (r ? r + ' · ' : '') + lab.charAt(0).toUpperCase() + lab.slice(1)));
     const tb = E('table','mct'), th = E('tr'); const cg = E('colgroup'); ['t','c','i','e','v','v pv'].forEach(c => cg.appendChild(E('col', c))); tb.appendChild(cg);
     [['mcTime',''],['mcCtry',''],['mcImp','i'],['mcEv',''],['mcFc','v'],['mcPr','v pv']].forEach(([key, cls]) => th.appendChild(E('th', cls, M(key))));
     const thead = E('thead'); thead.appendChild(th); tb.appendChild(thead); const body = E('tbody'); tb.appendChild(body);
     let lastT = null;
     byDay[k].forEach(e => {
-      const allDay = e.imp === 0 || (e.t.getHours() === 0 && e.t.getMinutes() === 0 && e.imp === 0);
-      const tt = allDay ? M('mcAll') : e.t.toLocaleTimeString(loc, {hour:'2-digit', minute:'2-digit'});
+      const tt = e.imp === 0 ? M('mcAll') : e.t.toLocaleTimeString(loc, {timeZone: tz, hour:'2-digit', minute:'2-digit'});
       const tr = E('tr', (tt === lastT ? 'grp ' : '') + (e.t.getTime() < now - 60000 ? 'past ' : '') + (e === next ? 'next ' : '') + (e.imp === 3 ? 'hi' : ''));
       lastT = tt;
       tr.appendChild(E('td','t', tt));
