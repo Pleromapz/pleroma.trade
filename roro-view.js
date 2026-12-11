@@ -6,11 +6,11 @@ window.PleromaRoro = (() => {
     fr: {now: 'RORO Index actuel', upd: 'Mis à jour le {d}', curve: 'Historique', dyn: 'Score dynamique', wk: 'Score hebdomadaire',
       on: 'Risk-on', lon: 'Léger risk-on', neu: 'Neutre', loff: 'Léger risk-off', off: 'Risk-off',
       onD: 'Favorable aux actions', offD: 'Rotation vers les actifs défensifs', empty: 'Les premières données arriveront dès la prochaine mise à jour.',
-      r: {w: '1 sem.', m: '1 mois', q: '3 mois', a: 'Tout'}},
+      r: {w: '1 sem.', m: '1 mois', q: '3 mois', y: '1 an', a: 'Tout'}},
     en: {now: 'Current RORO Index', upd: 'Updated {d}', curve: 'History', dyn: 'Live score', wk: 'Weekly score',
       on: 'Risk-on', lon: 'Mild risk-on', neu: 'Neutral', loff: 'Mild risk-off', off: 'Risk-off',
       onD: 'Supportive for equities', offD: 'Rotation into defensive assets', empty: 'The first data will arrive with the next update.',
-      r: {w: '1 wk', m: '1 mo', q: '3 mo', a: 'All'}}
+      r: {w: '1 wk', m: '1 mo', q: '3 mo', y: '1 yr', a: 'All'}}
   };
   const C = {panel: '#12141c', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', vio: '#9446e0', vio2: '#b07cf0', on: '#5b8cff', off: '#f0566c', neu: '#8a8d99'};
   const css = `
@@ -71,9 +71,9 @@ window.PleromaRoro = (() => {
     const k = E('div', 'prk'); k.appendChild(E('h3', '', t.curve)); c2.appendChild(k);
     const rb = E('div', 'prb'); k.appendChild(rb);
     const range = opts.range || 'm';
-    ['w', 'm', 'q', 'a'].forEach(r => { const x = E('button', r === range ? 'on' : '', t.r[r]); x.type = 'button'; x.addEventListener('click', () => opts.onRange && opts.onRange(r)); rb.appendChild(x); });
+    ['w', 'm', 'q', 'y', 'a'].forEach(r => { const x = E('button', r === range ? 'on' : '', t.r[r]); x.type = 'button'; x.addEventListener('click', () => opts.onRange && opts.onRange(r)); rb.appendChild(x); });
     const lg = E('div', 'prlg'); [[t.wk, C.vio2], [t.dyn, 'rgba(232,232,236,.45)']].forEach(([n, cc]) => { const sp = E('span'); const i = E('i'); i.style.background = cc; sp.append(i, document.createTextNode(n)); lg.appendChild(sp); }); c2.appendChild(lg);
-    const from = range === 'a' ? 0 : Date.parse(last.ts) - ({w: 7, m: 31, q: 92})[range] * 864e5;
+    const from = range === 'a' ? 0 : Date.parse(last.ts) - ({w: 7, m: 31, q: 92, y: 366})[range] * 864e5;
     const P = pts.filter(p => Date.parse(p.ts) >= from);
     const wr = E('div', 'prw'); c2.appendChild(wr);
     const W = Math.max(300, Math.round(wr.clientWidth || 900)), H = W < 600 ? 240 : 280, pl = 34, pr = 8, pt = 10, pb = 26;
@@ -87,7 +87,7 @@ window.PleromaRoro = (() => {
     svg.appendChild(S('rect', {x: pl, y: Y(3), width: W - pl - pr, height: Y(1) - Y(3), fill: C.on, opacity: .05}));
     svg.appendChild(S('rect', {x: pl, y: Y(-1), width: W - pl - pr, height: Y(-3) - Y(-1), fill: C.off, opacity: .05}));
     const nT = W < 600 ? 3 : 5; for (let i = 0; i < nT; i++) { const tt = t0 + (t1 - t0) * i / (nT - 1); const tx = S('text', {x: pl + (W - pl - pr) * i / (nT - 1), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === nT - 1 ? 'end' : 'middle', fill: C.mute, 'font-size': 11});
-      tx.textContent = new Date(tt).toLocaleDateString(loc, {day: 'numeric', month: 'short'}); svg.appendChild(tx); }
+      tx.textContent = new Date(tt).toLocaleDateString(loc, t1 - t0 > 200 * 864e5 ? {month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short'}); svg.appendChild(tx); }
     const path = (key, step) => { let d = ''; P.forEach((p, i) => { if (p[key] == null) return; const x = X(p.ts).toFixed(1), y = Y(+p[key]).toFixed(1); d += d ? (step ? `H${x}V${y}` : `L${x},${y}`) : `M${x},${y}`; }); return d; };
     svg.appendChild(S('path', {d: path('score', false), fill: 'none', stroke: 'rgba(232,232,236,.45)', 'stroke-width': 1.2}));
     svg.appendChild(S('path', {d: path('score_w', true), fill: 'none', stroke: C.vio2, 'stroke-width': 2.2}));
@@ -99,7 +99,7 @@ window.PleromaRoro = (() => {
       let best = P[0], bd = 1e9; P.forEach(p => { const dd = Math.abs(X(p.ts) - x); if (dd < bd) { bd = dd; best = p; } });
       const bx = X(best.ts); vl.setAttribute('x1', bx); vl.setAttribute('x2', bx); vl.setAttribute('display', '');
       tip.style.display = 'block'; tip.style.left = bx / W * 100 + '%'; tip.style.top = Y(+best.score) / H * 100 + '%';
-      tip.textContent = new Date(best.ts).toLocaleString(loc, {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) + ' · ' + fmtN(+best.score, L) + (best.score_w != null ? ' (' + t.wk.toLowerCase() + ' ' + fmtN(+best.score_w, L) + ')' : ''); };
+      tip.textContent = new Date(best.ts).toLocaleString(loc, t1 - t0 > 200 * 864e5 ? {day: 'numeric', month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) + ' · ' + fmtN(+best.score, L) + (best.score_w != null ? ' (' + t.wk.toLowerCase() + ' ' + fmtN(+best.score_w, L) + ')' : ''); };
     const out = () => { tip.style.display = 'none'; vl.setAttribute('display', 'none'); };
     svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, {passive: true}); svg.addEventListener('mouseleave', out); svg.addEventListener('touchend', out);
   }
