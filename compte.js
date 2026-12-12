@@ -230,6 +230,16 @@ function modal() {
 const btn = (label, cls, fn) => { const b = E('button', 'btn' + (cls ? ' ' + cls : ''), label); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; };
 const msg = (host, txt, err) => { let m = host.querySelector('.acc-msg'); if (!m) { m = E('div', 'acc-msg'); host.appendChild(m); } m.textContent = txt; m.classList.toggle('err', !!err); };
 
+/* simple confirmation : pour ce qui n'engage à rien (ex. aller vers les offres pour passer à Elite) */
+function confirm1(title, text, run) {
+  const m = modal();
+  m.body.appendChild(E('h3', '', title));
+  m.body.appendChild(E('p', '', text));
+  const row = E('div', 'acc-row'), go = btn(t('cont'), 'primary');
+  go.addEventListener('click', async () => { go.disabled = true; try { await run(); } catch (e) { go.disabled = false; msg(m.body, f('fail', {m: e.message}), true); } });
+  row.append(btn(t('back'), '', m.close), go); m.body.appendChild(row);
+  return m;
+}
 /* double confirmation : étape 1 (explication), étape 2 (dernière confirmation) */
 function confirm2(title, text1, text2, yesLabel, run, opts) {
   opts = opts || {};
@@ -397,7 +407,7 @@ function drawSub(m, a, ev, cs) {
       const ab = (title, sub, cls, fn) => { const b = E('button', cls || ''); b.type = 'button'; b.appendChild(document.createTextNode(title)); if (sub) b.appendChild(E('small', '', sub)); b.addEventListener('click', fn); act.appendChild(b); };
       const after = async r => { const na = await rpc('sub_action', {p_action: r}); manageOpen = true; openSubWith(na); };
       if (!a.cancel_at_period_end) {
-        if (plan === 'essential') ab(t('upT'), t('upP'), 'up', () => confirm2(t('upT'), t('upC1'), t('upC2'), null, async () => { await rpc('sub_action', {p_action: 'upgrade_request'}); cur && cur.close(); location.hash = 'offres'; window.scrollTo(0, 0); }));
+        if (plan === 'essential') ab(t('upT'), t('upP'), 'up', () => confirm1(t('upT'), t('upC1'), async () => { await rpc('sub_action', {p_action: 'upgrade_request'}); cur && cur.close(); location.hash = 'offres'; window.scrollTo(0, 0); }));
         if (plan === 'elite' && !a.pending_plan) ab(t('downT'), t('downP'), '', () => confirm2(t('downT'), f('downC1', {d: fd(a.paid_until), v: priceOf('essential')}), f('downC2', {d: fd(a.paid_until)}), null, () => after('downgrade')));
         if (a.pending_plan) ab(t('undoT'), '', '', async () => { try { await after('undo_change'); } catch (e) { alertMsg(e); } });
         ab(t('cancelT'), t('cancelP'), 'bad', () => confirm2(t('cancelT'), f('cancelC1', {p: PLAN_NAME[plan], d: fd(a.paid_until)}), f('cancelC2', {p: PLAN_NAME[plan]}), t('cancelYes'), () => after('cancel'), {danger: true}));
