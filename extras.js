@@ -86,8 +86,7 @@ function drawChoice() {
     const ic = E('div', 'ic'); ic.innerHTML = IC[k]; c.appendChild(ic);
     c.appendChild(E('h3', '', t(k + 'T')));
     if (k === 'live') {
-      if (locked) c.appendChild(E('span', 'tag lock', t('members')));
-      else { const b = E('span', 'tag lvb'); b.style.margin = '0'; b.appendChild(E('i')); b.appendChild(document.createTextNode(t('live'))); c.appendChild(b); }
+      const b = E('span', 'tag lvb'); b.style.margin = '0'; b.appendChild(E('i')); b.appendChild(document.createTextNode(t('live'))); c.appendChild(b);
     }
     c.appendChild(E('p', '', t(k + 'P')));
     c.appendChild(E('span', 'go', (n != null ? t(k + 'N').replace('{n}', n) + ' · ' : '') + t('open') + ' →'));
