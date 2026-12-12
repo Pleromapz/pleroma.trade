@@ -7,7 +7,7 @@
 const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
 const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
 const TOKEN_KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
-const CGV_VERSION = 'v1-2026-12-12';
+const CGV_VERSION = 'v2-2026-12-12';
 const LAUNCH_END = Date.parse('2027-01-30T00:00:00+01:00');
 const PLAN_NAME = {essential: 'Essential', elite: 'Elite', private: 'Accès privé'};
 const priceOf = p => (Date.now() < LAUNCH_END ? {essential: 30, elite: 100} : {essential: 50, elite: 150})[p];
@@ -31,11 +31,16 @@ fr: {
   downT: 'Passer à Essential', downP: 'Vous gardez Elite jusqu’à la fin de la période payée, puis vous passez à Essential.',
   cancelT: 'Résilier votre contrat', cancelP: 'Sans frais. Vous gardez l’accès jusqu’à la fin de la période déjà payée.',
   reactT: 'Annuler la résiliation', undoT: 'Annuler le passage à Essential',
-  wdT: 'Exercer mon droit de rétractation', wdP: 'Possible jusqu’au {d} inclus.',
+  wdT: 'Renoncer au contrat ici', wdP: 'Droit de rétractation, possible jusqu’au {d} inclus.',
+  wdName: 'Nom et prénom', wdContract: 'Contrat concerné : abonnement {p} souscrit le {d}.', wdAck: 'L’accusé de réception vous sera envoyé à {e}.', wdNote: 'Motif : {m}',
+  loginLock: 'Connectez-vous avec votre compte Google pour débloquer ce contenu. Vous verrez ensuite les offres disponibles.',
+  delT: 'Supprimer mon compte', delBlocked: 'Votre abonnement {p} est en cours jusqu’au {d}. Résiliez-le d’abord : vous pourrez supprimer votre compte une fois l’accès terminé.',
+  delC1: 'Votre compte sera supprimé : nom, adresse e-mail de connexion et photo. Les preuves liées à vos commandes (acceptations, résiliations, rétractations, remboursements) sont conservées 10 ans, comme la loi l’exige. Vous pourrez revenir quand vous voulez en vous reconnectant avec Google : un nouveau compte, sans abonnement, sera créé.',
+  delPriv: ' Votre accès privé sera perdu.', delC2: 'Confirmez-vous la suppression définitive de votre compte ?', delYes: 'Oui, supprimer mon compte', delDone: 'Votre compte a été supprimé. À bientôt.',
   wdSent: 'Demande de rétractation {r} envoyée le {d}', wdSt: {pending: 'en cours de traitement', accepted: 'acceptée, remboursement en cours', refunded: 'remboursée', refused: 'refusée', canceled: 'annulée'},
   history: 'Historique de mon compte', noHist: 'Aucune action pour le moment.',
   pendingSub: 'Souscription {p} enregistrée le {d}. Le paiement en ligne ouvre très bientôt : vous pourrez finaliser votre abonnement dès son ouverture.',
-  ev: {subscribe_consent: 'Souscription acceptée', upgrade_consent: 'Passage à Elite accepté', upgrade_request: 'Demande de passage à Elite', downgrade: 'Passage à Essential programmé', undo_change: 'Changement de formule annulé', cancel: 'Résiliation demandée', reactivate: 'Résiliation annulée', withdrawal_request: 'Demande de rétractation', withdrawal_accepted: 'Rétractation acceptée', withdrawal_refunded: 'Remboursement effectué', withdrawal_refused: 'Rétractation refusée'},
+  ev: {subscribe_consent: 'Souscription acceptée', upgrade_consent: 'Passage à Elite accepté', upgrade_request: 'Demande de passage à Elite', downgrade: 'Passage à Essential programmé', undo_change: 'Changement de formule annulé', cancel: 'Résiliation demandée', reactivate: 'Résiliation annulée', withdrawal_request: 'Demande de rétractation', withdrawal_accepted: 'Rétractation acceptée', withdrawal_refunded: 'Remboursement effectué', refund: 'Remboursement effectué', withdrawal_refused: 'Rétractation refusée'},
   back: 'Retour', cont: 'Continuer', close: 'Fermer', last: 'Dernière confirmation', yes: 'Oui, je confirme', no: 'Non, revenir',
   upC1: 'Vous allez être redirigé vers la page des offres pour souscrire à Elite. Votre accès Essential reste actif en attendant.',
   upC2: 'Confirmez-vous vouloir passer à Elite ?',
@@ -44,7 +49,7 @@ fr: {
   cancelC1: 'Votre abonnement {p} prendra fin le {d}. Vous gardez l’accès jusqu’à cette date, puis plus aucun paiement ne sera prélevé. Vous pourrez annuler cette résiliation avant cette date.',
   cancelC2: 'Confirmez-vous la résiliation de votre abonnement {p} ?', cancelYes: 'Oui, je résilie',
   wdC1: 'Vous pouvez vous rétracter sans donner de motif. Comme vous avez demandé un accès immédiat, la part déjà utilisée (au prorata des jours écoulés) reste due : le reste vous est remboursé sous 14 jours maximum, sur le même moyen de paiement. Votre accès prend fin dès l’acceptation de la demande.',
-  wdReason: 'Motif (facultatif)', wdC2: 'Confirmez-vous vouloir vous rétracter de votre abonnement {p} ?', wdYes: 'Oui, je me rétracte',
+  wdReason: 'Motif (facultatif)', wdC2: 'Confirmez-vous vouloir vous rétracter de votre abonnement {p} ?', wdYes: 'Confirmer la rétractation',
   wdDone: 'Votre demande de rétractation est enregistrée sous la référence {r}. Nous vous répondrons rapidement.',
   done: 'C’est enregistré.',
   already: 'Vous êtes déjà abonné à {p}.', alreadyPriv: 'Vous avez un accès privé : tout le contenu est déjà inclus.', manageBtn: 'Gérer mon abonnement',
@@ -77,11 +82,16 @@ en: {
   downT: 'Switch to Essential', downP: 'You keep Elite until the end of the paid period, then move to Essential.',
   cancelT: 'Cancel your contract', cancelP: 'Free of charge. You keep access until the end of the period already paid.',
   reactT: 'Undo the cancellation', undoT: 'Undo the switch to Essential',
-  wdT: 'Exercise my right of withdrawal', wdP: 'Available until {d} included.',
+  wdT: 'Withdraw from contract here', wdP: 'Right of withdrawal, available until {d} included.',
+  wdName: 'First and last name', wdContract: 'Contract: {p} subscription taken out on {d}.', wdAck: 'The acknowledgement of receipt will be sent to {e}.', wdNote: 'Reason: {m}',
+  loginLock: 'Sign in with your Google account to unlock this content. You will then see the available plans.',
+  delT: 'Delete my account', delBlocked: 'Your {p} subscription is active until {d}. Cancel it first: you can delete your account once access has ended.',
+  delC1: 'Your account will be deleted: name, sign-in email and photo. Records of your orders (acceptances, cancellations, withdrawals, refunds) are kept for 10 years, as required by law. You can come back anytime by signing in with Google again: a new account, with no subscription, will be created.',
+  delPriv: ' Your private access will be lost.', delC2: 'Do you confirm the permanent deletion of your account?', delYes: 'Yes, delete my account', delDone: 'Your account has been deleted. See you soon.',
   wdSent: 'Withdrawal request {r} sent on {d}', wdSt: {pending: 'being processed', accepted: 'accepted, refund in progress', refunded: 'refunded', refused: 'refused', canceled: 'cancelled'},
   history: 'Account history', noHist: 'No activity yet.',
   pendingSub: '{p} subscription recorded on {d}. Online payment opens very soon: you will be able to complete your subscription as soon as it does.',
-  ev: {subscribe_consent: 'Subscription accepted', upgrade_consent: 'Upgrade to Elite accepted', upgrade_request: 'Upgrade to Elite requested', downgrade: 'Switch to Essential scheduled', undo_change: 'Plan change undone', cancel: 'Cancellation requested', reactivate: 'Cancellation undone', withdrawal_request: 'Withdrawal requested', withdrawal_accepted: 'Withdrawal accepted', withdrawal_refunded: 'Refund made', withdrawal_refused: 'Withdrawal refused'},
+  ev: {subscribe_consent: 'Subscription accepted', upgrade_consent: 'Upgrade to Elite accepted', upgrade_request: 'Upgrade to Elite requested', downgrade: 'Switch to Essential scheduled', undo_change: 'Plan change undone', cancel: 'Cancellation requested', reactivate: 'Cancellation undone', withdrawal_request: 'Withdrawal requested', withdrawal_accepted: 'Withdrawal accepted', withdrawal_refunded: 'Refund made', withdrawal_refused: 'Withdrawal refused', refund: 'Refund made'},
   back: 'Back', cont: 'Continue', close: 'Close', last: 'Final confirmation', yes: 'Yes, I confirm', no: 'No, go back',
   upC1: 'You will be taken to the plans page to subscribe to Elite. Your Essential access stays active in the meantime.',
   upC2: 'Do you confirm you want to upgrade to Elite?',
@@ -90,7 +100,7 @@ en: {
   cancelC1: 'Your {p} subscription will end on {d}. You keep access until then, and no further payment will be taken. You can undo this cancellation before that date.',
   cancelC2: 'Do you confirm the cancellation of your {p} subscription?', cancelYes: 'Yes, cancel it',
   wdC1: 'You can withdraw without giving a reason. As you asked for immediate access, the share already used (pro rata of the days elapsed) remains due: the rest is refunded within 14 days at most, to the same payment method. Your access ends once the request is accepted.',
-  wdReason: 'Reason (optional)', wdC2: 'Do you confirm you want to withdraw from your {p} subscription?', wdYes: 'Yes, I withdraw',
+  wdReason: 'Reason (optional)', wdC2: 'Do you confirm you want to withdraw from your {p} subscription?', wdYes: 'Confirm withdrawal',
   wdDone: 'Your withdrawal request is recorded under reference {r}. We will get back to you shortly.',
   done: 'Saved.',
   already: 'You are already subscribed to {p}.', alreadyPriv: 'You have private access: all the content is already included.', manageBtn: 'Manage my subscription',
@@ -168,6 +178,11 @@ const rpc = (n, b) => api('rpc/' + n, b || {});
 .acc-ev span{color:var(--dim,#6b6e7c);white-space:nowrap}
 .acc-note{font-size:13.5px;color:#F5C27A;border:1px solid rgba(232,163,61,.4);border-radius:10px;padding:10px 12px;margin:0 0 12px;line-height:1.5}
 .acc-box textarea{width:100%;min-height:80px;background:var(--bg,#0a0b10);border:1px solid var(--line2,#2a2e3e);border-radius:10px;color:var(--text,#e8e8ec);font:14px Inter,sans-serif;padding:10px 12px;resize:vertical}
+.acc-foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line,#1f2230);display:grid;gap:10px;justify-items:start}
+.acc-foot button{background:none;border:0;padding:0;color:var(--muted,#a3a6b2);text-decoration:underline;text-underline-offset:3px;font:13.5px Inter,sans-serif;cursor:pointer;text-align:left}
+.acc-foot button:hover{color:var(--text,#e8e8ec)}
+.acc-foot small{color:var(--dim,#6b6e7c);font-size:12.5px;margin-left:6px;text-decoration:none}
+.acc-box input.acc-in{width:100%;min-height:44px;background:var(--bg,#0a0b10);border:1px solid var(--line2,#2a2e3e);border-radius:10px;color:var(--text,#e8e8ec);font:14.5px Inter,sans-serif;padding:10px 12px;margin:0 0 12px}
 .acc-lbl{display:block;font-size:13px;color:var(--muted,#a3a6b2);margin:0 0 6px}
 .acc-mb{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;border:1px solid rgba(148,70,224,.85);background:none;color:var(--text,#e8e8ec);cursor:pointer;flex:none;box-shadow:0 0 0 1px rgba(148,70,224,.4),0 6px 22px -8px rgba(148,70,224,.6)}
 .acc-mb svg{width:20px;height:20px}
@@ -236,7 +251,7 @@ const GICON = '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#FFC1
 function login(ctxPlan) {
   const m = modal();
   m.body.appendChild(E('h3', '', t('loginT')));
-  m.body.appendChild(E('p', '', ctxPlan ? f('loginSub', {p: PLAN_NAME[ctxPlan]}) : t('loginP')));
+  m.body.appendChild(E('p', '', ctxPlan === 'locked' ? t('loginLock') : ctxPlan ? f('loginSub', {p: PLAN_NAME[ctxPlan]}) : t('loginP')));
   const g = E('div', 'acc-g'), b = E('button', 'gbtn'); b.type = 'button'; b.innerHTML = GICON; b.appendChild(E('span', '', t('google')));
   b.addEventListener('click', () => {
     if (!window.PleromaAuth) { msg(m.body, t('loginErr'), true); return; }
@@ -252,6 +267,13 @@ function login(ctxPlan) {
 }
 function goAfter() { try { const a = sessionStorage.getItem('pleroma-after'); if (a && token()) { sessionStorage.removeItem('pleroma-after'); if (location.hash !== '#' + a) location.hash = a; } } catch (e) {} }
 goAfter();
+/* contenu verrouillé de l'espace membre : pas connecté → connexion d'abord, puis les offres ; connecté → les offres directement */
+document.addEventListener('click', e => {
+  if (token()) return;
+  const a = e.target && e.target.closest ? e.target.closest('a[href="#offres"]') : null;
+  if (!a || !a.closest('#p-vip')) return;
+  e.preventDefault(); e.stopPropagation(); login('locked');
+}, true);
 
 /* ---------- menu du compte ---------- */
 const authBtn = document.getElementById('authBtn');
@@ -335,7 +357,8 @@ function drawSub(m, a, ev, cs) {
     card.appendChild(E('b', '', t('none'))); card.querySelector('b').style.fontSize = '17px';
     card.appendChild(E('div', 'acc-kv', t('noneP')));
     const c = cs && cs[0];
-    if (c && Date.now() - Date.parse(c.created_at) < 45 * 864e5) m.body.appendChild(E('div', 'acc-note', f('pendingSub', {p: PLAN_NAME[c.plan] || c.plan, d: fd(c.created_at)})));
+    if (a.withdrawal) card.appendChild(wdLine(a.withdrawal));
+    if (c && !a.withdrawal && Date.now() - Date.parse(c.created_at) < 45 * 864e5) m.body.appendChild(E('div', 'acc-note', f('pendingSub', {p: PLAN_NAME[c.plan] || c.plan, d: fd(c.created_at)})));
     const row = E('div', 'acc-row'); row.appendChild(btn(t('seeOffers'), 'primary', () => { m.close(); location.hash = 'offres'; })); m.body.appendChild(row);
   } else if (plan === 'private') {
     const p = E('div', 'acc-plan'); p.append(E('b', '', t('priv')), E('span', 'acc-pill', t('stActive'))); card.appendChild(p);
@@ -346,7 +369,7 @@ function drawSub(m, a, ev, cs) {
     const kv = E('div', 'acc-kv');
     kv.textContent = f('perMonth', {v: a.price != null ? Number(a.price).toLocaleString(L() === 'en' ? 'en-US' : 'fr-FR') : priceOf(plan)}) + (a.started_at ? ' · ' + f('since', {d: fd(a.started_at)}) : '');
     card.appendChild(kv);
-    if (a.withdrawal) { const w = a.withdrawal; card.appendChild(E('div', 'acc-kv', f('wdSent', {r: w.ref, d: fd(w.requested_at)}) + ' : ' + (t('wdSt')[w.status] || w.status))); }
+    if (a.withdrawal) card.appendChild(wdLine(a.withdrawal));
     const row = E('div', 'acc-row'); const mg = btn(manageOpen ? t('hide') : t('manage'), manageOpen ? '' : 'primary', () => { manageOpen = !manageOpen; drawSub(m, a, ev, cs); }); row.appendChild(mg); card.appendChild(row);
     if (manageOpen) {
       const box = E('div', 'acc-card'); m.body.appendChild(box);
@@ -366,11 +389,6 @@ function drawSub(m, a, ev, cs) {
       } else {
         ab(t('reactT'), '', 'up', async () => { try { await after('reactivate'); } catch (e) { alertMsg(e); } });
       }
-      if (a.can_withdraw) ab(t('wdT'), f('wdP', {d: fdLast(a.withdraw_until)}), 'bad', () => confirm2(t('wdT'), t('wdC1'), f('wdC2', {p: PLAN_NAME[plan]}), t('wdYes'), async reason => {
-        const r = await rpc('request_withdrawal', {p_reason: reason});
-        const mm = modal(); mm.body.appendChild(E('h3', '', t('wdT'))); mm.body.appendChild(E('p', '', f('wdDone', {r: r.ref})));
-        const row2 = E('div', 'acc-row'); row2.appendChild(btn(t('close'), 'primary', () => { mm.close(); openSub(); })); mm.body.appendChild(row2);
-      }, {danger: true, reason: true}));
     }
   }
   /* historique des actions du compte */
@@ -379,6 +397,61 @@ function drawSub(m, a, ev, cs) {
   const evs = (ev || []).filter(x => t('ev')[x.type]);
   if (!evs.length) list.appendChild(E('div', '', t('noHist')));
   evs.forEach(x => { const r = E('div'); r.append(document.createTextNode(t('ev')[x.type] + (x.detail && x.detail.plan ? ' · ' + (PLAN_NAME[x.detail.plan] || x.detail.plan) : '')), E('span', '', fdt(x.created_at))); list.appendChild(r); });
+  /* bas du panneau : rétractation (pendant les 14 jours, libellé imposé par la loi) et suppression du compte */
+  const foot = E('div', 'acc-foot'); m.body.appendChild(foot);
+  if (a.can_withdraw && plan) { const b = E('button'); b.type = 'button'; b.appendChild(document.createTextNode(t('wdT'))); b.appendChild(E('small', '', f('wdP', {d: fdLast(a.withdraw_until)}))); b.addEventListener('click', () => wdFlow(a)); foot.appendChild(b); }
+  const del = E('button', '', t('delT')); del.type = 'button'; del.addEventListener('click', () => delFlow(a)); foot.appendChild(del);
+}
+function wdLine(w) {
+  const d = E('div', 'acc-kv', f('wdSent', {r: w.ref, d: fd(w.requested_at)}) + ' : ' + (t('wdSt')[w.status] || w.status));
+  if (w.note) d.appendChild(E('div', '', f('wdNote', {m: w.note})));
+  return d;
+}
+/* rétractation : nom, contrat concerné, adresse de l'accusé, motif facultatif, puis « Confirmer la rétractation » */
+function wdFlow(a) {
+  const m = modal(), tk = token(), md = (tk && tk.user && tk.user.user_metadata) || {};
+  let name = md.full_name || md.name || '', reason = '';
+  const step1 = () => {
+    m.body.textContent = '';
+    m.body.appendChild(E('h3', '', t('wdT')));
+    m.body.appendChild(E('p', '', t('wdC1')));
+    m.body.appendChild(E('label', 'acc-lbl', t('wdName'))); const ni = E('input', 'acc-in'); ni.value = name; ni.maxLength = 120; ni.autocomplete = 'name'; m.body.appendChild(ni);
+    m.body.appendChild(E('p', '', f('wdContract', {p: PLAN_NAME[a.plan], d: fd(a.started_at)}) + ' ' + f('wdAck', {e: a.email || ''})));
+    m.body.appendChild(E('label', 'acc-lbl', t('wdReason'))); const ta = E('textarea'); ta.maxLength = 2000; ta.value = reason; m.body.appendChild(ta);
+    const row = E('div', 'acc-row');
+    row.append(btn(t('back'), '', m.close), btn(t('cont'), 'primary', () => { name = ni.value.trim(); reason = ta.value.trim(); if (!name) { ni.focus(); return; } step2(); }));
+    m.body.appendChild(row);
+  };
+  const step2 = () => {
+    m.body.textContent = '';
+    m.body.appendChild(E('h3', '', t('last')));
+    m.body.appendChild(E('p', '', f('wdC2', {p: PLAN_NAME[a.plan]})));
+    const row = E('div', 'acc-row'), yes = btn(t('wdYes'), 'acc-danger');
+    yes.addEventListener('click', async () => {
+      yes.disabled = true; msg(m.body, t('loading'));
+      try {
+        const r = await rpc('request_withdrawal', {p_reason: 'Nom : ' + name + (reason ? '\nMotif : ' + reason : '')});
+        m.body.textContent = ''; m.body.appendChild(E('h3', '', t('wdT'))); m.body.appendChild(E('p', '', f('wdDone', {r: r.ref})));
+        const r2 = E('div', 'acc-row'); r2.appendChild(btn(t('close'), 'primary', () => { m.close(); openSub(); })); m.body.appendChild(r2);
+      } catch (e) { yes.disabled = false; msg(m.body, f('fail', {m: e.message}), true); }
+    });
+    row.append(btn(t('no'), '', step1), yes); m.body.appendChild(row);
+  };
+  step1();
+}
+/* suppression du compte : refusée tant qu'un abonnement payé est en cours */
+function delFlow(a) {
+  if (a.plan && a.plan !== 'private') {
+    const m = modal(); m.body.appendChild(E('h3', '', t('delT'))); m.body.appendChild(E('p', '', f('delBlocked', {p: PLAN_NAME[a.plan], d: fd(a.paid_until)})));
+    const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), 'primary', m.close)); m.body.appendChild(row); return;
+  }
+  confirm2(t('delT'), t('delC1') + (a.plan === 'private' ? t('delPriv') : ''), t('delC2'), t('delYes'), async () => {
+    await rpc('delete_my_account');
+    try { if (window.PleromaAuth) await window.PleromaAuth.signOut(); } catch (e) {}
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    const mm = modal(); mm.body.appendChild(E('h3', '', t('delT'))); mm.body.appendChild(E('p', '', t('delDone')));
+    const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), 'primary', () => { mm.close(); location.hash = ''; location.reload(); })); mm.body.appendChild(row);
+  }, {danger: true});
 }
 function alertMsg(e) { if (cur) msg(cur.body, f('fail', {m: e.message}), true); }
 async function openSubWith(a) {
@@ -451,7 +524,10 @@ function consentFlow(key, kind) {
 window.openNotify = subscribe;
 
 /* lien vers les CGV dans le pied de page */
-document.querySelectorAll('footer .flinks').forEach(fl => { if (!fl.querySelector('a[href="cgv.html"]')) { const a = E('a', '', 'CGV'); a.href = 'cgv.html'; fl.appendChild(a); } });
+document.querySelectorAll('footer .flinks').forEach(fl => {
+  if (!fl.querySelector('a[href="cgv.html"]')) { const a = E('a', '', 'CGV'); a.href = 'cgv.html'; fl.appendChild(a); }
+  if (!fl.querySelector('a[href="mentions-legales.html"]')) { const a = E('a', '', L() === 'en' ? 'Legal notice' : 'Mentions légales'); a.href = 'mentions-legales.html'; fl.appendChild(a); }
+});
 
 window.PleromaAccount = {login: () => login(), openSub, subscribe};
 }
