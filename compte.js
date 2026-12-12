@@ -406,12 +406,6 @@ function drawSub(m, a, ev, cs) {
       }
     }
   }
-  /* historique des actions du compte */
-  m.body.appendChild(E('div', 'acc-h', t('history')));
-  const list = E('div', 'acc-ev'); m.body.appendChild(list);
-  const evs = (ev || []).filter(x => t('ev')[x.type]);
-  if (!evs.length) list.appendChild(E('div', '', t('noHist')));
-  evs.forEach(x => { const r = E('div'); r.append(document.createTextNode(t('ev')[x.type] + (x.detail && x.detail.plan ? ' · ' + (PLAN_NAME[x.detail.plan] || x.detail.plan) : '')), E('span', '', fdt(x.created_at))); list.appendChild(r); });
   /* bas du panneau : rétractation (pendant les 14 jours, libellé imposé par la loi) et suppression du compte */
   const foot = E('div', 'acc-foot'); m.body.appendChild(foot);
   if (a.can_withdraw && plan) { const b = E('button'); b.type = 'button'; b.appendChild(document.createTextNode(t('wdT'))); b.appendChild(E('small', '', f('wdP', {d: fdLast(a.withdraw_until)}))); b.addEventListener('click', () => wdFlow(a)); foot.appendChild(b); }
