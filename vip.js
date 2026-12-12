@@ -154,7 +154,8 @@ function renderAuthBtn(){
     authBtn.setAttribute('aria-label', V('vip.login'));
   }
 }
-authBtn && authBtn.addEventListener('click', ()=>{ location.hash = 'vip'; });
+/* pas connecté : le bouton ouvre la fenêtre de connexion ; connecté : l'espace membre */
+authBtn && authBtn.addEventListener('click', ()=>{ if(!session && window.PleromaAccount){ window.PleromaAccount.login(); return; } location.hash = 'vip'; });
 
 /* ----- connexion ----- */
 async function signIn(btn){
@@ -169,6 +170,8 @@ async function signOut(){
   if(sb) await sb.auth.signOut();
   session = null; rows = null; sub = null; liveN = null; render(); renderAuthBtn();
 }
+/* utilisé par le menu du compte (compte.js) */
+window.PleromaAuth = { signIn: btn => signIn(btn), signOut: () => signOut(), get session(){ return session; } };
 
 /* ----- tri : du plus récent au plus ancien, selon la date affichée (publication ou résultat) ----- */
 const tsOf = (a,k) => { const t = Date.parse(a[k] || a.created_at); return isNaN(t) ? 0 : t; };
@@ -432,16 +435,21 @@ function render(){
   if(!box) return;
   box.textContent = '';
   if(!session){
-    const g = vEl('div','vip-gate');
-    const lock = vEl('div','lock'); lock.innerHTML = LOCK; g.appendChild(lock);
-    g.appendChild(vEl('h3','', V('vip.gateT')));
-    g.appendChild(vEl('p','', V('vip.gateP')));
-    const b = vEl('button','gbtn'); b.type='button'; b.innerHTML = GICON; b.appendChild(vEl('span','', V('vip.google')));
-    b.addEventListener('click', ()=>signIn(b));
-    g.appendChild(b);
-    if(authMsg) g.appendChild(vEl('div','vip-msg', authMsg));
-    const s = vEl('small'); s.innerHTML = V('vip.legal'); g.appendChild(s);
-    box.appendChild(g);
+    /* sans compte : même vue qu'un membre sans abonnement (En cours verrouillé, historique public) */
+    const bar0 = vEl('div','vip-bar'), tabs0 = vEl('div','vip-sub');
+    [['live',V('vip.live'),liveN],['done',V('vip.done'),pubRows ? pubRows.length : null]].forEach(([k,lbl,n])=>{
+      const b = vEl('button', k===tab?'on':''); b.type='button';
+      if(k==='live'){ const ic = vEl('span','lk'); ic.innerHTML = LOCK; b.appendChild(ic); }
+      b.appendChild(document.createTextNode(lbl)); if(n!=null) b.appendChild(vEl('b','', String(n)));
+      b.addEventListener('click', ()=>{ tab=k; render(); });
+      tabs0.appendChild(b);
+    });
+    bar0.appendChild(tabs0); box.appendChild(bar0);
+    if(liveN===null && sb && !render.lc){ render.lc = 1; sb.rpc('live_count').then(r=>{ if(r && typeof r.data==='number'){ liveN = r.data; if(!session) render(); } }); }
+    if(tab==='live'){ lockView(box); return; }
+    if(!pubRows){ box.appendChild(vEl('div', pubFailed ? 'vip-msg err' : 'vip-load', V(pubFailed ? 'vip.err' : 'vip.loading'))); if(!pubLoading && !pubFailed) loadPub().then(()=>{ if(!session) render(); }); return; }
+    if(!pubRows.length){ const e = vEl('div','vip-empty'); e.appendChild(vEl('b','', V('vip.emptyDoneT'))); e.appendChild(document.createTextNode(V('vip.emptyDone'))); box.appendChild(e); return; }
+    histView(box, pubRows, hf, render);
     return;
   }
   const live = (rows||[]).filter(a=>a.status!=='terminee').sort(byDate('created_at'));
