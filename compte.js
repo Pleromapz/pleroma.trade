@@ -60,6 +60,7 @@ fr: {
   c_risk: 'J’ai lu l’avertissement : le contenu est fourni à titre informatif et éducatif, il ne constitue pas un conseil en investissement, et le trading comporte un risque élevé de perte pouvant dépasser le capital investi.',
   c_exec: 'Je demande à accéder au service immédiatement, avant la fin du délai de rétractation de 14 jours. Je reconnais que si je me rétracte, je devrai payer la part du service déjà fournie, calculée au prorata du prix.',
   readCgv: 'Lire les conditions générales de vente', checkAll: 'Cochez les trois cases pour continuer.',
+  cgvT: 'Conditions générales de vente', cgvScroll: 'Faites défiler les conditions jusqu’en bas pour pouvoir cocher la première case.', cgvRead: '✓ Vous avez lu les conditions jusqu’au bout.', cgvLoad: 'Chargement des conditions…', cgvErr: 'Les conditions n’ont pas pu se charger. Rechargez la page puis réessayez.',
   verify: 'Vérifiez votre commande', order: 'Commander avec obligation de paiement', edit: 'Modifier',
   okT: 'Acceptation enregistrée', okP: 'Votre acceptation est enregistrée le {d} (n° {n}). Le paiement en ligne ouvre très bientôt : vous pourrez finaliser votre abonnement dès son ouverture.',
   proof: 'Empreinte de la preuve : {h}', fail: 'L’opération n’a pas pu aboutir : {m}'
@@ -111,6 +112,7 @@ en: {
   c_risk: 'I have read the warning: the content is provided for information and education only, it is not investment advice, and trading involves a high risk of loss that may exceed the capital invested.',
   c_exec: 'I ask for immediate access to the service, before the end of the 14-day withdrawal period. I acknowledge that if I withdraw, I will pay for the share of the service already provided, pro rata of the price.',
   readCgv: 'Read the terms of sale (in French)', checkAll: 'Tick all three boxes to continue.',
+  cgvT: 'Terms of sale (in French)', cgvScroll: 'Scroll the terms all the way down to be able to tick the first box.', cgvRead: '✓ You have read the terms to the end.', cgvLoad: 'Loading the terms…', cgvErr: 'The terms could not load. Reload the page and try again.',
   verify: 'Review your order', order: 'Order with obligation to pay', edit: 'Edit',
   okT: 'Acceptance recorded', okP: 'Your acceptance was recorded on {d} (no. {n}). Online payment opens very soon: you will be able to complete your subscription as soon as it does.',
   proof: 'Proof fingerprint: {h}', fail: 'The operation could not be completed: {m}'
@@ -183,6 +185,17 @@ const rpc = (n, b) => api('rpc/' + n, b || {});
 .acc-foot button:hover{color:var(--text,#e8e8ec)}
 .acc-foot small{color:var(--dim,#6b6e7c);font-size:12.5px;margin-left:6px;text-decoration:none}
 .acc-box input.acc-in{width:100%;min-height:44px;background:var(--bg,#0a0b10);border:1px solid var(--line2,#2a2e3e);border-radius:10px;color:var(--text,#e8e8ec);font:14.5px Inter,sans-serif;padding:10px 12px;margin:0 0 12px}
+.acc-cgv{max-height:260px;overflow:auto;border:1px solid var(--line2,#2a2e3e);border-radius:12px;background:var(--bg,#0a0b10);padding:14px 16px;margin:0 0 8px;font-size:13px;line-height:1.6;color:var(--muted,#a3a6b2);overscroll-behavior:contain}
+.acc-cgv h1{font:400 18px var(--display,Jost),Inter,sans-serif;color:var(--text,#e8e8ec);margin:0 0 4px}
+.acc-cgv h2{font:500 14px Inter,sans-serif;color:var(--text,#e8e8ec);margin:16px 0 6px}
+.acc-cgv p,.acc-cgv li{margin:0 0 8px;color:var(--muted,#a3a6b2);font-size:13px}
+.acc-cgv ul{margin:0 0 8px 18px}
+.acc-cgv .date{font-size:12px;margin:0 0 6px;color:var(--dim,#6b6e7c);word-break:break-all}
+.acc-cgv .box,.acc-cgv .form{border:1px solid var(--line,#1f2230);border-radius:8px;padding:10px 12px;margin:6px 0 10px;white-space:pre-wrap}
+.acc-cgv .todo{color:#F5C27A}
+.acc-cgvh{font-size:12.5px;color:#F5C27A;margin:0 0 14px}
+.acc-cgvh.ok{color:#7FE0B0}
+.acc-chk.off{opacity:.45;cursor:not-allowed}
 .acc-lbl{display:block;font-size:13px;color:var(--muted,#a3a6b2);margin:0 0 6px}
 .acc-mb{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;border:1px solid rgba(148,70,224,.85);background:none;color:var(--text,#e8e8ec);cursor:pointer;flex:none;box-shadow:0 0 0 1px rgba(148,70,224,.4),0 6px 22px -8px rgba(148,70,224,.6)}
 .acc-mb svg{width:20px;height:20px}
@@ -475,20 +488,41 @@ async function subscribe(planId) {
   }
   consentFlow(key, plan === 'essential' && key === 'elite' ? 'upgrade' : 'subscription');
 }
+/* texte des CGV, repris de la page cgv.html (même texte que la version enregistrée) */
+let cgvP = null;
+function loadCgv() {
+  cgvP = cgvP || fetch('cgv.html', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => {
+    const d = new DOMParser().parseFromString(h, 'text/html'), root = d.getElementById('cgv');
+    if (!root) throw 0;
+    root.querySelectorAll('script,style,iframe').forEach(x => x.remove());
+    root.querySelectorAll('[style]').forEach(x => x.removeAttribute('style'));
+    return root;
+  }).catch(e => { cgvP = null; throw e; });
+  return cgvP.then(root => Array.from(root.cloneNode(true).childNodes).map(n => document.importNode(n, true)));
+}
 function consentFlow(key, kind) {
   const m = modal(), v = priceOf(key), name = PLAN_NAME[key];
   const recap = f(kind === 'upgrade' ? 'recapUp' : 'recap', {p: name, v});
   const items = [['cgv', f('c_cgv', {v: CGV_VERSION})], ['risk', t('c_risk')], ['exec', t('c_exec')]];
-  const state = {cgv: false, risk: false, exec: false};
+  const state = {cgv: false, risk: false, exec: false, read: false};
   const stepA = () => {
     m.body.textContent = '';
     m.body.appendChild(E('h3', '', kind === 'upgrade' ? t('upT2') : f('subT2', {p: name})));
     const rc = E('div', 'acc-recap'); rc.append(E('b', '', name + ' · ' + f('perMonth', {v})), document.createTextNode(recap)); m.body.appendChild(rc);
-    const lk = E('a', 'acc-link', t('readCgv') + ' ↗'); lk.href = 'cgv.html'; lk.target = '_blank'; lk.rel = 'noopener'; m.body.appendChild(lk);
+    /* les CGV dans un cadre : la case des CGV ne se débloque qu'une fois le texte lu jusqu'en bas */
+    const box = E('div', 'acc-cgv', t('cgvLoad')); box.tabIndex = 0; m.body.appendChild(box);
+    const hint = E('div', 'acc-cgvh', t('cgvScroll')); m.body.appendChild(hint);
     const go = btn(t('cont'), 'primary');
     const upd = () => { go.disabled = !(state.cgv && state.risk && state.exec); };
+    let cgvBox = null;
+    const setRead = () => { state.read = true; hint.textContent = t('cgvRead'); hint.classList.add('ok'); if (cgvBox) { cgvBox.disabled = false; cgvBox.parentNode.classList.remove('off'); } };
+    const check = () => { if (!state.read && box.dataset.ok && box.scrollTop + box.clientHeight >= box.scrollHeight - 12) setRead(); };
+    box.addEventListener('scroll', check, {passive: true});
+    loadCgv().then(nodes => { box.textContent = ''; nodes.forEach(n => box.appendChild(n)); box.dataset.ok = '1'; if (state.read) { setRead(); } else check(); })
+      .catch(() => { box.textContent = t('cgvErr'); });
     items.forEach(([k, txt]) => {
       const l = E('label', 'acc-chk'), c = E('input'); c.type = 'checkbox'; c.checked = state[k];
+      if (k === 'cgv') { cgvBox = c; if (!state.read) { c.disabled = true; l.classList.add('off'); } }
       c.addEventListener('change', () => { state[k] = c.checked; upd(); });
       l.append(c, E('span', '', txt)); m.body.appendChild(l);
     });
@@ -507,7 +541,7 @@ function consentFlow(key, kind) {
       order.disabled = true; msg(m.body, t('loading'));
       try {
         /* preuve : textes exacts affichés, cases cochées, récapitulatif ; le serveur ajoute date, heure, IP, navigateur et l'empreinte */
-        const r = await rpc('record_consent', {p_kind: kind, p_plan: key, p_items: items.map(([k, txt]) => ({key: k, label: txt, checked: true})), p_summary: recap + ' [' + L() + ']'});
+        const r = await rpc('record_consent', {p_kind: kind, p_plan: key, p_items: items.map(([k, txt]) => (k === 'cgv' ? {key: k, label: txt, checked: true, read_to_end: true, shown_in: 'cadre défilant sur la page'} : {key: k, label: txt, checked: true})), p_summary: recap + ' [' + L() + ']'});
         stepC(r);
       } catch (e) { order.disabled = false; msg(m.body, f('fail', {m: e.message}), true); }
     });
