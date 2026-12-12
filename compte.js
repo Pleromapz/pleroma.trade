@@ -135,7 +135,7 @@ async function api(path, body) {
   if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('HTTP ' + r.status));
   return j;
 }
-const rpc = (n, b) => api('rpc/' + n, b || {});
+const rpc = (n, b) => api('rpc/' + n, b || {}).then(r => { if (n !== 'my_account') { try { window.dispatchEvent(new Event('pleroma-account-changed')); } catch (e) {} } return r; });
 
 /* ---------- styles ---------- */
 { const st = document.createElement('style'); st.textContent = `
@@ -196,6 +196,8 @@ const rpc = (n, b) => api('rpc/' + n, b || {});
 .acc-cgvh{font-size:12.5px;color:#F5C27A;margin:0 0 14px}
 .acc-cgvh.ok{color:#7FE0B0}
 .acc-chk.off{opacity:.45;cursor:not-allowed}
+.acc-box.acc-inline{position:relative;max-width:720px;max-height:none;margin:40px auto 0;text-align:left;overflow:visible;box-shadow:0 0 0 1px rgba(148,70,224,.18),0 10px 40px -16px rgba(148,70,224,.5)}
+.acc-box.acc-inline h3{margin-right:0}
 .acc-lbl{display:block;font-size:13px;color:var(--muted,#a3a6b2);margin:0 0 6px}
 .acc-mb{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;border:1px solid rgba(148,70,224,.85);background:none;color:var(--text,#e8e8ec);cursor:pointer;flex:none;box-shadow:0 0 0 1px rgba(148,70,224,.4),0 6px 22px -8px rgba(148,70,224,.6)}
 .acc-mb svg{width:20px;height:20px}
@@ -562,6 +564,44 @@ document.querySelectorAll('footer .flinks').forEach(fl => {
   if (!fl.querySelector('a[href="cgv.html"]')) { const a = E('a', '', 'CGV'); a.href = 'cgv.html'; fl.appendChild(a); }
   if (!fl.querySelector('a[href="mentions-legales.html"]')) { const a = E('a', '', L() === 'en' ? 'Legal notice' : 'Mentions légales'); a.href = 'mentions-legales.html'; fl.appendChild(a); }
 });
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(() => {
+  document.querySelectorAll('footer .flinks a[href="mentions-legales.html"]').forEach(x => { x.textContent = L() === 'en' ? 'Legal notice' : 'Mentions légales'; });
+  placeInline(true);
+}, 0)));
+
+/* ---------- « Mon abonnement » aussi dans l'espace membre, sous les 4 espaces ---------- */
+let inl = {data: null, at: 0, uid: null, busy: false};
+async function fetchInline() {
+  if (inl.busy) return; inl.busy = true;
+  try {
+    const [a, ev, cs] = await Promise.all([
+      rpc('my_account'),
+      api('subscription_events?select=type,created_at,detail&order=created_at.desc&limit=25').catch(() => []),
+      api('consents?select=seq,kind,plan,price,created_at,hash&order=created_at.desc&limit=5').catch(() => [])
+    ]);
+    const tk = token(); inl = {data: [a || {}, ev || [], cs || []], at: Date.now(), uid: tk && tk.user ? tk.user.id : null, busy: false};
+  } catch (e) { inl.busy = false; inl.fail = Date.now(); const b = document.getElementById('mSub'); if (b) msg(b, t('err'), true); return; }
+  placeInline(true);
+}
+function placeInline(redraw) {
+  const hub = document.getElementById('mHub'); if (!hub) return;
+  let box = document.getElementById('mSub');
+  const tk = token();
+  if (!tk) { if (box) box.remove(); return; }
+  const uid = tk.user ? tk.user.id : null;
+  if (inl.uid !== uid) inl.data = null;
+  if (!box) { box = E('div', 'acc-box acc-inline'); box.id = 'mSub'; hub.appendChild(box); redraw = true; }
+  if (!inl.data) { if (!box.childNodes.length) { box.appendChild(E('h3', '', t('subT'))); msg(box, t('loading')); } if (!inl.fail || Date.now() - inl.fail > 30000) fetchInline(); else msg(box, t('err'), true); return; }
+  if (redraw) drawSub({body: box, close: () => {}, ov: null}, inl.data[0], inl.data[1], inl.data[2]);
+  if (Date.now() - inl.at > 60000) fetchInline();
+}
+{
+  const hub = document.getElementById('mHub');
+  if (hub && window.MutationObserver) new MutationObserver(() => { if (!document.getElementById('mSub')) placeInline(true); }).observe(hub, {childList: true});
+  window.addEventListener('pleroma-account-changed', () => { inl.at = 0; inl.data && fetchInline(); });
+  if (authBtn && window.MutationObserver) new MutationObserver(() => { inl.at = 0; placeInline(false); }).observe(authBtn, {childList: true});
+  placeInline(true);
+}
 
 window.PleromaAccount = {login: () => login(), openSub, subscribe};
 }
