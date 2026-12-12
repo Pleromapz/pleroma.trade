@@ -35,6 +35,7 @@ fr:{
   'after':'Nouveaux tarifs en vigueur',
   'tile':'Les deux formules et leur comparatif.',
   'tileStats':'Activité, marchés suivis et amplitudes.',
+  'tileCom':'Réseaux sociaux et équipe.',
   'faq1':'Connectez-vous avec Google, puis choisissez une formule : Essential ou Elite. L’historique complet est consultable dès la connexion.',
   'faq4':'Un indicateur propriétaire qui mesure le sentiment de marché (risk-on / risk-off) en temps réel. Il est inclus dans la formule Elite.'
 },
@@ -65,6 +66,7 @@ en:{
   'after':'New prices in effect',
   'tile':'Both plans side by side.',
   'tileStats':'Activity, markets covered and ranges.',
+  'tileCom':'Socials and team.',
   'faq1':'Sign in with Google, then pick a plan: Essential or Elite. The full history is available as soon as you sign in.',
   'faq4':'A proprietary indicator measuring market sentiment (risk-on / risk-off) in real time. It is included in the Elite plan.'
 }};
@@ -81,7 +83,7 @@ const LOCKI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function patchTexts(){
   if(typeof I18N === 'undefined') return;
   ['fr','en'].forEach(l=>{ const o = OT[l];
-    I18N[l]['offers.lead'] = o.lead; I18N[l]['tile.offers'] = o.tile; I18N[l]['tile.stats'] = o.tileStats; I18N[l]['faq.a1'] = o.faq1; I18N[l]['faq.a4'] = o.faq4; });
+    I18N[l]['offers.lead'] = o.lead; I18N[l]['tile.offers'] = o.tile; I18N[l]['tile.stats'] = o.tileStats; I18N[l]['tile.community'] = o.tileCom; I18N[l]['faq.a1'] = o.faq1; I18N[l]['faq.a4'] = o.faq4; });
   if(typeof apply === 'function') apply();
 }
 
