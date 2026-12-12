@@ -1,0 +1,457 @@
+/* ========= Compte : connexion, menu du compte, gestion de l'abonnement et souscription =========
+   - Pas connecté : le bouton « Se connecter » ouvre la connexion Google ; souscrire demande d'abord de se connecter.
+   - Connecté : menu (3 traits) avec Espace membre, Abonnement, Se déconnecter.
+   - Toutes les actions (souscription, changement de formule, résiliation, rétractation) passent par une double confirmation
+     et sont enregistrées côté serveur avec la date, l'heure, l'adresse IP et le navigateur (fonctions Supabase). */
+{
+const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
+const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
+const TOKEN_KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
+const CGV_VERSION = 'v1-2026-12-12';
+const LAUNCH_END = Date.parse('2027-01-30T00:00:00+01:00');
+const PLAN_NAME = {essential: 'Essential', elite: 'Elite', private: 'Accès privé'};
+const priceOf = p => (Date.now() < LAUNCH_END ? {essential: 30, elite: 100} : {essential: 50, elite: 150})[p];
+
+const TX = {
+fr: {
+  login: 'Se connecter', loginT: 'Connexion', loginP: 'Connectez-vous avec votre compte Google pour accéder à votre espace membre.',
+  loginSub: 'Pour souscrire à {p}, connectez-vous d’abord avec votre compte Google. Vous reviendrez ensuite sur la page des offres.',
+  google: 'Continuer avec Google', redirect: 'Redirection vers Google…', loginErr: 'La connexion n’a pas pu démarrer. Rechargez la page puis réessayez.',
+  legal: 'En continuant, vous acceptez notre <a href="confidentialite.html">politique de confidentialité</a>. Nous recevons uniquement votre nom et votre adresse e-mail.',
+  menu: 'Menu du compte', member: 'Espace membre', subscription: 'Abonnement', logout: 'Se déconnecter',
+  subT: 'Mon abonnement', loading: 'Chargement…', err: 'Impossible de charger votre abonnement. Réessayez dans un instant.', retry: 'Réessayer',
+  none: 'Aucun abonnement en cours', noneP: 'Vous avez accès à tout le contenu gratuit. Choisissez une formule pour débloquer le reste.', seeOffers: 'Voir les offres',
+  priv: 'Accès privé', privP: 'Vous avez un accès complet, sans abonnement ni échéance.',
+  perMonth: '{v} € / mois', manage: 'Gérer', hide: 'Fermer la gestion',
+  stActive: 'Actif', stCancel: 'Résiliation programmée', stChange: 'Passage à Essential programmé',
+  next: 'Prochaine échéance', nextV: '{d} · {v} € / mois', endOn: 'Fin de l’accès le {d}. Aucun nouveau paiement ne sera prélevé.',
+  changeOn: 'Vous gardez Elite jusqu’au {d}. Ensuite, vous passez à Essential à {v} € / mois.',
+  since: 'Abonné depuis le {d}',
+  upT: 'Passer à Elite', upP: 'Débloquez les analyses macroéconomiques, le Gamma exposure et le RORO Index.',
+  downT: 'Passer à Essential', downP: 'Vous gardez Elite jusqu’à la fin de la période payée, puis vous passez à Essential.',
+  cancelT: 'Résilier votre contrat', cancelP: 'Sans frais. Vous gardez l’accès jusqu’à la fin de la période déjà payée.',
+  reactT: 'Annuler la résiliation', undoT: 'Annuler le passage à Essential',
+  wdT: 'Exercer mon droit de rétractation', wdP: 'Possible jusqu’au {d} inclus.',
+  wdSent: 'Demande de rétractation {r} envoyée le {d}', wdSt: {pending: 'en cours de traitement', accepted: 'acceptée, remboursement en cours', refunded: 'remboursée', refused: 'refusée', canceled: 'annulée'},
+  history: 'Historique de mon compte', noHist: 'Aucune action pour le moment.',
+  pendingSub: 'Souscription {p} enregistrée le {d}. Le paiement en ligne ouvre très bientôt : vous pourrez finaliser votre abonnement dès son ouverture.',
+  ev: {subscribe_consent: 'Souscription acceptée', upgrade_consent: 'Passage à Elite accepté', upgrade_request: 'Demande de passage à Elite', downgrade: 'Passage à Essential programmé', undo_change: 'Changement de formule annulé', cancel: 'Résiliation demandée', reactivate: 'Résiliation annulée', withdrawal_request: 'Demande de rétractation', withdrawal_accepted: 'Rétractation acceptée', withdrawal_refunded: 'Remboursement effectué', withdrawal_refused: 'Rétractation refusée'},
+  back: 'Retour', cont: 'Continuer', close: 'Fermer', last: 'Dernière confirmation', yes: 'Oui, je confirme', no: 'Non, revenir',
+  upC1: 'Vous allez être redirigé vers la page des offres pour souscrire à Elite. Votre accès Essential reste actif en attendant.',
+  upC2: 'Confirmez-vous vouloir passer à Elite ?',
+  downC1: 'Vous gardez l’accès Elite jusqu’au {d}. À cette date, votre abonnement passe à Essential, facturé {v} € par mois, et vous n’aurez plus accès aux analyses macroéconomiques, au Gamma exposure ni au RORO Index.',
+  downC2: 'Confirmez-vous le passage à Essential à partir du {d} ?',
+  cancelC1: 'Votre abonnement {p} prendra fin le {d}. Vous gardez l’accès jusqu’à cette date, puis plus aucun paiement ne sera prélevé. Vous pourrez annuler cette résiliation avant cette date.',
+  cancelC2: 'Confirmez-vous la résiliation de votre abonnement {p} ?', cancelYes: 'Oui, je résilie',
+  wdC1: 'Vous pouvez vous rétracter sans donner de motif. Comme vous avez demandé un accès immédiat, la part déjà utilisée (au prorata des jours écoulés) reste due : le reste vous est remboursé sous 14 jours maximum, sur le même moyen de paiement. Votre accès prend fin dès l’acceptation de la demande.',
+  wdReason: 'Motif (facultatif)', wdC2: 'Confirmez-vous vouloir vous rétracter de votre abonnement {p} ?', wdYes: 'Oui, je me rétracte',
+  wdDone: 'Votre demande de rétractation est enregistrée sous la référence {r}. Nous vous répondrons rapidement.',
+  done: 'C’est enregistré.',
+  already: 'Vous êtes déjà abonné à {p}.', alreadyPriv: 'Vous avez un accès privé : tout le contenu est déjà inclus.', manageBtn: 'Gérer mon abonnement',
+  subT2: 'Souscrire à {p}', upT2: 'Passer à Elite',
+  recap: 'Abonnement {p} : {v} € TTC par mois, renouvelé automatiquement chaque mois jusqu’à résiliation. Résiliable à tout moment depuis « Abonnement », sans frais : l’accès continue jusqu’à la fin de la période payée. Droit de rétractation de 14 jours.',
+  recapUp: 'Passage de votre abonnement Essential à Elite : {v} € TTC par mois, renouvelé automatiquement chaque mois jusqu’à résiliation. Résiliable à tout moment depuis « Abonnement », sans frais. Le montant dû pour le mois en cours vous sera indiqué avant le paiement.',
+  c_cgv: 'J’ai lu et j’accepte les conditions générales de vente (version {v}).',
+  c_risk: 'J’ai lu l’avertissement : le contenu est fourni à titre informatif et éducatif, il ne constitue pas un conseil en investissement, et le trading comporte un risque élevé de perte pouvant dépasser le capital investi.',
+  c_exec: 'Je demande à accéder au service immédiatement, avant la fin du délai de rétractation de 14 jours. Je reconnais que si je me rétracte, je devrai payer la part du service déjà fournie, calculée au prorata du prix.',
+  readCgv: 'Lire les conditions générales de vente', checkAll: 'Cochez les trois cases pour continuer.',
+  verify: 'Vérifiez votre commande', order: 'Commander avec obligation de paiement', edit: 'Modifier',
+  okT: 'Acceptation enregistrée', okP: 'Votre acceptation est enregistrée le {d} (n° {n}). Le paiement en ligne ouvre très bientôt : vous pourrez finaliser votre abonnement dès son ouverture.',
+  proof: 'Empreinte de la preuve : {h}', fail: 'L’opération n’a pas pu aboutir : {m}'
+},
+en: {
+  login: 'Sign in', loginT: 'Sign in', loginP: 'Sign in with your Google account to access your member area.',
+  loginSub: 'To subscribe to {p}, please sign in with your Google account first. You will come back to the plans page afterwards.',
+  google: 'Continue with Google', redirect: 'Redirecting to Google…', loginErr: 'Sign-in could not start. Reload the page and try again.',
+  legal: 'By continuing, you accept our <a href="confidentialite.html">privacy policy</a> (in French). We only receive your name and email address.',
+  menu: 'Account menu', member: 'Member area', subscription: 'Subscription', logout: 'Sign out',
+  subT: 'My subscription', loading: 'Loading…', err: 'Your subscription could not be loaded. Please try again shortly.', retry: 'Try again',
+  none: 'No active subscription', noneP: 'You have access to all the free content. Pick a plan to unlock the rest.', seeOffers: 'See the plans',
+  priv: 'Private access', privP: 'You have full access, with no subscription or renewal date.',
+  perMonth: '€{v} / month', manage: 'Manage', hide: 'Close',
+  stActive: 'Active', stCancel: 'Cancellation scheduled', stChange: 'Switch to Essential scheduled',
+  next: 'Next renewal', nextV: '{d} · €{v} / month', endOn: 'Access ends on {d}. No further payment will be taken.',
+  changeOn: 'You keep Elite until {d}. After that, you move to Essential at €{v} / month.',
+  since: 'Subscriber since {d}',
+  upT: 'Upgrade to Elite', upP: 'Unlock the macroeconomic analyses, Gamma exposure and the RORO Index.',
+  downT: 'Switch to Essential', downP: 'You keep Elite until the end of the paid period, then move to Essential.',
+  cancelT: 'Cancel your contract', cancelP: 'Free of charge. You keep access until the end of the period already paid.',
+  reactT: 'Undo the cancellation', undoT: 'Undo the switch to Essential',
+  wdT: 'Exercise my right of withdrawal', wdP: 'Available until {d} included.',
+  wdSent: 'Withdrawal request {r} sent on {d}', wdSt: {pending: 'being processed', accepted: 'accepted, refund in progress', refunded: 'refunded', refused: 'refused', canceled: 'cancelled'},
+  history: 'Account history', noHist: 'No activity yet.',
+  pendingSub: '{p} subscription recorded on {d}. Online payment opens very soon: you will be able to complete your subscription as soon as it does.',
+  ev: {subscribe_consent: 'Subscription accepted', upgrade_consent: 'Upgrade to Elite accepted', upgrade_request: 'Upgrade to Elite requested', downgrade: 'Switch to Essential scheduled', undo_change: 'Plan change undone', cancel: 'Cancellation requested', reactivate: 'Cancellation undone', withdrawal_request: 'Withdrawal requested', withdrawal_accepted: 'Withdrawal accepted', withdrawal_refunded: 'Refund made', withdrawal_refused: 'Withdrawal refused'},
+  back: 'Back', cont: 'Continue', close: 'Close', last: 'Final confirmation', yes: 'Yes, I confirm', no: 'No, go back',
+  upC1: 'You will be taken to the plans page to subscribe to Elite. Your Essential access stays active in the meantime.',
+  upC2: 'Do you confirm you want to upgrade to Elite?',
+  downC1: 'You keep Elite access until {d}. On that date, your subscription moves to Essential, billed €{v} per month, and you will no longer have access to the macroeconomic analyses, Gamma exposure or the RORO Index.',
+  downC2: 'Do you confirm the switch to Essential from {d}?',
+  cancelC1: 'Your {p} subscription will end on {d}. You keep access until then, and no further payment will be taken. You can undo this cancellation before that date.',
+  cancelC2: 'Do you confirm the cancellation of your {p} subscription?', cancelYes: 'Yes, cancel it',
+  wdC1: 'You can withdraw without giving a reason. As you asked for immediate access, the share already used (pro rata of the days elapsed) remains due: the rest is refunded within 14 days at most, to the same payment method. Your access ends once the request is accepted.',
+  wdReason: 'Reason (optional)', wdC2: 'Do you confirm you want to withdraw from your {p} subscription?', wdYes: 'Yes, I withdraw',
+  wdDone: 'Your withdrawal request is recorded under reference {r}. We will get back to you shortly.',
+  done: 'Saved.',
+  already: 'You are already subscribed to {p}.', alreadyPriv: 'You have private access: all the content is already included.', manageBtn: 'Manage my subscription',
+  subT2: 'Subscribe to {p}', upT2: 'Upgrade to Elite',
+  recap: '{p} subscription: €{v} per month including tax, renewed automatically every month until cancelled. Cancel anytime from “Subscription”, free of charge: access continues until the end of the paid period. 14-day right of withdrawal.',
+  recapUp: 'Upgrade of your Essential subscription to Elite: €{v} per month including tax, renewed automatically every month until cancelled. Cancel anytime from “Subscription”, free of charge. The amount due for the current month will be shown before payment.',
+  c_cgv: 'I have read and accept the terms of sale (version {v}).',
+  c_risk: 'I have read the warning: the content is provided for information and education only, it is not investment advice, and trading involves a high risk of loss that may exceed the capital invested.',
+  c_exec: 'I ask for immediate access to the service, before the end of the 14-day withdrawal period. I acknowledge that if I withdraw, I will pay for the share of the service already provided, pro rata of the price.',
+  readCgv: 'Read the terms of sale (in French)', checkAll: 'Tick all three boxes to continue.',
+  verify: 'Review your order', order: 'Order with obligation to pay', edit: 'Edit',
+  okT: 'Acceptance recorded', okP: 'Your acceptance was recorded on {d} (no. {n}). Online payment opens very soon: you will be able to complete your subscription as soon as it does.',
+  proof: 'Proof fingerprint: {h}', fail: 'The operation could not be completed: {m}'
+}};
+const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
+const t = k => (TX[L()][k] != null ? TX[L()][k] : TX.fr[k]);
+const f = (k, o) => String(t(k)).replace(/\{(\w)\}/g, (m, x) => (o && o[x] != null ? o[x] : m));
+const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const fd = iso => { try { return new Date(iso).toLocaleDateString(L() === 'en' ? 'en-US' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris'}); } catch (e) { return ''; } };
+const fdt = iso => { try { return new Date(iso).toLocaleString(L() === 'en' ? 'en-US' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris'}); } catch (e) { return ''; } };
+/* la fin du délai est minuit : on affiche le dernier jour inclus */
+const fdLast = iso => fd(new Date(Date.parse(iso) - 60000).toISOString());
+function token() { try { const x = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null'); return x && x.access_token ? x : null; } catch (e) { return null; } }
+async function api(path, body) {
+  const tk = token(); if (!tk) throw new Error('auth');
+  const r = await fetch(SB_URL + '/rest/v1/' + path, body === undefined
+    ? {headers: {apikey: SB_KEY, Authorization: 'Bearer ' + tk.access_token}}
+    : {method: 'POST', headers: {apikey: SB_KEY, Authorization: 'Bearer ' + tk.access_token, 'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('HTTP ' + r.status));
+  return j;
+}
+const rpc = (n, b) => api('rpc/' + n, b || {});
+
+/* ---------- styles ---------- */
+{ const st = document.createElement('style'); st.textContent = `
+.acc-ov{position:fixed;inset:0;z-index:300;background:rgba(5,6,10,.8);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.acc-box{position:relative;background:var(--bg2,#0d0f15);border:1px solid rgba(148,70,224,.55);border-radius:16px;box-shadow:0 0 0 1px rgba(148,70,224,.18),0 24px 80px -20px rgba(148,70,224,.55);padding:28px 26px 24px;width:100%;max-width:560px;max-height:calc(100vh - 36px);overflow:auto;color:var(--text,#e8e8ec)}
+.acc-box h3{font:400 23px/1.25 var(--display,Jost),Inter,sans-serif;margin:0 34px 12px 0}
+.acc-box p{color:var(--muted,#a3a6b2);font-size:14.5px;line-height:1.6;margin:0 0 14px}
+.acc-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2,#2a2e3e);background:none;color:var(--muted,#a3a6b2);font-size:20px;line-height:1;cursor:pointer}
+.acc-x:hover{color:#fff}
+.acc-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
+.acc-row .btn{min-height:44px}
+.acc-danger{background:#7A2E4A!important;border-color:#7A2E4A!important;color:#fff!important}
+.acc-g{display:flex;justify-content:center;margin:18px 0 6px}
+.acc-small{display:block;text-align:center;font-size:12.5px;color:var(--dim,#6b6e7c);margin-top:14px;line-height:1.5}
+.acc-small a{color:var(--muted,#a3a6b2)}
+.acc-msg{font-size:14px;color:var(--muted,#a3a6b2);margin-top:12px;text-align:center}
+.acc-msg.err{color:#F09A93}
+.acc-chk{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--text,#e8e8ec);margin:0 0 12px;cursor:pointer}
+.acc-chk input{width:19px;height:19px;flex:none;margin-top:2px;accent-color:var(--violet,#9446e0)}
+.acc-recap{border:1px solid var(--line2,#2a2e3e);border-radius:12px;background:rgba(148,70,224,.07);padding:14px 16px;margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--text,#e8e8ec)}
+.acc-recap b{display:block;font-size:16px;margin-bottom:4px}
+.acc-link{display:inline-block;font-size:13.5px;color:var(--violet-2,#b07cf0);margin:0 0 14px}
+.acc-hash{font:12px/1.5 var(--mono,monospace);color:var(--dim,#6b6e7c);word-break:break-all;margin-top:10px}
+.acc-card{border:1px solid var(--line2,#2a2e3e);border-radius:12px;padding:16px 18px;margin:0 0 12px}
+.acc-card.main{border-color:rgba(148,70,224,.7);background:rgba(148,70,224,.07)}
+.acc-plan{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.acc-plan b{font:400 24px var(--display,Jost),Inter,sans-serif}
+.acc-pill{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;color:#7FE0B0;background:rgba(76,195,138,.13);border:1px solid rgba(76,195,138,.4)}
+.acc-pill.warn{color:#F5C27A;background:rgba(232,163,61,.12);border-color:rgba(232,163,61,.45)}
+.acc-kv{font-size:14px;color:var(--muted,#a3a6b2);margin-top:8px;line-height:1.55}
+.acc-kv strong{color:var(--text,#e8e8ec);font-weight:500}
+.acc-act{display:grid;gap:10px;margin-top:4px}
+.acc-act button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;border:1px solid var(--line2,#2a2e3e);border-radius:12px;background:var(--bg,#0a0b10);color:var(--text,#e8e8ec);padding:12px 14px;cursor:pointer;font:500 14.5px Inter,sans-serif;min-height:48px}
+.acc-act button small{font-weight:400;font-size:12.5px;color:var(--muted,#a3a6b2)}
+.acc-act button:hover{border-color:var(--violet,#9446e0)}
+.acc-act button.up{border-color:rgba(148,70,224,.7)}
+.acc-act button.bad{color:#F3C4D3}
+.acc-act button.bad:hover{border-color:#b8463f}
+.acc-h{font-size:13px;font-weight:600;color:var(--muted,#a3a6b2);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.acc-ev{display:grid;gap:6px;font-size:13.5px}
+.acc-ev div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line,#1f2230);padding:6px 0;color:var(--text,#e8e8ec)}
+.acc-ev span{color:var(--dim,#6b6e7c);white-space:nowrap}
+.acc-note{font-size:13.5px;color:#F5C27A;border:1px solid rgba(232,163,61,.4);border-radius:10px;padding:10px 12px;margin:0 0 12px;line-height:1.5}
+.acc-box textarea{width:100%;min-height:80px;background:var(--bg,#0a0b10);border:1px solid var(--line2,#2a2e3e);border-radius:10px;color:var(--text,#e8e8ec);font:14px Inter,sans-serif;padding:10px 12px;resize:vertical}
+.acc-lbl{display:block;font-size:13px;color:var(--muted,#a3a6b2);margin:0 0 6px}
+.acc-mb{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;border:1px solid rgba(148,70,224,.85);background:none;color:var(--text,#e8e8ec);cursor:pointer;flex:none;box-shadow:0 0 0 1px rgba(148,70,224,.4),0 6px 22px -8px rgba(148,70,224,.6)}
+.acc-mb svg{width:20px;height:20px}
+.acc-mb.on{display:inline-flex}
+.acc-dd{position:absolute;z-index:250;min-width:230px;background:var(--bg2,#0d0f15);border:1px solid rgba(148,70,224,.55);border-radius:12px;box-shadow:0 18px 50px -10px rgba(0,0,0,.7);padding:6px;display:none}
+.acc-dd.open{display:block}
+.acc-dd button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;color:var(--text,#e8e8ec);font:500 14.5px Inter,sans-serif;padding:11px 12px;cursor:pointer}
+.acc-dd button:hover{background:rgba(148,70,224,.14)}
+.acc-dd button svg{width:17px;height:17px;color:var(--violet-2,#b07cf0);flex:none}
+.acc-dd hr{border:0;border-top:1px solid var(--line,#1f2230);margin:4px 6px}
+.links .acc-m{display:none}
+@media (max-width:980px){.acc-mb.on{display:none}.links.open .acc-m.on{display:block}}
+@media (max-width:560px){.acc-box{padding:24px 18px 20px}.acc-row{flex-direction:column-reverse}.acc-row .btn{width:100%;justify-content:center}}
+`; document.head.appendChild(st); }
+
+/* ---------- fenêtre ---------- */
+let cur = null;
+function modal() {
+  if (cur) cur.close();
+  const ov = E('div', 'acc-ov'), box = E('div', 'acc-box'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+  const x = E('button', 'acc-x', '×'); x.type = 'button'; x.setAttribute('aria-label', t('close'));
+  const body = E('div'); box.append(x, body); ov.appendChild(box);
+  const esc = e => { if (e.key === 'Escape') close(); };
+  function close() { ov.remove(); document.removeEventListener('keydown', esc); if (cur && cur.ov === ov) cur = null; }
+  x.addEventListener('click', close); ov.addEventListener('click', e => { if (e.target === ov) close(); });
+  document.addEventListener('keydown', esc); document.body.appendChild(ov);
+  cur = {ov, body, close};
+  return cur;
+}
+const btn = (label, cls, fn) => { const b = E('button', 'btn' + (cls ? ' ' + cls : ''), label); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; };
+const msg = (host, txt, err) => { let m = host.querySelector('.acc-msg'); if (!m) { m = E('div', 'acc-msg'); host.appendChild(m); } m.textContent = txt; m.classList.toggle('err', !!err); };
+
+/* double confirmation : étape 1 (explication), étape 2 (dernière confirmation) */
+function confirm2(title, text1, text2, yesLabel, run, opts) {
+  opts = opts || {};
+  const m = modal();
+  const step1 = () => {
+    m.body.textContent = '';
+    m.body.appendChild(E('h3', '', title));
+    m.body.appendChild(E('p', '', text1));
+    let ta = null;
+    if (opts.reason) { m.body.appendChild(E('label', 'acc-lbl', t('wdReason'))); ta = E('textarea'); ta.maxLength = 2000; ta.value = opts.reasonVal || ''; m.body.appendChild(ta); }
+    const row = E('div', 'acc-row');
+    row.append(btn(t('back'), '', m.close), btn(t('cont'), 'primary', () => { if (ta) opts.reasonVal = ta.value; step2(); }));
+    m.body.appendChild(row);
+  };
+  const step2 = () => {
+    m.body.textContent = '';
+    m.body.appendChild(E('h3', '', t('last')));
+    m.body.appendChild(E('p', '', text2));
+    const row = E('div', 'acc-row');
+    const yes = btn(yesLabel || t('yes'), opts.danger ? 'acc-danger' : 'primary');
+    yes.addEventListener('click', async () => {
+      yes.disabled = true; msg(m.body, t('loading'));
+      try { await run(opts.reasonVal || ''); } catch (e) { yes.disabled = false; msg(m.body, f('fail', {m: e.message}), true); }
+    });
+    row.append(btn(t('no'), '', step1), yes);
+    m.body.appendChild(row);
+  };
+  step1();
+  return m;
+}
+
+/* ---------- connexion ---------- */
+const GICON = '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+function login(ctxPlan) {
+  const m = modal();
+  m.body.appendChild(E('h3', '', t('loginT')));
+  m.body.appendChild(E('p', '', ctxPlan ? f('loginSub', {p: PLAN_NAME[ctxPlan]}) : t('loginP')));
+  const g = E('div', 'acc-g'), b = E('button', 'gbtn'); b.type = 'button'; b.innerHTML = GICON; b.appendChild(E('span', '', t('google')));
+  b.addEventListener('click', () => {
+    if (!window.PleromaAuth) { msg(m.body, t('loginErr'), true); return; }
+    msg(m.body, t('redirect'));
+    try {
+      window.PleromaAuth.signIn(b);
+      /* après la connexion Google : retour sur les offres si la personne voulait souscrire, sinon espace membre */
+      if (ctxPlan) { sessionStorage.removeItem('pleroma-go-vip'); sessionStorage.setItem('pleroma-after', 'offres'); }
+    } catch (e) { msg(m.body, t('loginErr'), true); }
+  });
+  g.appendChild(b); m.body.appendChild(g);
+  const s = E('small', 'acc-small'); s.innerHTML = t('legal'); m.body.appendChild(s);
+}
+function goAfter() { try { const a = sessionStorage.getItem('pleroma-after'); if (a && token()) { sessionStorage.removeItem('pleroma-after'); if (location.hash !== '#' + a) location.hash = a; } } catch (e) {} }
+goAfter();
+
+/* ---------- menu du compte ---------- */
+const authBtn = document.getElementById('authBtn');
+const ICO = {
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  member: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>',
+  sub: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>'
+};
+let mb = null, dd = null, mItems = [];
+function goMember() { closeDD(); if (authBtn) authBtn.click(); else location.hash = 'vip'; }
+async function doLogout() { closeDD(); if (window.PleromaAuth) await window.PleromaAuth.signOut(); syncMenu(); }
+function closeDD() { if (dd) dd.classList.remove('open'); if (mb) mb.setAttribute('aria-expanded', 'false'); }
+function buildMenu() {
+  if (!authBtn || mb) return;
+  mb = E('button', 'acc-mb'); mb.type = 'button'; mb.innerHTML = ICO.menu; mb.setAttribute('aria-haspopup', 'true'); mb.setAttribute('aria-expanded', 'false');
+  authBtn.after(mb);
+  dd = E('div', 'acc-dd'); dd.setAttribute('role', 'menu'); document.body.appendChild(dd);
+  mb.addEventListener('click', e => {
+    e.stopPropagation();
+    if (dd.classList.contains('open')) { closeDD(); return; }
+    drawDD(); const r = mb.getBoundingClientRect();
+    dd.style.top = (window.scrollY + r.bottom + 8) + 'px'; dd.style.left = Math.max(10, window.scrollX + r.right - 240) + 'px';
+    dd.classList.add('open'); mb.setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('click', e => { if (dd.classList.contains('open') && !dd.contains(e.target)) closeDD(); });
+  window.addEventListener('resize', closeDD); window.addEventListener('hashchange', closeDD);
+  /* téléphone : les mêmes entrées dans le menu principal */
+  const links = document.getElementById('links');
+  if (links) [['sub', openSub], ['out', doLogout]].forEach(([k, fn]) => {
+    const a = E('a', 'acc-m'); a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); links.classList.remove('open'); fn(); });
+    a.dataset.k = k; links.appendChild(a); mItems.push(a);
+  });
+}
+function drawDD() {
+  dd.textContent = '';
+  const it = (ico, lbl, fn) => { const b = E('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.innerHTML = ICO[ico]; b.appendChild(E('span', '', lbl)); b.addEventListener('click', fn); dd.appendChild(b); };
+  it('member', t('member'), goMember);
+  it('sub', t('subscription'), () => { closeDD(); openSub(); });
+  dd.appendChild(E('hr'));
+  it('out', t('logout'), doLogout);
+}
+function syncMenu() {
+  goAfter();
+  buildMenu(); if (!mb) return;
+  const on = !!token();
+  mb.classList.toggle('on', on); mb.setAttribute('aria-label', t('menu'));
+  mItems.forEach(a => { a.classList.toggle('on', on); a.textContent = a.dataset.k === 'sub' ? t('subscription') : t('logout'); });
+  if (!on) closeDD();
+}
+if (authBtn && window.MutationObserver) new MutationObserver(syncMenu).observe(authBtn, {childList: true});
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(syncMenu, 0)));
+syncMenu();
+
+/* ---------- panneau « Mon abonnement » ---------- */
+let manageOpen = false;
+async function openSub() {
+  if (!token()) { login(); return; }
+  const m = modal();
+  m.body.appendChild(E('h3', '', t('subT')));
+  msg(m.body, t('loading'));
+  let a, ev, cs;
+  try {
+    [a, ev, cs] = await Promise.all([
+      rpc('my_account'),
+      api('subscription_events?select=type,created_at,detail&order=created_at.desc&limit=25').catch(() => []),
+      api('consents?select=seq,kind,plan,price,created_at,hash&order=created_at.desc&limit=5').catch(() => [])
+    ]);
+  } catch (e) {
+    m.body.textContent = ''; m.body.appendChild(E('h3', '', t('subT'))); msg(m.body, t('err'), true);
+    const row = E('div', 'acc-row'); row.appendChild(btn(t('retry'), 'primary', openSub)); m.body.appendChild(row); return;
+  }
+  drawSub(m, a || {}, ev || [], cs || []);
+}
+function drawSub(m, a, ev, cs) {
+  m.body.textContent = '';
+  m.body.appendChild(E('h3', '', t('subT')));
+  const plan = a.plan;
+  const card = E('div', 'acc-card' + (plan ? ' main' : '')); m.body.appendChild(card);
+  if (!plan) {
+    card.appendChild(E('b', '', t('none'))); card.querySelector('b').style.fontSize = '17px';
+    card.appendChild(E('div', 'acc-kv', t('noneP')));
+    const c = cs && cs[0];
+    if (c && Date.now() - Date.parse(c.created_at) < 45 * 864e5) m.body.appendChild(E('div', 'acc-note', f('pendingSub', {p: PLAN_NAME[c.plan] || c.plan, d: fd(c.created_at)})));
+    const row = E('div', 'acc-row'); row.appendChild(btn(t('seeOffers'), 'primary', () => { m.close(); location.hash = 'offres'; })); m.body.appendChild(row);
+  } else if (plan === 'private') {
+    const p = E('div', 'acc-plan'); p.append(E('b', '', t('priv')), E('span', 'acc-pill', t('stActive'))); card.appendChild(p);
+    card.appendChild(E('div', 'acc-kv', t('privP')));
+  } else {
+    const st = a.cancel_at_period_end ? ['warn', t('stCancel')] : a.pending_plan ? ['warn', t('stChange')] : ['', t('stActive')];
+    const p = E('div', 'acc-plan'); p.append(E('b', '', PLAN_NAME[plan]), E('span', 'acc-pill ' + st[0], st[1])); card.appendChild(p);
+    const kv = E('div', 'acc-kv');
+    kv.textContent = f('perMonth', {v: a.price != null ? Number(a.price).toLocaleString(L() === 'en' ? 'en-US' : 'fr-FR') : priceOf(plan)}) + (a.started_at ? ' · ' + f('since', {d: fd(a.started_at)}) : '');
+    card.appendChild(kv);
+    if (a.withdrawal) { const w = a.withdrawal; card.appendChild(E('div', 'acc-kv', f('wdSent', {r: w.ref, d: fd(w.requested_at)}) + ' : ' + (t('wdSt')[w.status] || w.status))); }
+    const row = E('div', 'acc-row'); const mg = btn(manageOpen ? t('hide') : t('manage'), manageOpen ? '' : 'primary', () => { manageOpen = !manageOpen; drawSub(m, a, ev, cs); }); row.appendChild(mg); card.appendChild(row);
+    if (manageOpen) {
+      const box = E('div', 'acc-card'); m.body.appendChild(box);
+      const info = E('div', 'acc-kv');
+      if (a.cancel_at_period_end) info.textContent = f('endOn', {d: fd(a.paid_until)});
+      else if (a.pending_plan === 'essential') info.textContent = f('changeOn', {d: fd(a.paid_until), v: priceOf('essential')});
+      else { info.appendChild(E('strong', '', t('next') + ' : ')); info.appendChild(document.createTextNode(f('nextV', {d: fd(a.paid_until), v: a.price != null ? a.price : priceOf(plan)}))); }
+      box.appendChild(info);
+      const act = E('div', 'acc-act'); act.style.marginTop = '14px'; box.appendChild(act);
+      const ab = (title, sub, cls, fn) => { const b = E('button', cls || ''); b.type = 'button'; b.appendChild(document.createTextNode(title)); if (sub) b.appendChild(E('small', '', sub)); b.addEventListener('click', fn); act.appendChild(b); };
+      const after = async r => { const na = await rpc('sub_action', {p_action: r}); manageOpen = true; openSubWith(na); };
+      if (!a.cancel_at_period_end) {
+        if (plan === 'essential') ab(t('upT'), t('upP'), 'up', () => confirm2(t('upT'), t('upC1'), t('upC2'), null, async () => { await rpc('sub_action', {p_action: 'upgrade_request'}); cur && cur.close(); location.hash = 'offres'; window.scrollTo(0, 0); }));
+        if (plan === 'elite' && !a.pending_plan) ab(t('downT'), t('downP'), '', () => confirm2(t('downT'), f('downC1', {d: fd(a.paid_until), v: priceOf('essential')}), f('downC2', {d: fd(a.paid_until)}), null, () => after('downgrade')));
+        if (a.pending_plan) ab(t('undoT'), '', '', async () => { try { await after('undo_change'); } catch (e) { alertMsg(e); } });
+        ab(t('cancelT'), t('cancelP'), 'bad', () => confirm2(t('cancelT'), f('cancelC1', {p: PLAN_NAME[plan], d: fd(a.paid_until)}), f('cancelC2', {p: PLAN_NAME[plan]}), t('cancelYes'), () => after('cancel'), {danger: true}));
+      } else {
+        ab(t('reactT'), '', 'up', async () => { try { await after('reactivate'); } catch (e) { alertMsg(e); } });
+      }
+      if (a.can_withdraw) ab(t('wdT'), f('wdP', {d: fdLast(a.withdraw_until)}), 'bad', () => confirm2(t('wdT'), t('wdC1'), f('wdC2', {p: PLAN_NAME[plan]}), t('wdYes'), async reason => {
+        const r = await rpc('request_withdrawal', {p_reason: reason});
+        const mm = modal(); mm.body.appendChild(E('h3', '', t('wdT'))); mm.body.appendChild(E('p', '', f('wdDone', {r: r.ref})));
+        const row2 = E('div', 'acc-row'); row2.appendChild(btn(t('close'), 'primary', () => { mm.close(); openSub(); })); mm.body.appendChild(row2);
+      }, {danger: true, reason: true}));
+    }
+  }
+  /* historique des actions du compte */
+  m.body.appendChild(E('div', 'acc-h', t('history')));
+  const list = E('div', 'acc-ev'); m.body.appendChild(list);
+  const evs = (ev || []).filter(x => t('ev')[x.type]);
+  if (!evs.length) list.appendChild(E('div', '', t('noHist')));
+  evs.forEach(x => { const r = E('div'); r.append(document.createTextNode(t('ev')[x.type] + (x.detail && x.detail.plan ? ' · ' + (PLAN_NAME[x.detail.plan] || x.detail.plan) : '')), E('span', '', fdt(x.created_at))); list.appendChild(r); });
+}
+function alertMsg(e) { if (cur) msg(cur.body, f('fail', {m: e.message}), true); }
+async function openSubWith(a) {
+  const m = modal(); let ev = [], cs = [];
+  try { [ev, cs] = await Promise.all([api('subscription_events?select=type,created_at,detail&order=created_at.desc&limit=25'), api('consents?select=seq,kind,plan,price,created_at,hash&order=created_at.desc&limit=5')]); } catch (e) {}
+  drawSub(m, a, ev, cs);
+}
+
+/* ---------- souscription depuis la page Offres ---------- */
+async function subscribe(planId) {
+  const key = String(planId || '').toLowerCase();
+  if (!PLAN_NAME[key] || key === 'private') return;
+  if (!token()) { login(key); return; }
+  let a = null; try { a = await rpc('my_account'); } catch (e) {}
+  const plan = a && a.plan;
+  const info = (txt, withManage) => { const m = modal(); m.body.appendChild(E('h3', '', PLAN_NAME[key])); m.body.appendChild(E('p', '', txt)); const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), '', m.close)); if (withManage) row.appendChild(btn(t('manageBtn'), 'primary', () => { manageOpen = true; openSub(); })); m.body.appendChild(row); };
+  if (plan === 'private') return info(t('alreadyPriv'));
+  if (plan === key) return info(f('already', {p: PLAN_NAME[key]}), true);
+  if (plan === 'elite' && key === 'essential') {
+    return confirm2(t('downT'), f('downC1', {d: fd(a.paid_until), v: priceOf('essential')}), f('downC2', {d: fd(a.paid_until)}), null, async () => { const na = await rpc('sub_action', {p_action: 'downgrade'}); manageOpen = true; openSubWith(na); });
+  }
+  consentFlow(key, plan === 'essential' && key === 'elite' ? 'upgrade' : 'subscription');
+}
+function consentFlow(key, kind) {
+  const m = modal(), v = priceOf(key), name = PLAN_NAME[key];
+  const recap = f(kind === 'upgrade' ? 'recapUp' : 'recap', {p: name, v});
+  const items = [['cgv', f('c_cgv', {v: CGV_VERSION})], ['risk', t('c_risk')], ['exec', t('c_exec')]];
+  const state = {cgv: false, risk: false, exec: false};
+  const stepA = () => {
+    m.body.textContent = '';
+    m.body.appendChild(E('h3', '', kind === 'upgrade' ? t('upT2') : f('subT2', {p: name})));
+    const rc = E('div', 'acc-recap'); rc.append(E('b', '', name + ' · ' + f('perMonth', {v})), document.createTextNode(recap)); m.body.appendChild(rc);
+    const lk = E('a', 'acc-link', t('readCgv') + ' ↗'); lk.href = 'cgv.html'; lk.target = '_blank'; lk.rel = 'noopener'; m.body.appendChild(lk);
+    const go = btn(t('cont'), 'primary');
+    const upd = () => { go.disabled = !(state.cgv && state.risk && state.exec); };
+    items.forEach(([k, txt]) => {
+      const l = E('label', 'acc-chk'), c = E('input'); c.type = 'checkbox'; c.checked = state[k];
+      c.addEventListener('change', () => { state[k] = c.checked; upd(); });
+      l.append(c, E('span', '', txt)); m.body.appendChild(l);
+    });
+    const row = E('div', 'acc-row'); row.append(btn(t('back'), '', m.close), go); m.body.appendChild(row);
+    go.addEventListener('click', () => { if (go.disabled) { msg(m.body, t('checkAll'), true); return; } stepB(); });
+    upd();
+  };
+  const stepB = () => {
+    m.body.textContent = '';
+    m.body.appendChild(E('h3', '', t('verify')));
+    const rc = E('div', 'acc-recap'); rc.append(E('b', '', name + ' · ' + f('perMonth', {v})), document.createTextNode(recap)); m.body.appendChild(rc);
+    items.forEach(([, txt]) => m.body.appendChild(E('p', '', '✓ ' + txt)));
+    const order = btn(t('order'), 'primary');
+    const row = E('div', 'acc-row'); row.append(btn(t('edit'), '', stepA), order); m.body.appendChild(row);
+    order.addEventListener('click', async () => {
+      order.disabled = true; msg(m.body, t('loading'));
+      try {
+        /* preuve : textes exacts affichés, cases cochées, récapitulatif ; le serveur ajoute date, heure, IP, navigateur et l'empreinte */
+        const r = await rpc('record_consent', {p_kind: kind, p_plan: key, p_items: items.map(([k, txt]) => ({key: k, label: txt, checked: true})), p_summary: recap + ' [' + L() + ']'});
+        stepC(r);
+      } catch (e) { order.disabled = false; msg(m.body, f('fail', {m: e.message}), true); }
+    });
+  };
+  const stepC = r => {
+    m.body.textContent = '';
+    m.body.appendChild(E('h3', '', t('okT')));
+    m.body.appendChild(E('p', '', f('okP', {d: fdt(r.created_at), n: r.seq})));
+    m.body.appendChild(E('div', 'acc-hash', f('proof', {h: r.hash})));
+    const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), 'primary', m.close)); m.body.appendChild(row);
+  };
+  stepA();
+}
+window.openNotify = subscribe;
+
+/* lien vers les CGV dans le pied de page */
+document.querySelectorAll('footer .flinks').forEach(fl => { if (!fl.querySelector('a[href="cgv.html"]')) { const a = E('a', '', 'CGV'); a.href = 'cgv.html'; fl.appendChild(a); } });
+
+window.PleromaAccount = {login: () => login(), openSub, subscribe};
+}
