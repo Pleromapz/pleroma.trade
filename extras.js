@@ -1,0 +1,135 @@
+/* ========= Petits ajouts d'affichage, sans toucher aux gros fichiers =========
+   1) Pastilles vertes « Actualisé en direct » à côté des blocs mis à jour automatiquement
+      (Statistiques : chaque graphique ; RORO Index : Statistiques et Historique ; GEX : « Mis à jour tous les matins »).
+   2) Analyses techniques : écran de choix avec 2 grandes cartes « En cours » et « Historique » (comme la macro). */
+{
+const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
+const TX = {
+  fr: {live: 'Actualisé en direct', morning: 'Mis à jour tous les matins', back: '← Analyses techniques',
+    liveT: 'En cours', liveP: 'Les zones actives en ce moment, publiées dès leur annonce.', liveN: '{n} en cours',
+    doneT: 'Historique', doneP: 'Toutes les zones terminées, avec leur résultat.', doneN: '{n} analyses',
+    open: 'Ouvrir', members: 'Réservé aux membres', pick: 'Que voulez-vous consulter ?'},
+  en: {live: 'Live updates', morning: 'Updated every morning', back: '← Technical analyses',
+    liveT: 'Open', liveP: 'The zones active right now, published as soon as they are called.', liveN: '{n} open',
+    doneT: 'History', doneP: 'Every closed zone, with its result.', doneN: '{n} analyses',
+    open: 'Open', members: 'Members only', pick: 'What would you like to see?'}
+};
+const t = k => TX[L()][k];
+const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+{ const st = document.createElement('style'); st.textContent = `
+.lvb{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;margin-left:12px;font:600 12px Inter,sans-serif;letter-spacing:0;text-transform:none;color:#7CFFA0;border:1px solid rgba(124,255,160,.35);background:rgba(124,255,160,.07);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lvb i{width:7px;height:7px;border-radius:50%;background:#7CFFA0;animation:lvbp 1.8s infinite;flex:none}
+.lvb.am i{animation:none}
+@keyframes lvbp{0%{box-shadow:0 0 0 0 rgba(124,255,160,.55)}70%{box-shadow:0 0 0 7px rgba(124,255,160,0)}100%{box-shadow:0 0 0 0 rgba(124,255,160,0)}}
+@media (max-width:560px){.lvb{margin:6px 0 0;display:flex;width:fit-content}}
+#mTaChoice,#mTaBack{display:none}
+#p-vip.ta-choice #mTaChoice{display:block}
+#p-vip.ta-choice #vipBox{display:none!important}
+#p-vip.ta-in #mTaBack{display:flex}
+#p-vip.ta-in .vip-sub{display:none!important}
+#p-vip.ta-in .wrap>.mback:not(#mTaBack){display:none!important}
+#mTaChoice .tap{color:var(--muted);font-size:15px;margin:4px 0 0}
+#mTaChoice .mgrid{margin-top:16px}
+#mTaChoice .mcard{min-height:210px;cursor:pointer}
+#mTaChoice .mcard .tag{position:absolute;top:18px;right:18px}
+#mTaChoice .mcard .tag.lock{font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:var(--muted)}
+#mTaChoice .mcard .n{font:300 34px/1 var(--display);color:var(--text);margin:0 0 6px}
+`; document.head.appendChild(st); }
+
+/* ---------- 1) pastilles « Actualisé en direct » ---------- */
+function badge(h, key) {
+  if (!h || h.querySelector('.lvb')) return;
+  const b = E('span', 'lvb' + (key === 'morning' ? ' am' : '')); b.dataset.k = key;
+  b.appendChild(E('i')); b.appendChild(document.createTextNode(t(key)));
+  h.appendChild(b);
+}
+function badges() {
+  document.querySelectorAll('#p-stats .panel h3').forEach(h => badge(h, 'live'));
+  document.querySelectorAll('#tCount .l, #tAssets .l').forEach(h => { if (h.textContent.trim()) badge(h, 'live'); });
+  document.querySelectorAll('#mRoro .prk h3, #mRoro h3.prsh').forEach(h => badge(h, 'live'));
+  const g = document.querySelector('#mGex .gh h2'); if (g) badge(g, 'morning');
+}
+
+/* ---------- 2) Analyses techniques : écran de choix ---------- */
+const page = document.getElementById('p-vip');
+const vipBox = document.getElementById('vipBox');
+const KEY = 'pleroma-ta-view';
+let view = null; try { view = sessionStorage.getItem(KEY); } catch (e) {}
+if (view !== 'live' && view !== 'done') view = null;
+const isTA = () => !!page && !['hub', 'gx', 'mc', 'ro'].some(c => page.classList.contains(c));
+let wasTA = null, choice = null, back = null, want = null;
+const subBtns = () => vipBox ? Array.from(vipBox.querySelectorAll('.vip-sub button')) : [];
+const save = () => { try { if (view) sessionStorage.setItem(KEY, view); else sessionStorage.removeItem(KEY); } catch (e) {} };
+const IC = {
+  live: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a4.5 4.5 0 0 0 0 7M15.5 8.5a4.5 4.5 0 0 1 0 7"/></svg>',
+  done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>'
+};
+function pick(k) {
+  view = k; want = k; save();
+  sync(); window.scrollTo(0, 0);
+}
+function drawChoice() {
+  if (!choice) return;
+  const bs = subBtns();
+  const num = b => { const x = b && b.querySelector('b'); return x ? x.textContent : null; };
+  const locked = !!(bs[0] && bs[0].querySelector('.lk'));
+  const sig = [L(), num(bs[0]), num(bs[1]), locked].join('|');
+  if (choice.dataset.sig === sig) return;
+  choice.dataset.sig = sig;
+  choice.textContent = '';
+  choice.appendChild(E('p', 'tap', t('pick')));
+  const g = E('div', 'mgrid two'); choice.appendChild(g);
+  [['live', num(bs[0])], ['done', num(bs[1])]].forEach(([k, n]) => {
+    const c = E('a', 'mcard main'); c.href = '#vip';
+    c.addEventListener('click', e => { e.preventDefault(); pick(k); });
+    const ic = E('div', 'ic'); ic.innerHTML = IC[k]; c.appendChild(ic);
+    c.appendChild(E('h3', '', t(k + 'T')));
+    if (k === 'live') {
+      if (locked) c.appendChild(E('span', 'tag lock', t('members')));
+      else { const b = E('span', 'tag lvb'); b.style.margin = '0'; b.appendChild(E('i')); b.appendChild(document.createTextNode(t('live'))); c.appendChild(b); }
+    }
+    c.appendChild(E('p', '', t(k + 'P')));
+    c.appendChild(E('span', 'go', (n != null ? t(k + 'N').replace('{n}', n) + ' · ' : '') + t('open') + ' →'));
+    g.appendChild(c);
+  });
+}
+function sync() {
+  if (!page || !vipBox) return;
+  const ta = isTA();
+  if (wasTA === false && ta) { view = null; save(); }   /* on entre dans les analyses techniques : toujours l'écran de choix */
+  wasTA = ta;
+  if (!ta) { page.classList.remove('ta-choice', 'ta-in'); return; }
+  if (!choice) {
+    choice = E('div'); choice.id = 'mTaChoice';
+    back = E('button', 'mback', t('back')); back.id = 'mTaBack'; back.type = 'button';
+    back.addEventListener('click', () => { view = null; save(); sync(); window.scrollTo(0, 0); });
+    vipBox.before(choice); vipBox.before(back);
+  }
+  back.textContent = t('back');
+  if (!view) { page.classList.add('ta-choice'); page.classList.remove('ta-in'); drawChoice(); return; }
+  page.classList.add('ta-in'); page.classList.remove('ta-choice');
+  /* l'onglet a pu changer depuis la page (ex. « Voir l'historique ») : on suit */
+  const bs = subBtns(), on = bs.findIndex(b => b.classList.contains('on'));
+  if (on < 0) return;
+  if (want) { const i = want === 'live' ? 0 : 1; if (on !== i && bs[i]) { bs[i].click(); return; } want = null; return; }
+  const v = on === 0 ? 'live' : 'done'; if (v !== view) { view = v; save(); }
+}
+
+/* ---------- mises à jour ---------- */
+let raf = 0;
+const run = () => { raf = 0; badges(); sync(); };
+const later = () => { if (!raf) raf = requestAnimationFrame(run); };
+if (window.MutationObserver) {
+  const mo = new MutationObserver(later);
+  ['p-stats', 'p-vip'].forEach(id => { const el = document.getElementById(id); if (el) mo.observe(el, {childList: true, subtree: true}); });
+  if (page) new MutationObserver(later).observe(page, {attributes: true, attributeFilter: ['class']});
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(() => {
+  document.querySelectorAll('.lvb[data-k]').forEach(x => x.remove());
+  if (choice) choice.dataset.sig = '';
+  run();
+}, 30)));
+wasTA = isTA(); want = view;
+run();
+}
