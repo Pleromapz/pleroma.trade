@@ -10,6 +10,7 @@ const FEATS = ['off.f1','off.f2','off.f3','off.f4'];
 const OT = {
 fr:{
   'lead':'Deux formules, selon ce que vous voulez suivre.',
+  'subBtn':'Souscrire',
   'pill':'Tarif de lancement',
   'hTitle':'Le prix d’aujourd’hui, garanti à vie.',
   'hSub':'Les tarifs vont augmenter progressivement. Le prix auquel vous souscrivez reste le vôtre, même quand les tarifs montent.',
@@ -39,6 +40,7 @@ fr:{
 },
 en:{
   'lead':'Two plans, depending on what you want to follow.',
+  'subBtn':'Subscribe',
   'pill':'Launch pricing',
   'hTitle':'Today’s price, locked in for life.',
   'hSub':'Prices will rise step by step. The price you subscribe at stays yours, even when prices go up.',
@@ -187,7 +189,7 @@ function render(){
       c.appendChild(E('div','of-then',O('then').replace('{p}',p.next)));
     }
     const ul = E('ul'); p.feats.forEach(f=>{ const li = E('li'); li.innerHTML = CHECK; li.appendChild(E('span','',F(f))); ul.appendChild(li); }); c.appendChild(ul);
-    const bt = E('button','btn' + (p.top ? ' primary' : ''), (typeof T === 'function' && T('offers.notify')) || 'Être prévenu'); bt.type = 'button';
+    const bt = E('button','btn' + (p.top ? ' primary' : ''), O('subBtn')); bt.type = 'button';
     bt.addEventListener('click', ()=>{ if(typeof openNotify === 'function') openNotify(p.id); });
     c.appendChild(bt); grid.appendChild(c);
   });
