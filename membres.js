@@ -167,7 +167,7 @@ function draw(){
   if(plan) hub.appendChild(E('span','mp', M('plan').replace('{p}', plan === 'private' ? M('priv') : plan === 'elite' ? 'Elite' : 'Essential')));
   const g = E('div','mgrid'); hub.appendChild(g);
   g.appendChild(card('ta', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openTA(); }}));
-  ['macro','gex','roro'].forEach(k => g.appendChild(k === 'gex' ? gexCard() : k === 'macro' ? macroCard() : !full() ? card(k, {locked:true}) : roroCard()));
+  ['macro','gex','roro'].forEach(k => g.appendChild(k === 'gex' ? gexCard() : k === 'macro' ? macroCard() : roroCard()));
   if(back) back.textContent = M('back');
   if(page.classList.contains('gx')) drawGex();
   if(page.classList.contains('ro')) drawRoro();
@@ -328,7 +328,7 @@ function drawMac(){
   const r = mcCal.find(x => x.month === mcSel), v = E('div'); mcBox.appendChild(v);
   window.PleromaEcon.render(v, Object.assign({}, r.data, {month: r.month, postedAt: r.posted_at}), L());
 }
-function prefetchRoro(){ if(!token()) return; roroLib().catch(() => {}); if(!roCache.y || !prefetchRoro.done){ prefetchRoro.done = 1; const r0 = roRange; roRange = 'y'; fetchRoro(); roRange = r0; } }
+function prefetchRoro(){ if(!token()) return; roroLib().catch(() => {}); if(!full()) return; if(!roCache.y || !prefetchRoro.done){ prefetchRoro.done = 1; const r0 = roRange; roRange = 'y'; fetchRoro(); roRange = r0; } }
 function prefetchMac(){ macroLib().catch(() => {}); econLib().catch(() => {}); fetchAna(); fetchCal(); }
 function openAna(){ mcView = 'ana'; try{ sessionStorage.setItem('pleroma-m-mac','ana'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
 function openCal(){ mcView = 'cal'; try{ sessionStorage.setItem('pleroma-m-mac','cal'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
@@ -347,10 +347,11 @@ const ROC = 'pleroma-roro-v1';
 let roCache = {};
 try{ const c = JSON.parse(localStorage.getItem(ROC) || 'null'); if(c && c.u && c.u === uid()){ roCache = c.s || {}; roDaily = c.d || null; roPts = roCache.y || null; if(roPts) roFor = 'y'; } else localStorage.removeItem(ROC); }catch(e){}
 const roSave = () => { try{ localStorage.setItem(ROC, JSON.stringify({u: uid(), s: roCache, d: roDaily})); }catch(e){} };
-function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p = roroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'roro-view.js?v=8'; s.onload = ok; s.onerror = () => { roroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p = roroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'roro-view.js?v=9'; s.onload = ok; s.onerror = () => { roroLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchRoro(){
   const t = token();
   if(!t){ roPts = []; return Promise.resolve(); }
+  if(planKnown && !full()) return Promise.resolve();   /* pas Elite : aperçu flouté avec des données fictives, rien à charger */
   if(roReq && roReq.rg === roRange) return roReq;
   if(!fetchRoro.d){ fetchRoro.d = 1; fetch(SB_URL + '/rest/v1/rpc/roro_daily', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token, 'Content-Type':'application/json'}, body:'{}'})
     .then(r => r.ok ? r.json() : null).then(d => { if(Array.isArray(d)){ roDaily = d; roSave(); if(page.classList.contains('ro')) drawRoro(); } }).catch(() => { fetchRoro.d = 0; }); }
@@ -367,7 +368,13 @@ function drawRoro(){
   roBox.textContent = '';
   const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); roBox.appendChild(b);
   const h = E('div','gh'); h.appendChild(E('h2','', M('roro')[0])); h.appendChild(E('p','', M('roL'))); h.appendChild(E('p','rom', M('roM'))); roBox.appendChild(h);
-  if(planKnown && !full()){ roBox.appendChild(card('roro', {locked:true})); return; }
+  if(planKnown && !full()){
+    if(!window.PleromaRoro){ roBox.appendChild(E('div','gxm', M(roErr ? 'gxErr' : 'gxLoad'))); return; }
+    const lv = E('div'); roBox.appendChild(lv);
+    window.PleromaRoro.render(lv, [], L(), {locked: true, href: '#offres', range: roRange, onRange: r => { roRange = r; drawRoro(); }});
+    return;
+  }
+  if(token() && !planKnown && !roPts){ roBox.appendChild(E('div','gxm', M('gxLoad'))); return; }
   if(!roPts || !window.PleromaRoro){ roBox.appendChild(E('div','gxm', M(roErr ? 'gxErr' : 'gxLoad'))); return; }
   const v = E('div'); roBox.appendChild(v);
   window.PleromaRoro.render(v, roPts, L(), {daily: roDaily, range: roRange, onRange: r => { roRange = r; if(roCache[r]){ roPts = roCache[r]; roFor = r; } drawRoro(); fetchRoro().then(() => { if(page.classList.contains('ro')) drawRoro(); }); }});
