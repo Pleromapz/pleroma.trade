@@ -65,8 +65,8 @@ const IC = {
   live: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a4.5 4.5 0 0 0 0 7M15.5 8.5a4.5 4.5 0 0 1 0 7"/></svg>',
   done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>'
 };
-/* amène l'élément juste sous la barre du haut, pour que le changement se voie tout de suite */
-function goTo(el) { requestAnimationFrame(() => { if (!el) return; const nav = document.querySelector('nav'); const y = el.getBoundingClientRect().top + window.scrollY - ((nav && nav.offsetHeight) || 70) - 16; window.scrollTo({top: Math.max(0, y), behavior: 'smooth'}); }); }
+/* changement d'écran : on repart toujours du haut de la page */
+function goTo() { window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); }
 function pick(k) {
   view = k; want = k; save();
   sync(); goTo(back);
@@ -133,4 +133,36 @@ document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click
 }, 30)));
 wasTA = isTA(); want = view;
 run();
+
+/* 3) Chaque changement de page ou d'écran ramène tout en haut, immédiatement.
+   Le défilement « doux » du site pouvait s'interrompre en route et laisser la page en bas. */
+{
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  /* sans ça, le navigateur peut « suivre » un bloc qui change de taille et redescendre un peu la page */
+  { const st = document.createElement('style'); st.textContent = 'html,body{overflow-anchor:none}'; document.head.appendChild(st); }
+  const native = window.scrollTo.bind(window), root = document.documentElement;
+  const instantTop = () => { const pb = root.style.scrollBehavior; root.style.scrollBehavior = 'auto'; native(0, 0); root.style.scrollBehavior = pb; };
+  /* pendant un court instant après un changement d'écran, la page reste collée en haut
+     (le contenu qui se charge ou le défilement doux ne peuvent plus la faire redescendre) ;
+     le moindre geste de l'utilisateur (molette, doigt, clavier, clic) rend la main aussitôt */
+  let lockUntil = 0;
+  const hold = () => { if (Date.now() < lockUntil && window.scrollY !== 0) instantTop(); };
+  window.addEventListener('scroll', hold, {passive: true});
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, () => { lockUntil = 0; }, {passive: true, capture: true}));
+  const nativeSIV = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function () { lockUntil = 0; return nativeSIV.apply(this, arguments); };
+  window.scrollTo = function (a, b) {
+    const top = (a === 0 && (b === 0 || b === undefined)) || (a && typeof a === 'object' && !a.left && (a.top === 0) && a.behavior !== 'smooth');
+    if (top) { lockUntil = Date.now() + 700; instantTop(); requestAnimationFrame(instantTop); return; }
+    lockUntil = 0;
+    return native.apply(window, arguments);
+  };
+  /* changement d'écran dans l'espace membre (RORO, GEX, Macro, Analyses techniques…) */
+  const vp = document.getElementById('p-vip');
+  if (vp && window.MutationObserver) {
+    const sig = () => ['hub', 'gx', 'mc', 'ro', 'ta-choice', 'ta-in'].filter(c => vp.classList.contains(c)).join();
+    let last = sig();
+    new MutationObserver(() => { const s = sig(); if (s !== last) { last = s; window.scrollTo(0, 0); } }).observe(vp, {attributes: true, attributeFilter: ['class']});
+  }
+}
 }
