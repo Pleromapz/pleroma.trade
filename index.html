@@ -11,12 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=39">
 <link rel="stylesheet" href="vip.css?v=40">
-<link rel="stylesheet" href="tuto.css?v=39">
+<link rel="stylesheet" href="tuto.css?v=40">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
 <script src="app.js?v=39" defer></script>
 <script src="vip.js?v=39" defer></script>
-<script src="tuto.js?v=39" defer></script>
+<script src="tuto.js?v=40" defer></script>
 <script src="stats.js?v=43" defer></script>
 <script src="offers.js?v=1" defer></script>
 <script src="proofs.js?v=1" defer></script>
@@ -124,6 +124,60 @@
   <div class="wrap">
     <a href="#" class="back" data-i18n-back></a>
     <div class="head"><div><div class="eyebrow" data-i18n="stats.eyebrow"></div><h2 data-i18n="stats.title"></h2><p class="lead" data-i18n="stats.lead"></p></div></div>
+  <div class="tu stu" data-l="fr">
+    <div class="tu-s">
+      <h3 class="t">Pourquoi chaque analyse technique est accompagnée d’une courbe en cloche ?</h3>
+      <p class="lead">Autour d'un niveau important, le prix ne s'arrête jamais pile au même endroit : il se disperse. Cette dispersion suit une forme bien connue des mathématiciens, la loi normale. La plupart des réactions se font près du centre, très peu loin de lui. Lance la simulation pour le voir de tes yeux.</p>
+      <div class="sim">
+        <div>
+          <div class="fig2"><svg class="bell" role="img" aria-label="Courbe en cloche avec les points simulés et les bandes 68, 95 et 99,7 pour cent"></svg></div>
+          <div class="simbtn"><button type="button" class="b2 run">Simuler 1 000 réactions de prix</button><button type="button" class="b2 g reset">Effacer</button></div>
+        </div>
+        <div class="cnt">
+          <div><span><small>Dans la zone (±1σ)</small><b class="c1">–</b></span><em>théorie 68,3 %</em></div>
+          <div><span><small>Dans l'extension (±2σ)</small><b class="c2">–</b></span><em>théorie 95,4 %</em></div>
+          <div><span><small>Avant la limite (±3σ)</small><b class="c3">–</b></span><em>théorie 99,7 %</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="tu-s">
+      <h3 class="t">Pourquoi c'est solide mathématiquement</h3>
+      <p class="lead">Rien n'est placé « au feeling ». Tout découle d'une seule mesure et de règles statistiques utilisées partout, de la physique à la gestion des risques des banques.</p>
+      <div class="cards">
+        <div class="card"><div class="n">TCL</div><h4>Le théorème central limite</h4><p>Le prix est le résultat de milliers d'ordres indépendants. Quand on additionne beaucoup de petites décisions, leur somme tend vers une loi normale. C'est l'un des résultats les plus robustes des mathématiques.</p></div>
+        <div class="card"><div class="n">68 · 95 · 99,7</div><h4>La règle des trois sigmas</h4><p>Pour une loi normale, 68 % des valeurs tombent à ±1 écart-type (σ) du centre, 95 % à ±2σ et 99,7 % à ±3σ. Nos trois niveaux reprennent exactement ces seuils.</p></div>
+        <div class="card"><div class="n">1 σ</div><h4>Une seule mesure, zéro arbitraire</h4><p>La hauteur de la zone fixe σ (σ = hauteur ÷ 2). L'extension et la limite en découlent automatiquement. Même méthode, chaque jour, sur chaque actif : c'est objectif et reproductible.</p></div>
+      </div>
+      <p class="honest"><b>Ce que les maths ne promettent pas :</b> les marchés connaissent parfois des mouvements plus violents que la loi normale ne le prévoit. C'est justement pour ça que la limite à 99,7 % sert de seuil d'invalidation. Un cadre statistique te donne une probabilité et un plan, jamais une certitude.</p>
+    </div>
+  </div>
+  <div class="tu stu" data-l="en">
+    <div class="tu-s">
+      <h3 class="t">Why every technical analysis comes with a bell curve</h3>
+      <p class="lead">Around a key level, price never stops at exactly the same spot: it spreads out. That spread follows a shape mathematicians know well, the normal distribution. Most reactions happen near the centre, very few far from it. Run the simulation to see it for yourself.</p>
+      <div class="sim">
+        <div>
+          <div class="fig2"><svg class="bell" role="img" aria-label="Bell curve with simulated points and the 68, 95 and 99.7 percent bands"></svg></div>
+          <div class="simbtn"><button type="button" class="b2 run">Simulate 1,000 price reactions</button><button type="button" class="b2 g reset">Clear</button></div>
+        </div>
+        <div class="cnt">
+          <div><span><small>Inside the zone (±1σ)</small><b class="c1">–</b></span><em>theory 68.3%</em></div>
+          <div><span><small>Inside the extension (±2σ)</small><b class="c2">–</b></span><em>theory 95.4%</em></div>
+          <div><span><small>Before the limit (±3σ)</small><b class="c3">–</b></span><em>theory 99.7%</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="tu-s">
+      <h3 class="t">Why it is mathematically sound</h3>
+      <p class="lead">Nothing is placed by gut feeling. Everything comes from a single measurement and statistical rules used everywhere, from physics to bank risk management.</p>
+      <div class="cards">
+        <div class="card"><div class="n">CLT</div><h4>The central limit theorem</h4><p>Price is the outcome of thousands of independent orders. When you add up many small decisions, their sum tends towards a normal distribution. It is one of the most robust results in mathematics.</p></div>
+        <div class="card"><div class="n">68 · 95 · 99.7</div><h4>The three-sigma rule</h4><p>For a normal distribution, 68% of values fall within ±1 standard deviation (σ) of the centre, 95% within ±2σ and 99.7% within ±3σ. Our three levels use exactly these thresholds.</p></div>
+        <div class="card"><div class="n">1 σ</div><h4>One measurement, nothing arbitrary</h4><p>The zone height sets σ (σ = height ÷ 2). The extension and the limit follow automatically. Same method, every day, on every asset: objective and repeatable.</p></div>
+      </div>
+      <p class="honest"><b>What the maths does not promise:</b> markets sometimes move more violently than the normal distribution predicts. That is exactly why the 99.7% limit is the invalidation level. A statistical framework gives you a probability and a plan, never a certainty.</p>
+    </div>
+  </div>
     <div class="statgrid two">
       <div class="tile" id="tCount"><div class="l"></div><div class="v">–</div><div class="d"></div></div>
       <div class="tile" id="tAssets"><div class="l"></div><div class="v">–</div><div class="d"></div></div>
@@ -228,31 +282,6 @@
       </div>
       <p class="note">Exemple : GBP/USD (6B1), unité de temps 15 minutes.</p>
     </div>
-    <div class="tu-s">
-      <h3 class="t">Pourquoi une courbe en cloche ?</h3>
-      <p class="lead">Autour d'un niveau important, le prix ne s'arrête jamais pile au même endroit : il se disperse. Cette dispersion suit une forme bien connue des mathématiciens, la loi normale. La plupart des réactions se font près du centre, très peu loin de lui. Lance la simulation pour le voir de tes yeux.</p>
-      <div class="sim">
-        <div>
-          <div class="fig2"><svg class="bell" role="img" aria-label="Courbe en cloche avec les points simulés et les bandes 68, 95 et 99,7 pour cent"></svg></div>
-          <div class="simbtn"><button type="button" class="b2 run">Simuler 1 000 réactions de prix</button><button type="button" class="b2 g reset">Effacer</button></div>
-        </div>
-        <div class="cnt">
-          <div><span><small>Dans la zone (±1σ)</small><b class="c1">–</b></span><em>théorie 68,3 %</em></div>
-          <div><span><small>Dans l'extension (±2σ)</small><b class="c2">–</b></span><em>théorie 95,4 %</em></div>
-          <div><span><small>Avant la limite (±3σ)</small><b class="c3">–</b></span><em>théorie 99,7 %</em></div>
-        </div>
-      </div>
-    </div>
-    <div class="tu-s">
-      <h3 class="t">Pourquoi c'est solide mathématiquement</h3>
-      <p class="lead">Rien n'est placé « au feeling ». Tout découle d'une seule mesure et de règles statistiques utilisées partout, de la physique à la gestion des risques des banques.</p>
-      <div class="cards">
-        <div class="card"><div class="n">TCL</div><h4>Le théorème central limite</h4><p>Le prix est le résultat de milliers d'ordres indépendants. Quand on additionne beaucoup de petites décisions, leur somme tend vers une loi normale. C'est l'un des résultats les plus robustes des mathématiques.</p></div>
-        <div class="card"><div class="n">68 · 95 · 99,7</div><h4>La règle des trois sigmas</h4><p>Pour une loi normale, 68 % des valeurs tombent à ±1 écart-type (σ) du centre, 95 % à ±2σ et 99,7 % à ±3σ. Nos trois niveaux reprennent exactement ces seuils.</p></div>
-        <div class="card"><div class="n">1 σ</div><h4>Une seule mesure, zéro arbitraire</h4><p>La hauteur de la zone fixe σ (σ = hauteur ÷ 2). L'extension et la limite en découlent automatiquement. Même méthode, chaque jour, sur chaque actif : c'est objectif et reproductible.</p></div>
-      </div>
-      <p class="honest"><b>Ce que les maths ne promettent pas :</b> les marchés connaissent parfois des mouvements plus violents que la loi normale ne le prévoit. C'est justement pour ça que la limite à 99,7 % sert de seuil d'invalidation. Un cadre statistique te donne une probabilité et un plan, jamais une certitude.</p>
-    </div>
   </div>
   <div class="tu" data-l="en">
     <div class="tu-s">
@@ -262,31 +291,6 @@
         <ol class="keys"></ol>
       </div>
       <p class="note">Example: GBP/USD (6B1), 15-minute timeframe.</p>
-    </div>
-    <div class="tu-s">
-      <h3 class="t">Why a bell curve?</h3>
-      <p class="lead">Around a key level, price never stops at exactly the same spot: it spreads out. That spread follows a shape mathematicians know well, the normal distribution. Most reactions happen near the centre, very few far from it. Run the simulation to see it for yourself.</p>
-      <div class="sim">
-        <div>
-          <div class="fig2"><svg class="bell" role="img" aria-label="Bell curve with simulated points and the 68, 95 and 99.7 percent bands"></svg></div>
-          <div class="simbtn"><button type="button" class="b2 run">Simulate 1,000 price reactions</button><button type="button" class="b2 g reset">Clear</button></div>
-        </div>
-        <div class="cnt">
-          <div><span><small>Inside the zone (±1σ)</small><b class="c1">–</b></span><em>theory 68.3%</em></div>
-          <div><span><small>Inside the extension (±2σ)</small><b class="c2">–</b></span><em>theory 95.4%</em></div>
-          <div><span><small>Before the limit (±3σ)</small><b class="c3">–</b></span><em>theory 99.7%</em></div>
-        </div>
-      </div>
-    </div>
-    <div class="tu-s">
-      <h3 class="t">Why it is mathematically sound</h3>
-      <p class="lead">Nothing is placed by gut feeling. Everything comes from a single measurement and statistical rules used everywhere, from physics to bank risk management.</p>
-      <div class="cards">
-        <div class="card"><div class="n">CLT</div><h4>The central limit theorem</h4><p>Price is the outcome of thousands of independent orders. When you add up many small decisions, their sum tends towards a normal distribution. It is one of the most robust results in mathematics.</p></div>
-        <div class="card"><div class="n">68 · 95 · 99.7</div><h4>The three-sigma rule</h4><p>For a normal distribution, 68% of values fall within ±1 standard deviation (σ) of the centre, 95% within ±2σ and 99.7% within ±3σ. Our three levels use exactly these thresholds.</p></div>
-        <div class="card"><div class="n">1 σ</div><h4>One measurement, nothing arbitrary</h4><p>The zone height sets σ (σ = height ÷ 2). The extension and the limit follow automatically. Same method, every day, on every asset: objective and repeatable.</p></div>
-      </div>
-      <p class="honest"><b>What the maths does not promise:</b> markets sometimes move more violently than the normal distribution predicts. That is exactly why the 99.7% limit is the invalidation level. A statistical framework gives you a probability and a plan, never a certainty.</p>
     </div>
   </div>
   </div>
