@@ -65,9 +65,11 @@ const IC = {
   live: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a4.5 4.5 0 0 0 0 7M15.5 8.5a4.5 4.5 0 0 1 0 7"/></svg>',
   done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>'
 };
+/* amène l'élément juste sous la barre du haut, pour que le changement se voie tout de suite */
+function goTo(el) { requestAnimationFrame(() => { if (!el) return; const nav = document.querySelector('nav'); const y = el.getBoundingClientRect().top + window.scrollY - ((nav && nav.offsetHeight) || 70) - 16; window.scrollTo({top: Math.max(0, y), behavior: 'smooth'}); }); }
 function pick(k) {
   view = k; want = k; save();
-  sync(); window.scrollTo(0, 0);
+  sync(); goTo(back);
 }
 function drawChoice() {
   if (!choice) return;
@@ -102,7 +104,7 @@ function sync() {
   if (!choice) {
     choice = E('div'); choice.id = 'mTaChoice';
     back = E('button', 'mback', t('back')); back.id = 'mTaBack'; back.type = 'button';
-    back.addEventListener('click', () => { view = null; save(); sync(); window.scrollTo(0, 0); });
+    back.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); view = null; want = null; save(); sync(); goTo(choice); });
     vipBox.before(choice); vipBox.before(back);
   }
   back.textContent = t('back');
