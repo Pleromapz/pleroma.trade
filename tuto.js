@@ -44,6 +44,9 @@ if (page) {
   });
 }
 
+/* simulation de la courbe en cloche, en haut de la page Statistiques */
+document.querySelectorAll('#p-stats .tu').forEach(tu => setupSim(tu, tu.dataset.l === 'en' ? 'en' : 'fr'));
+
 function setupSim(tu, l) {
   const s = tu.querySelector('.bell'); if (!s) return;
   const c = [1, 2, 3].map(k => tu.querySelector('.c' + k));
