@@ -247,7 +247,7 @@ function card(a){
   body.appendChild(vEl('h3','', a.title || ''));
   body.appendChild(vEl('div','an-time', V('vip.posted') + ' ' + fmtFull(a.created_at)));
   if(a.status==='terminee' && a.closed_at) body.appendChild(vEl('div','an-time', V('vip.closed') + ' ' + fmtFull(a.closed_at)));
-  /* L'avertissement standard publié depuis l'artéfact (en français) est affiché dans la langue choisie */
+  /* L'avertissement standard publié depuis l'artéfacte (en français) est affiché dans la langue choisie */
   /* + mention légale, en petit et en italique, sous l'avertissement standard (anciennes et nouvelles analyses) */
   if(a.description){
     const d = a.description.trim(), std = d === VT.fr['an.warn'] || d === VT.fr['an.warn'] + '\n\n' + VT.fr['an.legal'];
@@ -382,7 +382,8 @@ function histView(target, all, f, redraw){
 
 /* ----- page Preuves : historique public ----- */
 async function loadPub(){
-  if(!sb || pubLoading) return;
+  if(pubLoading) return;
+  if(!sb){ pubFailed = true; return; }   /* bibliothèque non chargée (bloqueur, réseau) : message d'erreur au lieu d'une boucle */
   pubLoading = true; pubFailed = false; renderPub();
   const { data, error } = await sb.from('analyses')
     .select('id,created_at,title,asset,timeframe,description,status,result,closed_at,zones')
