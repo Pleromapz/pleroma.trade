@@ -134,7 +134,7 @@ window.PleromaRoro = (() => {
     const gap = W < 600 ? 36 : 90, t1 = tL + (tL - t0) * gap / Math.max(1, W - pl - pr - gap);
     const X = ts => pl + (Date.parse(ts) - t0) / (t1 - t0) * (W - pl - pr);
     /* échelle resserrée (±2,5) pour bien lire les niveaux, élargie seulement si une valeur dépasse */
-    const YM = Math.max(2.5, Math.ceil(Math.max(...P.map(p => Math.abs(+(p.score_w != null ? p.score_w : p.score) || 0))) * 2) / 2);
+    const YM = Math.max(2.5, Math.ceil(Math.max(...P.map(p => Math.abs(+p.score || 0))) * 2) / 2);
     const Y = val => pt + (YM - Math.max(-YM, Math.min(YM, val))) / (2 * YM) * (H - pt - pb);
     /* bandes de plus en plus marquées vers les extrêmes */
     [[1, 1.5, .05], [1.5, 1.75, .09], [1.75, YM, .15]].forEach(([lo, hi, op]) => svg.appendChild(S('rect', {x: pl, y: Y(hi), width: W - pl - pr, height: Y(lo) - Y(hi), fill: C.on, opacity: op})));
@@ -156,15 +156,15 @@ window.PleromaRoro = (() => {
       const ov = E('div', 'prlk'), bx = E('div'), bb = E('b'); bb.innerHTML = LOCK; bb.appendChild(document.createTextNode(t.lkT)); bx.appendChild(bb);
       const ca = E('a', '', t.lkB); ca.href = opts.href || '#offres'; bx.appendChild(ca); ov.appendChild(bx); wr.appendChild(ov);
     }
-    gC.appendChild(S('path', {d: path('score_w', true), fill: 'none', stroke: C.vio2, 'stroke-width': 2.2}));
+    gC.appendChild(S('path', {d: path('score', true), fill: 'none', stroke: C.vio2, 'stroke-width': 2.2}));
     /* repère à chaque entrée dans un extrême (Euphorie excessive / Panique) */
-    let inX = 0; P.forEach(p => { const val = p.score_w != null ? +p.score_w : +p.score, xz = val >= 1.75 ? 1 : val <= -2 ? -1 : 0;
+    let inX = 0; P.forEach(p => { const val = +p.score, xz = val >= 1.75 ? 1 : val <= -2 ? -1 : 0;
       if (xz && xz !== inX) { const m = S('circle', {cx: X(p.ts), cy: Y(val), r: 5.5, fill: xz > 0 ? C.on : C.off, stroke: '#fff', 'stroke-width': 1.5}); const ti = S('title', {}); ti.textContent = t.st.mk + ' : ' + t[xz > 0 ? 'eu' : 'pa']; m.appendChild(ti); gC.appendChild(m); }
       inX = xz; });
     if (pr <= 40) LV.forEach(([v, k]) => { const sp = E('span', '', (v > 0 ? '+' : '') + String(v).replace('.', L === 'en' ? '.' : ',') + ' ' + t[k]); sp.style.color = v > 0 ? C.on : C.off; lvTxt.appendChild(sp); });
     const wy = E('div', 'prwhy'); wy.appendChild(E('b', '', t.why[0])); wy.appendChild(E('p', '', t.why[1])); c2.appendChild(wy);
     /* statistiques sur l'historique journalier : fréquence de chaque niveau et retour en zone neutre */
-    const D = (opts.daily || []).map(r => [r[0], r[1] != null ? +r[1] : +r[2]]).filter(r => isFinite(r[1]));
+    const D = (opts.daily || []).map(r => [r[0], r[2] != null ? +r[2] : +r[1]]).filter(r => isFinite(r[1]));
     if (D.length > 20) {
       const c3 = E('div', 'prc'); w.appendChild(c3);
       c3.appendChild(E('h3', 'prsh', t.st.t)); c3.appendChild(E('p', 'prss', t.st.s.replace('{y}', D[0][0].slice(0, 4))));
@@ -186,7 +186,7 @@ window.PleromaRoro = (() => {
           if (waits.length && Math.abs(lv) > 1) { const avg = Math.round(waits.reduce((a, b) => a + b, 0) / waits.length * 10) / 10; box.appendChild(avg <= 1 && !locked ? E('div', 'prse', t.st.back1) : sent(t.st.back, '{d}', avg.toLocaleString(loc))); } }
         grid.appendChild(box); });
     }
-    const cur = S('circle', {r: 4, fill: '#fff', stroke: C.vio, 'stroke-width': 2, cx: X(last.ts), cy: Y(last.score_w != null ? +last.score_w : s)}); gC.appendChild(cur);
+    const cur = S('circle', {r: 4, fill: '#fff', stroke: C.vio, 'stroke-width': 2, cx: X(last.ts), cy: Y(s)}); gC.appendChild(cur);
     if (locked) return;
     /* info au survol */
     const tip = E('div', 'prtip'); wr.appendChild(tip);
@@ -194,7 +194,7 @@ window.PleromaRoro = (() => {
     const move = ev => { const rc = svg.getBoundingClientRect(); const x = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - rc.left) / rc.width * W;
       let best = P[0], bd = 1e9; P.forEach(p => { const dd = Math.abs(X(p.ts) - x); if (dd < bd) { bd = dd; best = p; } });
       const bx = X(best.ts); vl.setAttribute('x1', bx); vl.setAttribute('x2', bx); vl.setAttribute('display', '');
-      tip.style.display = 'block'; tip.style.left = bx / W * 100 + '%'; const bv = best.score_w != null ? +best.score_w : +best.score; tip.style.top = Y(bv) / H * 100 + '%';
+      tip.style.display = 'block'; tip.style.left = bx / W * 100 + '%'; const bv = +best.score; tip.style.top = Y(bv) / H * 100 + '%';
       tip.textContent = new Date(best.ts).toLocaleString(loc, t1 - t0 > 200 * 864e5 ? {day: 'numeric', month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) + ' · ' + fmtN(bv, L); };
     const out = () => { tip.style.display = 'none'; vl.setAttribute('display', 'none'); };
     svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, {passive: true}); svg.addEventListener('mouseleave', out); svg.addEventListener('touchend', out);
