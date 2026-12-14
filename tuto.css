@@ -79,3 +79,5 @@ html[lang="en"] [data-l="fr"],html:not([lang="en"]) [data-l="en"]{display:none!i
 /* courbe en cloche en haut de la page Statistiques */
 .stu{border-bottom:1px solid var(--line);margin-bottom:clamp(28px,4vw,44px)}
 .stu .tu-s:first-child{padding-top:clamp(10px,2vw,20px)}
+.stu .fig2,.stu .cnt div,.stu .cards .card{border-color:rgba(148,70,224,.55);box-shadow:0 0 0 1px rgba(148,70,224,.12),0 10px 34px -18px rgba(148,70,224,.6)}
+.stu .tu-s+.tu-s{border-top-color:rgba(148,70,224,.55)}
