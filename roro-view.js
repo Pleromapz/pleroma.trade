@@ -134,7 +134,7 @@ window.PleromaRoro = (() => {
     const gap = W < 600 ? 36 : 90, t1 = tL + (tL - t0) * gap / Math.max(1, W - pl - pr - gap);
     const X = ts => pl + (Date.parse(ts) - t0) / (t1 - t0) * (W - pl - pr);
     /* échelle resserrée (±2,5) pour bien lire les niveaux, élargie seulement si une valeur dépasse */
-    const YM = Math.max(2.5, Math.ceil(Math.max(...P.map(p => Math.abs(+p.score || 0))) * 2) / 2);
+    const YM = Math.max(2.5, Math.ceil(Math.max(...P.map(p => Math.max(Math.abs(+p.score || 0), Math.abs(+p.score_w || 0)))) * 2) / 2);
     const Y = val => pt + (YM - Math.max(-YM, Math.min(YM, val))) / (2 * YM) * (H - pt - pb);
     /* bandes de plus en plus marquées vers les extrêmes */
     [[1, 1.5, .05], [1.5, 1.75, .09], [1.75, YM, .15]].forEach(([lo, hi, op]) => svg.appendChild(S('rect', {x: pl, y: Y(hi), width: W - pl - pr, height: Y(lo) - Y(hi), fill: C.on, opacity: op})));
