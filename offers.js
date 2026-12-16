@@ -142,7 +142,8 @@ function patchTexts(){
 .of-steps span{font-size:13px;color:var(--muted);line-height:1.5}
 .of-tl p{display:flex;gap:10px;align-items:center;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--violet-2)}
 .of-tl p svg{width:17px;height:17px;flex:0 0 auto}
-.of-sec{max-width:920px;margin:20px auto 0;display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:14px 18px}
+.of-sec{max-width:920px;margin:24px auto 0;display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(124,255,160,.7);border-radius:12px;padding:14px 18px;
+  background:radial-gradient(120% 160% at 0% 0%,rgba(124,255,160,.10),rgba(124,255,160,0) 55%),var(--bg2);box-shadow:0 0 0 1px rgba(124,255,160,.3),0 10px 40px -12px rgba(124,255,160,.5)}
 .of-sec svg{width:20px;height:20px;flex:0 0 auto;color:#7CFFA0;margin-top:2px}
 .of-sec b{display:block;font:500 14px var(--sans);color:var(--text);margin-bottom:2px}
 .of-sec span{font-size:13px;line-height:1.55;color:var(--muted)}
