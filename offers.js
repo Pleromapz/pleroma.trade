@@ -32,6 +32,8 @@ fr:{
   'tlLock':'Vous gardez le tarif de votre souscription à vie, tant que votre abonnement reste actif.',
   'cmpT':'Comparer les offres','cmpF':'Contenu',
   'fine':'Tarif garanti à vie tant que l’abonnement reste actif, sans interruption. Si l’abonnement prend fin, une nouvelle souscription se fait au tarif alors affiché. Passage d’Essential à Elite : c’est le tarif Elite affiché le jour du changement qui s’applique, puis il est garanti de la même façon.',
+  'secT':'Paiement sécurisé par Stripe',
+  'secP':'Votre carte est saisie directement sur la page de Stripe, prestataire certifié au plus haut niveau de sécurité du secteur bancaire (PCI DSS niveau 1). Vos coordonnées bancaires ne passent jamais par Pleroma et ne sont jamais conservées par Pleroma.',
   'after':'Nouveaux tarifs en vigueur',
   'tile':'Les deux formules et leur comparatif.',
   'tileStats':'Activité, marchés suivis et amplitudes.',
@@ -63,6 +65,8 @@ en:{
   'tlLock':'You keep the price you subscribed at for life, as long as your subscription stays active.',
   'cmpT':'Compare plans','cmpF':'Content',
   'fine':'Price guaranteed for life as long as the subscription stays active without interruption. If the subscription ends, a new subscription is charged at the price shown at that time. Upgrading from Essential to Elite: the Elite price shown on the day of the change applies, then it is guaranteed in the same way.',
+  'secT':'Secure payment by Stripe',
+  'secP':'You enter your card directly on Stripe’s page, a provider certified to the highest security level of the banking industry (PCI DSS Level 1). Your bank details never go through Pleroma and are never stored by Pleroma.',
   'after':'New prices in effect',
   'tile':'Both plans side by side.',
   'tileStats':'Activity, markets covered and ranges.',
@@ -138,6 +142,10 @@ function patchTexts(){
 .of-steps span{font-size:13px;color:var(--muted);line-height:1.5}
 .of-tl p{display:flex;gap:10px;align-items:center;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--violet-2)}
 .of-tl p svg{width:17px;height:17px;flex:0 0 auto}
+.of-sec{max-width:920px;margin:20px auto 0;display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:14px 18px}
+.of-sec svg{width:20px;height:20px;flex:0 0 auto;color:#7CFFA0;margin-top:2px}
+.of-sec b{display:block;font:500 14px var(--sans);color:var(--text);margin-bottom:2px}
+.of-sec span{font-size:13px;line-height:1.55;color:var(--muted)}
 .of-fine{max-width:920px;margin:14px auto 0;font-size:11.5px;font-style:italic;color:var(--dim);text-align:center}
 #offersBox .cmp{max-width:920px;margin:56px auto 0}
 @media (max-width:620px){#offersBox .cmp table{min-width:0;font-size:14px}#offersBox .cmp th,#offersBox .cmp td{padding:13px 10px}}
@@ -195,6 +203,8 @@ function render(){
     bt.addEventListener('click', ()=>{ if(typeof openNotify === 'function') openNotify(p.id); });
     c.appendChild(bt); grid.appendChild(c);
   });
+  /* paiement sécurisé : la carte est saisie chez Stripe, jamais sur le site */
+  const sec = E('div','of-sec'); sec.innerHTML = LOCKI; const sx = E('div'); sx.append(E('b','',O('secT')), E('span','',O('secP'))); sec.appendChild(sx); box.appendChild(sec);
   /* 3) frise d'évolution des prix */
   if(launch){
     const tl = E('div','of-tl'); tl.appendChild(E('h4','',O('tlT')));
