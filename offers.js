@@ -31,7 +31,7 @@ fr:{
   'tl3t':'Ensuite','tl3d':'Hausses progressives au fil des nouveautés.',
   'tlLock':'Vous gardez le tarif de votre souscription à vie, tant que votre abonnement reste actif.',
   'cmpT':'Comparer les offres','cmpF':'Contenu',
-  'fine':'Tarif garanti à vie tant que l’abonnement reste actif, sans interruption. Une résiliation suivie d’une nouvelle souscription se fait au tarif en vigueur.',
+  'fine':'Tarif garanti à vie tant que l’abonnement reste actif, sans interruption. Si l’abonnement prend fin, une nouvelle souscription se fait au tarif alors affiché. Passage d’Essential à Elite : c’est le tarif Elite affiché le jour du changement qui s’applique, puis il est garanti de la même façon.',
   'after':'Nouveaux tarifs en vigueur',
   'tile':'Les deux formules et leur comparatif.',
   'tileStats':'Activité, marchés suivis et amplitudes.',
@@ -62,7 +62,7 @@ en:{
   'tl3t':'After that','tl3d':'Gradual increases as new features arrive.',
   'tlLock':'You keep the price you subscribed at for life, as long as your subscription stays active.',
   'cmpT':'Compare plans','cmpF':'Content',
-  'fine':'Price guaranteed for life as long as the subscription stays active without interruption. Cancelling and subscribing again is charged at the current price.',
+  'fine':'Price guaranteed for life as long as the subscription stays active without interruption. If the subscription ends, a new subscription is charged at the price shown at that time. Upgrading from Essential to Elite: the Elite price shown on the day of the change applies, then it is guaranteed in the same way.',
   'after':'New prices in effect',
   'tile':'Both plans side by side.',
   'tileStats':'Activity, markets covered and ranges.',
@@ -203,8 +203,8 @@ function render(){
     tl.appendChild(st);
     const pl = E('p'); pl.innerHTML = LOCKI; pl.appendChild(document.createTextNode(O('tlLock'))); tl.appendChild(pl);
     box.appendChild(tl);
-    box.appendChild(E('p','of-fine',O('fine')));
   }
+  box.appendChild(E('p','of-fine',O('fine')));
   /* 4) comparatif */
   const cmp = E('div','cmp'); cmp.appendChild(E('h3','',O('cmpT')));
   const wr = E('div','cmp-wrap'), tb = E('table'), th = E('thead'), tr = E('tr');
