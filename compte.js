@@ -7,7 +7,7 @@
 const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
 const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
 const TOKEN_KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
-const CGV_VERSION = 'v2-2026-12-12';
+const CGV_VERSION = 'v3-2026-12-16';
 const LAUNCH_END = Date.parse('2027-01-30T00:00:00+01:00');
 const PLAN_NAME = {essential: 'Essential', elite: 'Elite', private: 'Accès privé'};
 const priceOf = p => (Date.now() < LAUNCH_END ? {essential: 30, elite: 100} : {essential: 50, elite: 150})[p];
@@ -39,14 +39,20 @@ fr: {
   delPriv: ' Votre accès privé sera perdu.', delC2: 'Confirmez-vous la suppression définitive de votre compte ?', delYes: 'Oui, supprimer mon compte', delDone: 'Votre compte a été supprimé. À bientôt.',
   wdSent: 'Demande de rétractation {r} envoyée le {d}', wdSt: {pending: 'en cours de traitement', accepted: 'acceptée, remboursement en cours', refunded: 'remboursée', refused: 'refusée', canceled: 'annulée'},
   history: 'Historique de mon compte', noHist: 'Aucune action pour le moment.',
-  pendingSub: 'Souscription {p} enregistrée le {d}. Le paiement en ligne ouvre très bientôt : vous pourrez finaliser votre abonnement dès son ouverture.',
-  ev: {subscribe_consent: 'Souscription acceptée', upgrade_consent: 'Passage à Elite accepté', upgrade_request: 'Demande de passage à Elite', downgrade: 'Passage à Essential programmé', undo_change: 'Changement de formule annulé', cancel: 'Résiliation demandée', reactivate: 'Résiliation annulée', withdrawal_request: 'Demande de rétractation', withdrawal_accepted: 'Rétractation acceptée', withdrawal_refunded: 'Remboursement effectué', refund: 'Remboursement effectué', withdrawal_refused: 'Rétractation refusée'},
+  billT: 'Carte et factures', billP: 'Changer de carte bancaire, télécharger vos factures.',
+  payProb: 'Le dernier paiement a échoué. Mettez à jour votre carte avec « Carte et factures » pour garder votre accès.',
+  lockL: 'Tarif de lancement garanti tant que votre abonnement reste actif.', lockS: 'Tarif garanti tant que votre abonnement reste actif.',
+  payOkT: 'Paiement reçu', payOk: 'Activation de votre abonnement…', payDone: 'Votre abonnement {p} est actif. La confirmation de commande vous est envoyée par e-mail.', payWait: 'Votre paiement est bien reçu. L’activation peut prendre une minute : rouvrez « Abonnement » dans un instant.',
+  payCanT: 'Paiement annulé', payCan: 'Aucun montant n’a été prélevé. Vous pouvez reprendre la commande quand vous voulez depuis la page Offres.',
+  toPay: 'Acceptation enregistrée (n° {n}). Redirection vers la page de paiement sécurisée…',
+  upDone: 'Vous êtes passé à Elite. Montant payé aujourd’hui pour la fin de la période en cours : {v} €. Ensuite : {p} € par mois, à partir du {d}. Une confirmation vous est envoyée par e-mail.',
+  ev: {subscribed: 'Abonnement payé', renewal: 'Échéance payée', payment_failed: 'Paiement refusé', upgrade: 'Passage à Elite', subscription_ended: 'Abonnement terminé', subscribe_consent: 'Souscription acceptée', upgrade_consent: 'Passage à Elite accepté', upgrade_request: 'Demande de passage à Elite', downgrade: 'Passage à Essential programmé', undo_change: 'Changement de formule annulé', cancel: 'Résiliation demandée', reactivate: 'Résiliation annulée', withdrawal_request: 'Demande de rétractation', withdrawal_accepted: 'Rétractation acceptée', withdrawal_refunded: 'Remboursement effectué', refund: 'Remboursement effectué', withdrawal_refused: 'Rétractation refusée'},
   back: 'Retour', cont: 'Continuer', close: 'Fermer', last: 'Dernière confirmation', yes: 'Oui, je confirme', no: 'Non, revenir',
   upC1: 'Vous allez être redirigé vers la page des offres pour souscrire à Elite. Votre accès Essential reste actif en attendant.',
   upC2: 'Confirmez-vous vouloir passer à Elite ?',
-  downC1: 'Vous gardez l’accès Elite jusqu’au {d}. À cette date, votre abonnement passe à Essential, facturé {v} € par mois, et vous n’aurez plus accès aux analyses macroéconomiques, au Gamma exposure ni au RORO Index.',
+  downC1: 'Vous gardez l’accès Elite jusqu’au {d}. À cette date, votre abonnement passe à Essential, au prix Essential affiché aujourd’hui : {v} € par mois, puis garanti tant que l’abonnement reste actif. Vous n’aurez plus accès aux analyses macroéconomiques, au Gamma exposure ni au RORO Index.',
   downC2: 'Confirmez-vous le passage à Essential à partir du {d} ?',
-  cancelC1: 'Votre abonnement {p} prendra fin le {d}. Vous gardez l’accès jusqu’à cette date, puis plus aucun paiement ne sera prélevé. Vous pourrez annuler cette résiliation avant cette date.',
+  cancelC1: 'Votre abonnement {p} prendra fin le {d}. Vous gardez l’accès jusqu’à cette date, puis plus aucun paiement ne sera prélevé. Vous pourrez annuler cette résiliation avant cette date et garder votre tarif actuel. Une fois l’abonnement terminé, une nouvelle souscription se fera au tarif alors affiché.',
   cancelC2: 'Confirmez-vous la résiliation de votre abonnement {p} ?', cancelYes: 'Oui, je résilie',
   wdC1: 'Vous pouvez vous rétracter sans donner de motif. Comme vous avez demandé un accès immédiat, la part déjà utilisée (au prorata des jours écoulés) reste due : le reste vous est remboursé sous 14 jours maximum, sur le même moyen de paiement. Votre accès prend fin dès l’acceptation de la demande.',
   wdReason: 'Motif (facultatif)', wdC2: 'Confirmez-vous vouloir vous rétracter de votre abonnement {p} ?', wdYes: 'Confirmer la rétractation',
@@ -54,15 +60,15 @@ fr: {
   done: 'C’est enregistré.',
   already: 'Vous êtes déjà abonné à {p}.', alreadyPriv: 'Vous avez un accès privé : tout le contenu est déjà inclus.', manageBtn: 'Gérer mon abonnement',
   subT2: 'Souscrire à {p}', upT2: 'Passer à Elite',
-  recap: 'Abonnement {p} : {v} € TTC par mois, renouvelé automatiquement chaque mois jusqu’à résiliation. Résiliable à tout moment depuis « Abonnement », sans frais : l’accès continue jusqu’à la fin de la période payée. Droit de rétractation de 14 jours.',
-  recapUp: 'Passage de votre abonnement Essential à Elite : {v} € TTC par mois, renouvelé automatiquement chaque mois jusqu’à résiliation. Résiliable à tout moment depuis « Abonnement », sans frais. Le montant dû pour le mois en cours vous sera indiqué avant le paiement.',
+  recap: 'Abonnement {p} : {v} € TTC par mois, renouvelé automatiquement chaque mois jusqu’à résiliation. Ce prix est garanti à vie tant que votre abonnement reste actif, même si les tarifs augmentent. S’il prend fin, une nouvelle souscription se fera au tarif alors affiché. Résiliable à tout moment depuis « Abonnement », sans frais : l’accès continue jusqu’à la fin de la période payée. Droit de rétractation de 14 jours.',
+  recapUp: 'Passage immédiat de votre abonnement Essential à Elite, au prix Elite affiché aujourd’hui : {v} € TTC par mois (votre prix Essential actuel ne s’applique plus). Vous payez maintenant la différence pour les jours restants jusqu’au {d}, calculée au prorata : environ {x} €. Ensuite, {v} € à chaque échéance, renouvelé automatiquement jusqu’à résiliation. Ce nouveau prix est garanti tant que votre abonnement reste actif. Résiliable à tout moment depuis « Abonnement », sans frais.',
   c_cgv: 'J’ai lu et j’accepte les conditions générales de vente (version {v}).',
   c_risk: 'J’ai lu l’avertissement : le contenu est fourni à titre informatif et éducatif, il ne constitue pas un conseil en investissement, et le trading comporte un risque élevé de perte pouvant dépasser le capital investi.',
   c_exec: 'Je demande à accéder au service immédiatement, avant la fin du délai de rétractation de 14 jours. Je reconnais que si je me rétracte, je devrai payer la part du service déjà fournie, calculée au prorata du prix.',
   readCgv: 'Lire les conditions générales de vente', checkAll: 'Cochez les trois cases pour continuer.',
   cgvT: 'Conditions générales de vente', cgvScroll: 'Faites défiler les conditions jusqu’en bas pour pouvoir cocher la première case.', cgvRead: '✓ Vous avez lu les conditions jusqu’au bout.', cgvLoad: 'Chargement des conditions…', cgvErr: 'Les conditions n’ont pas pu se charger. Rechargez la page puis réessayez.',
   verify: 'Vérifiez votre commande', order: 'Commander avec obligation de paiement', edit: 'Modifier',
-  okT: 'Acceptation enregistrée', okP: 'Votre acceptation est enregistrée le {d} (n° {n}). Le paiement en ligne ouvre très bientôt : vous pourrez finaliser votre abonnement dès son ouverture.',
+  okT: 'Acceptation enregistrée', upOrder: 'Passer à Elite et payer',
   proof: 'Empreinte de la preuve : {h}', fail: 'L’opération n’a pas pu aboutir : {m}'
 },
 en: {
@@ -91,14 +97,20 @@ en: {
   delPriv: ' Your private access will be lost.', delC2: 'Do you confirm the permanent deletion of your account?', delYes: 'Yes, delete my account', delDone: 'Your account has been deleted. See you soon.',
   wdSent: 'Withdrawal request {r} sent on {d}', wdSt: {pending: 'being processed', accepted: 'accepted, refund in progress', refunded: 'refunded', refused: 'refused', canceled: 'cancelled'},
   history: 'Account history', noHist: 'No activity yet.',
-  pendingSub: '{p} subscription recorded on {d}. Online payment opens very soon: you will be able to complete your subscription as soon as it does.',
-  ev: {subscribe_consent: 'Subscription accepted', upgrade_consent: 'Upgrade to Elite accepted', upgrade_request: 'Upgrade to Elite requested', downgrade: 'Switch to Essential scheduled', undo_change: 'Plan change undone', cancel: 'Cancellation requested', reactivate: 'Cancellation undone', withdrawal_request: 'Withdrawal requested', withdrawal_accepted: 'Withdrawal accepted', withdrawal_refunded: 'Refund made', withdrawal_refused: 'Withdrawal refused', refund: 'Refund made'},
+  billT: 'Card and invoices', billP: 'Change your bank card, download your invoices.',
+  payProb: 'The last payment failed. Update your card with “Card and invoices” to keep your access.',
+  lockL: 'Launch price guaranteed as long as your subscription stays active.', lockS: 'Price guaranteed as long as your subscription stays active.',
+  payOkT: 'Payment received', payOk: 'Activating your subscription…', payDone: 'Your {p} subscription is active. The order confirmation is being sent to you by email.', payWait: 'Your payment has been received. Activation can take a minute: reopen “Subscription” shortly.',
+  payCanT: 'Payment cancelled', payCan: 'Nothing has been charged. You can resume your order anytime from the plans page.',
+  toPay: 'Acceptance recorded (no. {n}). Redirecting to the secure payment page…',
+  upDone: 'You are now on Elite. Amount paid today for the rest of the current period: €{v}. Then €{p} per month, from {d}. A confirmation is being sent to you by email.',
+  ev: {subscribed: 'Subscription paid', renewal: 'Renewal paid', payment_failed: 'Payment declined', upgrade: 'Upgraded to Elite', subscription_ended: 'Subscription ended', subscribe_consent: 'Subscription accepted', upgrade_consent: 'Upgrade to Elite accepted', upgrade_request: 'Upgrade to Elite requested', downgrade: 'Switch to Essential scheduled', undo_change: 'Plan change undone', cancel: 'Cancellation requested', reactivate: 'Cancellation undone', withdrawal_request: 'Withdrawal requested', withdrawal_accepted: 'Withdrawal accepted', withdrawal_refunded: 'Refund made', withdrawal_refused: 'Withdrawal refused', refund: 'Refund made'},
   back: 'Back', cont: 'Continue', close: 'Close', last: 'Final confirmation', yes: 'Yes, I confirm', no: 'No, go back',
   upC1: 'You will be taken to the plans page to subscribe to Elite. Your Essential access stays active in the meantime.',
   upC2: 'Do you confirm you want to upgrade to Elite?',
-  downC1: 'You keep Elite access until {d}. On that date, your subscription moves to Essential, billed €{v} per month, and you will no longer have access to the macroeconomic analyses, Gamma exposure or the RORO Index.',
+  downC1: 'You keep Elite access until {d}. On that date, your subscription moves to Essential, at the Essential price shown today: €{v} per month, then guaranteed as long as the subscription stays active. You will no longer have access to the macroeconomic analyses, Gamma exposure or the RORO Index.',
   downC2: 'Do you confirm the switch to Essential from {d}?',
-  cancelC1: 'Your {p} subscription will end on {d}. You keep access until then, and no further payment will be taken. You can undo this cancellation before that date.',
+  cancelC1: 'Your {p} subscription will end on {d}. You keep access until then, and no further payment will be taken. You can undo this cancellation before that date and keep your current price. Once the subscription has ended, a new subscription will be at the price shown at that time.',
   cancelC2: 'Do you confirm the cancellation of your {p} subscription?', cancelYes: 'Yes, cancel it',
   wdC1: 'You can withdraw without giving a reason. As you asked for immediate access, the share already used (pro rata of the days elapsed) remains due: the rest is refunded within 14 days at most, to the same payment method. Your access ends once the request is accepted.',
   wdReason: 'Reason (optional)', wdC2: 'Do you confirm you want to withdraw from your {p} subscription?', wdYes: 'Confirm withdrawal',
@@ -106,15 +118,15 @@ en: {
   done: 'Saved.',
   already: 'You are already subscribed to {p}.', alreadyPriv: 'You have private access: all the content is already included.', manageBtn: 'Manage my subscription',
   subT2: 'Subscribe to {p}', upT2: 'Upgrade to Elite',
-  recap: '{p} subscription: €{v} per month including tax, renewed automatically every month until cancelled. Cancel anytime from “Subscription”, free of charge: access continues until the end of the paid period. 14-day right of withdrawal.',
-  recapUp: 'Upgrade of your Essential subscription to Elite: €{v} per month including tax, renewed automatically every month until cancelled. Cancel anytime from “Subscription”, free of charge. The amount due for the current month will be shown before payment.',
+  recap: '{p} subscription: €{v} per month including tax, renewed automatically every month until cancelled. This price is guaranteed for life as long as your subscription stays active, even if prices go up. If it ends, a new subscription will be at the price shown at that time. Cancel anytime from “Subscription”, free of charge: access continues until the end of the paid period. 14-day right of withdrawal.',
+  recapUp: 'Immediate upgrade of your Essential subscription to Elite, at the Elite price shown today: €{v} per month including tax (your current Essential price no longer applies). You pay now the difference for the days left until {d}, pro rata: about €{x}. Then €{v} at each renewal, renewed automatically until cancelled. This new price is guaranteed as long as your subscription stays active. Cancel anytime from “Subscription”, free of charge.',
   c_cgv: 'I have read and accept the terms of sale (version {v}).',
   c_risk: 'I have read the warning: the content is provided for information and education only, it is not investment advice, and trading involves a high risk of loss that may exceed the capital invested.',
   c_exec: 'I ask for immediate access to the service, before the end of the 14-day withdrawal period. I acknowledge that if I withdraw, I will pay for the share of the service already provided, pro rata of the price.',
   readCgv: 'Read the terms of sale (in French)', checkAll: 'Tick all three boxes to continue.',
   cgvT: 'Terms of sale (in French)', cgvScroll: 'Scroll the terms all the way down to be able to tick the first box.', cgvRead: '✓ You have read the terms to the end.', cgvLoad: 'Loading the terms…', cgvErr: 'The terms could not load. Reload the page and try again.',
   verify: 'Review your order', order: 'Order with obligation to pay', edit: 'Edit',
-  okT: 'Acceptance recorded', okP: 'Your acceptance was recorded on {d} (no. {n}). Online payment opens very soon: you will be able to complete your subscription as soon as it does.',
+  okT: 'Acceptance recorded', upOrder: 'Upgrade to Elite and pay',
   proof: 'Proof fingerprint: {h}', fail: 'The operation could not be completed: {m}'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
@@ -133,6 +145,15 @@ async function api(path, body) {
     : {method: 'POST', headers: {apikey: SB_KEY, Authorization: 'Bearer ' + tk.access_token, 'Content-Type': 'application/json'}, body: JSON.stringify(body)});
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch (e) {}
   if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('HTTP ' + r.status));
+  return j;
+}
+/* paiement et gestion de l'abonnement : fonction serveur stripe-pay (Stripe) */
+async function pay(action, body) {
+  const tk = token(); if (!tk) throw new Error('auth');
+  const r = await fetch(SB_URL + '/functions/v1/stripe-pay', {method: 'POST', headers: {apikey: SB_KEY, Authorization: 'Bearer ' + tk.access_token, 'Content-Type': 'application/json'}, body: JSON.stringify(Object.assign({action, lang: L()}, body || {}))});
+  const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch (e) {}
+  if (!r.ok || !j || j.error) throw new Error((j && j.error) || ('HTTP ' + r.status));
+  try { window.dispatchEvent(new Event('pleroma-account-changed')); } catch (e) {}
   return j;
 }
 const rpc = (n, b) => api('rpc/' + n, b || {}).then(r => { if (n !== 'my_account') { try { window.dispatchEvent(new Event('pleroma-account-changed')); } catch (e) {} } return r; });
@@ -381,9 +402,7 @@ function drawSub(m, a, ev, cs) {
   if (!plan) {
     card.appendChild(E('b', '', t('none'))); card.querySelector('b').style.fontSize = '17px';
     card.appendChild(E('div', 'acc-kv', t('noneP')));
-    const c = cs && cs[0];
     if (a.withdrawal) card.appendChild(wdLine(a.withdrawal));
-    if (c && !a.withdrawal && Date.now() - Date.parse(c.created_at) < 45 * 864e5) m.body.appendChild(E('div', 'acc-note', f('pendingSub', {p: PLAN_NAME[c.plan] || c.plan, d: fd(c.created_at)})));
     const row = E('div', 'acc-row'); row.appendChild(btn(t('seeOffers'), 'primary', () => { m.close(); location.hash = 'offres'; })); m.body.appendChild(row);
   } else if (plan === 'private') {
     const p = E('div', 'acc-plan'); p.append(E('b', '', t('priv')), E('span', 'acc-pill', t('stActive'))); card.appendChild(p);
@@ -394,6 +413,8 @@ function drawSub(m, a, ev, cs) {
     const kv = E('div', 'acc-kv');
     kv.textContent = f('perMonth', {v: a.price != null ? Number(a.price).toLocaleString(L() === 'en' ? 'en-US' : 'fr-FR') : priceOf(plan)}) + (a.started_at ? ' · ' + f('since', {d: fd(a.started_at)}) : '');
     card.appendChild(kv);
+    if (a.stripe) card.appendChild(E('div', 'acc-kv', t(a.price_kind === 'launch' ? 'lockL' : 'lockS')));
+    if (a.pay_problem) m.body.insertBefore(E('div', 'acc-note', t('payProb')), card);
     if (a.withdrawal) card.appendChild(wdLine(a.withdrawal));
     const row = E('div', 'acc-row'); const mg = btn(manageOpen ? t('hide') : t('manage'), manageOpen ? '' : 'primary', () => { manageOpen = !manageOpen; drawSub(m, a, ev, cs); }); row.appendChild(mg); card.appendChild(row);
     if (manageOpen) {
@@ -405,15 +426,16 @@ function drawSub(m, a, ev, cs) {
       box.appendChild(info);
       const act = E('div', 'acc-act'); act.style.marginTop = '14px'; box.appendChild(act);
       const ab = (title, sub, cls, fn) => { const b = E('button', cls || ''); b.type = 'button'; b.appendChild(document.createTextNode(title)); if (sub) b.appendChild(E('small', '', sub)); b.addEventListener('click', fn); act.appendChild(b); };
-      const after = async r => { const na = await rpc('sub_action', {p_action: r}); manageOpen = true; openSubWith(na); };
+      const after = async r => { await pay(r); const na = await rpc('my_account'); manageOpen = true; openSubWith(na); };
       if (!a.cancel_at_period_end) {
-        if (plan === 'essential') ab(t('upT'), t('upP'), 'up', () => confirm1(t('upT'), t('upC1'), async () => { await rpc('sub_action', {p_action: 'upgrade_request'}); cur && cur.close(); location.hash = 'offres'; window.scrollTo(0, 0); }));
+        if (plan === 'essential') ab(t('upT'), t('upP'), 'up', () => consentFlow('elite', 'upgrade', a));
         if (plan === 'elite' && !a.pending_plan) ab(t('downT'), t('downP'), '', () => confirm2(t('downT'), f('downC1', {d: fd(a.paid_until), v: priceOf('essential')}), f('downC2', {d: fd(a.paid_until)}), null, () => after('downgrade')));
         if (a.pending_plan) ab(t('undoT'), '', '', async () => { try { await after('undo_change'); } catch (e) { alertMsg(e); } });
         ab(t('cancelT'), t('cancelP'), 'bad', () => confirm2(t('cancelT'), f('cancelC1', {p: PLAN_NAME[plan], d: fd(a.paid_until)}), f('cancelC2', {p: PLAN_NAME[plan]}), t('cancelYes'), () => after('cancel'), {danger: true}));
       } else {
         ab(t('reactT'), '', 'up', async () => { try { await after('reactivate'); } catch (e) { alertMsg(e); } });
       }
+      if (a.has_billing) ab(t('billT'), t('billP'), '', async () => { try { const r = await pay('portal'); location.href = r.url; } catch (e) { alertMsg(e); } });
     }
   }
   /* bas du panneau : rétractation (pendant les 14 jours, libellé imposé par la loi) et suppression du compte */
@@ -490,9 +512,9 @@ async function subscribe(planId) {
   if (plan === 'private') return info(t('alreadyPriv'));
   if (plan === key) return info(f('already', {p: PLAN_NAME[key]}), true);
   if (plan === 'elite' && key === 'essential') {
-    return confirm2(t('downT'), f('downC1', {d: fd(a.paid_until), v: priceOf('essential')}), f('downC2', {d: fd(a.paid_until)}), null, async () => { const na = await rpc('sub_action', {p_action: 'downgrade'}); manageOpen = true; openSubWith(na); });
+    return confirm2(t('downT'), f('downC1', {d: fd(a.paid_until), v: priceOf('essential')}), f('downC2', {d: fd(a.paid_until)}), null, async () => { await pay('downgrade'); const na = await rpc('my_account'); manageOpen = true; openSubWith(na); });
   }
-  consentFlow(key, plan === 'essential' && key === 'elite' ? 'upgrade' : 'subscription');
+  consentFlow(key, plan === 'essential' && key === 'elite' ? 'upgrade' : 'subscription', a);
 }
 /* texte des CGV, repris de la page cgv.html (même texte que la version enregistrée) */
 let cgvP = null;
@@ -506,9 +528,17 @@ function loadCgv() {
   }).catch(e => { cgvP = null; throw e; });
   return cgvP.then(root => Array.from(root.cloneNode(true).childNodes).map(n => document.importNode(n, true)));
 }
-function consentFlow(key, kind) {
+/* estimation de la différence payée tout de suite lors du passage à Elite (même calcul que Stripe : au prorata du temps restant) */
+function proEstimate(a, v) {
+  const end = a && a.paid_until ? Date.parse(a.paid_until) : NaN, cur0 = a && a.price != null ? Number(a.price) : priceOf('essential');
+  if (!isFinite(end) || end <= Date.now()) return null;
+  const s = new Date(end); s.setMonth(s.getMonth() - 1);
+  const frac = Math.min(1, (end - Date.now()) / (end - s.getTime()));
+  return Math.max(0, (v - cur0) * frac).toLocaleString(L() === 'en' ? 'en-US' : 'fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+function consentFlow(key, kind, a) {
   const m = modal(), v = priceOf(key), name = PLAN_NAME[key];
-  const recap = f(kind === 'upgrade' ? 'recapUp' : 'recap', {p: name, v});
+  const recap = f(kind === 'upgrade' ? 'recapUp' : 'recap', {p: name, v, d: a && a.paid_until ? fd(a.paid_until) : '…', x: proEstimate(a, v) || '…'});
   const items = [['cgv', f('c_cgv', {v: CGV_VERSION})], ['risk', t('c_risk')], ['exec', t('c_exec')]];
   const state = {cgv: false, risk: false, exec: false, read: false};
   const stepA = () => {
@@ -541,23 +571,32 @@ function consentFlow(key, kind) {
     m.body.appendChild(E('h3', '', t('verify')));
     const rc = E('div', 'acc-recap'); rc.append(E('b', '', name + ' · ' + f('perMonth', {v})), document.createTextNode(recap)); m.body.appendChild(rc);
     items.forEach(([, txt]) => m.body.appendChild(E('p', '', '✓ ' + txt)));
-    const order = btn(t('order'), 'primary');
+    const order = btn(kind === 'upgrade' ? t('upOrder') : t('order'), 'primary');
     const row = E('div', 'acc-row'); row.append(btn(t('edit'), '', stepA), order); m.body.appendChild(row);
     order.addEventListener('click', async () => {
       order.disabled = true; msg(m.body, t('loading'));
       try {
         /* preuve : textes exacts affichés, cases cochées, récapitulatif ; le serveur ajoute date, heure, IP, navigateur et l'empreinte */
         const r = await rpc('record_consent', {p_kind: kind, p_plan: key, p_items: items.map(([k, txt]) => (k === 'cgv' ? {key: k, label: txt, checked: true, read_to_end: true, shown_in: 'cadre défilant sur la page'} : {key: k, label: txt, checked: true})), p_summary: recap + ' [' + L() + ']'});
-        stepC(r);
+        if (kind === 'upgrade') {
+          const u = await pay('upgrade', {consent_id: r.id});
+          const na = await rpc('my_account').catch(() => null);
+          return stepC(r, u, na);
+        }
+        msg(m.body, f('toPay', {n: r.seq}));
+        const c = await pay('checkout', {plan: key, consent_id: r.id});
+        location.href = c.url;
       } catch (e) { order.disabled = false; msg(m.body, f('fail', {m: e.message}), true); }
     });
   };
-  const stepC = r => {
+  /* passage à Elite réussi : montant payé tout de suite et prix des prochaines échéances */
+  const stepC = (r, u, na) => {
     m.body.textContent = '';
-    m.body.appendChild(E('h3', '', t('okT')));
-    m.body.appendChild(E('p', '', f('okP', {d: fdt(r.created_at), n: r.seq})));
+    m.body.appendChild(E('h3', '', t('upT2')));
+    const paid = u && u.prorated != null ? Number(u.prorated).toLocaleString(L() === 'en' ? 'en-US' : 'fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '—';
+    m.body.appendChild(E('p', '', f('upDone', {v: paid, p: v, d: na && na.paid_until ? fd(na.paid_until) : ''})));
     m.body.appendChild(E('div', 'acc-hash', f('proof', {h: r.hash})));
-    const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), 'primary', m.close)); m.body.appendChild(row);
+    const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), 'primary', () => { m.close(); if (na) { manageOpen = true; openSubWith(na); } })); m.body.appendChild(row);
   };
   stepA();
 }
@@ -605,6 +644,35 @@ function placeInline(redraw) {
   window.addEventListener('pleroma-account-changed', () => { inl.at = 0; inl.data && fetchInline(); });
   if (authBtn && window.MutationObserver) new MutationObserver(() => { inl.at = 0; placeInline(false); }).observe(authBtn, {childList: true});
   placeInline(true);
+}
+
+/* ---------- retour de la page de paiement Stripe : ?paid=ok ou ?paid=cancel ---------- */
+{
+  const q = new URLSearchParams(location.search), st = q.get('paid');
+  if (st) {
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    const m = modal();
+    if (st === 'ok' && token()) {
+      m.body.appendChild(E('h3', '', t('payOkT'))); msg(m.body, t('payOk'));
+      let n = 0;
+      const poll = async () => {
+        let a = null; try { a = await rpc('my_account'); } catch (e) {}
+        if (a && a.stripe && (a.plan === 'essential' || a.plan === 'elite')) {
+          try { window.dispatchEvent(new Event('pleroma-account-changed')); } catch (e) {}
+          m.body.textContent = ''; m.body.appendChild(E('h3', '', t('payOkT'))); m.body.appendChild(E('p', '', f('payDone', {p: PLAN_NAME[a.plan]})));
+          const row = E('div', 'acc-row'); row.append(btn(t('subscription'), '', () => { manageOpen = false; openSubWith(a); }), btn(t('member'), 'primary', () => { m.close(); location.hash = 'vip'; })); m.body.appendChild(row);
+          return;
+        }
+        if (++n < 12) setTimeout(poll, 2500);
+        else { msg(m.body, t('payWait')); const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), 'primary', m.close)); m.body.appendChild(row); }
+      };
+      setTimeout(poll, 1200);
+    } else {
+      const ok = st === 'ok';
+      m.body.appendChild(E('h3', '', t(ok ? 'payOkT' : 'payCanT'))); m.body.appendChild(E('p', '', t(ok ? 'payWait' : 'payCan')));
+      const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), 'primary', m.close)); m.body.appendChild(row);
+    }
+  }
 }
 
 window.PleromaAccount = {login: () => login(), openSub, subscribe};
