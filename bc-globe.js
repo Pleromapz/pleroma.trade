@@ -11,7 +11,7 @@ window.PleromaGlobe = (() => {
       ndecl: n => n + ' déclaration' + (n > 1 ? 's' : ''), lockT: 'Cible verrouillée', proj: 'Projection orthographique', rot: 'Rotation', nodes: 'Banques suivies', flows: 'Flux affichés',
       scan: 'Balayage…', tri: 'Triangulation…', locked: 'Verrouillé', manual: 'Manuel', lsrc: '> source : communiqué officiel', lchk: '> vérifié : {d}', lupd: '> dernier changement : {d}',
       lmove: '> dernier mouvement : {m}', tnext: 'prochaine réunion {d}', lock: 'Fiches réservées aux membres Elite', cta: 'Débloquer avec Elite', drag: 'Globe interactif : fais-le tourner en le glissant',
-      ago: {now: 'à l’instant', m: 'il y a {n} min', h: 'il y a {n} h', d: 'le {d}'}},
+      nw: 'Nouveau', ago: {now: 'à l’instant', m: 'il y a {n} min', h: 'il y a {n} h', d: 'le {d}'}},
     en: {live: 'Live', chk: 'checked {t}', list: 'Tracked banks', tour: 'Auto scan', dos: 'Bank profile', rl: 'Policy rate',
       last: 'Last decision', next: 'Next meeting', inf: 'Inflation', tone: 'Central bank stance', decl: 'Recent statements', now: 'Where things stand',
       ind: 'Indicators watched', tools: 'Tools in use', src: 'Official sources', com: 'Latest statement', cal: 'Next meeting', used: 'In use',
@@ -19,7 +19,7 @@ window.PleromaGlobe = (() => {
       ndecl: n => n + ' statement' + (n > 1 ? 's' : ''), lockT: 'Target locked', proj: 'Orthographic projection', rot: 'Rotation', nodes: 'Tracked banks', flows: 'Flows shown',
       scan: 'Scanning…', tri: 'Triangulating…', locked: 'Locked', manual: 'Manual', lsrc: '> source: official statement', lchk: '> checked: {d}', lupd: '> last change: {d}',
       lmove: '> last move: {m}', tnext: 'next meeting {d}', lock: 'Profiles reserved for Elite members', cta: 'Unlock with Elite', drag: 'Interactive globe: drag to rotate',
-      ago: {now: 'just now', m: '{n} min ago', h: '{n} h ago', d: 'on {d}'}}
+      nw: 'New', ago: {now: 'just now', m: '{n} min ago', h: '{n} h ago', d: 'on {d}'}}
   };
   /* position des sièges (fixe) ; o = décalage de l'étiquette pour éviter les chevauchements en Europe */
   const META = {
@@ -113,6 +113,14 @@ window.PleromaGlobe = (() => {
 .pbg .dc p{margin:0;font-size:14px;line-height:1.5}
 .pbg .dc a{font-size:12.5px}
 .pbg .dn{font-size:13.5px;color:var(--dim);margin:0}
+.pbg .nu{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#ff4d6a;box-shadow:0 0 0 3px rgba(255,77,106,.18),0 0 10px #ff4d6a;vertical-align:middle;margin-right:7px;animation:pbgnu 1.8s ease-in-out infinite}
+@keyframes pbgnu{50%{box-shadow:0 0 0 5px rgba(255,77,106,.06),0 0 14px #ff4d6a}}
+.pbg .bk{position:relative}
+.pbg .bk>.nu{position:absolute;top:7px;right:7px;margin:0}
+.pbg .sec li.n{list-style:none;margin-left:-15px}
+.pbg .sec li.n::marker{content:''}
+.pbg .kv span .nu{margin-right:6px}
+.pbg .nl{display:inline-flex;align-items:center;gap:6px;font:600 11.5px Inter,sans-serif;color:#ff8fa8;margin-left:8px}
 .pbg .log{font:12.5px/1.6 'IBM Plex Mono',monospace;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;min-height:76px;white-space:pre-wrap}
 .pbg .tick{border-top:1px solid var(--line);background:#07070d;overflow:hidden;white-space:nowrap;font:12.5px 'IBM Plex Mono',monospace;color:var(--mute);padding:9px 0}
 .pbg .tick div{display:inline-block;padding-left:100%;animation:pbgtk 170s linear infinite}
@@ -173,6 +181,30 @@ window.PleromaGlobe = (() => {
     const B = ORDER.map(id => { const m = META[id], r = byRow[id], d = locked || !r ? DEMO : r.data;
       return Object.assign({id, p: m.p, o: m.o, s: tx(m.s), n: tx(d.name) || tx(m.n), c: tx(d.city) || tx(m.c), real: !!r && !locked, upd: r && r.updated_at}, {d}); });
     const byId = Object.fromEntries(B.map(b => [b.id, b]));
+    /* nouveautés : on garde dans le navigateur (par compte) la dernière version vue de chaque fiche, et on compare.
+       Première visite : tout est considéré comme déjà vu. Une fiche redevient « vue » quand le visiteur l'a ouverte puis la quitte. */
+    const SK = 'pleroma-cb-seen-v1';
+    const who = (() => { try { const x = JSON.parse(localStorage.getItem('sb-sqmwcbydxiacabnasmws-auth-token') || 'null'); return x && x.user ? x.user.id : ''; } catch (e) { return ''; } })();
+    let seen = {}; try { const c = JSON.parse(localStorage.getItem(SK) || 'null'); if (c && c.u === who && c.b) seen = c.b; } catch (e) {}
+    const saveSeen = () => { try { localStorage.setItem(SK, JSON.stringify({u: who, b: seen})); } catch (e) {} };
+    if (!locked) { let ch = false; B.forEach(b => { if (b.real && !seen[b.id]) { seen[b.id] = b.d; ch = true; } }); if (ch) saveSeen(); }
+    const J = x => JSON.stringify(x == null ? null : x);
+    const itemKey = x => J(x && typeof x === 'object' && !Array.isArray(x) ? (x.txt ? [x.date, x.txt] : x) : x);
+    const diff = b => { const o = seen[b.id], d = b.d, z = {any: false, f: {}, items: {}};
+      if (locked || !b.real || !o) return z;
+      const f = k => { z.f[k] = true; z.any = true; };
+      ['r', 'rl', 'last', 'inf', 'next_at', 'next_note', 'com', 'cal'].forEach(k => { if (J(d[k]) !== J(o[k])) f(k); });
+      if (J(d.tone) !== J(o.tone)) f('tone');
+      ['now', 'ind', 'tools', 'decl'].forEach(k => { const cur = Array.isArray(d[k]) ? d[k] : (d[k] ? (d[k].fr || []) : []), old = Array.isArray(o[k]) ? o[k] : (o[k] ? (o[k].fr || []) : []);
+        const ok = new Set(old.map(itemKey)); z.items[k] = cur.map(x => !ok.has(itemKey(x))); if (z.items[k].some(Boolean)) f(k); });
+      return z; };
+    B.forEach(b => { b.nw = diff(b); });
+    const dot = () => E('span', 'nu');
+    let opened = null;   /* fiche ouverte par un clic du visiteur */
+    const markSeen = b => { if (!b || !b.real || !b.nw.any) return; seen[b.id] = b.d; saveSeen(); b.nw = diff(b);
+      const x = side.querySelector('.bk[data-id="' + b.id + '"] > .nu'); if (x) x.remove(); };
+    const leave = () => { if (opened) { markSeen(opened); opened = null; } };
+    window.addEventListener('pagehide', leave);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const checkedAt = opts.checkedAt || (rows || []).reduce((m, r) => (r.checked_at && (!m || r.checked_at > m)) ? r.checked_at : m, null);
     const fDate = (iso, time) => { if (!iso) return ''; const dt = new Date(iso.length <= 10 ? iso + 'T12:00:00Z' : iso);
@@ -193,6 +225,7 @@ window.PleromaGlobe = (() => {
       const sp = E('span'); const bb = E('b', '', b.s); bb.appendChild(E('span', 'cy', ' · ' + tx(META[b.id].c))); sp.appendChild(bb); sp.appendChild(E('small', '', b.n)); x.appendChild(sp);
       const em = E('em', locked ? 'lk' : '', locked ? '0,00 %' : (b.d.rs || b.d.r || '')); x.appendChild(em);
       const nd = !locked && b.d.decl ? b.d.decl.length : 0; if (nd) x.appendChild(E('span', 'nw', t.ndecl(nd)));
+      if (b.nw && b.nw.any) { const n = dot(); n.title = t.nw; x.appendChild(n); x.setAttribute('aria-label', b.s + ' · ' + t.nw); }
       x.addEventListener('click', () => lock(b, true)); side.appendChild(x); });
     const au = E('label', 'auto'); const cb = E('input'); cb.type = 'checkbox'; cb.checked = true; au.appendChild(cb); au.appendChild(document.createTextNode(' ' + t.tour)); side.appendChild(au);
     /* globe */
@@ -216,7 +249,7 @@ window.PleromaGlobe = (() => {
     clock(); const ci = setInterval(clock, 1000);
 
     let dead = false, raf = 0, typing = null, ro = null;
-    function destroy() { if (dead) return; dead = true; root._dead = true; cancelAnimationFrame(raf); clearInterval(ci); clearInterval(typing); if (ro) ro.disconnect(); }
+    function destroy() { if (dead) return; leave(); window.removeEventListener('pagehide', leave); dead = true; root._dead = true; cancelAnimationFrame(raf); clearInterval(ci); clearInterval(typing); if (ro) ro.disconnect(); }
     root._destroy = destroy;
 
     function fiche(b) {
@@ -226,28 +259,30 @@ window.PleromaGlobe = (() => {
       hd.appendChild(E('div', 'co', `${Math.abs(b.p[1]).toFixed(2)}° ${b.p[1] >= 0 ? 'N' : 'S'} · ${Math.abs(b.p[0]).toFixed(2)}° ${b.p[0] >= 0 ? 'E' : (L === 'en' ? 'W' : 'O')}`)); dos.appendChild(hd);
       if (locked) { const k = E('div', 'kb'); k.appendChild(E('span', '', t.lock)); const a = E('a', '', t.cta); a.href = opts.href || '#offres'; k.appendChild(a); dos.appendChild(k); }
       const lk = locked ? 'lk' : '';
-      const rc = E('div', 'rate ' + lk); rc.appendChild(E('small', '', tx(d.rl) || t.rl)); const rb = E('b', '', d.r || '—'); rc.appendChild(rb); dos.appendChild(rc);
-      const kv = E('div', 'kv ' + lk); [[t.last, tx(d.last)], [t.next, locked ? '—' : nextTxt(d)], [t.inf, tx(d.inf)]].forEach(([k, v]) => { const r = E('div'); r.appendChild(E('span', '', k)); r.appendChild(E('strong', '', v || '—')); kv.appendChild(r); }); dos.appendChild(kv);
+      const nw = b.nw || {f: {}, items: {}}, lab = (el, on) => { if (on) el.prepend(dot()); return el; };
+      const rc = E('div', 'rate ' + lk); rc.appendChild(lab(E('small', '', tx(d.rl) || t.rl), nw.f.r || nw.f.rl)); const rb = E('b', '', d.r || '—'); rc.appendChild(rb); dos.appendChild(rc);
+      const kv = E('div', 'kv ' + lk); [[t.last, tx(d.last), nw.f.last], [t.next, locked ? '—' : nextTxt(d), nw.f.next_at || nw.f.next_note], [t.inf, tx(d.inf), nw.f.inf]].forEach(([k, v, n]) => { const r = E('div'); r.appendChild(lab(E('span', '', k), n)); r.appendChild(E('strong', '', v || '—')); kv.appendChild(r); }); dos.appendChild(kv);
       const sec = (title, cls) => { const s = E('div', 'sec ' + (cls || '')); s.appendChild(E('h4', '', title)); dos.appendChild(s); return s; };
-      const ul = (arr, cls) => { const u = E('ul', cls || ''); arr.forEach(x => u.appendChild(E('li', '', x))); return u; };
+      const ul = (arr, cls, nf) => { const u = E('ul', cls || ''); arr.forEach((x, i) => { const li = E('li', nf && nf[i] ? 'n' : '', x); if (nf && nf[i]) li.prepend(dot()); u.appendChild(li); }); return u; };
       const tn = d.tone || {s: 1}, ts = tn.s || 1, s1 = sec(t.tone, lk);
       const to = E('div', 'tone'); to.appendChild(E('strong', ts > 0 ? 'h' : 'd', ts > 0 ? t.hawk : t.dove)); to.appendChild(E('small', '', Math.abs(ts) === 2 ? t.strong : t.mild)); s1.appendChild(to);
       const z = E('div', 'zone'); const zi = E('i'); zi.style.left = ({'-2': 8, '-1': 32, '1': 68, '2': 92})[ts] + '%'; z.appendChild(zi); s1.appendChild(z);
       const zl = E('div', 'zl'); zl.appendChild(E('span', '', t.dove)); zl.appendChild(E('span', '', t.hawk)); s1.appendChild(zl);
+      if (nw.f.tone) s1.firstChild.prepend(dot());
       s1.appendChild(ul(txa(tn)));
       if (!locked) {
         const s2 = sec(t.decl); const dl = (d.decl || []);
         if (!dl.length) s2.appendChild(E('p', 'dn', t.none));
-        else { const w = E('div', 'dcl'); dl.forEach(x => { const c = E('div', 'dc ' + (x.k === 'o' ? 'o' : 'p')); const h = E('div', 'hd');
+        else { const w = E('div', 'dcl'); dl.forEach(x => { const c = E('div', 'dc ' + (x.k === 'o' ? 'o' : 'p')); const h = E('div', 'hd'); if ((nw.items.decl || [])[dl.indexOf(x)]) h.appendChild(dot());
           h.appendChild(E('span', 'tg', x.k === 'o' ? t.off : t.press)); h.appendChild(E('span', '', fDate(x.date) + ' · ' + tx(x.who))); c.appendChild(h);
           c.appendChild(E('p', '', tx(x.txt)));
           if (x.src && /^https?:\/\//.test(x.src[1] || '')) { const a = E('a', '', t.srcL + ' : ' + x.src[0]); a.href = x.src[1]; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a); }
           w.appendChild(c); }); s2.appendChild(w); }
       }
-      sec(t.now, lk).appendChild(ul(txa(d.now)));
-      sec(t.ind, lk).appendChild(ul(txa(d.ind)));
-      if (!locked && d.tools && d.tools.length) { const u = E('ul', 'tl'); d.tools.forEach(x => { const li = E('li'); li.appendChild(E('b', '', t.used)); const sp = E('span'); sp.appendChild(E('strong', '', tx(x.k))); sp.appendChild(document.createTextNode(' : ' + tx(x.v))); li.appendChild(sp); u.appendChild(li); }); sec(t.tools).appendChild(u); }
-      if (!locked) { const s = sec(t.src); const g = E('div', 'srcs'); [[t.com, d.com], [t.cal, d.cal]].forEach(([k, v]) => { if (!v || !/^https?:\/\//.test(v[1] || '')) return; const sp = E('span', '', k + ' : '); const a = E('a', '', v[0]); a.href = v[1]; a.target = '_blank'; a.rel = 'noopener'; sp.appendChild(a); g.appendChild(sp); }); s.appendChild(g); }
+      sec(t.now, lk).appendChild(ul(txa(d.now), '', nw.items.now));
+      sec(t.ind, lk).appendChild(ul(txa(d.ind), '', nw.items.ind));
+      if (!locked && d.tools && d.tools.length) { const u = E('ul', 'tl'); d.tools.forEach((x, i) => { const li = E('li'); if ((nw.items.tools || [])[i]) li.appendChild(dot()); li.appendChild(E('b', '', t.used)); const sp = E('span'); sp.appendChild(E('strong', '', tx(x.k))); sp.appendChild(document.createTextNode(' : ' + tx(x.v))); li.appendChild(sp); u.appendChild(li); }); sec(t.tools).appendChild(u); }
+      if (!locked) { const s = sec(t.src); const g = E('div', 'srcs'); [[t.com, d.com, nw.f.com], [t.cal, d.cal, nw.f.cal]].forEach(([k, v, n]) => { if (!v || !/^https?:\/\//.test(v[1] || '')) return; const sp = E('span', '', k + ' : '); if (n) sp.prepend(dot()); const a = E('a', '', v[0]); a.href = v[1]; a.target = '_blank'; a.rel = 'noopener'; sp.appendChild(a); g.appendChild(sp); }); s.appendChild(g); }
       const log = E('div', 'log'); dos.appendChild(log);
       if (!locked && !still && d.r && !d.r.includes('–')) { const rate = parseFloat(d.r.replace(',', '.')), s0 = performance.now(), dec = (d.r.split(/[.,]/)[1] || '00').replace(/\D/g, '').length || 2;
         const cnt = now => { if (dead) return; const u = Math.min(1, (now - s0) / 700); rb.textContent = u < 1 ? (rate * u).toFixed(dec).replace('.', L === 'en' ? '.' : ',') + ' %' : d.r; if (u < 1) requestAnimationFrame(cnt); }; requestAnimationFrame(cnt); }
@@ -291,12 +326,14 @@ window.PleromaGlobe = (() => {
         B.forEach((b, k) => { if (!vis(b.p)) return; const [x, y] = proj(b.p), on = target && target.id === b.id, pu = (tt * .8 + k * .13) % 1;
           ctx.strokeStyle = on ? `rgba(124,255,160,${1 - pu})` : `rgba(212,188,244,${.8 - .8 * pu})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 4 + pu * (on ? 22 : 14), 0, 7); ctx.stroke();
           ctx.fillStyle = on ? '#7cffa0' : '#d4bcf4'; ctx.beginPath(); ctx.arc(x, y, on ? 4 : 3, 0, 7); ctx.fill();
-          ctx.font = '500 12px "IBM Plex Mono", monospace'; ctx.fillStyle = on ? '#7cffa0' : 'rgba(236,235,242,.85)'; const o = on ? [12, -10] : (b.o || [9, -7]); ctx.fillText(b.s, x + o[0], y + o[1]); });
+          ctx.font = '500 12px "IBM Plex Mono", monospace'; ctx.fillStyle = on ? '#7cffa0' : 'rgba(236,235,242,.85)'; const o = on ? [12, -10] : (b.o || [9, -7]); ctx.fillText(b.s, x + o[0], y + o[1]);
+          if (b.nw && b.nw.any) { const w = ctx.measureText(b.s).width; ctx.fillStyle = '#ff4d6a'; ctx.beginPath(); ctx.arc(x + o[0] + w + 5, y + o[1] - 8, 3, 0, 7); ctx.fill(); } });
         ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.strokeStyle = 'rgba(176,124,240,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
         hk('rot').textContent = (((rot[0] % 360) + 360) % 360).toFixed(1) + '°'; hk('lat').textContent = (-rot[1]).toFixed(2) + '°'; hk('lon').textContent = ((((-rot[0] + 180) % 360) + 360) % 360 - 180).toFixed(2) + '°';
       }
       lock = (b, user) => {
-        if (user) pauseUntil = performance.now() + 20000;
+        if (opened && opened !== b) leave();
+        if (user) { pauseUntil = performance.now() + 20000; opened = b; }
         target = b; side.querySelectorAll('.bk').forEach(e => e.classList.toggle('on', e.dataset.id === b.id));
         ret.classList.remove('lock'); tag.classList.remove('on'); ph.textContent = t.tri;
         const from = rot.slice(), to = [-b.p[0], -b.p[1], 0]; if (to[0] - from[0] > 180) to[0] -= 360; if (from[0] - to[0] > 180) to[0] += 360;
@@ -332,7 +369,7 @@ window.PleromaGlobe = (() => {
       lock(B[0]);
       if (still) draw(performance.now()); else raf = requestAnimationFrame(loop);
     }
-    let lock = b => { fiche(b); };
+    let lock = (b, user) => { if (opened && opened !== b) leave(); if (user) opened = b; fiche(b); };
     fiche(B[0]);
     need().then(start, () => { ph.textContent = ''; });
     return root;
