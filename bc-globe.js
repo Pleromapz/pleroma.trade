@@ -90,7 +90,7 @@ window.PleromaGlobe = (() => {
 /* fiche de la banque, sous le globe, sur 2 lignes */
 .pbg .fic{flex:none;position:relative;border-top:1px solid var(--line2);background:#0b0c14}
 .pbg .fa,.pbg .fb{display:grid}
-.pbg .fa{grid-template-columns:1.5fr 1fr 1fr 1fr .85fr 1.35fr;border-bottom:1px solid var(--line)}
+.pbg .fa{grid-template-columns:1.5fr 1fr .85fr 1.35fr 1fr 1fr;border-bottom:1px solid var(--line)}
 .pbg .fb{grid-template-columns:1.5fr 1fr 1.05fr 1.45fr}
 .pbg .cel{padding:9px 16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .pbg .cel:first-child{border-left:0}
@@ -329,13 +329,13 @@ window.PleromaGlobe = (() => {
         const a = E('a', '', k + ' ↗'); a.href = v[1]; a.target = '_blank'; a.rel = 'noopener'; a.title = v[0]; const w = E('span'); if (n) w.appendChild(dot()); w.appendChild(a); l2.appendChild(w); }); id.appendChild(l2); }
       fa.appendChild(id);
       const rc = cel('rate ' + lk); const rk = E('span', 'k', tx(d.rl) || t.rl); if (nw.f.r || nw.f.rl) rk.prepend(dot()); rc.appendChild(rk); const rb = E('b', '', d.r || '—'); rc.appendChild(rb); fa.appendChild(rc);
-      fa.appendChild(kv('', t.last, tx(d.last), nw.f.last));
-      fa.appendChild(kv('', t.next, locked ? tx(DEMO.next) : nextTxt(d), nw.f.next_at || nw.f.next_note));
       fa.appendChild(kv('', t.inf, tx(d.inf), nw.f.inf));
       const tn = d.tone || {s: 1}, ts = tn.s || 1, tc = cel('tn ' + lk, t.tone, nw.f.tone);
       const to = E('div', 'tone'); to.appendChild(E('strong', ts > 0 ? 'h' : 'd', ts > 0 ? t.hawk : t.dove)); to.appendChild(E('small', '', Math.abs(ts) === 2 ? t.strong : t.mild)); tc.appendChild(to);
       const z = E('div', 'zone'); const zi = E('i'); zi.style.left = ({'-2': 8, '-1': 32, '1': 68, '2': 92})[ts] + '%'; z.appendChild(zi); tc.appendChild(z);
       const zl = E('div', 'zl'); zl.appendChild(E('span', '', t.dove)); zl.appendChild(E('span', '', t.hawk)); tc.appendChild(zl); fa.appendChild(tc);
+      fa.appendChild(kv('', t.last, tx(d.last), nw.f.last));
+      fa.appendChild(kv('', t.next, locked ? tx(DEMO.next) : nextTxt(d), nw.f.next_at || nw.f.next_note));
       /* ligne 2 : où en est-on, pourquoi ce ton, déclarations, indicateurs et outils */
       const fb = E('div', 'fb'); fic.appendChild(fb);
       const c1 = cel(lk, t.now); c1.appendChild(ul(txa(d.now), '', nw.items.now)); fb.appendChild(c1);
