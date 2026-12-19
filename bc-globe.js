@@ -276,7 +276,10 @@ window.PleromaGlobe = (() => {
 
     const root = E('div', 'pbg');
     /* introduction (sauf si le bloc vient juste d'être affiché : simple mise à jour des données) */
-    const doIntro = !matchMedia('(prefers-reduced-motion: reduce)').matches && Date.now() - lastSeen > 2500;
+    /* une seule fois par visite : rejouée seulement quand le site a été fermé puis rouvert */
+    const seenIntro = (() => { try { return sessionStorage.getItem('pleroma-cb-intro') === '1'; } catch (e) { return false; } })();
+    const doIntro = !seenIntro && !matchMedia('(prefers-reduced-motion: reduce)').matches && Date.now() - lastSeen > 2500;
+    if (doIntro) { try { sessionStorage.setItem('pleroma-cb-intro', '1'); } catch (e) {} }
     let introT = doIntro ? Infinity : 0;   /* moment où le globe commence à grandir */
     if (doIntro) {
       root.classList.add('pbg-pre');
