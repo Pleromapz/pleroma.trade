@@ -153,6 +153,27 @@ window.PleromaGlobe = (() => {
 .pbg.pbg-nar .fb{grid-template-columns:1fr}
 .pbg.pbg-nar .cel{border-left:0;border-top:1px solid var(--line)}
 .pbg.pbg-nar .kb{top:24px;transform:translateX(-50%);width:calc(100% - 24px)}
+/* introduction : anneau de chargement, logo, puis zoom qui révèle le globe */
+.pbg .intro{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:radial-gradient(50% 50% at 50% 50%,#130a24 0%,#05060a 70%);transition:opacity .6s ease,background-color .6s}
+.pbg .intro.out{opacity:0;pointer-events:none}
+.pbg .intro .ib{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.pbg .intro svg.ir{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pbg .intro svg.ir circle{fill:none;stroke-width:2}
+.pbg .intro .pc{font:500 22px 'IBM Plex Mono',monospace;color:var(--v3);letter-spacing:.04em;transition:opacity .3s}
+.pbg .intro .lg{position:absolute;inset:18px;display:grid;place-items:center;opacity:0;transform:scale(.7);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pbg .intro .lg svg{width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(148,70,224,.7))}
+.pbg .intro .wm{position:absolute;top:calc(50% + 92px);left:50%;transform:translateX(-50%);font:300 22px Jost,sans-serif;letter-spacing:.55em;padding-left:.55em;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .45s ease .1s,letter-spacing .7s ease}
+.pbg .intro.s2 .pc,.pbg .intro.s2 svg.ir{opacity:0}
+.pbg .intro.s2 svg.ir{transform:rotate(-90deg) scale(1.25)}
+.pbg .intro.s2 .lg{opacity:1;transform:scale(1)}
+.pbg .intro.s2 .wm{opacity:1;letter-spacing:.42em}
+.pbg .intro.s3 .lg{transform:scale(9);opacity:0;transition:transform .8s cubic-bezier(.6,0,.4,1),opacity .6s ease .2s}
+.pbg .intro.s3 .wm{opacity:0;transition:opacity .25s}
+.pbg .tp,.pbg .top,.pbg .fic,.pbg .tick{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),filter .7s}
+.pbg.pbg-pre .tp,.pbg.pbg-pre .fic,.pbg.pbg-pre .tick{opacity:0;transform:translateY(14px);filter:blur(4px)}
+.pbg.pbg-pre .side{opacity:0;transform:translateX(-14px)}
+.pbg .side{transition:opacity .7s ease .15s,transform .7s cubic-bezier(.2,.8,.2,1) .15s}
+.pbg .fic{transition-delay:.2s}.pbg .tick{transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){.pbg *,.pbg *::before,.pbg *::after{animation:none!important;transition:none!important}}`;
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   /* contenu fictif pour les non-Elite (flouté, jamais les vraies données) */
@@ -210,6 +231,7 @@ window.PleromaGlobe = (() => {
   const slerp = (a, b) => { const A = vec(a[0], a[1]), B = vec(b[0], b[1]), w = Math.acos(Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]))), s = Math.sin(w) || 1;
     return u => { const k1 = Math.sin((1 - u) * w) / s, k2 = Math.sin(u * w) / s, x = k1 * A[0] + k2 * B[0], y = k1 * A[1] + k2 * B[1], z = k1 * A[2] + k2 * B[2];
       return [Math.atan2(y, x) / RAD, Math.atan2(z, Math.hypot(x, y)) / RAD]; }; };
+  let lastSeen = 0;   /* dernière image affichée du globe : évite de rejouer l'introduction lors d'une simple mise à jour */
   const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 
   function mount(rows, lang, opts) {
@@ -253,6 +275,25 @@ window.PleromaGlobe = (() => {
     const nextTxt = d => d.next_at ? fDate(d.next_at, true) + (d.next_note ? ' (' + tx(d.next_note) + ')' : '') : tx(d.next);
 
     const root = E('div', 'pbg');
+    /* introduction (sauf si le bloc vient juste d'être affiché : simple mise à jour des données) */
+    const doIntro = !matchMedia('(prefers-reduced-motion: reduce)').matches && Date.now() - lastSeen > 2500;
+    let introT = doIntro ? Infinity : 0;   /* moment où le globe commence à grandir */
+    if (doIntro) {
+      root.classList.add('pbg-pre');
+      const ov = E('div', 'intro'), ib = E('div', 'ib'); ov.appendChild(ib);
+      ib.innerHTML = '<svg class="ir" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke="rgba(148,70,224,.22)"/><circle class="pr" cx="50" cy="50" r="46" stroke="#b07cf0" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" style="filter:drop-shadow(0 0 6px #9446e0)"/></svg>';
+      const pc = E('div', 'pc', '0 %'); ib.appendChild(pc);
+      const lg = E('div', 'lg'); const src = document.querySelector('.hero-mark svg.mark') || document.querySelector('svg.mark');
+      if (src) { const c = src.cloneNode(true); c.setAttribute('class', 'mark'); c.removeAttribute('width'); c.removeAttribute('height'); lg.appendChild(c); } ib.appendChild(lg);
+      ov.appendChild(E('div', 'wm', 'PLEROMA')); root.appendChild(ov);
+      const pr = ib.querySelector('.pr'), t0i = performance.now(), D = 950;
+      const step = now => { if (dead) return; const u = Math.min(1, (now - t0i) / D), e = 1 - Math.pow(1 - u, 3);
+        pr.style.strokeDashoffset = String(289 * (1 - e)); pc.textContent = Math.round(e * 100) + ' %'; if (u < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+      setTimeout(() => ov.classList.add('s2'), D + 80);
+      setTimeout(() => { ov.classList.add('s3'); introT = performance.now() + 150; setTimeout(() => { root.classList.remove('pbg-pre'); ov.classList.add('out'); }, 260); }, D + 900);
+      setTimeout(() => ov.remove(), D + 1900);
+    }
     const tp = E('div', 'tp'); root.appendChild(tp);
     const lv = E('span', 'lv'); lv.appendChild(E('i')); lv.appendChild(document.createTextNode(t.live)); tp.appendChild(lv);
     const clk = E('span', 'mono'); tp.appendChild(clk);
@@ -474,10 +515,11 @@ window.PleromaGlobe = (() => {
     function draw(now) {
       if (!W || !H) return;
       const dt = Math.min(.1, (now - (lastNow || now)) / 1000); lastNow = now;
-      const gzT = wide && target && !manual ? 1 : 0, lzT = gzT && arrived && zb ? 1 : 0;
+      const ready = introT !== Infinity && now > introT + 700, gzT = wide && target && !manual && ready ? 1 : 0, lzT = gzT && arrived && zb ? 1 : 0;
       gz += (gzT - gz) * Math.min(1, dt * 3.2); lz += (lzT - lz) * Math.min(1, dt * (lzT ? 2.6 : 7)); if (still) { gz = gzT; lz = lzT; }
       const eg = ease(Math.min(1, Math.max(0, gz))), R0 = Math.min(W * .46, H * .43), R1 = Math.min(W * .26, H * .42);
-      R = R0 + (R1 - R0) * eg; GX = W / 2 + (W * .29 - W / 2) * eg; GY = H / 2;
+      const ik = introT === Infinity ? .02 : introT ? Math.max(.02, ease(Math.min(1, Math.max(0, (now - introT) / 1000)))) : 1;
+      R = (R0 + (R1 - R0) * eg) * ik; GX = W / 2 + (W * .29 - W / 2) * eg * ik; GY = H / 2;
       ret.style.left = GX + 'px'; tag.style.left = (GX + 52) + 'px'; crs.style.transform = 'translateX(' + (GX - W / 2) + 'px)';
       setRot();
       const tt = (now - t0) / 1000, cx = GX, cy = GY; ctx.clearRect(0, 0, W, H);
@@ -544,6 +586,7 @@ window.PleromaGlobe = (() => {
     let idx = 0, nextAt = performance.now() + 6000, first = true;
     function loop(now) {
       if (dead) return;
+      if (root.isConnected) lastSeen = Date.now();
       if (!root.isConnected) { if (!loop.off) loop.off = now; else if (now - loop.off > 1000) return destroy(); raf = requestAnimationFrame(loop); return; }
       if (loop.off || first) { loop.off = 0; first = false; fit(); size(); if (root.classList.contains('pbg-nar')) cb.checked = false; }
       if (anim) anim(now); else if (!drag && !target) rot[0] += .08;
