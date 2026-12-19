@@ -91,7 +91,7 @@ window.PleromaGlobe = (() => {
 .pbg .fic{flex:none;position:relative;border-top:1px solid var(--line2);background:#0b0c14}
 .pbg .fa,.pbg .fb{display:grid}
 .pbg .fa{grid-template-columns:1.5fr 1fr 1fr 1fr .85fr 1.35fr;border-bottom:1px solid var(--line)}
-.pbg .fb{grid-template-columns:1.5fr 1fr 1.45fr 1.05fr}
+.pbg .fb{grid-template-columns:1.5fr 1fr 1.05fr 1.45fr}
 .pbg .cel{padding:9px 16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .pbg .cel:first-child{border-left:0}
 .pbg .cel h4{font:500 .8em Inter,sans-serif;color:var(--v3);margin:0;letter-spacing:.01em;display:flex;align-items:center}
@@ -357,12 +357,11 @@ window.PleromaGlobe = (() => {
           pg.appendChild(bp); pg.appendChild(pn); pg.appendChild(bn); c3.firstChild.appendChild(pg); }
         show();
       }
-      fb.appendChild(c3);
       const c4 = cel(lk, t.ind); c4.appendChild(ul(txa(d.ind), '', nw.items.ind));
       if (!locked && d.tools && d.tools.length) { const h = E('h4', 'sub2', t.tools); c4.appendChild(h); const u = E('ul', 'tl');
         d.tools.forEach((x, i) => { const li = E('li'); if ((nw.items.tools || [])[i]) li.appendChild(dot()); li.appendChild(E('b', '', t.used)); const sp = E('span'); sp.appendChild(E('strong', '', tx(x.k))); sp.appendChild(document.createTextNode(' : ' + tx(x.v))); li.appendChild(sp); u.appendChild(li); });
         c4.appendChild(u); }
-      fb.appendChild(c4);
+      fb.appendChild(c4); fb.appendChild(c3);   /* indicateurs et outils, puis déclarations récentes à droite */
       if (locked) { const k = E('div', 'kb'); k.appendChild(E('span', '', t.lock)); const a = E('a', '', t.cta); a.href = opts.href || '#offres'; k.appendChild(a); fic.appendChild(k); }
       if (!locked && !still && d.r && !d.r.includes('–')) { const rate = parseFloat(d.r.replace(',', '.')), s0 = performance.now(), dec = (d.r.split(/[.,]/)[1] || '00').replace(/\D/g, '').length || 2;
         const cnt = now => { if (dead) return; const u = Math.min(1, (now - s0) / 700); rb.textContent = u < 1 ? (rate * u).toFixed(dec).replace('.', L === 'en' ? '.' : ',') + ' %' : d.r; if (u < 1) requestAnimationFrame(cnt); }; requestAnimationFrame(cnt); }
