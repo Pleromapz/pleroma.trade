@@ -64,8 +64,14 @@ window.PleromaGlobe = (() => {
 .pbg .bk small{display:block;color:var(--dim);font-size:.84em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbg .bk em{font:normal .9em 'IBM Plex Mono',monospace;color:var(--v3)}
 .pbg .bk .nw{grid-column:2/4;justify-self:start;font:600 .74em Inter,sans-serif;color:#f5c27a;border:1px solid rgba(245,194,122,.5);border-radius:5px;padding:0 5px}
-.pbg .auto{margin-top:auto;display:flex;align-items:center;gap:10px;padding:8px 6px 2px;font-size:.88em;color:var(--mute);cursor:pointer}
-.pbg .auto input{width:17px;height:17px;accent-color:var(--v)}
+.pbg .at{display:inline-flex;align-items:center;gap:9px;padding:4px 13px 4px 6px;border:1px solid rgba(148,70,224,.55);border-radius:999px;background:rgba(148,70,224,.1);color:var(--ink);font:500 1em Inter,sans-serif;cursor:pointer;user-select:none;transition:border-color .2s,background .2s}
+.pbg .at:hover{border-color:var(--v2)}
+.pbg .at input{position:absolute;opacity:0;width:1px;height:1px}
+.pbg .at .sw{position:relative;width:30px;height:17px;border-radius:999px;background:#2d2546;transition:background .2s;flex:none}
+.pbg .at .sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#cfc7e6;transition:transform .2s,background .2s}
+.pbg .at input:checked+.sw{background:var(--v)}
+.pbg .at input:checked+.sw::after{transform:translateX(13px);background:#fff}
+.pbg .at input:focus-visible+.sw{outline:2px solid var(--v2);outline-offset:2px}
 .pbg .stg{position:relative;overflow:hidden;background:radial-gradient(60% 60% at 50% 50%,#160d2a 0%,#07060d 62%,#05060a 100%);touch-action:pan-y;cursor:grab}
 .pbg .stg:active{cursor:grabbing}
 .pbg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -146,7 +152,7 @@ window.PleromaGlobe = (() => {
 .pbg.pbg-nar .top{display:flex;flex-direction:column}
 .pbg.pbg-nar .stg{order:-1;height:min(92vw,460px);flex:none}
 .pbg.pbg-nar .side{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}
-.pbg.pbg-nar .side h4.h,.pbg.pbg-nar .auto{grid-column:1/-1}
+.pbg.pbg-nar .side h4.h{grid-column:1/-1}
 .pbg.pbg-nar .bk small,.pbg.pbg-nar .bk .cy,.pbg.pbg-nar .tag,.pbg.pbg-nar .hud.h1,.pbg.pbg-nar .hud.log{display:none}
 .pbg.pbg-nar .fa{grid-template-columns:1fr 1fr}
 .pbg.pbg-nar .fa .idn,.pbg.pbg-nar .fa .tn{grid-column:1/-1}
@@ -223,7 +229,10 @@ window.PleromaGlobe = (() => {
       .then(topo => { HI = decodeTopo(topo).rings.map(r => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; r.forEach(([x, y]) => { if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; if (y > d) d = y; }); return {r, bb: [a, b, c, d]}; }); return HI; })
       .catch(e => { hiP = null; throw e; });
   }
-  const model = id => window.PleromaHolo ? window.PleromaHolo.model(id) : {s: [], f: [], h: 1, w: 1};
+  let holoP = null;
+  const holoLib = () => window.PleromaHolo ? Promise.resolve() : (holoP = holoP || new Promise((ok, ko) => { const x = document.createElement('script'); x.src = 'bc-holo.js?v=2'; x.onload = ok; x.onerror = () => { holoP = null; ko(); }; document.head.appendChild(x); }));
+  const EMPTY = {s: [], f: [], h: 1, w: 1};
+  const model = id => window.PleromaHolo ? window.PleromaHolo.model(id) : EMPTY;
 
   /* ---- maths du globe (projection orthographique) ---- */
   const RAD = Math.PI / 180;
@@ -310,7 +319,7 @@ window.PleromaGlobe = (() => {
       const nd = !locked && b.d.decl ? b.d.decl.length : 0; if (nd) x.appendChild(E('span', 'nw', t.ndecl(nd)));
       if (b.nw.any) { const n = dot(); n.title = t.nw; x.appendChild(n); x.setAttribute('aria-label', b.s + ' · ' + t.nw); }
       x.addEventListener('click', () => lock(b, true)); side.appendChild(x); });
-    const au = E('label', 'auto'); const cb = E('input'); cb.type = 'checkbox'; cb.checked = true; au.appendChild(cb); au.appendChild(document.createTextNode(' ' + t.tour)); side.appendChild(au);
+    const au = E('label', 'at'); const cb = E('input'); cb.type = 'checkbox'; cb.checked = true; au.appendChild(cb); au.appendChild(E('span', 'sw')); au.appendChild(E('span', '', t.tour)); clk.after(au);
     /* globe */
     const stg = E('div', 'stg'); stg.setAttribute('aria-label', t.drag); top.appendChild(stg);
     const cv = E('canvas'); stg.appendChild(cv); stg.appendChild(E('div', 'grd')); const crs = E('div', 'crs'); stg.appendChild(crs); stg.appendChild(E('div', 'scn'));
@@ -426,7 +435,7 @@ window.PleromaGlobe = (() => {
       const big = !root.classList.contains('pbg-nar'), dpr = Math.min(dprCap, big ? Math.min(2.5, Math.max(2, devicePixelRatio || 1)) : Math.min(2, Math.max(1.5, devicePixelRatio || 1)));
       ctx.imageSmoothingEnabled = true;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); wide = !root.classList.contains('pbg-nar') && W >= 760;
-      if (wide) hiGeo().catch(() => {}); };
+      if (wide) { hiGeo().catch(() => {}); holoLib().then(() => { B.forEach(b => model(b.id)); }).catch(() => {}); } };
     let sl0, cl0, sp0, cp0;
     const setRot = () => { sl0 = Math.sin(-rot[0] * RAD); cl0 = Math.cos(-rot[0] * RAD); sp0 = Math.sin(-rot[1] * RAD); cp0 = Math.cos(-rot[1] * RAD); };
     /* renvoie [x, y, profondeur] ; profondeur > 0 = face visible */
@@ -460,14 +469,14 @@ window.PleromaGlobe = (() => {
       /* faces translucides (volume) */
       ctx.fillStyle = `rgba(124,255,160,${.045 * fl})`;
       M.f.forEach(q => { if (q.every(p => p[1] <= lvl)) { ctx.beginPath(); q.forEach((p, i) => { const A = pr(p); i ? ctx.lineTo(A[0], A[1]) : ctx.moveTo(A[0], A[1]); }); ctx.closePath(); ctx.fill(); } });
-      const path = () => { ctx.beginPath(); for (const [p0, q0] of M.s) { let p = p0, q = q0; if (p[1] > lvl && q[1] > lvl) continue;
+      /* tout le fil de fer en un seul tracé, dessiné deux fois (halo + trait net) : fluide même avec beaucoup de détails */
+      const P2 = new Path2D();
+      for (const [p0, q0] of M.s) { let p = p0, q = q0; if (p[1] > lvl && q[1] > lvl) continue;
         if (p[1] > lvl || q[1] > lvl) { if (p[1] > q[1]) { const x = p; p = q; q = x; } const u = (lvl - p[1]) / ((q[1] - p[1]) || 1); q = [p[0] + (q[0] - p[0]) * u, lvl, p[2] + (q[2] - p[2]) * u]; }
-        const A = pr(p), Bq = pr(q); ctx.moveTo(A[0], A[1]); ctx.lineTo(Bq[0], Bq[1]); } };
-      ctx.translate(1.4, 0); ctx.strokeStyle = `rgba(176,124,240,${.35 * fl})`; ctx.lineWidth = 1; path(); ctx.stroke(); ctx.translate(-1.4, 0);
-      path(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      ctx.strokeStyle = `rgba(124,255,160,${.10 * fl})`; ctx.lineWidth = 6; ctx.stroke();
-      ctx.strokeStyle = `rgba(124,255,160,${.22 * fl})`; ctx.lineWidth = 2.6; ctx.stroke();
-      ctx.strokeStyle = `rgba(214,255,226,${.9 * fl})`; ctx.lineWidth = .9; ctx.stroke();
+        const ax = p[0] * ca - p[2] * sa, az = p[0] * sa + p[2] * ca, bx2 = q[0] * ca - q[2] * sa, bz = q[0] * sa + q[2] * ca;
+        P2.moveTo(bx + ax * sc, by - (p[1] * ce + az * se) * sc); P2.lineTo(bx + bx2 * sc, by - (q[1] * ce + bz * se) * sc); }
+      ctx.strokeStyle = `rgba(124,255,160,${.2 * fl})`; ctx.lineWidth = 2.8; ctx.stroke(P2);
+      ctx.strokeStyle = `rgba(214,255,226,${.88 * fl})`; ctx.lineWidth = .85; ctx.stroke(P2);
       /* bande lumineuse qui parcourt le bâtiment */
       const yb = by - ((tt * .5) % 1) * M.h * sc * ce * (prog < 1 ? prog : 1) - 2;
       g = ctx.createLinearGradient(0, yb - 10, 0, yb + 2); g.addColorStop(0, 'rgba(124,255,160,0)'); g.addColorStop(1, 'rgba(124,255,160,.22)');
