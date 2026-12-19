@@ -162,6 +162,7 @@ window.PleromaGlobe = (() => {
 /* introduction : anneau de chargement, logo, puis zoom qui révèle le globe */
 .pbg .intro{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:radial-gradient(50% 50% at 50% 50%,#130a24 0%,#05060a 70%);transition:opacity .6s ease,background-color .6s}
 .pbg .intro.out{opacity:0;pointer-events:none}
+.pbg .intro .ib,.pbg .intro .wm{translate:0 var(--dy,0px)}
 .pbg .intro .ib{position:relative;width:150px;height:150px;display:grid;place-items:center}
 .pbg .intro svg.ir{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .pbg .intro svg.ir circle{fill:none;stroke-width:2}
@@ -289,10 +290,10 @@ window.PleromaGlobe = (() => {
     const seenIntro = (() => { try { return sessionStorage.getItem('pleroma-cb-intro') === '1'; } catch (e) { return false; } })();
     const doIntro = !seenIntro && !matchMedia('(prefers-reduced-motion: reduce)').matches && Date.now() - lastSeen > 2500;
     if (doIntro) { try { sessionStorage.setItem('pleroma-cb-intro', '1'); } catch (e) {} }
-    let introT = doIntro ? Infinity : 0;   /* moment où le globe commence à grandir */
+    let introT = doIntro ? Infinity : 0, introEl = null;   /* moment où le globe commence à grandir */
     if (doIntro) {
       root.classList.add('pbg-pre');
-      const ov = E('div', 'intro'), ib = E('div', 'ib'); ov.appendChild(ib);
+      const ov = E('div', 'intro'), ib = E('div', 'ib'); ov.appendChild(ib); introEl = ov;
       ib.innerHTML = '<svg class="ir" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke="rgba(148,70,224,.22)"/><circle class="pr" cx="50" cy="50" r="46" stroke="#b07cf0" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" style="filter:drop-shadow(0 0 6px #9446e0)"/></svg>';
       const pc = E('div', 'pc', '0 %'); ib.appendChild(pc);
       const lg = E('div', 'lg'); const src = document.querySelector('.hero-mark svg.mark') || document.querySelector('svg.mark');
@@ -357,12 +358,22 @@ window.PleromaGlobe = (() => {
       const prev = root.previousElementSibling, tabsH = prev ? prev.getBoundingClientRect().height + 18 : 0;
       const H = innerHeight - hdr - tabsH - 22, nar = cw < 900 || H < 520;
       root.classList.toggle('pbg-nar', nar);
-      if (nar) { root.style.minHeight = ''; return; }
-      root.style.minHeight = H + 'px'; root.classList.toggle('pbg-cmp', H < 820); tighten(H);
-      /* on place la page pour que les onglets et tout le bloc soient visibles, sans molette */
-      const goTo = () => { const y = Math.round((prev || root).getBoundingClientRect().top + scrollY - hdr - 10); if (Math.abs(scrollY - y) > 3) window.scrollTo({top: y, behavior: 'auto'}); return y; };
-      if (!scrolled) { scrolled = true; goTo(); [250, 700, 1400].forEach(ms => setTimeout(() => { if (!dead && !userScrolled && root.isConnected) goTo(); }, ms)); }
+      if (nar) root.style.minHeight = ''; else { root.style.minHeight = H + 'px'; root.classList.toggle('pbg-cmp', H < 820); tighten(H); }
+      /* on place la page tout de suite (avant le premier affichage) pour que les onglets et le bloc soient à l'écran, sans à-coup */
+      const goTo = () => { const pv = root.previousElementSibling, ref = pv && pv.isConnected ? pv : root; if (!root.isConnected) return scrollY;
+        const y = Math.max(0, Math.round(ref.getBoundingClientRect().top + scrollY - hdr - 10)); if (Math.abs(scrollY - y) > 3) window.scrollTo({top: y, behavior: 'instant'}); return y; };
+      if (!scrolled) { scrolled = true;
+        /* le site défile en douceur par défaut : on le neutralise le temps de se placer, et on tient la position quelques images
+           (sinon un retour en haut lancé juste avant continuerait et ferait bouger l'écran) */
+        const html = document.documentElement, sb = html.style.scrollBehavior; html.style.scrollBehavior = 'auto'; goTo();
+        let n = 0; const hold = () => { if (dead || userScrolled || !root.isConnected) { html.style.scrollBehavior = sb; return; } goTo(); centerIntro(hdr); if (++n < 30) requestAnimationFrame(hold); else html.style.scrollBehavior = sb; };
+        requestAnimationFrame(hold); }
+      centerIntro(hdr);
     }
+    /* l'animation d'introduction est centrée sur la partie visible de l'écran (sous le menu) */
+    function centerIntro(hdr) { if (!introEl || !introEl.isConnected) return; const r = root.getBoundingClientRect();
+      const c = Math.min(Math.max((hdr + innerHeight) / 2, r.top + 110), r.bottom - 140);   /* centre de l'écran sous le menu, sans sortir du bloc */
+      introEl.style.setProperty('--dy', Math.round(c - (r.top + r.height / 2)) + 'px'); }
     /* si la fiche dépasse l'écran, on resserre un peu le texte plutôt que de faire défiler */
     function tighten(H) { if (!H) return; root.classList.remove('pbg-t1', 'pbg-t2'); if (root.offsetHeight > H + 2) root.classList.add('pbg-t1'); if (root.offsetHeight > H + 2) { root.classList.remove('pbg-t1'); root.classList.add('pbg-t2'); } }
     let userScrolled = false; const us = () => { userScrolled = true; };
@@ -608,6 +619,7 @@ window.PleromaGlobe = (() => {
     }
     ro = new ResizeObserver(() => { size(); draw(performance.now()); }); ro.observe(stg);
     lock(B[0]);
+    Promise.resolve().then(() => { if (!dead) { fit(); size(); } });   /* mise en place avant le premier affichage : pas de saut d'écran */
     if (!G) geo().then(g => { G = g; if (still) draw(performance.now()); }, () => {});
     if (still) requestAnimationFrame(() => { fit(); size(); draw(performance.now()); }); else raf = requestAnimationFrame(loop);
     return root;
