@@ -189,14 +189,17 @@ window.PleromaGlobe = (() => {
     const saveSeen = () => { try { localStorage.setItem(SK, JSON.stringify({u: who, b: seen})); } catch (e) {} };
     if (!locked) { let ch = false; B.forEach(b => { if (b.real && !seen[b.id]) { seen[b.id] = b.d; ch = true; } }); if (ch) saveSeen(); }
     const J = x => JSON.stringify(x == null ? null : x);
-    const itemKey = x => J(x && typeof x === 'object' && !Array.isArray(x) ? (x.txt ? [x.date, x.txt] : x) : x);
+    /* on compare seulement ce que le visiteur lit (sa langue) : ajouter une traduction ne crée pas de fausse nouveauté */
+    const vis = x => (x && typeof x === 'object' && !Array.isArray(x) && ('fr' in x || 'en' in x)) ? tx(x) : x;
+    const items = (d, k) => { const a = d[k]; if (k === 'now' || k === 'ind') return txa(a);
+      return (a || []).map(x => k === 'tools' ? J([tx(x.k), tx(x.v)]) : J([x.date, tx(x.txt)])); };
     const diff = b => { const o = seen[b.id], d = b.d, z = {any: false, f: {}, items: {}};
       if (locked || !b.real || !o) return z;
       const f = k => { z.f[k] = true; z.any = true; };
-      ['r', 'rl', 'last', 'inf', 'next_at', 'next_note', 'com', 'cal'].forEach(k => { if (J(d[k]) !== J(o[k])) f(k); });
-      if (J(d.tone) !== J(o.tone)) f('tone');
-      ['now', 'ind', 'tools', 'decl'].forEach(k => { const cur = Array.isArray(d[k]) ? d[k] : (d[k] ? (d[k].fr || []) : []), old = Array.isArray(o[k]) ? o[k] : (o[k] ? (o[k].fr || []) : []);
-        const ok = new Set(old.map(itemKey)); z.items[k] = cur.map(x => !ok.has(itemKey(x))); if (z.items[k].some(Boolean)) f(k); });
+      ['r', 'rl', 'last', 'inf', 'next_at', 'next_note', 'com', 'cal'].forEach(k => { if (J(vis(d[k])) !== J(vis(o[k]))) f(k); });
+      if (J([d.tone && d.tone.s, txa(d.tone)]) !== J([o.tone && o.tone.s, txa(o.tone)])) f('tone');
+      ['now', 'ind', 'tools', 'decl'].forEach(k => { const cur = items(d, k), ok = new Set(items(o, k).map(J));
+        z.items[k] = cur.map(x => !ok.has(J(x))); if (z.items[k].some(Boolean)) f(k); });
       return z; };
     B.forEach(b => { b.nw = diff(b); });
     const dot = () => E('span', 'nu');
