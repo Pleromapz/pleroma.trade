@@ -1,7 +1,7 @@
 /* Pleroma : globe des banques centrales (page Analyses macroéconomiques > Banques centrales).
    PleromaGlobe.mount(rows, 'fr' | 'en', {locked, href, checkedAt}) -> élément à insérer dans la page.
    rows = lignes de la table cb_live [{id, data, checked_at, updated_at}] ; vide si le visiteur n'est pas Elite.
-   Besoin de d3 (chargé à la demande) et de window.PleromaGeo (bc-geo.js). */
+   d3, topojson et le fond de carte sont chargés à la demande. */
 window.PleromaGlobe = (() => {
   const T = {
     fr: {live: 'En direct', chk: 'vérifié {t}', list: 'Banques suivies', tour: 'Balayage automatique', dos: 'Fiche de la banque', rl: 'Taux directeur',
@@ -138,11 +138,30 @@ window.PleromaGlobe = (() => {
     tone: {s: 1, fr: ['Lecture du ton réservée aux membres Elite.', 'Mise à jour après chaque communiqué officiel.'], en: ['Stance reading reserved for Elite members.', 'Updated after each official statement.']},
     now: {fr: ['Résumé du dernier communiqué officiel.', 'Points clés à retenir pour les marchés.', 'Perspectives annoncées par la banque.'], en: ['Summary of the latest official statement.', 'Key points for markets.', 'Outlook given by the bank.']},
     ind: {fr: ['Inflation', 'Emploi', 'Croissance'], en: ['Inflation', 'Jobs', 'Growth']}, tools: [], decl: []};
+  /* fond de carte : contours Natural Earth (world-atlas, domaine public) chargés depuis jsDelivr, points des continents calculés dans le navigateur */
+  const script = (src, ok) => new Promise((res, rej) => { if (ok()) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  function geo() {
+    if (window.PleromaGeo) return Promise.resolve();
+    return geo.p = geo.p || Promise.all([
+      script('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js', () => window.topojson),
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r => { if (!r.ok) throw 0; return r.json(); })
+    ]).then(([, topo]) => {
+      const land = window.topojson.feature(topo, topo.objects.land);
+      /* carte plate des terres (1 px = 0,5°) pour savoir où poser les points, espacés de 1,5° en tenant compte de la latitude */
+      const W = 720, H = 360, c = document.createElement('canvas'); c.width = W; c.height = H;
+      const x = c.getContext('2d'), pr = d3.geoEquirectangular().scale(W / (2 * Math.PI)).translate([W / 2, H / 2]);
+      x.fillStyle = '#fff'; x.beginPath(); d3.geoPath(pr, x)(land); x.fill();
+      const px = x.getImageData(0, 0, W, H).data, dots = [];
+      for (let lat = -84; lat <= 84; lat += 1.5) { const st = 1.5 / Math.max(.2, Math.cos(lat * Math.PI / 180)), off = ((lat / 1.5) % 2) * st / 2;
+        for (let lon = -180 + off; lon < 180; lon += st) { const i = Math.round((90 - lat) * 2), j = Math.round((lon + 180) * 2);
+          if (i >= 0 && i < H && j >= 0 && j < W && px[(i * W + j) * 4 + 3] > 128) dots.push(Math.round(lon * 10), Math.round(lat * 10)); } }
+      window.PleromaGeo = {dots, land};
+    }).catch(e => { geo.p = null; throw e; });
+  }
   let d3p = null;
   function need() {
-    const d3ok = window.d3 ? Promise.resolve() : (d3p = d3p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js'; s.onload = ok; s.onerror = () => { d3p = null; ko(); }; document.head.appendChild(s); }));
-    const geo = window.PleromaGeo ? Promise.resolve() : (need.g = need.g || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'bc-geo.js?v=1'; s.onload = ok; s.onerror = () => { need.g = null; ko(); }; document.head.appendChild(s); }));
-    return Promise.all([d3ok, geo]);
+    const d3ok = window.d3 ? Promise.resolve() : (d3p = d3p || script('https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js', () => window.d3).catch(e => { d3p = null; throw e; }));
+    return d3ok.then(geo);
   }
   function mount(rows, lang, opts) {
     opts = opts || {};
