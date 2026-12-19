@@ -110,6 +110,9 @@ window.PleromaGlobe = (() => {
 .pbg .idn .lk2 a:hover{border-color:var(--v3)}
 .pbg .rate{background:radial-gradient(120% 140% at 0 0,rgba(148,70,224,.22),transparent 60%),#0d0b18;box-shadow:inset 0 0 0 1px rgba(148,70,224,.55)}
 .pbg .rate b{font:300 clamp(22px,1.55vw,34px)/1.05 Jost,sans-serif;color:#fff;white-space:nowrap}
+.pbg .rate .rx{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.8em;color:var(--mute)}
+.pbg .rate .rx span{display:inline-flex;align-items:center;white-space:nowrap}
+.pbg .rate .rx strong{color:var(--ink);font-weight:500;margin-left:5px;font-family:'IBM Plex Mono',monospace}
 .pbg .tone{display:flex;align-items:baseline;gap:8px}
 .pbg .tone strong{font:500 1.15em Jost,sans-serif}.pbg .tone strong.h{color:#ff8fa8}.pbg .tone strong.d{color:#7cffa0}
 .pbg .tone small{color:var(--mute);font-size:.86em}
@@ -263,13 +266,13 @@ window.PleromaGlobe = (() => {
     const saveSeen = () => { try { localStorage.setItem(SK, JSON.stringify({u: who, b: seen})); } catch (e) {} };
     if (!locked) { let ch = false; B.forEach(b => { if (b.real && !seen[b.id]) { seen[b.id] = b.d; ch = true; } }); if (ch) saveSeen(); }
     const J = x => JSON.stringify(x == null ? null : x);
-    const vis = x => (x && typeof x === 'object' && !Array.isArray(x) && ('fr' in x || 'en' in x)) ? tx(x) : x;
+    const vis = x => Array.isArray(x) && x.length && x[0] && x[0].k ? x.map(o => [tx(o.k), o.v]) : (x && typeof x === 'object' && !Array.isArray(x) && ('fr' in x || 'en' in x)) ? tx(x) : x;
     const items = (d, k) => { const a = d[k]; if (k === 'now' || k === 'ind') return txa(a);
       return (a || []).map(x => k === 'tools' ? J([tx(x.k), tx(x.v)]) : J([x.date, tx(x.txt)])); };
     const diff = b => { const o = seen[b.id], d = b.d, z = {any: false, f: {}, items: {}};
       if (locked || !b.real || !o) return z;
       const f = k => { z.f[k] = true; z.any = true; };
-      ['r', 'rl', 'last', 'inf', 'next_at', 'next_note', 'com', 'cal'].forEach(k => { if (J(vis(d[k])) !== J(vis(o[k]))) f(k); });
+      ['r', 'rl', 'rx', 'last', 'inf', 'next_at', 'next_note', 'com', 'cal'].forEach(k => { if (J(vis(d[k])) !== J(vis(o[k]))) f(k); });
       if (J([d.tone && d.tone.s, txa(d.tone)]) !== J([o.tone && o.tone.s, txa(o.tone)])) f('tone');
       ['now', 'ind', 'tools', 'decl'].forEach(k => { const cur = items(d, k), ok = new Set(items(o, k).map(J));
         z.items[k] = cur.map(x => !ok.has(J(x))); if (z.items[k].some(Boolean)) f(k); });
@@ -392,7 +395,7 @@ window.PleromaGlobe = (() => {
       if (!locked) { const l2 = E('div', 'lk2'); [[t.com, d.com, nw.f.com], [t.cal, d.cal, nw.f.cal]].forEach(([k, v, n]) => { if (!v || !/^https?:\/\//.test(v[1] || '')) return;
         const a = E('a', '', k + ' ↗'); a.href = v[1]; a.target = '_blank'; a.rel = 'noopener'; a.title = v[0]; const w = E('span'); if (n) w.appendChild(dot()); w.appendChild(a); l2.appendChild(w); }); id.appendChild(l2); }
       fa.appendChild(id);
-      const rc = cel('rate ' + lk); const rk = E('span', 'k', tx(d.rl) || t.rl); if (nw.f.r || nw.f.rl) rk.prepend(dot()); rc.appendChild(rk); const rb = E('b', '', d.r || '—'); rc.appendChild(rb); fa.appendChild(rc);
+      const rc = cel('rate ' + lk); const rk = E('span', 'k', tx(d.rl) || t.rl); if (nw.f.r || nw.f.rl) rk.prepend(dot()); rc.appendChild(rk); const rb = E('b', '', d.r || '—'); rc.appendChild(rb); if (!locked && Array.isArray(d.rx) && d.rx.length) { const rx = E('div', 'rx'); d.rx.forEach(o => { const sp = E('span', '', tx(o.k)); if (nw.f.rx) sp.prepend(dot()); sp.appendChild(E('strong', '', o.v)); rx.appendChild(sp); }); rc.appendChild(rx); } fa.appendChild(rc);
       fa.appendChild(kv('', t.inf, tx(d.inf), nw.f.inf));
       const tn = d.tone || {s: 1}, ts = tn.s || 1, tc = cel('tn ' + lk, t.tone, nw.f.tone);
       const to = E('div', 'tone'); to.appendChild(E('strong', ts > 0 ? 'h' : 'd', ts > 0 ? t.hawk : t.dove)); to.appendChild(E('small', '', Math.abs(ts) === 2 ? t.strong : t.mild)); tc.appendChild(to);
