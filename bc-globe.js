@@ -12,7 +12,7 @@ window.PleromaGlobe = (() => {
       ndecl: n => n + ' déclaration' + (n > 1 ? 's' : ''), lockT: 'Cible verrouillée', proj: 'Projection orthographique', rot: 'Rotation',
       scan: 'Balayage…', tri: 'Triangulation…', locked: 'Verrouillé', manual: 'Manuel', lsrc: '> source : communiqué officiel', lchk: '> vérifié : {d}', lupd: '> dernier changement : {d}',
       lmove: '> dernier mouvement : {m}', tnext: 'prochaine réunion {d}', lock: 'Fiches réservées aux membres Elite', cta: 'Débloquer avec Elite', drag: 'Globe interactif : fais-le tourner en le glissant',
-      nw: 'Nouveau', ago: {now: 'à l’instant', m: 'il y a {n} min', h: 'il y a {n} h', d: 'le {d}'}},
+      nw: 'Nouveau', zoom: 'Vue rapprochée', holo: 'Projection holographique', prev: 'Déclaration précédente', next2: 'Déclaration suivante', ago: {now: 'à l’instant', m: 'il y a {n} min', h: 'il y a {n} h', d: 'le {d}'}},
     en: {live: 'Live', chk: 'checked {t}', list: 'Tracked banks', tour: 'Auto scan', rl: 'Policy rate',
       last: 'Last decision', next: 'Next meeting', inf: 'Inflation', tone: 'Central bank stance', why: 'Why this stance', decl: 'Recent statements', now: 'Where things stand',
       ind: 'Indicators watched', tools: 'Tools in use', com: 'Latest statement', cal: 'Official calendar', used: 'In use',
@@ -20,7 +20,7 @@ window.PleromaGlobe = (() => {
       ndecl: n => n + ' statement' + (n > 1 ? 's' : ''), lockT: 'Target locked', proj: 'Orthographic projection', rot: 'Rotation',
       scan: 'Scanning…', tri: 'Triangulating…', locked: 'Locked', manual: 'Manual', lsrc: '> source: official statement', lchk: '> checked: {d}', lupd: '> last change: {d}',
       lmove: '> last move: {m}', tnext: 'next meeting {d}', lock: 'Profiles reserved for Elite members', cta: 'Unlock with Elite', drag: 'Interactive globe: drag to rotate',
-      nw: 'New', ago: {now: 'just now', m: '{n} min ago', h: '{n} h ago', d: 'on {d}'}}
+      nw: 'New', zoom: 'Close-up', holo: 'Holographic projection', prev: 'Previous statement', next2: 'Next statement', ago: {now: 'just now', m: '{n} min ago', h: '{n} h ago', d: 'on {d}'}}
   };
   /* position des sièges (fixe) ; o = décalage de l'étiquette pour éviter les chevauchements en Europe */
   const META = {
@@ -45,12 +45,14 @@ window.PleromaGlobe = (() => {
 .pbg .tp .lv i{width:7px;height:7px;border-radius:50%;background:var(--hit);box-shadow:0 0 10px var(--hit);animation:pbgbl 1.6s infinite}
 .pbg .tp .ck{margin-left:auto}
 @keyframes pbgbl{50%{opacity:.25}}
-.pbg .top{flex:1 1 auto;min-height:240px;display:grid;grid-template-columns:clamp(200px,13vw,290px) minmax(0,1fr)}
+.pbg .top{flex:1 1 auto;min-height:300px;display:grid;grid-template-columns:clamp(200px,13vw,290px) minmax(0,1fr)}
 .pbg .side{border-right:1px solid var(--line);padding:8px;background:#0b0c14;display:flex;flex-direction:column;gap:2px;overflow:hidden}
 .pbg h4.h{font:500 .84em Inter,sans-serif;color:var(--mute);margin:2px 6px 6px}
 .pbg .bk{position:relative;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;min-height:44px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .pbg .bk{flex:1 1 0;min-height:30px;max-height:76px;align-content:center}
 .pbg.pbg-cmp .bk small{display:none}
+.pbg.pbg-t1{--fs:13px}.pbg.pbg-t1 .top{min-height:250px}.pbg.pbg-t1 .cel{padding:7px 14px;gap:4px}
+.pbg.pbg-t2{--fs:12px}.pbg.pbg-t2 .top{min-height:210px}.pbg.pbg-t2 .cel li{line-height:1.32}
 .pbg.pbg-cmp .bk{padding:2px 10px}
 .pbg.pbg-cmp .fb .cel,.pbg.pbg-cmp .fa .cel{padding:9px 16px}
 .pbg .bk:hover{border-color:var(--line2);background:#11101c}
@@ -89,10 +91,9 @@ window.PleromaGlobe = (() => {
 .pbg .fic{flex:none;position:relative;border-top:1px solid var(--line2);background:#0b0c14}
 .pbg .fa,.pbg .fb{display:grid}
 .pbg .fa{grid-template-columns:1.5fr 1fr 1fr 1fr .85fr 1.35fr;border-bottom:1px solid var(--line)}
-.pbg .fb{grid-template-columns:1.35fr 1fr 1.25fr 1fr}
+.pbg .fb{grid-template-columns:1.5fr 1fr 1.45fr 1.05fr}
 .pbg .cel{padding:9px 16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .pbg .cel:first-child{border-left:0}
-.pbg .fb .cel{max-height:var(--fbh,240px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 .pbg .cel h4{font:500 .8em Inter,sans-serif;color:var(--v3);margin:0;letter-spacing:.01em;display:flex;align-items:center}
 .pbg .cel>span.k{font-size:.8em;color:var(--mute);display:flex;align-items:center}
 .pbg .cel strong.v{font-weight:500;font-size:1em;line-height:1.35}
@@ -126,6 +127,9 @@ window.PleromaGlobe = (() => {
 .pbg .dc p{margin:0;line-height:1.45}
 .pbg .dc a{font-size:.8em;color:var(--v3)}
 .pbg .dn{color:var(--dim);margin:0}
+.pbg .cel h4 .pg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 .95em 'IBM Plex Mono',monospace;color:var(--mute)}
+.pbg .cel h4 .pg button{width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--line2);background:#0d0b18;color:var(--v3);border-radius:6px;cursor:pointer;font:inherit;line-height:1;padding:0}
+.pbg .cel h4 .pg button:hover{border-color:var(--v)}
 .pbg .nu{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#ff4d6a;box-shadow:0 0 0 3px rgba(255,77,106,.18),0 0 10px #ff4d6a;vertical-align:middle;margin-right:7px;animation:pbgnu 1.8s ease-in-out infinite}
 @keyframes pbgnu{50%{box-shadow:0 0 0 5px rgba(255,77,106,.06),0 0 14px #ff4d6a}}
 .pbg .bk>.nu{position:absolute;top:6px;right:6px;margin:0}
@@ -148,7 +152,6 @@ window.PleromaGlobe = (() => {
 .pbg.pbg-nar .fa .idn,.pbg.pbg-nar .fa .tn{grid-column:1/-1}
 .pbg.pbg-nar .fb{grid-template-columns:1fr}
 .pbg.pbg-nar .cel{border-left:0;border-top:1px solid var(--line)}
-.pbg.pbg-nar .fb .cel{max-height:none}
 .pbg.pbg-nar .kb{top:24px;transform:translateX(-50%);width:calc(100% - 24px)}
 @media (prefers-reduced-motion:reduce){.pbg *,.pbg *::before,.pbg *::after{animation:none!important;transition:none!important}}`;
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -190,6 +193,47 @@ window.PleromaGlobe = (() => {
   }
   /* préchargement discret dès l'ouverture du site */
   (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { geo().catch(() => {}); });
+
+  /* carte détaillée (1:50 000 000) pour la vue rapprochée, sur ordinateur seulement : chargée au premier besoin */
+  let HI = null, hiP = null;
+  function hiGeo() {
+    if (HI) return Promise.resolve(HI);
+    return hiP = hiP || fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json').then(r => { if (!r.ok) throw 0; return r.json(); })
+      .then(topo => { HI = decodeTopo(topo).rings.map(r => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; r.forEach(([x, y]) => { if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; if (y > d) d = y; }); return {r, bb: [a, b, c, d]}; }); return HI; })
+      .catch(e => { hiP = null; throw e; });
+  }
+  /* bâtiments en hologramme : silhouettes stylisées (pas des répliques exactes). Unités : largeur ~2, hauteur 0,5 à 1,8 */
+  const MODELS = {};
+  function model(id) {
+    if (MODELS[id]) return MODELS[id];
+    const S = [], seg = (a, b) => S.push([a, b]);
+    const box = (x0, x1, y0, y1, z0, z1) => { const c = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
+      [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([i, j]) => seg(c[i], c[j])); };
+    const floors = (x0, x1, y0, y1, z0, z1, n) => { for (let k = 1; k < n; k++) { const y = y0 + (y1 - y0) * k / n; seg([x0, y, z0], [x1, y, z0]); seg([x1, y, z0], [x1, y, z1]); seg([x1, y, z1], [x0, y, z1]); seg([x0, y, z1], [x0, y, z0]); } };
+    const mull = (x0, x1, y0, y1, z, n) => { for (let k = 1; k < n; k++) { const x = x0 + (x1 - x0) * k / n; seg([x, y0, z], [x, y1, z]); } };
+    const cols = (x0, x1, y0, y1, z, n) => { for (let k = 0; k < n; k++) { const x = x0 + (x1 - x0) * k / (n - 1); seg([x - .018, y0, z], [x - .018, y1, z]); seg([x + .018, y0, z], [x + .018, y1, z]); } seg([x0 - .05, y1, z], [x1 + .05, y1, z]); };
+    const ped = (x0, x1, y, h, z) => { seg([x0, y, z], [(x0 + x1) / 2, y + h, z]); seg([(x0 + x1) / 2, y + h, z], [x1, y, z]); seg([x0, y, z], [x1, y, z]); };
+    const dome = (cx, y, cz, r) => {
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; let p = null; for (let j = 0; j <= 6; j++) { const e = j * Math.PI / 12, q = [cx + r * Math.cos(e) * Math.cos(a), y + r * Math.sin(e), cz + r * Math.cos(e) * Math.sin(a)]; if (p) seg(p, q); p = q; } }
+      [0, .45, .8].forEach(f => { const rr = r * Math.cos(f * Math.PI / 2), yy = y + r * Math.sin(f * Math.PI / 2); let p = null; for (let k = 0; k <= 16; k++) { const a = k * Math.PI / 8, q = [cx + rr * Math.cos(a), yy, cz + rr * Math.sin(a)]; if (p) seg(p, q); p = q; } }); };
+    const tower = (cx, cz, w, d, y0, y1, n, tw) => {   /* tour à étages, légère torsion */
+      const ring = (y) => { const a = tw * (y - y0) / (y1 - y0), c = Math.cos(a), s = Math.sin(a); return [[-w, -d], [w, -d], [w, d], [-w, d]].map(([x, z]) => [cx + x * c - z * s, y, cz + x * s + z * c]); };
+      let prev = null; for (let k = 0; k <= n; k++) { const y = y0 + (y1 - y0) * k / n, r = ring(y); for (let i = 0; i < 4; i++) { if (k === 0 || k === n || k % 2 === 0) seg(r[i], r[(i + 1) % 4]); if (prev) seg(prev[i], r[i]); } prev = r; } };
+    if (id === 'fed') { box(-1, 1, 0, .42, -.42, .42); floors(-1, 1, 0, .42, -.42, .42, 3); mull(-1, 1, 0, .42, -.42, 14); box(-.34, .34, 0, .5, -.56, -.42); cols(-.28, .28, 0, .44, -.56, 6); box(-.42, .42, 0, .04, -.68, -.56); }
+    else if (id === 'boe') { box(-1.15, 1.15, 0, .3, -.6, .6); cols(-1.05, 1.05, 0, .27, -.6, 10); box(-.7, .7, .3, .74, -.4, .4); floors(-.7, .7, .3, .74, -.4, .4, 4); mull(-.7, .7, .3, .74, -.4, 10); }
+    else if (id === 'bns') { box(-.8, .8, 0, .5, -.42, .42); floors(-.8, .8, 0, .5, -.42, .42, 2); cols(-.36, .36, 0, .42, -.48, 6); ped(-.44, .44, .5, .16, -.48); dome(0, .5, 0, .3); }
+    else if (id === 'boj') { box(-.9, .9, 0, .42, -.5, .5); floors(-.9, .9, 0, .42, -.5, .5, 2); mull(-.9, .9, 0, .42, -.5, 12); cols(-.24, .24, 0, .36, -.53, 4); dome(0, .42, 0, .24); box(-.04, .04, .66, .78, -.04, .04); }
+    else if (id === 'bce') { box(-1.2, 1.2, 0, .22, .28, .66); mull(-1.2, 1.2, 0, .22, .28, 16); tower(-.3, -.08, .2, .12, 0, 1.75, 20, .22); tower(.3, -.08, .2, .12, 0, 1.75, 20, -.22);
+      [.55, 1.05, 1.55].forEach(y => { seg([-.12, y, -.16], [.12, y, -.16]); seg([-.12, y, 0], [.12, y, 0]); }); }
+    else if (id === 'boc') { box(-.42, .42, 0, .32, -.3, .32); cols(-.3, .3, 0, .3, -.32, 6); box(-.98, -.52, 0, 1.08, -.3, .3); floors(-.98, -.52, 0, 1.08, -.3, .3, 12); box(.52, .98, 0, 1.08, -.3, .3); floors(.52, .98, 0, 1.08, -.3, .3, 12);
+      seg([-.52, 1.08, -.3], [.52, 1.08, -.3]); seg([-.52, 1.08, .3], [.52, 1.08, .3]); seg([-.42, .32, -.3], [-.52, 1.08, -.3]); seg([.42, .32, -.3], [.52, 1.08, -.3]); }
+    else if (id === 'rba') { box(-.62, .62, 0, .18, -.5, .5); box(-.32, .32, .18, 1.62, -.32, .32); floors(-.32, .32, .18, 1.62, -.32, .32, 20); mull(-.32, .32, .18, 1.62, -.32, 6); mull(-.32, .32, .18, 1.62, .32, 6); }
+    else { box(-1, 1, 0, .42, -.45, .45); floors(-1, 1, 0, .42, -.45, .45, 3); mull(-1, 1, 0, .42, -.45, 12);
+      let pf = null, pb = null; for (let k = 0; k <= 20; k++) { const x = -1 + k / 10, y = .42 + .24 * Math.sin(Math.PI * k / 20), f = [x, y, -.45], b2 = [x, y, .45]; if (pf) { seg(pf, f); seg(pb, b2); } if (k % 4 === 0) seg(f, b2); pf = f; pb = b2; }
+      let pc = null; for (let k = 0; k <= 24; k++) { const a = k * Math.PI / 12, q = [.15 * Math.cos(a), .22 + .15 * Math.sin(a), -.47]; if (pc) seg(pc, q); pc = q; } box(-.05, .05, .17, .27, -.47, -.47); }
+    let h = 0, w = 0; S.forEach(([a, b]) => { h = Math.max(h, a[1], b[1]); w = Math.max(w, Math.abs(a[0]), Math.abs(b[0]), Math.abs(a[2]), Math.abs(b[2])); });
+    return MODELS[id] = {s: S, h, w};
+  }
 
   /* ---- maths du globe (projection orthographique) ---- */
   const RAD = Math.PI / 180;
@@ -256,7 +300,7 @@ window.PleromaGlobe = (() => {
     const au = E('label', 'auto'); const cb = E('input'); cb.type = 'checkbox'; cb.checked = true; au.appendChild(cb); au.appendChild(document.createTextNode(' ' + t.tour)); side.appendChild(au);
     /* globe */
     const stg = E('div', 'stg'); stg.setAttribute('aria-label', t.drag); top.appendChild(stg);
-    const cv = E('canvas'); stg.appendChild(cv); ['grd', 'crs', 'scn'].forEach(c => stg.appendChild(E('div', c)));
+    const cv = E('canvas'); stg.appendChild(cv); stg.appendChild(E('div', 'grd')); const crs = E('div', 'crs'); stg.appendChild(crs); stg.appendChild(E('div', 'scn'));
     const ret = E('div', 'ret'); ret.innerHTML = '<svg viewBox="0 0 100 100"><path class="c" d="M0 22V0h22M78 0h22v22M100 78v22H78M22 100H0V78"/><g class="s"><circle cx="50" cy="50" r="38" fill="none" stroke="rgba(176,124,240,.45)" stroke-width="1" stroke-dasharray="4 7"/></g><circle cx="50" cy="50" r="2.5" fill="#7cffa0"/></svg>'; stg.appendChild(ret);
     const tag = E('div', 'tag', t.lockT); stg.appendChild(tag);
     const hud = (c, html) => { const h = E('div', 'hud ' + c); h.innerHTML = html; stg.appendChild(h); return h; };
@@ -291,13 +335,16 @@ window.PleromaGlobe = (() => {
       const prev = root.previousElementSibling, tabsH = prev ? prev.getBoundingClientRect().height + 18 : 0;
       const H = innerHeight - hdr - tabsH - 22, nar = cw < 900 || H < 520;
       root.classList.toggle('pbg-nar', nar);
-      if (nar) { root.style.height = ''; return; }
-      root.style.height = H + 'px'; root.classList.toggle('pbg-cmp', H < 820);
-      root.style.setProperty('--fbh', Math.max(110, Math.round(H * .2)) + 'px');
+      if (nar) { root.style.minHeight = ''; return; }
+      root.style.minHeight = H + 'px'; root.classList.toggle('pbg-cmp', H < 820); tighten(H);
       /* on place la page pour que les onglets et tout le bloc soient visibles, sans molette */
       const goTo = () => { const y = Math.round((prev || root).getBoundingClientRect().top + scrollY - hdr - 10); if (Math.abs(scrollY - y) > 3) window.scrollTo({top: y, behavior: 'auto'}); return y; };
-      if (!scrolled) { scrolled = true; const y = goTo(); setTimeout(() => { if (!dead && Math.abs(scrollY - y) < 4) goTo(); }, 500); }
+      if (!scrolled) { scrolled = true; goTo(); [250, 700, 1400].forEach(ms => setTimeout(() => { if (!dead && !userScrolled && root.isConnected) goTo(); }, ms)); }
     }
+    /* si la fiche dépasse l'écran, on resserre un peu le texte plutôt que de faire défiler */
+    function tighten(H) { if (!H) return; root.classList.remove('pbg-t1', 'pbg-t2'); if (root.offsetHeight > H + 2) root.classList.add('pbg-t1'); if (root.offsetHeight > H + 2) { root.classList.remove('pbg-t1'); root.classList.add('pbg-t2'); } }
+    let userScrolled = false; const us = () => { userScrolled = true; };
+    ['wheel', 'touchmove', 'keydown'].forEach(ev => window.addEventListener(ev, us, {passive: true, once: true}));
     window.addEventListener('resize', fit);
 
     function fiche(b) {
@@ -325,12 +372,22 @@ window.PleromaGlobe = (() => {
       const c1 = cel(lk, t.now); c1.appendChild(ul(txa(d.now), '', nw.items.now)); fb.appendChild(c1);
       const c2 = cel(lk, t.why, nw.f.tone); c2.appendChild(ul(txa(tn))); fb.appendChild(c2);
       const c3 = cel(lk, t.decl); const dl = locked ? [] : (d.decl || []);
+      if ((nw.items.decl || []).some(Boolean)) c3.firstChild.prepend(dot());
       if (!dl.length) c3.appendChild(E('p', 'dn', t.none));
-      else { const w = E('div', 'dcl'); dl.forEach((x, i) => { const c = E('div', 'dc ' + (x.k === 'o' ? 'o' : 'p')); const h = E('div', 'hd'); if ((nw.items.decl || [])[i]) h.appendChild(dot());
-        h.appendChild(E('span', 'tg', x.k === 'o' ? t.off : t.press)); h.appendChild(E('span', '', fDate(x.date) + ' · ' + tx(x.who))); c.appendChild(h);
-        c.appendChild(E('p', '', tx(x.txt)));
-        if (x.src && /^https?:\/\//.test(x.src[1] || '')) { const a = E('a', '', t.srcL + ' : ' + x.src[0]); a.href = x.src[1]; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a); }
-        w.appendChild(c); }); c3.appendChild(w); }
+      else {
+        const card = x => { const i = dl.indexOf(x), c = E('div', 'dc ' + (x.k === 'o' ? 'o' : 'p')); const h = E('div', 'hd'); if ((nw.items.decl || [])[i]) h.appendChild(dot());
+          h.appendChild(E('span', 'tg', x.k === 'o' ? t.off : t.press)); h.appendChild(E('span', '', fDate(x.date) + ' · ' + tx(x.who))); c.appendChild(h);
+          c.appendChild(E('p', '', tx(x.txt)));
+          if (x.src && /^https?:\/\//.test(x.src[1] || '')) { const a = E('a', '', t.srcL + ' : ' + x.src[0]); a.href = x.src[1]; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a); }
+          return c; };
+        const w = E('div', 'dcl'); c3.appendChild(w);
+        let di = 0; const show = () => { w.textContent = ''; w.appendChild(card(dl[di])); if (pn) pn.textContent = (di + 1) + '/' + dl.length; };
+        let pn = null;
+        if (dl.length > 1) { const pg = E('span', 'pg'); const bp = E('button', '', '‹'), bn = E('button', '', '›'); bp.type = bn.type = 'button'; bp.setAttribute('aria-label', t.prev); bn.setAttribute('aria-label', t.next2);
+          pn = E('span'); bp.addEventListener('click', () => { di = (di + dl.length - 1) % dl.length; show(); }); bn.addEventListener('click', () => { di = (di + 1) % dl.length; show(); });
+          pg.appendChild(bp); pg.appendChild(pn); pg.appendChild(bn); c3.firstChild.appendChild(pg); }
+        show();
+      }
       fb.appendChild(c3);
       const c4 = cel(lk, t.ind); c4.appendChild(ul(txa(d.ind), '', nw.items.ind));
       if (!locked && d.tools && d.tools.length) { const h = E('h4', 'sub2', t.tools); c4.appendChild(h); const u = E('ul', 'tl');
@@ -341,30 +398,118 @@ window.PleromaGlobe = (() => {
       if (!locked && !still && d.r && !d.r.includes('–')) { const rate = parseFloat(d.r.replace(',', '.')), s0 = performance.now(), dec = (d.r.split(/[.,]/)[1] || '00').replace(/\D/g, '').length || 2;
         const cnt = now => { if (dead) return; const u = Math.min(1, (now - s0) / 700); rb.textContent = u < 1 ? (rate * u).toFixed(dec).replace('.', L === 'en' ? '.' : ',') + ' %' : d.r; if (u < 1) requestAnimationFrame(cnt); }; requestAnimationFrame(cnt); }
       const lines = locked ? [t.lsrc] : [t.lsrc, t.lchk.replace('{d}', checkedAt ? fDate(checkedAt, true) : '—'), t.lupd.replace('{d}', b.upd ? fDate(b.upd, true) : '—'), t.lmove.replace('{m}', tx(d.last).toLowerCase())];
+      if (root.isConnected && root.style.minHeight) tighten(parseFloat(root.style.minHeight));
       const full = lines.join('\n'); clearInterval(typing); let i = 0;
       if (still) log.textContent = full; else typing = setInterval(() => { i += 2; log.textContent = full.slice(0, i); if (i >= full.length) clearInterval(typing); }, 16);
     }
 
     /* ---- globe ---- */
     const ctx = cv.getContext('2d');
-    let W = 0, H = 0, R = 0, rot = [10, -25], target = null, anim = null, pauseUntil = 0, drag = null, G = GEO;
+    let W = 0, H = 0, R = 0, GX = 0, GY = 0, rot = [10, -25], target = null, anim = null, pauseUntil = 0, drag = null, G = GEO;
+    /* vue rapprochée (ordinateur) : gz = globe décalé à gauche, lz = loupe ouverte ; zb = banque affichée dans la loupe */
+    let dprCap = 2.5, perf = {n: 0, t: 0};   /* qualité adaptée : si l'ordinateur peine, on baisse un peu la définition */
+    let wide = false, gz = 0, lz = 0, zb = null, arrived = false, manual = false, holoT = 0, lastNow = 0, near = null, nearFor = null;
     const t0 = performance.now();
-    const size = () => { const dpr = Math.min(2, devicePixelRatio || 1); W = stg.clientWidth; H = stg.clientHeight; if (!W || !H) return;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); R = Math.min(W * .46, H * .43); };
+    const size = () => { W = stg.clientWidth; H = stg.clientHeight; if (!W || !H) return;
+      const big = !root.classList.contains('pbg-nar'), dpr = Math.min(dprCap, big ? Math.min(2.5, Math.max(2, devicePixelRatio || 1)) : Math.min(2, Math.max(1.5, devicePixelRatio || 1)));
+      ctx.imageSmoothingEnabled = true;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); wide = !root.classList.contains('pbg-nar') && W >= 760;
+      if (wide) hiGeo().catch(() => {}); };
     let sl0, cl0, sp0, cp0;
     const setRot = () => { sl0 = Math.sin(-rot[0] * RAD); cl0 = Math.cos(-rot[0] * RAD); sp0 = Math.sin(-rot[1] * RAD); cp0 = Math.cos(-rot[1] * RAD); };
     /* renvoie [x, y, profondeur] ; profondeur > 0 = face visible */
     const P = (lo, la) => { const l = lo * RAD, p = la * RAD, cp = Math.cos(p), sp = Math.sin(p), cl = Math.cos(l), sl = Math.sin(l);
       const cd = cl * cl0 + sl * sl0, sd = sl * cl0 - cl * sl0;   /* cos et sin de (lon - lon0) */
-      return [W / 2 + R * cp * sd, H / 2 - R * (cp0 * sp - sp0 * cp * cd), sp0 * sp + cp0 * cp * cd]; };
+      return [GX + R * cp * sd, GY - R * (cp0 * sp - sp0 * cp * cd), sp0 * sp + cp0 * cp * cd]; };
     const line = pts => { let on = false; ctx.beginPath(); for (const q of pts) { if (q[2] > 0) { on ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); on = true; } else on = false; } ctx.stroke(); };
     const GRAT = []; for (let lo = -180; lo < 180; lo += 10) { const m = []; for (let la = -80; la <= 80; la += 4) m.push([lo, la]); GRAT.push(m); }
     for (let la = -80; la <= 80; la += 10) { const m = []; for (let lo = -180; lo <= 180; lo += 4) m.push([lo, la]); GRAT.push(m); }
     const FL = FLOWS.map(([a, b]) => { const f = slerp(byId[a].p, byId[b].p), pts = []; for (let s = 0; s <= 48; s++) pts.push(f(s / 48)); return {a, b, pts}; });
+    const ZD = 9;   /* rayon de la vue rapprochée, en degrés */
+    function nearRings(b) {   /* contours détaillés autour de la banque (sinon ceux du globe) */
+      if (nearFor === b.id + (HI ? 'h' : 'l')) return near;
+      const [lo, la] = b.p, dl = (ZD + 6) / Math.max(.25, Math.cos(la * RAD)), out = [];
+      if (HI) HI.forEach(o => { if (o.bb[1] >= lo - dl && o.bb[0] <= lo + dl && o.bb[3] >= la - ZD - 6 && o.bb[2] <= la + ZD + 6) out.push(o.r); });
+      else if (G) G.r.forEach(rg => { const r = []; for (let i = 0; i < rg.length; i += 2) r.push([rg[i] / 10, rg[i + 1] / 10]); if (r.some(([x, y]) => Math.abs(x - lo) < dl && Math.abs(y - la) < ZD + 6)) out.push(r); });
+      nearFor = b.id + (HI ? 'h' : 'l'); return near = out;
+    }
+    function holo(b, bx, by, k, tt) {
+      const M = model(b.id), sc = k / Math.max(M.w, M.h * .62), a = tt * .42, ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(.36), se = Math.sin(.36);
+      const pr = p => { const x = p[0] * ca - p[2] * sa, z = p[0] * sa + p[2] * ca; return [bx + x * sc, by - (p[1] * ce + z * se) * sc]; };
+      const prog = Math.min(1, (tt - holoT) / 1.3), lvl = prog * M.h * 1.001, fl = .78 + .22 * Math.sin(tt * 21) * Math.sin(tt * 6.7);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      /* socle et faisceau */
+      const rx = M.w * sc * 1.25, ry = rx * se;
+      let g = ctx.createLinearGradient(0, by, 0, by - M.h * sc * 1.15); g.addColorStop(0, 'rgba(124,255,160,.16)'); g.addColorStop(1, 'rgba(124,255,160,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(bx - rx, by); ctx.lineTo(bx - rx * .75, by - M.h * sc * 1.15); ctx.lineTo(bx + rx * .75, by - M.h * sc * 1.15); ctx.lineTo(bx + rx, by); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(124,255,160,.55)'; ctx.lineWidth = 1; ctx.setLineDash([4, 5]); ctx.lineDashOffset = -tt * 20;
+      ctx.beginPath(); ctx.ellipse(bx, by, rx, ry, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(bx, by, rx * .7, ry * .7, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      /* bâtiment en fil de fer, qui se construit de bas en haut */
+      const path = () => { ctx.beginPath(); for (const [p0, q0] of M.s) { let p = p0, q = q0; if (p[1] > lvl && q[1] > lvl) continue;
+        if (p[1] > lvl || q[1] > lvl) { if (p[1] > q[1]) { const x = p; p = q; q = x; } const u = (lvl - p[1]) / ((q[1] - p[1]) || 1); q = [p[0] + (q[0] - p[0]) * u, lvl, p[2] + (q[2] - p[2]) * u]; }
+        const A = pr(p), Bq = pr(q); ctx.moveTo(A[0], A[1]); ctx.lineTo(Bq[0], Bq[1]); } };
+      ctx.translate(1.4, 0); ctx.strokeStyle = `rgba(176,124,240,${.35 * fl})`; ctx.lineWidth = 1; path(); ctx.stroke(); ctx.translate(-1.4, 0);
+      path(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.strokeStyle = `rgba(124,255,160,${.10 * fl})`; ctx.lineWidth = 6; ctx.stroke();
+      ctx.strokeStyle = `rgba(124,255,160,${.22 * fl})`; ctx.lineWidth = 2.6; ctx.stroke();
+      ctx.strokeStyle = `rgba(214,255,226,${.9 * fl})`; ctx.lineWidth = .9; ctx.stroke();
+      /* bande lumineuse qui parcourt le bâtiment */
+      const yb = by - ((tt * .5) % 1) * M.h * sc * ce * (prog < 1 ? prog : 1) - 2;
+      g = ctx.createLinearGradient(0, yb - 10, 0, yb + 2); g.addColorStop(0, 'rgba(124,255,160,0)'); g.addColorStop(1, 'rgba(124,255,160,.22)');
+      ctx.fillStyle = g; ctx.fillRect(bx - M.w * sc * 1.1, yb - 10, M.w * sc * 2.2, 12);
+      ctx.restore();
+    }
+    function lens(b, tt) {
+      const e = ease(Math.min(1, lz)), LR = Math.min(W * .21, H * .36), gR = W * .29 + Math.min(W * .26, H * .42), LX = Math.min(W - LR - 46, Math.max(gR + LR + 60, (gR + W) / 2)), LY = H * .5, r = LR * e;
+      if (r < 2) return;
+      /* lien entre le globe et la loupe */
+      const q = P(b.p[0], b.p[1]);
+      if (q[2] > 0) { const zr = R * Math.sin(ZD * RAD), ang = Math.atan2(LY - q[1], LX - q[0]);
+        ctx.strokeStyle = `rgba(124,255,160,${.7 * e})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(q[0], q[1], zr, 0, 7); ctx.stroke();
+        ctx.setLineDash([3, 6]); ctx.lineDashOffset = -tt * 30; ctx.beginPath(); ctx.moveTo(q[0] + Math.cos(ang) * zr, q[1] + Math.sin(ang) * zr); ctx.lineTo(LX - Math.cos(ang) * r, LY - Math.sin(ang) * r); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.save(); ctx.beginPath(); ctx.arc(LX, LY, r, 0, 7); ctx.clip();
+      let g = ctx.createRadialGradient(LX, LY, 0, LX, LY, r); g.addColorStop(0, '#140b26'); g.addColorStop(1, '#06050c'); ctx.fillStyle = g; ctx.fillRect(LX - r, LY - r, 2 * r, 2 * r);
+      /* carte locale : projection centrée sur la banque, très agrandie */
+      const S = LR / (ZD * RAD), MY = LY + LR * .32, l0 = b.p[0] * RAD, p0 = b.p[1] * RAD, sP = Math.sin(p0), cP = Math.cos(p0);
+      const PL = (lo, la) => { const l = lo * RAD - l0, p = la * RAD, cp = Math.cos(p), sp = Math.sin(p), cl = Math.cos(l);
+        return [LX + S * cp * Math.sin(l), MY - S * (cP * sp - sP * cp * cl), sP * sp + cP * cp * cl]; };
+      ctx.strokeStyle = 'rgba(148,70,224,.22)'; ctx.lineWidth = .6;
+      const g0 = Math.round(b.p[0]), g1 = Math.round(b.p[1]);
+      for (let d = -18; d <= 18; d++) { const m = [], n = []; for (let k = -18; k <= 18; k += .5) { m.push(PL(g0 + d, g1 + k)); n.push(PL(g0 + k * 1.6, g1 + d)); } line(m); line(n); }
+      const rings = nearRings(b);
+      ctx.fillStyle = 'rgba(148,70,224,.13)'; ctx.strokeStyle = 'rgba(196,160,255,.8)'; ctx.lineWidth = 1.1;
+      rings.forEach(rg => { ctx.beginPath(); let on = false; rg.forEach(([x, y]) => { const p = PL(x, y); if (p[2] > 0) { on ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); on = true; } }); ctx.fill(); ctx.stroke(); });
+      /* lignes de balayage */
+      ctx.fillStyle = 'rgba(255,255,255,.035)'; for (let y = LY - r; y < LY + r; y += 3) ctx.fillRect(LX - r, y, 2 * r, 1);
+      /* position exacte */
+      const c = PL(b.p[0], b.p[1]), pu = (tt * .9) % 1;
+      ctx.strokeStyle = 'rgba(124,255,160,.35)'; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(LX - r, c[1]); ctx.lineTo(LX + r, c[1]); ctx.moveTo(c[0], LY - r); ctx.lineTo(c[0], LY + r); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = `rgba(124,255,160,${1 - pu})`; ctx.beginPath(); ctx.arc(c[0], c[1], 5 + pu * 26, 0, 7); ctx.stroke();
+      holo(b, c[0], c[1], LR * .6, tt);
+      ctx.fillStyle = '#7cffa0'; ctx.beginPath(); ctx.arc(c[0], c[1], 3.5, 0, 7); ctx.fill();
+      ctx.restore();
+      /* cadran */
+      ctx.strokeStyle = `rgba(176,124,240,${.8 * e})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(LX, LY, r, 0, 7); ctx.stroke();
+      ctx.strokeStyle = `rgba(176,124,240,${.5 * e})`; ctx.lineWidth = 1; const sp = tt * .08;
+      for (let k = 0; k < 72; k++) { const a = sp + k * Math.PI / 36, l = k % 6 ? 5 : 11; ctx.beginPath(); ctx.moveTo(LX + Math.cos(a) * (r + 4), LY + Math.sin(a) * (r + 4)); ctx.lineTo(LX + Math.cos(a) * (r + 4 + l), LY + Math.sin(a) * (r + 4 + l)); ctx.stroke(); }
+      ctx.strokeStyle = `rgba(124,255,160,${.85 * e})`; ctx.lineWidth = 2; [0, 2.1, 4.2].forEach(o => { ctx.beginPath(); ctx.arc(LX, LY, r + 20, -tt * .35 + o, -tt * .35 + o + .5); ctx.stroke(); });
+      const fz = Math.round(Math.max(11, Math.min(14, LR / 20)));
+      ctx.font = `500 ${fz}px "IBM Plex Mono", monospace`; ctx.fillStyle = `rgba(124,255,160,${e})`; ctx.textAlign = 'center';
+      ctx.fillText(t.zoom.toUpperCase() + ' · ' + b.s + ' · ' + tx(META[b.id].c), LX, LY - r - 30);
+      ctx.fillStyle = `rgba(154,150,173,${e})`;
+      ctx.fillText(`${Math.abs(b.p[1]).toFixed(4)}° ${b.p[1] >= 0 ? 'N' : 'S'} · ${Math.abs(b.p[0]).toFixed(4)}° ${b.p[0] >= 0 ? 'E' : (L === 'en' ? 'W' : 'O')}`, LX, LY + r + 36);
+      ctx.fillText(t.holo, LX, LY + r + 36 + fz * 1.45); ctx.textAlign = 'start';
+    }
     function draw(now) {
       if (!W || !H) return;
+      const dt = Math.min(.1, (now - (lastNow || now)) / 1000); lastNow = now;
+      const gzT = wide && target && !manual ? 1 : 0, lzT = gzT && arrived && zb ? 1 : 0;
+      gz += (gzT - gz) * Math.min(1, dt * 3.2); lz += (lzT - lz) * Math.min(1, dt * (lzT ? 2.6 : 7)); if (still) { gz = gzT; lz = lzT; }
+      const eg = ease(Math.min(1, Math.max(0, gz))), R0 = Math.min(W * .46, H * .43), R1 = Math.min(W * .26, H * .42);
+      R = R0 + (R1 - R0) * eg; GX = W / 2 + (W * .29 - W / 2) * eg; GY = H / 2;
+      ret.style.left = GX + 'px'; tag.style.left = (GX + 52) + 'px'; crs.style.transform = 'translateX(' + (GX - W / 2) + 'px)';
       setRot();
-      const tt = (now - t0) / 1000, cx = W / 2, cy = H / 2; ctx.clearRect(0, 0, W, H);
+      const tt = (now - t0) / 1000, cx = GX, cy = GY; ctx.clearRect(0, 0, W, H);
       let g = ctx.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.35); g.addColorStop(0, 'rgba(148,70,224,.35)'); g.addColorStop(1, 'rgba(148,70,224,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.35, 0, 7); ctx.fill();
       g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); g.addColorStop(0, '#1a1030'); g.addColorStop(1, '#07050d');
@@ -373,9 +518,12 @@ window.PleromaGlobe = (() => {
       if (G) {
         ctx.strokeStyle = 'rgba(176,124,240,.35)'; ctx.lineWidth = .7;
         G.r.forEach(rg => { const pts = []; for (let i = 0; i < rg.length; i += 2) pts.push(P(rg[i] / 10, rg[i + 1] / 10)); line(pts); });
-        const D = G.d, sz = Math.max(1.6, R / 160);
-        for (let i = 0; i < D.length; i += 2) { const q = P(D[i] / 10, D[i + 1] / 10), a = q[2]; if (a < .03) continue;
-          ctx.fillStyle = `rgba(${180 + 40 * a | 0},${130 + 60 * a | 0},255,${.25 + .7 * a})`; ctx.fillRect(q[0] - sz / 2, q[1] - sz / 2, sz, sz); }
+        const D = G.d, sz = Math.max(.75, R / 340);
+        /* points regroupés par intensité : 8 tracés au lieu de 5 000, beaucoup plus rapide */
+        const bk = [[], [], [], [], [], [], [], []];
+        for (let i = 0; i < D.length; i += 2) { const q = P(D[i] / 10, D[i + 1] / 10); if (q[2] < .03) continue; bk[Math.min(7, q[2] * 8 | 0)].push(q[0], q[1]); }
+        bk.forEach((pts, j) => { if (!pts.length) return; const a = (j + .5) / 8, rr = sz * (.7 + .5 * a); ctx.fillStyle = `rgba(${180 + 40 * a | 0},${130 + 60 * a | 0},255,${.3 + .7 * a})`;
+          ctx.beginPath(); for (let i = 0; i < pts.length; i += 2) { ctx.moveTo(pts[i] + rr, pts[i + 1]); ctx.arc(pts[i], pts[i + 1], rr, 0, 6.283); } ctx.fill(); });
       }
       const sy = cy - R + ((tt * .22) % 1) * 2 * R;
       ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
@@ -395,13 +543,14 @@ window.PleromaGlobe = (() => {
         ctx.font = `500 ${fs}px "IBM Plex Mono", monospace`; ctx.fillStyle = on ? '#7cffa0' : 'rgba(236,235,242,.85)'; const o = on ? [12, -10] : (b.o || [9, -7]); ctx.fillText(b.s, x + o[0], y + o[1]);
         if (b.nw.any) { const w = ctx.measureText(b.s).width; ctx.fillStyle = '#ff4d6a'; ctx.beginPath(); ctx.arc(x + o[0] + w + 5, y + o[1] - fs * .65, 3, 0, 7); ctx.fill(); } });
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.strokeStyle = 'rgba(176,124,240,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+      if (wide && zb && lz > .01) lens(zb, tt);
       hk('rot').textContent = (((rot[0] % 360) + 360) % 360).toFixed(1) + '°'; hk('lat').textContent = (-rot[1]).toFixed(2) + '°'; hk('lon').textContent = ((((-rot[0] + 180) % 360) + 360) % 360 - 180).toFixed(2) + '°';
     }
-    const locked2 = b => { ret.classList.add('lock'); tag.classList.add('on'); tag.textContent = t.lockT + ' · ' + b.s; ph.textContent = t.locked; };
+    const locked2 = b => { ret.classList.add('lock'); tag.classList.add('on'); tag.textContent = t.lockT + ' · ' + b.s; ph.textContent = t.locked; zb = b; arrived = true; holoT = (performance.now() - t0) / 1000; };
     function lock(b, user) {
       if (opened && opened !== b) leave();
       if (user) { pauseUntil = performance.now() + 20000; opened = b; }
-      target = b; side.querySelectorAll('.bk').forEach(e => e.classList.toggle('on', e.dataset.id === b.id));
+      target = b; manual = false; arrived = false; side.querySelectorAll('.bk').forEach(e => e.classList.toggle('on', e.dataset.id === b.id));
       ret.classList.remove('lock'); tag.classList.remove('on'); ph.textContent = t.tri; fiche(b);
       const from = rot.slice(), to = [-b.p[0], -b.p[1]]; if (to[0] - from[0] > 180) to[0] -= 360; if (from[0] - to[0] > 180) to[0] += 360;
       const s = performance.now(), dur = still ? 0 : 1300;
@@ -410,7 +559,7 @@ window.PleromaGlobe = (() => {
     }
     fic.addEventListener('pointerenter', () => { pauseUntil = performance.now() + 30000; });
     fic.addEventListener('scroll', () => { pauseUntil = performance.now() + 30000; }, {passive: true, capture: true});
-    stg.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; drag = {x: e.clientX, y: e.clientY, r: rot.slice()}; anim = null; stg.setPointerCapture(e.pointerId); pauseUntil = performance.now() + 15000; });
+    stg.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; drag = {x: e.clientX, y: e.clientY, r: rot.slice()}; anim = null; manual = true; arrived = false; stg.setPointerCapture(e.pointerId); pauseUntil = performance.now() + 15000; });
     stg.addEventListener('pointermove', e => { if (!drag) return; const k = 90 / R; rot = [drag.r[0] + (e.clientX - drag.x) * k, Math.max(-80, Math.min(80, drag.r[1] - (e.clientY - drag.y) * k))];
       ret.classList.remove('lock'); tag.classList.remove('on'); ph.textContent = t.manual; if (still) draw(performance.now()); });
     const up = () => { drag = null; }; stg.addEventListener('pointerup', up); stg.addEventListener('pointercancel', up);
@@ -419,7 +568,7 @@ window.PleromaGlobe = (() => {
     stg.addEventListener('touchstart', e => { const p = e.touches[0]; tch = {x: p.clientX, y: p.clientY, r: rot.slice(), h: null}; pauseUntil = performance.now() + 15000; }, {passive: true});
     stg.addEventListener('touchmove', e => { if (!tch) return; const p = e.touches[0], dx = p.clientX - tch.x, dy = p.clientY - tch.y;
       if (tch.h == null && Math.hypot(dx, dy) > 8) tch.h = Math.abs(dx) > Math.abs(dy); if (!tch.h) return;
-      e.preventDefault(); anim = null; rot = [tch.r[0] + dx * 90 / R, tch.r[1]]; ret.classList.remove('lock'); tag.classList.remove('on'); ph.textContent = t.manual; }, {passive: false});
+      e.preventDefault(); anim = null; manual = true; arrived = false; rot = [tch.r[0] + dx * 90 / R, tch.r[1]]; ret.classList.remove('lock'); tag.classList.remove('on'); ph.textContent = t.manual; }, {passive: false});
     stg.addEventListener('touchend', () => { tch = null; });
     let idx = 0, nextAt = performance.now() + 6000, first = true;
     function loop(now) {
@@ -429,6 +578,7 @@ window.PleromaGlobe = (() => {
       if (anim) anim(now); else if (!drag && !target) rot[0] += .08;
       if (cb.checked && now > nextAt && now > pauseUntil && !drag) { idx = (idx + 1) % B.length; lock(B[idx]); nextAt = now + 7000; }
       draw(now); raf = requestAnimationFrame(loop);
+      if (!document.hidden && dprCap > 1.25) { if (!perf.t) perf.t = now; perf.n++; if (now - perf.t > 2500) { const fps = perf.n * 1000 / (now - perf.t); perf.n = 0; perf.t = now; if (fps < 40) { dprCap = dprCap > 1.75 ? 1.5 : 1.25; size(); } } }
     }
     ro = new ResizeObserver(() => { size(); draw(performance.now()); }); ro.observe(stg);
     lock(B[0]);
