@@ -202,38 +202,7 @@ window.PleromaGlobe = (() => {
       .then(topo => { HI = decodeTopo(topo).rings.map(r => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; r.forEach(([x, y]) => { if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; if (y > d) d = y; }); return {r, bb: [a, b, c, d]}; }); return HI; })
       .catch(e => { hiP = null; throw e; });
   }
-  /* bâtiments en hologramme : silhouettes stylisées (pas des répliques exactes). Unités : largeur ~2, hauteur 0,5 à 1,8 */
-  const MODELS = {};
-  function model(id) {
-    if (MODELS[id]) return MODELS[id];
-    const S = [], seg = (a, b) => S.push([a, b]);
-    const box = (x0, x1, y0, y1, z0, z1) => { const c = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
-      [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([i, j]) => seg(c[i], c[j])); };
-    const floors = (x0, x1, y0, y1, z0, z1, n) => { for (let k = 1; k < n; k++) { const y = y0 + (y1 - y0) * k / n; seg([x0, y, z0], [x1, y, z0]); seg([x1, y, z0], [x1, y, z1]); seg([x1, y, z1], [x0, y, z1]); seg([x0, y, z1], [x0, y, z0]); } };
-    const mull = (x0, x1, y0, y1, z, n) => { for (let k = 1; k < n; k++) { const x = x0 + (x1 - x0) * k / n; seg([x, y0, z], [x, y1, z]); } };
-    const cols = (x0, x1, y0, y1, z, n) => { for (let k = 0; k < n; k++) { const x = x0 + (x1 - x0) * k / (n - 1); seg([x - .018, y0, z], [x - .018, y1, z]); seg([x + .018, y0, z], [x + .018, y1, z]); } seg([x0 - .05, y1, z], [x1 + .05, y1, z]); };
-    const ped = (x0, x1, y, h, z) => { seg([x0, y, z], [(x0 + x1) / 2, y + h, z]); seg([(x0 + x1) / 2, y + h, z], [x1, y, z]); seg([x0, y, z], [x1, y, z]); };
-    const dome = (cx, y, cz, r) => {
-      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; let p = null; for (let j = 0; j <= 6; j++) { const e = j * Math.PI / 12, q = [cx + r * Math.cos(e) * Math.cos(a), y + r * Math.sin(e), cz + r * Math.cos(e) * Math.sin(a)]; if (p) seg(p, q); p = q; } }
-      [0, .45, .8].forEach(f => { const rr = r * Math.cos(f * Math.PI / 2), yy = y + r * Math.sin(f * Math.PI / 2); let p = null; for (let k = 0; k <= 16; k++) { const a = k * Math.PI / 8, q = [cx + rr * Math.cos(a), yy, cz + rr * Math.sin(a)]; if (p) seg(p, q); p = q; } }); };
-    const tower = (cx, cz, w, d, y0, y1, n, tw) => {   /* tour à étages, légère torsion */
-      const ring = (y) => { const a = tw * (y - y0) / (y1 - y0), c = Math.cos(a), s = Math.sin(a); return [[-w, -d], [w, -d], [w, d], [-w, d]].map(([x, z]) => [cx + x * c - z * s, y, cz + x * s + z * c]); };
-      let prev = null; for (let k = 0; k <= n; k++) { const y = y0 + (y1 - y0) * k / n, r = ring(y); for (let i = 0; i < 4; i++) { if (k === 0 || k === n || k % 2 === 0) seg(r[i], r[(i + 1) % 4]); if (prev) seg(prev[i], r[i]); } prev = r; } };
-    if (id === 'fed') { box(-1, 1, 0, .42, -.42, .42); floors(-1, 1, 0, .42, -.42, .42, 3); mull(-1, 1, 0, .42, -.42, 14); box(-.34, .34, 0, .5, -.56, -.42); cols(-.28, .28, 0, .44, -.56, 6); box(-.42, .42, 0, .04, -.68, -.56); }
-    else if (id === 'boe') { box(-1.15, 1.15, 0, .3, -.6, .6); cols(-1.05, 1.05, 0, .27, -.6, 10); box(-.7, .7, .3, .74, -.4, .4); floors(-.7, .7, .3, .74, -.4, .4, 4); mull(-.7, .7, .3, .74, -.4, 10); }
-    else if (id === 'bns') { box(-.8, .8, 0, .5, -.42, .42); floors(-.8, .8, 0, .5, -.42, .42, 2); cols(-.36, .36, 0, .42, -.48, 6); ped(-.44, .44, .5, .16, -.48); dome(0, .5, 0, .3); }
-    else if (id === 'boj') { box(-.9, .9, 0, .42, -.5, .5); floors(-.9, .9, 0, .42, -.5, .5, 2); mull(-.9, .9, 0, .42, -.5, 12); cols(-.24, .24, 0, .36, -.53, 4); dome(0, .42, 0, .24); box(-.04, .04, .66, .78, -.04, .04); }
-    else if (id === 'bce') { box(-1.2, 1.2, 0, .22, .28, .66); mull(-1.2, 1.2, 0, .22, .28, 16); tower(-.3, -.08, .2, .12, 0, 1.75, 20, .22); tower(.3, -.08, .2, .12, 0, 1.75, 20, -.22);
-      [.55, 1.05, 1.55].forEach(y => { seg([-.12, y, -.16], [.12, y, -.16]); seg([-.12, y, 0], [.12, y, 0]); }); }
-    else if (id === 'boc') { box(-.42, .42, 0, .32, -.3, .32); cols(-.3, .3, 0, .3, -.32, 6); box(-.98, -.52, 0, 1.08, -.3, .3); floors(-.98, -.52, 0, 1.08, -.3, .3, 12); box(.52, .98, 0, 1.08, -.3, .3); floors(.52, .98, 0, 1.08, -.3, .3, 12);
-      seg([-.52, 1.08, -.3], [.52, 1.08, -.3]); seg([-.52, 1.08, .3], [.52, 1.08, .3]); seg([-.42, .32, -.3], [-.52, 1.08, -.3]); seg([.42, .32, -.3], [.52, 1.08, -.3]); }
-    else if (id === 'rba') { box(-.62, .62, 0, .18, -.5, .5); box(-.32, .32, .18, 1.62, -.32, .32); floors(-.32, .32, .18, 1.62, -.32, .32, 20); mull(-.32, .32, .18, 1.62, -.32, 6); mull(-.32, .32, .18, 1.62, .32, 6); }
-    else { box(-1, 1, 0, .42, -.45, .45); floors(-1, 1, 0, .42, -.45, .45, 3); mull(-1, 1, 0, .42, -.45, 12);
-      let pf = null, pb = null; for (let k = 0; k <= 20; k++) { const x = -1 + k / 10, y = .42 + .24 * Math.sin(Math.PI * k / 20), f = [x, y, -.45], b2 = [x, y, .45]; if (pf) { seg(pf, f); seg(pb, b2); } if (k % 4 === 0) seg(f, b2); pf = f; pb = b2; }
-      let pc = null; for (let k = 0; k <= 24; k++) { const a = k * Math.PI / 12, q = [.15 * Math.cos(a), .22 + .15 * Math.sin(a), -.47]; if (pc) seg(pc, q); pc = q; } box(-.05, .05, .17, .27, -.47, -.47); }
-    let h = 0, w = 0; S.forEach(([a, b]) => { h = Math.max(h, a[1], b[1]); w = Math.max(w, Math.abs(a[0]), Math.abs(b[0]), Math.abs(a[2]), Math.abs(b[2])); });
-    return MODELS[id] = {s: S, h, w};
-  }
+  const model = id => window.PleromaHolo ? window.PleromaHolo.model(id) : {s: [], f: [], h: 1, w: 1};
 
   /* ---- maths du globe (projection orthographique) ---- */
   const RAD = Math.PI / 180;
@@ -434,7 +403,7 @@ window.PleromaGlobe = (() => {
       nearFor = b.id + (HI ? 'h' : 'l'); return near = out;
     }
     function holo(b, bx, by, k, tt) {
-      const M = model(b.id), sc = k / Math.max(M.w, M.h * .62), a = tt * .42, ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(.36), se = Math.sin(.36);
+      const M = model(b.id), sc = k / Math.max(M.w, M.h * .58), a = tt * .42, ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(.36), se = Math.sin(.36);
       const pr = p => { const x = p[0] * ca - p[2] * sa, z = p[0] * sa + p[2] * ca; return [bx + x * sc, by - (p[1] * ce + z * se) * sc]; };
       const prog = Math.min(1, (tt - holoT) / 1.3), lvl = prog * M.h * 1.001, fl = .78 + .22 * Math.sin(tt * 21) * Math.sin(tt * 6.7);
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
@@ -445,6 +414,9 @@ window.PleromaGlobe = (() => {
       ctx.strokeStyle = 'rgba(124,255,160,.55)'; ctx.lineWidth = 1; ctx.setLineDash([4, 5]); ctx.lineDashOffset = -tt * 20;
       ctx.beginPath(); ctx.ellipse(bx, by, rx, ry, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(bx, by, rx * .7, ry * .7, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
       /* bâtiment en fil de fer, qui se construit de bas en haut */
+      /* faces translucides (volume) */
+      ctx.fillStyle = `rgba(124,255,160,${.045 * fl})`;
+      M.f.forEach(q => { if (q.every(p => p[1] <= lvl)) { ctx.beginPath(); q.forEach((p, i) => { const A = pr(p); i ? ctx.lineTo(A[0], A[1]) : ctx.moveTo(A[0], A[1]); }); ctx.closePath(); ctx.fill(); } });
       const path = () => { ctx.beginPath(); for (const [p0, q0] of M.s) { let p = p0, q = q0; if (p[1] > lvl && q[1] > lvl) continue;
         if (p[1] > lvl || q[1] > lvl) { if (p[1] > q[1]) { const x = p; p = q; q = x; } const u = (lvl - p[1]) / ((q[1] - p[1]) || 1); q = [p[0] + (q[0] - p[0]) * u, lvl, p[2] + (q[2] - p[2]) * u]; }
         const A = pr(p), Bq = pr(q); ctx.moveTo(A[0], A[1]); ctx.lineTo(Bq[0], Bq[1]); } };
@@ -460,7 +432,7 @@ window.PleromaGlobe = (() => {
       ctx.restore();
     }
     function lens(b, tt) {
-      const e = ease(Math.min(1, lz)), LR = Math.min(W * .21, H * .36), gR = W * .29 + Math.min(W * .26, H * .42), LX = Math.min(W - LR - 46, Math.max(gR + LR + 60, (gR + W) / 2)), LY = H * .5, r = LR * e;
+      const e = ease(Math.min(1, lz)), LR = Math.min(W * .21, H * .345), gR = W * .29 + Math.min(W * .26, H * .42), LX = Math.min(W - LR - 46, Math.max(gR + LR + 60, (gR + W) / 2)), LY = H * .5, r = LR * e;
       if (r < 2) return;
       /* lien entre le globe et la loupe */
       const q = P(b.p[0], b.p[1]);
@@ -485,7 +457,7 @@ window.PleromaGlobe = (() => {
       const c = PL(b.p[0], b.p[1]), pu = (tt * .9) % 1;
       ctx.strokeStyle = 'rgba(124,255,160,.35)'; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(LX - r, c[1]); ctx.lineTo(LX + r, c[1]); ctx.moveTo(c[0], LY - r); ctx.lineTo(c[0], LY + r); ctx.stroke(); ctx.setLineDash([]);
       ctx.strokeStyle = `rgba(124,255,160,${1 - pu})`; ctx.beginPath(); ctx.arc(c[0], c[1], 5 + pu * 26, 0, 7); ctx.stroke();
-      holo(b, c[0], c[1], LR * .6, tt);
+      holo(b, c[0], c[1], LR * .66, tt);
       ctx.fillStyle = '#7cffa0'; ctx.beginPath(); ctx.arc(c[0], c[1], 3.5, 0, 7); ctx.fill();
       ctx.restore();
       /* cadran */
