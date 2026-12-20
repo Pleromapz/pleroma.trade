@@ -3,7 +3,7 @@
 const PINS = {
 fr:[
   [75.9, 5.6, 'Actif et unité de temps', 'Le marché analysé et l’unité de temps des bougies (ici GBP/USD en 15 minutes).'],
-  [21.5, 44.4, 'Zone, sens et objectif', 'Le numéro de la zone, BUY ou SELL, et la cible en ticks à viser depuis ton entrée.'],
+  [21.5, 44.4, 'Zone, sens et objectif', 'Le numéro de la zone, BUY ou SELL, et la cible en ticks à viser depuis votre entrée.'],
   [38.8, 48.3, 'La zone : 68 %', 'Le cœur de la distribution (±1σ). C’est là que la réaction est la plus probable.'],
   [47.5, 41.5, 'L’extension : 95 %', 'Bande plus sombre entre les tirets (±2σ). Le prix peut déborder ici sans casser le scénario.'],
   [35, 34.8, 'La limite : 99,7 %', 'Fine ligne pointillée (±3σ). Au-delà, la zone est invalidée.'],
