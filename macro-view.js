@@ -22,7 +22,7 @@ window.PleromaMacro = (() => {
 .pma .pmt{display:flex;align-items:center;gap:12px}
 .pma .pmt i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(148,70,224,.16);color:${C.vio2}}
 .pma .pmt i svg{width:20px;height:20px}
-.pma .pmt h3{font:600 clamp(18px,2vw,21px)/1.2 Inter,sans-serif;margin:0}
+.pma .pmt h3{font:600 clamp(18px,2vw,21px)/1.2 Inter,sans-serif;margin:0;color:#b98cf5}
 .pma .pmt small{display:block;color:${C.mute};font:400 13px Inter,sans-serif;margin-top:3px}
 .pma .pmc p{margin:0;font-size:15.5px;line-height:1.7;color:#d6d6de;max-width:85ch}
 .pma .pmc p b{color:#fff;font-weight:600}
