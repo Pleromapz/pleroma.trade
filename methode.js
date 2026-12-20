@@ -79,7 +79,7 @@ fr: {
     ],
     end: 'Parfois, on a l’impression que le temps passe vite. Mais c’est simplement l’histoire qu’on vit qui modifie notre perception de la réalité. Sur les marchés, c’est un peu la même chose.'
   },
-  statsB: 'Voir les statistiques',
+  statsB: 'Accéder aux statistiques',
   legal: {t: 'Avertissement et mentions légales', p: [
     '<b>Une vision propre à Pleroma.</b> Cette page présente la lecture des marchés développée par Pleroma : une grille d’analyse, des modèles et des analogies (dont la comparaison avec les dimensions de l’univers) que nous avons construits. Elle ne constitue ni une vérité absolue, ni une description scientifique, complète ou officielle du fonctionnement des marchés financiers. D’autres approches existent et peuvent aboutir à des conclusions différentes.',
     '<b>Des explications simplifiées.</b> Les descriptions du rôle des banques centrales, des institutionnels, des market makers, des options, du delta hedging, du GEX, du flux et de la liquidité sont volontairement simplifiées à des fins pédagogiques. Elles reflètent notre compréhension et notre interprétation, et ne prétendent pas décrire précisément les pratiques réelles de chaque acteur.',
@@ -163,7 +163,7 @@ en: {
     ],
     end: 'Sometimes it feels like time flies. But it is simply the story we are living that changes how we perceive reality. Markets are much the same.'
   },
-  statsB: 'See the statistics',
+  statsB: 'Access the statistics',
   legal: {t: 'Disclaimer and legal notice', p: [
     '<b>A view specific to Pleroma.</b> This page presents the market reading developed by Pleroma: an analytical framework, models and analogies (including the comparison with the dimensions of the universe) that we have built. It is neither an absolute truth nor a scientific, complete or official description of how financial markets work. Other approaches exist and may lead to different conclusions.',
     '<b>Simplified explanations.</b> The descriptions of the role of central banks, institutions, market makers, options, delta hedging, GEX, flow and liquidity are deliberately simplified for educational purposes. They reflect our understanding and interpretation and do not claim to describe precisely the actual practices of each participant.',
@@ -247,7 +247,7 @@ const css = `
 #p-methode .mx-step p{margin:0;color:#c9c9d3;font-size:15px;line-height:1.65}
 #p-methode .mx-step.ex{border-color:rgba(245,194,122,.45)}
 #p-methode .mx-step.ex strong{color:#f5c27a}
-#p-methode .mx-btns{display:flex;gap:12px;flex-wrap:wrap}
+#p-methode .mx-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 #p-methode .mx-legal{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:12px;max-width:110ch}
 #p-methode .mx-legal h4{font:600 16px Inter,sans-serif;color:#b98cf5;margin:0;display:flex;align-items:center;gap:10px}
 #p-methode .mx-legal h4 svg{width:18px;height:18px}
@@ -379,7 +379,7 @@ function render() {
   c.synth.rows.forEach(([kk, n, d]) => sy.appendChild(E('div', 'mx-row', `<span class="mx-k">${kk}</span><strong>${n}</strong><p>${d}</p>`)));
   sy.appendChild(E('p', 'mx-quote', c.synth.end)); mx.appendChild(sy);
 
-  const bt = E('div', 'mx-btns'); const sb = E('a', 'btn primary', c.statsB + ' →'); sb.href = '#stats'; bt.appendChild(sb); mx.appendChild(bt);
+  const bt = E('div', 'mx-btns'); const sb = E('a', 'nh-green'); sb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'; sb.appendChild(E('span', '', c.statsB)); sb.href = '#stats'; bt.appendChild(sb); mx.appendChild(bt);
   const lg = E('div', 'mx-legal'); lg.appendChild(E('h4', '', IC.warn + c.legal.t)); c.legal.p.forEach(t => lg.appendChild(E('p', '', t)));
   const ll = E('div', 'll'); c.legal.links.forEach(([h, t]) => { const a = E('a', '', t); a.href = h; ll.appendChild(a); }); lg.appendChild(ll); mx.appendChild(lg);
 
