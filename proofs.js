@@ -80,7 +80,7 @@ if(typeof I18N !== 'undefined'){ ['fr','en'].forEach(l=>{ I18N[l]['proofs.title'
 .pf-lock p{color:#c4c7d2;font-size:14px;margin:0 auto 16px;max-width:46ch}
 .pf-lock .btn{background:var(--violet);border-color:var(--violet);color:#fff}
 .pf-msg{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:14px}
-@media (max-width:760px){.pf-free{grid-template-columns:1fr;text-align:left;gap:14px;padding:20px}.pf-free .ic{display:none}.pf-free .go{justify-content:center}
+@media (max-width:760px){.pf-free{grid-template-columns:1fr;text-align:left;gap:14px;padding:20px}.pf-free .ic{display:none}.pf-free .go{justify-content:center;white-space:normal;text-align:center;min-width:0;max-width:100%;box-sizing:border-box}
   .pf-grid{grid-template-columns:1fr}.pf-card .bot{padding:28px 12px 10px}.pf-card .bot b,.pf-card.big .bot b{font-size:28px}.pf-card .bot span{font-size:12px}.pf-card .zm{display:none}.pf-card .top{left:10px;top:10px}}
 `; document.head.appendChild(st); }
 

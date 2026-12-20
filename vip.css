@@ -155,7 +155,7 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 .pv-end .btn{font-size:15px;padding:14px 24px}
 .pv-end .btn svg{width:18px;height:18px}
 .pv-end small{display:block;margin-top:14px;color:var(--muted);font-size:13px}
-@media(max-width:640px){.pv-cta{grid-template-columns:auto 1fr}.pv-cta .go{grid-column:1/-1;justify-content:center}}
+@media(max-width:640px){.pv-cta{grid-template-columns:auto 1fr}.pv-cta .go{grid-column:1/-1;justify-content:center;white-space:normal;text-align:center;min-width:0;max-width:100%;box-sizing:border-box}}
 /* Accueil : bouton Preuves visible aussi sur téléphone */
 .hero .ctas .btn.proof-btn{display:inline-flex}
 .hero .ctas .btn svg{width:18px;height:18px}
