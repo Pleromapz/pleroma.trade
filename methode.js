@@ -1,4 +1,4 @@
-/* ========= Page Méthode : la vision de marché de Pleroma (4 axes) et notre façon de travailler =========
+/* ========= Page Méthode : la vision de marché de Pleroma (4 axes)  =========
    Contenu accessible à tous. Texte en français et en anglais, redessiné au changement de langue. */
 {
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
@@ -13,35 +13,34 @@ fr: {
   axes: [
     {k: 'X', id: 'm-valeur', name: 'Valeur', short: 'Où l’actif est cher ou bon marché, selon l’offre et la demande.'},
     {k: 'Y', id: 'm-contrainte', name: 'Contrainte', short: 'Les niveaux où les institutionnels sont susceptibles de se repositionner.'},
-    {k: 'Z', id: 'm-flux', name: 'Flux', short: 'L’information et le courant des ordres qui orientent le prix.'},
+    {k: 'Z', id: 'm-flux', name: 'Flux', short: 'L’information et le courant des ordres, qui peuvent orienter le prix.'},
     {k: 't', id: 'm-liquidite', name: 'Liquidité', short: 'L’argent disponible, qui rend un marché plus sûr à trader.'}
   ],
-  how: 'Notre façon de faire',
   sum: 'En résumé',
   axis: 'Axe',
   valeur: {
     k: 'X', t: 'Valeur', s: 'La base de tout échange',
     p: [
-      'La valeur est la base du commerce. C’est elle qui permet de savoir si un actif est <b>surévalué ou sous-évalué</b>, s’il est cher ou bon marché à un instant donné. Elle n’est pas un chiffre unique, mais un ensemble d’informations qui se rassemblent.',
+      'La valeur est la base du commerce. C’est elle qui aide à estimer si un actif est <b>surévalué ou sous-évalué</b>, s’il est cher ou bon marché à un instant donné. Elle n’est pas un chiffre unique, mais un ensemble d’informations qui se rassemblent.',
       'Tout actif, tout objet, tout ce qui nous entoure a une valeur. Pourtant, la valeur est un concept purement humain : dans l’univers, rien n’est rare et rien n’est cher. C’est nous qui décidons de ce qui vaut quelque chose.',
       'La valeur se construit selon le principe de <b>l’offre et de la demande</b>. Beaucoup d’offre et peu de demande : la valeur a tendance à baisser. Peu d’offre et beaucoup de demande : elle a tendance à monter. Le prix, lui, n’est que la façon d’exprimer cette valeur avec des chiffres.',
-      'Sur les marchés, la valeur se déplace en permanence. Le prix s’éloigne d’une zone de valeur, y revient, puis en construit une nouvelle. Comprendre où se trouve la valeur, et vers où elle se déplace, aide à estimer où le marché est susceptible d’échanger, et où il a le plus de chances de réagir.'
+      'Sur les marchés, la valeur se déplace en permanence. Le prix peut s’éloigner d’une zone de valeur, y revenir, puis en construire une nouvelle. Comprendre où se trouve la valeur, et vers où elle se déplace, aide à estimer où le marché est susceptible d’échanger, et où il a le plus de chances de réagir.'
     ],
-    box: {t: 'Ce que fait Pleroma', d: 'Nos zones sont construites par des <b>algorithmes propriétaires</b>. Ils analysent de nombreux outils d’orderflow à l’aide de modèles statistiques, pour suivre le déplacement de la valeur des actifs et repérer les <b>zones de réaction à forte probabilité</b>.'}
+    box: {t: 'Ce que fait Pleroma', d: 'Nos zones sont construites par des <b>algorithmes propriétaires</b>. Ils analysent de nombreux outils d’orderflow à l’aide de modèles statistiques avancés, pour suivre le déplacement de la valeur des actifs et repérer les <b>zones de réaction à forte probabilité</b>.'}
   },
   contrainte: {
     k: 'Y', t: 'Contrainte', s: 'Les contraintes des grands acteurs',
     p: [
       'Les grands acteurs du marché, institutionnels et market makers, cherchent à garder l’exposition la plus réduite possible, tout en restant exposés au risque pour gagner de l’argent, comme tout le monde sur les marchés.',
-      'Ce sont eux qui reçoivent l’argent créé par les banques centrales. Ils sont amenés à le placer sur les marchés pour que cette liquidité existe vraiment, pour que le billet imprimé entre dans l’économie mondiale et prenne enfin une valeur concrète.',
-      'Ils sont donc amenés à placer de l’argent en permanence, souvent avec des contraintes de temps. Quand des milliards sont à injecter, cela se fait généralement dans une fenêtre précise, sans attendre la prochaine crise dans deux ans. Pour y parvenir, ils utilisent des modèles très techniques de positionnement et de gestion du risque, afin de garder une exposition contrôlée, voire nulle.'
+      'Ce sont eux qui reçoivent en partie l’argent créé par les banques centrales. Ils sont amenés à le placer sur les marchés pour que cette liquidité existe vraiment, pour que le billet imprimé entre dans l’économie mondiale et prenne enfin une valeur concrète.',
+      'Ils sont donc amenés à placer de l’argent en permanence, souvent avec des contraintes de temps. Quand des milliards sont à injecter, cela se fait généralement dans une fenêtre précise, sans attendre la prochaine crise dans deux ans. Pour y parvenir, ils s’appuient généralement sur des modèles très techniques de positionnement et de gestion du risque, afin de garder une exposition contrôlée, voire nulle.'
     ],
     dh: {t: 'Le delta hedging', p: [
-      'Pour s’exposer aux marchés, ils utilisent des <b>options</b> : des instruments financiers qui donnent le droit, sans obligation, d’acheter ou de vendre un actif à un certain prix jusqu’à une certaine date. La valeur d’une option dépend d’un actif sous-jacent : devise, indice, matière première…',
-      'Pour réduire ou annuler leur exposition, ils se couvrent avec les <b>contrats futures</b> du même sous-jacent. Par exemple, en vendant des calls, ils prennent aussi la position inverse sur les futures. D’un côté une exposition, de l’autre son contraire : le résultat tend vers zéro.',
-      'Mais cette exposition change à chaque mouvement du prix. Ils sont donc amenés à ajuster leurs positions en permanence, et ces ajustements font apparaître des <b>niveaux stratégiques</b> : des niveaux de contrainte, calculables grâce au <b>GEX</b>, l’exposition gamma.'
+      'Pour s’exposer aux marchés, ils utilisent notamment des <b>options</b> : des instruments financiers qui donnent le droit, sans obligation, d’acheter ou de vendre un actif à un certain prix jusqu’à une certaine date. La valeur d’une option dépend d’un actif sous-jacent : devise, indice, matière première…',
+      'Pour réduire ou annuler leur exposition, ils peuvent se couvrir avec les <b>contrats futures</b> du même sous-jacent. Par exemple, en vendant des calls, ils peuvent prendre la position inverse sur les futures. D’un côté une exposition, de l’autre son contraire : le résultat tend vers zéro.',
+      'Mais cette exposition change à chaque mouvement du prix. Ils sont donc amenés à ajuster leurs positions en permanence, et ces ajustements peuvent faire apparaître des <b>niveaux stratégiques</b> : des niveaux de contrainte théoriques, que l’on peut estimer grâce au <b>GEX</b>, l’exposition gamma.'
     ]},
-    gex: 'Le GEX est disponible dans nos outils : <a href="#vip" data-open="gex">voir le Gamma exposure →</a>',
+    gex: 'Le GEX est disponible dans nos outils.', gexB: 'Voir le Gamma exposure',
     multi: 'Nous utilisons un GEX <b>multi-échéances</b>, et pas seulement les options du jour (0DTE), pour une vision plus complète du positionnement.',
     regimes: [
       {c: 'long', t: 'Long gamma', d: 'Les dealers ont tendance à acheter les baisses et vendre les hausses. Cela a tendance à <b>freiner</b> les mouvements : le marché est plus susceptible de rester dans une fourchette.'},
@@ -49,25 +48,25 @@ fr: {
     ],
     lv: [
       {t: 'Gamma flip', d: 'Le niveau estimé où les dealers sont susceptibles de changer de comportement, parce qu’ils anticipent un possible changement de régime de marché à cet endroit. Autour de ce niveau, le marché est susceptible de passer de long à short gamma, ou l’inverse : leur positionnement donne alors des indications sur les mouvements probables.'},
-      {t: 'Call wall et put wall', d: 'Les prix d’exercice (strikes) les plus importants pour les dealers. Ils sont susceptibles d’agir comme des plafonds ou des planchers.'}
+      {t: 'Call wall et put wall', d: 'Les prix d’exercice (strikes) estimés comme les plus importants pour les dealers. Ils sont susceptibles d’agir comme des plafonds ou des planchers.'}
     ],
-    end: 'Ces niveaux forment la contrainte des institutionnels : des niveaux où ils sont susceptibles de se repositionner sur le marché, quelle que soit la valeur. Le cas idéal, c’est quand la contrainte suit la valeur : cela veut dire que les dealers avaient vu juste dans leur plan.'
+    end: 'Ces niveaux restent <b>théoriques</b> : ce sont des estimations, pas des valeurs exactes, et personne ne détient la vérité à leur sujet. Ils indiquent seulement des zones où les institutionnels sont susceptibles de se repositionner. Tout reste une question de probabilités. Le scénario le plus favorable, c’est quand la contrainte va dans le même sens que la valeur.'
   },
   flux: {
     k: 'Z', t: 'Flux', s: 'L’information et le courant des ordres',
     p: [
-      'Le <b>flux informé</b> est une part importante des marchés. Quand une statistique économique est publiée, on connaît enfin l’état réel d’un secteur, ce qui permet de mieux anticiper les prochaines décisions de taux des banques centrales. Il en va de même pour toute information macroéconomique : une guerre, une nouvelle politique… L’information peut avoir un impact direct sur l’avenir des actifs.',
-      'Il faut voir l’information comme <b>l’histoire</b> qu’on raconte, et la valeur et la contrainte comme <b>les chemins</b> qu’on emprunte pour la suivre. Très souvent, les nouvelles servent de catalyseurs aux tendances de long terme : décisions de taux et grands événements macro arrivent souvent au sommet ou au creux d’une tendance.',
-      'En dehors d’une lecture de long terme, il est très difficile d’exploiter l’information comme les institutionnels. Ils disposent d’algorithmes et de sources de données en avance sur tout le monde, et reçoivent des informations qu’un particulier n’aura jamais.'
+      'Le <b>flux informé</b> est une part importante des marchés. Quand une statistique économique est publiée, on obtient une image plus précise de l’état d’un secteur, ce qui peut aider à anticiper les prochaines décisions de taux des banques centrales. Il en va de même pour toute information macroéconomique : une guerre, une nouvelle politique… L’information peut avoir un impact direct sur l’avenir des actifs.',
+      'Il faut voir l’information comme <b>l’histoire</b> qu’on raconte, et la valeur et la contrainte comme <b>les chemins</b> qu’on emprunte pour la suivre. Les nouvelles servent souvent de catalyseurs aux tendances long terme.',
+      'En dehors d’une lecture de long terme, il est très difficile d’exploiter l’information comme les institutionnels. Ils disposent souvent d’algorithmes plus rapides, de sources de données plus complètes, et parfois d’informations auxquelles un particulier n’a pas accès.'
     ],
-    river: {t: 'Le flux d’ordres, une rivière d’argent', d: 'Suivre le flux d’ordres, c’est comme suivre une rivière d’argent : le flux, c’est le courant. Nager à contre-courant est épuisant et risqué ; se laisser porter par lui rend tout plus simple. Le but n’est pas de lutter contre le marché, mais de repérer dans quel sens l’argent coule.'},
-    box: {t: 'Chez Pleroma', d: 'Le flux est déjà intégré dans notre analyse technique, et nous suivons de près la macroéconomie et les fondamentaux. D’autres outils propriétaires consacrés au flux arriveront prochainement.'}
+    river: {t: 'Le flux d’ordres, une rivière d’argent', d: 'Suivre le flux d’ordres, c’est comme suivre une rivière d’argent : le flux, c’est le courant. Nager à contre-courant est souvent épuisant et risqué ; se laisser porter peut rendre les choses plus simples. L’idée n’est pas de lutter contre le marché, mais d’essayer de repérer dans quel sens l’argent semble couler.'},
+    box: {t: 'Chez Pleroma', d: 'Le flux est déjà intégré dans notre analyse technique, et nous suivons de près la macroéconomie et les fondamentaux. D’autres outils propriétaires consacrés au flux sont en préparation.'}
   },
   liquidite: {
     k: 't', t: 'Liquidité', s: 'L’essence du marché',
     p: [
-      'La liquidité est l’essence du marché : c’est l’argent. Plus un marché est liquide, plus il est simple d’acheter et de vendre. Moins il l’est, plus les échanges sont difficiles et moins il offre de « sécurité ».',
-      'C’est l’axe le plus simple à respecter : il faut trader quand les actifs sont les plus liquides. Sur le forex, les indices et les grands marchés, la liquidité ne pose aucun problème.'
+      'La liquidité est l’essence du marché : c’est l’argent. Plus un marché est liquide, plus il est généralement simple d’acheter et de vendre. Moins il l’est, plus les échanges peuvent être difficiles et moins il offre de « sécurité ».',
+      'C’est l’axe le plus simple à respecter : privilégier les moments où les actifs sont les plus liquides. Sur le forex, les indices et les grands marchés, la liquidité pose rarement problème.'
     ],
     warn: {t: 'Attention aux marchés peu liquides', d: 'Cryptomonnaies secondaires, petites capitalisations, « shitcoins »… Si les gros acteurs ont besoin de sortir leur argent pour le placer ailleurs, l’actif peut chuter brutalement, sans personne en face pour acheter.'}
   },
@@ -76,21 +75,11 @@ fr: {
     rows: [
       ['X – Y', 'Valeur – Contrainte', 'Le plan sur lequel le prix se déplace : où il a envie d’aller, et où il est susceptible d’être poussé.'],
       ['Z', 'Flux', 'Il découle normalement du plan X‑Y, mais peut parfois être imprévisible, quand une information vient changer la direction prévue.'],
-      ['t', 'Liquidité', 'Comme le temps qui passe, elle est là et sera toujours là ; elle ne peut pas disparaître.']
+      ['t', 'Liquidité', 'Comme le temps qui passe, elle est toujours là, sous une forme ou une autre.']
     ],
-    end: 'Parfois, on a l’impression que le temps passe vite. Mais c’est simplement l’histoire qu’on vit qui modifie notre perception de la réalité. Sur les marchés, c’est exactement pareil.'
+    end: 'Parfois, on a l’impression que le temps passe vite. Mais c’est simplement l’histoire qu’on vit qui modifie notre perception de la réalité. Sur les marchés, c’est un peu la même chose.'
   },
-  hw: {
-    t: 'Notre façon de faire chez Pleroma',
-    lead: 'Nous suivons chacun de ces éléments en continu, et nous mettons à votre disposition ce qui compte pour lire le marché.',
-    steps: [
-      {t: 'Zones statistiques, GEX et macro', d: 'Nous mettons à disposition nos zones statistiques, construites par nos algorithmes propriétaires, le GEX et notre lecture macroéconomique. Les zones sont publiées sur le Discord avant l’ouverture, avec l’actif, le niveau, la direction et l’invalidation.'},
-      {t: 'Un suivi pour chaque zone', d: 'Chaque zone est suivie jusqu’à sa validation ou son invalidation, sans aucune modification après coup. Elle est ajoutée à nos statistiques, avec une capture du résultat.'},
-      {t: 'Une seule exception : le flux informé', d: 'Une zone n’est pas intégrée aux statistiques dans un seul cas : quand un flux informé (une nouvelle ou un événement macro surprise) déplace la valeur de façon exceptionnelle et casse les zones. Ce cas sort du cadre de l’analyse, il ne serait pas juste de le compter.'},
-      {t: 'Un bilan chaque semaine', d: 'Chaque semaine, un récap vidéo sur YouTube présente les zones validées, les zones invalidées et le taux de réussite de la période.'}
-    ],
-    links: [['#preuves', 'Voir les preuves'], ['#stats', 'Voir les statistiques']]
-  },
+  statsB: 'Voir les statistiques',
   legal: {t: 'Avertissement et mentions légales', p: [
     '<b>Une vision propre à Pleroma.</b> Cette page présente la lecture des marchés développée par Pleroma : une grille d’analyse, des modèles et des analogies (dont la comparaison avec les dimensions de l’univers) que nous avons construits. Elle ne constitue ni une vérité absolue, ni une description scientifique, complète ou officielle du fonctionnement des marchés financiers. D’autres approches existent et peuvent aboutir à des conclusions différentes.',
     '<b>Des explications simplifiées.</b> Les descriptions du rôle des banques centrales, des institutionnels, des market makers, des options, du delta hedging, du GEX, du flux et de la liquidité sont volontairement simplifiées à des fins pédagogiques. Elles reflètent notre compréhension et notre interprétation, et ne prétendent pas décrire précisément les pratiques réelles de chaque acteur.',
@@ -99,7 +88,6 @@ fr: {
     '<b>Risque de perte.</b> Le trading d’instruments financiers, en particulier avec effet de levier (futures, options, CFD, forex, cryptoactifs), comporte un risque élevé de perte en capital, qui peut, selon les produits, dépasser la somme investie. Ne tradez qu’avec des sommes que vous pouvez vous permettre de perdre et, si nécessaire, demandez l’avis d’un professionnel agréé.',
     '<b>Votre responsabilité.</b> Chaque utilisateur reste seul responsable de ses décisions de trading et d’investissement et de leurs conséquences. Pleroma ne saurait être tenu responsable des pertes ou dommages, directs ou indirects, résultant de l’utilisation des informations publiées sur ce site, sur le Discord ou sur nos autres supports.'
   ], links: [['mentions-legales.html', 'Mentions légales'], ['cgv.html', 'Conditions générales de vente']]},
-  next: 'Voir les preuves'
 },
 en: {
   eyebrow: 'Method',
@@ -109,35 +97,34 @@ en: {
   axes: [
     {k: 'X', id: 'm-valeur', name: 'Value', short: 'Where an asset is expensive or cheap, driven by supply and demand.'},
     {k: 'Y', id: 'm-contrainte', name: 'Constraint', short: 'The levels where institutions are likely to reposition.'},
-    {k: 'Z', id: 'm-flux', name: 'Flow', short: 'Information and the current of orders that steer price.'},
+    {k: 'Z', id: 'm-flux', name: 'Flow', short: 'Information and the current of orders, which can steer price.'},
     {k: 't', id: 'm-liquidite', name: 'Liquidity', short: 'The money available, which makes a market safer to trade.'}
   ],
-  how: 'How we work',
   sum: 'In short',
   axis: 'Axis',
   valeur: {
     k: 'X', t: 'Value', s: 'The basis of all trade',
     p: [
-      'Value is the basis of trade. It tells us whether an asset is <b>overvalued or undervalued</b>, expensive or cheap at a given moment. It is not a single number but a set of information that comes together.',
+      'Value is the basis of trade. It helps estimate whether an asset is <b>overvalued or undervalued</b>, expensive or cheap at a given moment. It is not a single number but a set of information that comes together.',
       'Every asset, every object, everything around us has a value. Yet value is a purely human concept: in the universe, nothing is rare and nothing is expensive. We are the ones who decide what is worth something.',
       'Value is built on <b>supply and demand</b>. Plenty of supply and little demand: value tends to fall. Little supply and plenty of demand: it tends to rise. Price is simply the way we express that value in numbers.',
-      'In markets, value moves constantly. Price drifts away from an area of value, comes back to it, then builds a new one. Knowing where value sits, and where it is moving, helps estimate where the market is likely to trade, and where it is most likely to react.'
+      'In markets, value moves constantly. Price can drift away from an area of value, come back to it, then build a new one. Knowing where value sits, and where it is moving, helps estimate where the market is likely to trade, and where it is most likely to react.'
     ],
-    box: {t: 'What Pleroma does', d: 'Our zones are built by <b>proprietary algorithms</b>. They analyse many order-flow tools using statistical models to track how the value of assets moves and to identify <b>high-probability reaction zones</b>.'}
+    box: {t: 'What Pleroma does', d: 'Our zones are built by <b>proprietary algorithms</b>. They analyse many order-flow tools using advanced statistical models to track how the value of assets moves and to identify <b>high-probability reaction zones</b>.'}
   },
   contrainte: {
     k: 'Y', t: 'Constraint', s: 'The constraints of the big players',
     p: [
       'The big market players, institutions and market makers, seek to keep their exposure as low as possible while staying exposed to risk to make money, like everyone else in the markets.',
-      'They are the ones who receive the money created by central banks. They tend to put it to work in the markets so that this liquidity really exists, so that printed money enters the world economy and finally takes on a concrete value.',
-      'So they are led to place money constantly, often under time constraints. When billions are to be injected, it generally happens within a set window, rather than waiting for the next crisis two years away. To do it, they use highly technical positioning and risk-management models to keep their exposure controlled, or even neutral.'
+      'They are the ones who receive part of the money created by central banks. They tend to put it to work in the markets so that this liquidity really exists, so that printed money enters the world economy and finally takes on a concrete value.',
+      'So they are led to place money constantly, often under time constraints. When billions are to be injected, it generally happens within a set window, rather than waiting for the next crisis two years away. To do it, they generally rely on highly technical positioning and risk-management models to keep their exposure controlled, or even neutral.'
     ],
     dh: {t: 'Delta hedging', p: [
-      'To gain market exposure, they use <b>options</b>: financial instruments that give the right, without the obligation, to buy or sell an asset at a set price until a set date. An option’s value depends on an underlying asset: a currency, an index, a commodity…',
-      'To reduce or cancel their exposure, they hedge with <b>futures contracts</b> on the same underlying. For example, when selling calls, they also take the opposite position in futures. Exposure on one side, its opposite on the other: the result tends towards zero.',
-      'But that exposure changes with every price move. They are led to adjust their positions constantly, and these adjustments create <b>strategic levels</b>: constraint levels that can be calculated with <b>GEX</b>, gamma exposure.'
+      'To gain market exposure, they use, among other things, <b>options</b>: financial instruments that give the right, without the obligation, to buy or sell an asset at a set price until a set date. An option’s value depends on an underlying asset: a currency, an index, a commodity…',
+      'To reduce or cancel their exposure, they can hedge with <b>futures contracts</b> on the same underlying. For example, when selling calls, they can take the opposite position in futures. Exposure on one side, its opposite on the other: the result tends towards zero.',
+      'But that exposure changes with every price move. They are led to adjust their positions constantly, and these adjustments can create <b>strategic levels</b>: theoretical constraint levels that can be estimated with <b>GEX</b>, gamma exposure.'
     ]},
-    gex: 'GEX is available in our tools: <a href="#vip" data-open="gex">see Gamma exposure →</a>',
+    gex: 'GEX is available in our tools.', gexB: 'See Gamma exposure',
     multi: 'We use a <b>multi-expiry</b> GEX, not just same-day options (0DTE), for a more complete view of positioning.',
     regimes: [
       {c: 'long', t: 'Long gamma', d: 'Dealers tend to buy dips and sell rallies. This tends to <b>slow</b> moves down: the market is more likely to stay in a range.'},
@@ -145,25 +132,25 @@ en: {
     ],
     lv: [
       {t: 'Gamma flip', d: 'The estimated level where dealers are likely to change behaviour, because they anticipate a possible regime shift there. Around it, the market is likely to move from long to short gamma or the reverse, and their positioning then gives clues about probable moves.'},
-      {t: 'Call wall and put wall', d: 'The strikes that matter most to dealers. They are likely to act as ceilings or floors.'}
+      {t: 'Call wall and put wall', d: 'The strikes estimated to matter most to dealers. They are likely to act as ceilings or floors.'}
     ],
-    end: 'These levels form the institutions’ constraint: levels where they are likely to reposition in the market, whatever the value. The ideal case is when constraint follows value: it means dealers got their plan right.'
+    end: 'These levels remain <b>theoretical</b>: they are estimates, not exact values, and nobody holds the truth about them. They only point to areas where institutions are likely to reposition. It is all a matter of probabilities. The most favourable scenario is when constraint moves in the same direction as value.'
   },
   flux: {
     k: 'Z', t: 'Flow', s: 'Information and the current of orders',
     p: [
-      '<b>Informed flow</b> is a major part of markets. When an economic release comes out, we finally learn the real state of a sector, which helps anticipate central banks’ next rate decisions. The same goes for any macro news: a war, a new policy… Information can have a direct impact on the future of assets.',
-      'Think of information as <b>the story</b> being told, and of value and constraint as <b>the paths</b> taken to follow it. News very often acts as a catalyst for long-term trends: rate decisions and major macro events often arrive at the top or bottom of a trend.',
-      'Outside a long-term reading, it is very hard to use information the way institutions do. They have algorithms and data sources ahead of everyone, and receive information an individual never will.'
+      '<b>Informed flow</b> is a major part of markets. When an economic release comes out, we get a clearer picture of a sector, which can help anticipate central banks’ next rate decisions. The same goes for any macro news: a war, a new policy… Information can have a direct impact on the future of assets.',
+      'Think of information as <b>the story</b> being told, and of value and constraint as <b>the paths</b> taken to follow it. News often acts as a catalyst for long-term trends.',
+      'Outside a long-term reading, it is very hard to use information the way institutions do. They often have faster algorithms, more complete data sources, and sometimes information an individual has no access to.'
     ],
-    river: {t: 'Order flow, a river of money', d: 'Following order flow is like following a river of money: flow is the current. Swimming against it is exhausting and risky; letting it carry you makes everything simpler. The goal is not to fight the market, but to spot which way the money is flowing.'},
-    box: {t: 'At Pleroma', d: 'Flow is already built into our technical analysis, and we closely follow macroeconomics and fundamentals. More proprietary flow tools are coming soon.'}
+    river: {t: 'Order flow, a river of money', d: 'Following order flow is like following a river of money: flow is the current. Swimming against it is often exhausting and risky; letting it carry you can make things simpler. The idea is not to fight the market, but to try to spot which way the money seems to be flowing.'},
+    box: {t: 'At Pleroma', d: 'Flow is already built into our technical analysis, and we closely follow macroeconomics and fundamentals. More proprietary flow tools are in the works.'}
   },
   liquidite: {
     k: 't', t: 'Liquidity', s: 'The essence of the market',
     p: [
-      'Liquidity is the essence of the market: it is money. The more liquid a market, the easier it is to buy and sell. The less liquid, the harder it is to trade and the less “safety” it offers.',
-      'It is the simplest axis to respect: trade when assets are at their most liquid. On forex, indices and major markets, liquidity is not an issue.'
+      'Liquidity is the essence of the market: it is money. The more liquid a market, the easier it generally is to buy and sell. The less liquid, the harder it can be to trade and the less “safety” it offers.',
+      'It is the simplest axis to respect: favour the times when assets are at their most liquid. On forex, indices and major markets, liquidity is rarely an issue.'
     ],
     warn: {t: 'Beware of illiquid markets', d: 'Minor cryptocurrencies, low caps, “shitcoins”… If big players need to pull their money out to invest elsewhere, the asset can drop sharply, with nobody on the other side to buy.'}
   },
@@ -172,21 +159,11 @@ en: {
     rows: [
       ['X – Y', 'Value – Constraint', 'The plane on which price moves: where it wants to go, and where it is likely to be pushed.'],
       ['Z', 'Flow', 'It normally follows from the X‑Y plane, but can sometimes be unpredictable, when new information changes the expected direction.'],
-      ['t', 'Liquidity', 'Like passing time, it is there and always will be; it cannot disappear.']
+      ['t', 'Liquidity', 'Like passing time, it is always there, in one form or another.']
     ],
-    end: 'Sometimes it feels like time flies. But it is simply the story we are living that changes how we perceive reality. Markets work exactly the same way.'
+    end: 'Sometimes it feels like time flies. But it is simply the story we are living that changes how we perceive reality. Markets are much the same.'
   },
-  hw: {
-    t: 'How we work at Pleroma',
-    lead: 'We track each of these elements continuously and give you what matters to read the market.',
-    steps: [
-      {t: 'Statistical zones, GEX and macro', d: 'We provide our statistical zones, built by our proprietary algorithms, along with GEX and our macroeconomic reading. Zones are posted on Discord before the open, with asset, level, direction and invalidation.'},
-      {t: 'Every zone is tracked', d: 'Each zone is tracked until it is validated or invalidated, with no after-the-fact edits. It is added to our statistics, with a screenshot of the result.'},
-      {t: 'One exception: informed flow', d: 'A zone is left out of the statistics in one case only: when informed flow (news or a surprise macro event) moves value in an exceptional way and breaks the zones. That case falls outside the analysis, and counting it would not be fair.'},
-      {t: 'A weekly review', d: 'Every week, a video recap on YouTube covers validated zones, invalidated zones and the period’s win rate.'}
-    ],
-    links: [['#preuves', 'See the proofs'], ['#stats', 'See the statistics']]
-  },
+  statsB: 'See the statistics',
   legal: {t: 'Disclaimer and legal notice', p: [
     '<b>A view specific to Pleroma.</b> This page presents the market reading developed by Pleroma: an analytical framework, models and analogies (including the comparison with the dimensions of the universe) that we have built. It is neither an absolute truth nor a scientific, complete or official description of how financial markets work. Other approaches exist and may lead to different conclusions.',
     '<b>Simplified explanations.</b> The descriptions of the role of central banks, institutions, market makers, options, delta hedging, GEX, flow and liquidity are deliberately simplified for educational purposes. They reflect our understanding and interpretation and do not claim to describe precisely the actual practices of each participant.',
@@ -195,7 +172,6 @@ en: {
     '<b>Risk of loss.</b> Trading financial instruments, especially with leverage (futures, options, CFDs, forex, crypto-assets), carries a high risk of capital loss which, depending on the product, can exceed the amount invested. Only trade with money you can afford to lose and, if needed, seek advice from an authorised professional.',
     '<b>Your responsibility.</b> Each user remains solely responsible for their trading and investment decisions and their consequences. Pleroma cannot be held liable for any loss or damage, direct or indirect, arising from the use of information published on this site, on Discord or on our other channels.'
   ], links: [['mentions-legales.html', 'Legal notice'], ['cgv.html', 'Terms and conditions of sale']]},
-  next: 'See the proofs'
 }};
 
 const css = `
@@ -243,6 +219,7 @@ const css = `
 #p-methode .mx-box.warn{border-color:rgba(245,194,122,.5);background:radial-gradient(120% 140% at 0 0,rgba(245,194,122,.1),transparent 60%),var(--bg2)}
 #p-methode .mx-box.warn strong,#p-methode .mx-box.warn strong svg{color:#f5c27a}
 #p-methode .mx-box a{color:#d9c4f7;font-weight:600}
+#p-methode .mx-box a.mx-gb{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#fff;text-decoration:none}
 #p-methode .mx-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #p-methode .mx-reg{border:1px solid var(--line2);border-radius:14px;padding:16px 18px;background:var(--bg2);display:grid;gap:6px}
 #p-methode .mx-reg strong{font:600 16px Inter,sans-serif;display:flex;align-items:center;gap:8px}
@@ -363,7 +340,7 @@ function render() {
   /* sommaire collant */
   const nav = E('div', 'mx-nav'); nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', c.navT);
   c.axes.forEach(a => { const l = E('a', '', `${a.k} · ${a.name}`); l.href = '#methode'; l.dataset.to = a.id; nav.appendChild(l); });
-  [['m-syn', c.sum], ['m-how', c.how]].forEach(([id, t]) => { const l = E('a', '', t); l.href = '#methode'; l.dataset.to = id; nav.appendChild(l); });
+  [['m-syn', c.sum]].forEach(([id, t]) => { const l = E('a', '', t); l.href = '#methode'; l.dataset.to = id; nav.appendChild(l); });
   mx.appendChild(nav);
 
   const sec = (id, d) => { const s = E('div', 'mx-sec'); s.id = id;
@@ -380,7 +357,7 @@ function render() {
   const k = c.contrainte; b = sec('m-contrainte', k);
   k.p.forEach(t => b.appendChild(E('p', '', t)));
   b.appendChild(E('h4', '', k.dh.t)); k.dh.p.forEach(t => b.appendChild(E('p', '', t)));
-  b.appendChild(box('', 'gex', 'GEX', k.gex + '<br>' + k.multi));
+  b.appendChild(box('', 'gex', 'GEX', k.gex + ' ' + k.multi + `<br><a href="#vip" data-open="gex" class="btn primary mx-gb">${k.gexB} →</a>`));
   const two = E('div', 'mx-two'); k.regimes.forEach(r => two.appendChild(E('div', 'mx-reg ' + r.c, `<strong><i></i>${r.t}</strong><p>${r.d}</p>`))); b.appendChild(two);
   const lv = E('div', 'mx-lv'); k.lv.forEach(x => lv.appendChild(E('div', '', `<strong>${x.t}</strong><p>${x.d}</p>`))); b.appendChild(lv);
   b.appendChild(E('p', 'mx-quote', k.end));
@@ -402,12 +379,7 @@ function render() {
   c.synth.rows.forEach(([kk, n, d]) => sy.appendChild(E('div', 'mx-row', `<span class="mx-k">${kk}</span><strong>${n}</strong><p>${d}</p>`)));
   sy.appendChild(E('p', 'mx-quote', c.synth.end)); mx.appendChild(sy);
 
-  /* notre façon de faire */
-  const hw = E('div', 'mx-how'); hw.id = 'm-how'; hw.style.scrollMarginTop = '130px';
-  hw.appendChild(E('h3', '', c.hw.t)); hw.appendChild(E('p', '', c.hw.lead));
-  const st = E('div', 'mx-steps'); c.hw.steps.forEach((s, i) => st.appendChild(E('div', 'mx-step' + (i === 2 ? ' ex' : ''), `<strong>${s.t}</strong><p>${s.d}</p>`))); hw.appendChild(st);
-  const bt = E('div', 'mx-btns'); c.hw.links.forEach(([h, t], i) => { const a = E('a', 'btn' + (i ? '' : ' primary'), t + ' →'); a.href = h; bt.appendChild(a); }); hw.appendChild(bt);
-  mx.appendChild(hw);
+  const bt = E('div', 'mx-btns'); const sb = E('a', 'btn primary', c.statsB + ' →'); sb.href = '#stats'; bt.appendChild(sb); mx.appendChild(bt);
   const lg = E('div', 'mx-legal'); lg.appendChild(E('h4', '', IC.warn + c.legal.t)); c.legal.p.forEach(t => lg.appendChild(E('p', '', t)));
   const ll = E('div', 'll'); c.legal.links.forEach(([h, t]) => { const a = E('a', '', t); a.href = h; ll.appendChild(a); }); lg.appendChild(ll); mx.appendChild(lg);
 
@@ -421,7 +393,7 @@ function render() {
   /* sommaire : met en évidence la section en cours de lecture */
   if (window.IntersectionObserver) { const links = [...nav.querySelectorAll('a')];
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(l => l.classList.toggle('on', l.dataset.to === en.target.id)); }), {rootMargin: '-40% 0px -55% 0px'});
-    ['m-valeur', 'm-contrainte', 'm-flux', 'm-liquidite', 'm-syn', 'm-how'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); }); }
+    ['m-valeur', 'm-contrainte', 'm-flux', 'm-liquidite', 'm-syn'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); }); }
 }
 render();
 document.querySelectorAll('.lang button').forEach(btn => btn.addEventListener('click', () => setTimeout(render, 0)));
