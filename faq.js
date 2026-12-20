@@ -133,6 +133,12 @@ const css = `
 #faq-block .fq-more{margin-top:30px;padding:18px 20px;border:1px solid rgba(148,70,224,.55);border-radius:14px;background:radial-gradient(120% 140% at 0 0,rgba(148,70,224,.16),transparent 60%),var(--bg2);color:#c9c9d3;font-size:15px}
 @media (max-width:560px){#faq-block summary{font-size:15px;padding:15px 16px}#faq-block .fq-a{padding:0 16px 16px}}`;
 
+/* essai gratuit : question affichée tant que l'offre est ouverte (jusqu'au 20 janvier 2027 inclus) */
+const TRIAL_END = Date.parse('2027-01-21T00:00:00+01:00');
+const TQ = {
+  fr: ['Y a-t-il un essai gratuit ?', 'Oui, jusqu’au 20 janvier 2027 inclus : un essai gratuit de la formule <b>Elite</b> pendant <b>7 jours ouvrés</b> (les week-ends ne sont pas décomptés). <b>Aucune carte bancaire</b> n’est demandée et <b>aucun prélèvement</b> n’a lieu à la fin : l’accès s’arrête automatiquement, puis vous souscrivez vous-même à la formule de votre choix si vous le souhaitez. L’essai est utilisable une seule fois par personne et s’active depuis la page <a href="#offres">Offres</a>.'],
+  en: ['Is there a free trial?', 'Yes, until 20 January 2027 included: a free trial of the <b>Elite</b> plan for <b>7 business days</b> (weekends are not counted). <b>No bank card</b> is requested and <b>no payment</b> is taken at the end: access stops automatically, then you subscribe yourself to the plan of your choice if you wish. The trial can be used once per person and is activated from the <a href="#offres">Plans</a> page.']
+};
 let cat = 'all', q = '';
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/<[^>]+>/g, '');
 function render() {
@@ -141,6 +147,7 @@ function render() {
   let box = document.getElementById('faq-block');
   if (!box) { box = E('div'); box.id = 'faq-block'; const soc = wrap.querySelector('.com-soc'); (soc || wrap.lastElementChild).after(box); }
   const c = F[L()];
+  const ab = c.cats.find(x => x.k === 'ab'); if (ab && Date.now() < TRIAL_END && ab.q[0][0] !== TQ[L()][0]) ab.q.unshift(TQ[L()]);
   box.textContent = '';
   box.appendChild(E('div', 'head', `<div><div class="eyebrow">${c.eyebrow}</div><h2>${c.title}</h2><p class="lead">${c.lead}</p></div>`));
   const top = E('div', 'fq-top'); box.appendChild(top);
