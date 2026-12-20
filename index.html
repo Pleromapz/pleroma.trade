@@ -8,15 +8,19 @@
 <meta name="theme-color" content="#0a0b10">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://sqmwcbydxiacabnasmws.supabase.co" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
 <style>#p-communaute .com-soc{margin-top:90px;padding-top:60px;border-top:1px solid var(--line)}#p-communaute .about-txt p{color:#c9c9d3;font-size:16px;line-height:1.75;margin:0 0 14px}#p-communaute .avatar svg{width:26px;height:26px}#p-communaute .mission{margin-bottom:50px}#p-communaute .member{border-color:rgba(148,70,224,.85);box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6)}#p-communaute .member .avatar{border-color:rgba(148,70,224,.6);background:rgba(148,70,224,.14)}#p-communaute .team-h{font:300 clamp(30px,3.6vw,44px)/1.1 var(--display);margin:0 0 26px}</style>
 <link rel="stylesheet" href="style.css?v=40">
 <link rel="stylesheet" href="nh.css?v=2">
 <link rel="stylesheet" href="vip.css?v=41">
 <link rel="stylesheet" href="tuto.css?v=42">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+<script src="app.js?v=47" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
-<script src="app.js?v=46" defer></script>
 <script src="vip.js?v=39" defer></script>
 <script src="tuto.js?v=45" defer></script>
 <script src="stats.js?v=45" defer></script>
@@ -327,7 +331,7 @@
     <div class="tu-s">
       <p class="lead">Chaque zone n'est pas un simple rectangle : c'est une loi de probabilité posée sur le graphique. Touchez les numéros pour découvrir chaque élément.</p>
       <div class="ex">
-        <div class="shot"><img src="tuto-6b1.webp" alt="Exemple de visuel Pleroma sur le GBP/USD (6B1) en M15, avec une zone SELL" width="1600" height="900"></div>
+        <div class="shot"><img loading="lazy" decoding="async" src="tuto-6b1.webp" alt="Exemple de visuel Pleroma sur le GBP/USD (6B1) en M15, avec une zone SELL" width="1600" height="900"></div>
         <ol class="keys"></ol>
       </div>
       <p class="note">Exemple : GBP/USD (6B1), unité de temps 15 minutes.</p>
@@ -337,7 +341,7 @@
     <div class="tu-s">
       <p class="lead">Each zone is not just a rectangle: it is a probability distribution drawn on the chart. Tap the numbers to explore each element.</p>
       <div class="ex">
-        <div class="shot"><img src="tuto-6b1.webp" alt="Example Pleroma chart on GBP/USD (6B1), 15-minute timeframe, with one SELL zone" width="1600" height="900"></div>
+        <div class="shot"><img loading="lazy" decoding="async" src="tuto-6b1.webp" alt="Example Pleroma chart on GBP/USD (6B1), 15-minute timeframe, with one SELL zone" width="1600" height="900"></div>
         <ol class="keys"></ol>
       </div>
       <p class="note">Example: GBP/USD (6B1), 15-minute timeframe.</p>
