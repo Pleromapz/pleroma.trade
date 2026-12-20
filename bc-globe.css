@@ -1,0 +1,151 @@
+/* Pleroma : styles du globe des banques centrales (page Analyses macroéconomiques > Banques centrales) */
+.pbg{--line:#1e1b2e;--line2:#2d2546;--ink:#ecebf2;--mute:#9a96ad;--dim:#6e6a82;--v:#9446e0;--v2:#b07cf0;--v3:#d4bcf4;--hit:#7cffa0;--fs:clamp(13.5px,.2vw + 10.5px,16px);
+  position:relative;color:var(--ink);font:var(--fs)/1.5 Inter,system-ui,sans-serif;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);overflow:hidden;background:#05060a;display:flex;flex-direction:column}
+.pbg *{box-sizing:border-box;min-width:0}
+.pbg .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.pbg .tp{flex:none;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:9px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0b0a14,#05060a);font-size:.9em;color:var(--mute)}
+.pbg .tp .lv{display:inline-flex;align-items:center;gap:7px;color:var(--hit);font-weight:500}
+.pbg .tp .lv i{width:7px;height:7px;border-radius:50%;background:var(--hit);box-shadow:0 0 10px var(--hit);animation:pbgbl 1.6s infinite}
+.pbg .tp .ck{margin-left:auto}
+@keyframes pbgbl{50%{opacity:.25}}
+.pbg .top{flex:1 1 auto;min-height:300px;display:grid;grid-template-columns:clamp(200px,13vw,290px) minmax(0,1fr)}
+.pbg .side{border-right:1px solid var(--line);padding:8px;background:#0b0c14;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.pbg h4.h{font:600 .92em Inter,sans-serif;color:#b98cf5;margin:2px 6px 6px}
+.pbg .bk{position:relative;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;min-height:44px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pbg .bk{flex:1 1 0;min-height:30px;max-height:76px;align-content:center}
+.pbg.pbg-cmp .bk small{display:none}
+.pbg.pbg-t1{--fs:13.5px}.pbg.pbg-t1 .top{min-height:250px}.pbg.pbg-t1 .cel{padding:7px 14px;gap:4px}
+.pbg.pbg-t2{--fs:12.5px}.pbg.pbg-t2 .top{min-height:210px}.pbg.pbg-t2 .cel li{line-height:1.32}
+.pbg.pbg-cmp .bk{padding:2px 10px}
+.pbg.pbg-cmp .fb .cel,.pbg.pbg-cmp .fa .cel{padding:9px 16px}
+.pbg .bk:hover{border-color:var(--line2);background:#11101c}
+.pbg .bk:focus-visible{outline:2px solid var(--v2);outline-offset:1px}
+.pbg .bk.on{border-color:var(--v);background:linear-gradient(90deg,rgba(148,70,224,.22),rgba(148,70,224,.04));box-shadow:0 0 0 1px rgba(148,70,224,.35)}
+.pbg .bk>i{width:8px;height:8px;border-radius:50%;background:var(--v2);box-shadow:0 0 8px var(--v2)}
+.pbg .bk.on>i{background:var(--hit);box-shadow:0 0 10px var(--hit)}
+.pbg .bk b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbg .bk small{display:block;color:var(--mute);font-size:.88em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbg .bk em{font:600 .98em Inter,sans-serif;font-style:normal;color:var(--v3);font-variant-numeric:tabular-nums}
+.pbg .bk .nw{grid-column:2/4;justify-self:start;font:600 .8em Inter,sans-serif;color:#f5c27a;border:1px solid rgba(245,194,122,.5);border-radius:5px;padding:0 5px}
+.pbg .at{display:inline-flex;align-items:center;gap:9px;padding:4px 13px 4px 6px;border:1px solid rgba(148,70,224,.55);border-radius:999px;background:rgba(148,70,224,.1);color:var(--ink);font:500 1em Inter,sans-serif;cursor:pointer;user-select:none;transition:border-color .2s,background .2s}
+.pbg .at:hover{border-color:var(--v2)}
+.pbg .at input{position:absolute;opacity:0;width:1px;height:1px}
+.pbg .at .sw{position:relative;width:30px;height:17px;border-radius:999px;background:#2d2546;transition:background .2s;flex:none}
+.pbg .at .sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#cfc7e6;transition:transform .2s,background .2s}
+.pbg .at input:checked+.sw{background:var(--v)}
+.pbg .at input:checked+.sw::after{transform:translateX(13px);background:#fff}
+.pbg .at input:focus-visible+.sw{outline:2px solid var(--v2);outline-offset:2px}
+.pbg .stg{position:relative;overflow:hidden;background:radial-gradient(60% 60% at 50% 50%,#160d2a 0%,#07060d 62%,#05060a 100%);touch-action:pan-y;cursor:grab}
+.pbg .stg:active{cursor:grabbing}
+.pbg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pbg .grd{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(148,70,224,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,70,224,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 32%,#000 80%);mask-image:radial-gradient(circle at 50% 50%,transparent 32%,#000 80%)}
+.pbg .scn{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.pbg .crs{position:absolute;inset:0;pointer-events:none}
+.pbg .crs::before,.pbg .crs::after{content:"";position:absolute;background:rgba(176,124,240,.16)}
+.pbg .crs::before{left:0;right:0;top:50%;height:1px}.pbg .crs::after{top:0;bottom:0;left:50%;width:1px}
+.pbg .hud{position:absolute;font:.84em/1.55 'IBM Plex Mono',monospace;color:var(--mute);pointer-events:none}
+.pbg .hud b{color:var(--v3);font-weight:500}
+.pbg .h1{top:12px;left:16px}.pbg .h2{top:12px;right:16px;text-align:right}.pbg .h4{bottom:12px;right:16px;text-align:right}
+.pbg .log{bottom:12px;left:16px;white-space:pre;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.pbg .ret{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);pointer-events:none;transition:width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1)}
+.pbg .ret.lock{width:74px;height:74px}
+.pbg .ret svg{width:100%;height:100%;overflow:visible}
+.pbg .ret .c{stroke:var(--v2);fill:none;stroke-width:2}
+.pbg .ret.lock .c{stroke:var(--hit)}
+.pbg .ret .s{transform-origin:50% 50%;animation:pbgsp 6s linear infinite}
+@keyframes pbgsp{to{transform:rotate(360deg)}}
+.pbg .tag{white-space:nowrap;position:absolute;left:calc(50% + 52px);top:calc(50% - 64px);font:500 .84em 'IBM Plex Mono',monospace;color:var(--hit);padding:4px 8px;border:1px solid rgba(124,255,160,.5);background:rgba(5,6,10,.75);border-radius:4px;pointer-events:none;opacity:0;transition:opacity .3s}
+.pbg .tag.on{opacity:1}
+/* fiche de la banque, sous le globe, sur 2 lignes */
+.pbg .fic{flex:none;position:relative;border-top:1px solid var(--line2);background:#0b0c14}
+.pbg .fa,.pbg .fb{display:grid}
+.pbg .fa{grid-template-columns:1.5fr 1fr .85fr 1.35fr 1fr 1fr;border-bottom:1px solid var(--line)}
+.pbg .fb{grid-template-columns:1.5fr 1fr 1.05fr 1.45fr}
+.pbg .cel{padding:9px 16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.pbg .cel:first-child{border-left:0}
+.pbg .cel h4{font:600 .95em Inter,sans-serif;color:#b98cf5;margin:0 0 2px;letter-spacing:.01em;display:flex;align-items:center}
+.pbg .cel>span.k{font:600 .95em Inter,sans-serif;color:#b98cf5;display:flex;align-items:center}
+.pbg .cel strong.v{font-weight:500;font-size:1.06em;line-height:1.35;font-variant-numeric:tabular-nums}
+.pbg .idn h3{font:400 clamp(18px,1.15vw,26px)/1.08 Jost,sans-serif;margin:0}
+.pbg .idn .sub{color:var(--mute);font-size:.95em}
+.pbg .idn .lk2{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.92em}
+.pbg .idn .lk2 a{color:var(--v3);text-decoration:none;border-bottom:1px solid rgba(212,188,244,.3)}
+.pbg .idn .lk2 a:hover{border-color:var(--v3)}
+.pbg .rate{background:radial-gradient(120% 140% at 0 0,rgba(148,70,224,.22),transparent 60%),#0d0b18;box-shadow:inset 0 0 0 1px rgba(148,70,224,.55)}
+.pbg .rate b{font:600 clamp(24px,1.6vw,36px)/1.05 Inter,sans-serif;color:#fff;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.pbg .rate .rx{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.95em;color:var(--ink);margin-top:2px}
+.pbg .rate .rx span{display:inline-flex;align-items:center;white-space:nowrap}
+.pbg .rate .rx strong{color:#fff;font-weight:600;margin-left:6px;font-variant-numeric:tabular-nums}
+.pbg .tone{display:flex;align-items:baseline;gap:8px}
+.pbg .tone strong{font:500 1.15em Jost,sans-serif}.pbg .tone strong.h{color:#ff8fa8}.pbg .tone strong.d{color:#7cffa0}
+.pbg .tone small{color:var(--ink);font-size:.95em}
+.pbg .zone{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#7cffa0,#2d2546 50%,#ff8fa8);margin-top:4px}
+.pbg .zone i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--v);transform:translate(-50%,-50%);box-shadow:0 0 12px var(--v2);transition:left .6s}
+.pbg .zl{display:flex;justify-content:space-between;font-size:.88em;color:var(--mute)}
+.pbg .cel ul{margin:0;padding-left:17px;display:grid;gap:3px}
+.pbg .cel li{line-height:1.42}
+.pbg .cel li::marker{color:var(--v2)}
+.pbg .cel li.n{list-style:none;margin-left:-15px}
+.pbg ul.tl{list-style:none;padding:0;margin-top:4px}
+.pbg ul.tl li{display:flex;gap:8px;align-items:flex-start}
+.pbg ul.tl b{flex:none;font:600 .84em Inter,sans-serif;color:#7cffa0;border:1px solid rgba(124,255,160,.5);background:rgba(124,255,160,.08);border-radius:6px;padding:1px 7px;margin-top:2px}
+.pbg .sub2{margin-top:10px}
+.pbg .dcl{display:grid;gap:8px}
+.pbg .dc{border:1px solid var(--line2);border-radius:10px;padding:8px 11px;background:#0d0b18}
+.pbg .dc.p{border-color:rgba(245,194,122,.45)}
+.pbg .dc .hd{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap;font-size:.9em;color:var(--mute);margin-bottom:4px}
+.pbg .dc .tg{font:600 .92em Inter,sans-serif;border-radius:5px;padding:0 6px;color:#7cffa0;border:1px solid rgba(124,255,160,.4)}
+.pbg .dc.p .tg{color:#f5c27a;border-color:rgba(245,194,122,.5)}
+.pbg .dc p{margin:0;line-height:1.45}
+.pbg .dc a{font-size:.9em;color:var(--v3)}
+.pbg .dn{color:var(--dim);margin:0}
+.pbg .cel h4 .pg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 .9em Inter,sans-serif;color:var(--mute)}
+.pbg .cel h4 .pg button{width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--line2);background:#0d0b18;color:var(--v3);border-radius:6px;cursor:pointer;font:inherit;line-height:1;padding:0}
+.pbg .cel h4 .pg button:hover{border-color:var(--v)}
+.pbg .nu{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#ff4d6a;box-shadow:0 0 0 3px rgba(255,77,106,.18),0 0 10px #ff4d6a;vertical-align:middle;margin-right:7px;animation:pbgnu 1.8s ease-in-out infinite}
+@keyframes pbgnu{50%{box-shadow:0 0 0 5px rgba(255,77,106,.06),0 0 14px #ff4d6a}}
+.pbg .bk>.nu{position:absolute;top:6px;right:6px;margin:0}
+.pbg .tick{flex:none;border-top:1px solid var(--line);background:#07070d;overflow:hidden;white-space:nowrap;font:.9em 'IBM Plex Mono',monospace;color:var(--mute);padding:7px 0}
+.pbg .tick div{display:inline-block;padding-left:100%;animation:pbgtk 170s linear infinite}
+.pbg .tick span{margin-right:42px}.pbg .tick b{color:var(--v3);font-weight:500}
+@keyframes pbgtk{to{transform:translateX(-100%)}}
+.pbg .lk{filter:blur(6px);opacity:.75;user-select:none;pointer-events:none}
+.pbg .cel.lkc>*:not(h4):not(.k),.pbg .cel.lkc>h4.sub2~*{filter:blur(6px);opacity:.7;user-select:none;pointer-events:none}
+.pbg .kb{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;border:1px solid rgba(148,70,224,.6);background:rgba(148,70,224,.12);border-radius:12px;padding:8px 10px;margin-top:4px}
+.pbg .kb span{font:500 .92em Inter,sans-serif}
+.pbg .kb a{display:inline-flex;align-items:center;background:var(--v);color:#fff;font:600 .9em Inter,sans-serif;padding:8px 14px;border-radius:10px;text-decoration:none;box-shadow:0 6px 22px rgba(148,70,224,.45)}
+.pbg .kb a:hover{background:#a35bf0}
+/* téléphone et petites fenêtres : tout l'un sous l'autre */
+.pbg.pbg-nar .top{display:flex;flex-direction:column}
+.pbg.pbg-nar .stg{order:-1;height:min(92vw,460px);flex:none}
+.pbg.pbg-nar .side{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}
+.pbg.pbg-nar .side h4.h{grid-column:1/-1}
+.pbg.pbg-nar .bk small,.pbg.pbg-nar .bk .cy,.pbg.pbg-nar .tag,.pbg.pbg-nar .hud.h1,.pbg.pbg-nar .hud.log{display:none}
+.pbg.pbg-nar .fa{grid-template-columns:1fr 1fr}
+.pbg.pbg-nar .fa .idn,.pbg.pbg-nar .fa .tn{grid-column:1/-1}
+.pbg.pbg-nar .fb{grid-template-columns:1fr}
+.pbg.pbg-nar .cel{border-left:0;border-top:1px solid var(--line)}
+
+/* introduction : anneau de chargement, logo, puis zoom qui révèle le globe */
+.pbg .intro{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:radial-gradient(50% 50% at 50% 50%,#130a24 0%,#05060a 70%);transition:opacity .6s ease,background-color .6s}
+.pbg .intro.out{opacity:0;pointer-events:none}
+.pbg .intro .ib,.pbg .intro .wm{translate:0 var(--dy,0px)}
+.pbg .intro .ib{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.pbg .intro svg.ir{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pbg .intro svg.ir circle{fill:none;stroke-width:2}
+.pbg .intro .pc{font:500 22px 'IBM Plex Mono',monospace;color:var(--v3);letter-spacing:.04em;transition:opacity .3s}
+.pbg .intro .lg{position:absolute;inset:18px;display:grid;place-items:center;opacity:0;transform:scale(.7);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pbg .intro .lg svg{width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(148,70,224,.7))}
+.pbg .intro .wm{position:absolute;top:calc(50% + 92px);left:50%;transform:translateX(-50%);font:300 22px Jost,sans-serif;letter-spacing:.55em;padding-left:.55em;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .45s ease .1s,letter-spacing .7s ease}
+.pbg .intro.s2 .pc,.pbg .intro.s2 svg.ir{opacity:0}
+.pbg .intro.s2 svg.ir{transform:rotate(-90deg) scale(1.25)}
+.pbg .intro.s2 .lg{opacity:1;transform:scale(1)}
+.pbg .intro.s2 .wm{opacity:1;letter-spacing:.42em}
+.pbg .intro.s3 .lg{transform:scale(9);opacity:0;transition:transform .8s cubic-bezier(.6,0,.4,1),opacity .6s ease .2s}
+.pbg .intro.s3 .wm{opacity:0;transition:opacity .25s}
+.pbg .tp,.pbg .top,.pbg .fic,.pbg .tick{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),filter .7s}
+.pbg.pbg-pre .tp,.pbg.pbg-pre .fic,.pbg.pbg-pre .tick{opacity:0;transform:translateY(14px);filter:blur(4px)}
+.pbg.pbg-pre .side{opacity:0;transform:translateX(-14px)}
+.pbg .side{transition:opacity .7s ease .15s,transform .7s cubic-bezier(.2,.8,.2,1) .15s}
+.pbg .fic{transition-delay:.2s}.pbg .tick{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){.pbg *,.pbg *::before,.pbg *::after{animation:none!important;transition:none!important}}
