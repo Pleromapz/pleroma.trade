@@ -7,7 +7,7 @@
 const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
 const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
 const TOKEN_KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
-const CGV_VERSION = 'v4-2026-12-20';
+const CGV_VERSION = 'v5-2026-12-20';
 const LAUNCH_END = Date.parse('2027-01-30T00:00:00+01:00');
 const PLAN_NAME = {essential: 'Essential', elite: 'Elite', private: 'Accès privé'};
 const priceOf = p => (Date.now() < LAUNCH_END ? {essential: 30, elite: 100} : {essential: 50, elite: 150})[p];
@@ -15,7 +15,8 @@ const priceOf = p => (Date.now() < LAUNCH_END ? {essential: 30, elite: 100} : {e
 const TX = {
 fr: {
   login: 'Se connecter', loginT: 'Connexion', loginP: 'Connectez-vous avec votre compte Google pour accéder à votre espace membre.',
-  loginSub: 'Pour souscrire à {p}, connectez-vous d’abord avec votre compte Google. Vous reviendrez ensuite sur la page des offres.',
+  loginSub: 'Pour souscrire à {p}, connectez-vous d’abord avec votre compte Google. Vous reviendrez ensuite sur la page des offres.', loginTrial: 'Pour activer votre essai gratuit Elite, connectez-vous d’abord avec votre compte Google. Vous reviendrez ensuite sur la page des offres.',
+  trialT: 'Essai gratuit Elite', trialP: 'Accès complet à Elite jusqu’au {d}. Aucune carte n’a été demandée : rien ne sera prélevé à la fin de l’essai.', trialPill: 'Essai en cours',
   google: 'Continuer avec Google', redirect: 'Redirection vers Google…', loginErr: 'La connexion n’a pas pu démarrer. Rechargez la page puis réessayez.',
   legal: 'En continuant, vous acceptez notre <a href="confidentialite.html">politique de confidentialité</a>. Nous recevons uniquement votre nom et votre adresse e-mail.',
   menu: 'Menu du compte', member: 'Espace membre', subscription: 'Abonnement', logout: 'Se déconnecter',
@@ -46,7 +47,7 @@ fr: {
   payCanT: 'Paiement annulé', payCan: 'Aucun montant n’a été prélevé. Vous pouvez reprendre la commande quand vous voulez depuis la page Offres.',
   toPay: 'Acceptation enregistrée (n° {n}). Redirection vers la page de paiement sécurisée…',
   upDone: 'Vous êtes passé à Elite. Montant payé aujourd’hui pour la fin de la période en cours : {v} €. Ensuite : {p} € par mois, à partir du {d}. Une confirmation vous est envoyée par e-mail.',
-  ev: {subscribed: 'Abonnement payé', renewal: 'Échéance payée', payment_failed: 'Paiement refusé', upgrade: 'Passage à Elite', subscription_ended: 'Abonnement terminé', subscribe_consent: 'Souscription acceptée', upgrade_consent: 'Passage à Elite accepté', upgrade_request: 'Demande de passage à Elite', downgrade: 'Passage à Essential programmé', undo_change: 'Changement de formule annulé', cancel: 'Résiliation demandée', reactivate: 'Résiliation annulée', withdrawal_request: 'Demande de rétractation', withdrawal_accepted: 'Rétractation acceptée', withdrawal_refunded: 'Remboursement effectué', refund: 'Remboursement effectué', withdrawal_refused: 'Rétractation refusée'},
+  ev: {subscribed: 'Abonnement payé', renewal: 'Échéance payée', payment_failed: 'Paiement refusé', upgrade: 'Passage à Elite', subscription_ended: 'Abonnement terminé', subscribe_consent: 'Souscription acceptée', upgrade_consent: 'Passage à Elite accepté', upgrade_request: 'Demande de passage à Elite', downgrade: 'Passage à Essential programmé', undo_change: 'Changement de formule annulé', cancel: 'Résiliation demandée', reactivate: 'Résiliation annulée', withdrawal_request: 'Demande de rétractation', withdrawal_accepted: 'Rétractation acceptée', withdrawal_refunded: 'Remboursement effectué', refund: 'Remboursement effectué', withdrawal_refused: 'Rétractation refusée', trial_start: 'Essai gratuit Elite activé', trial_reminder: 'Rappel de fin d’essai', trial_end: 'Essai gratuit terminé'},
   back: 'Retour', cont: 'Continuer', close: 'Fermer', last: 'Dernière confirmation', yes: 'Oui, je confirme', no: 'Non, revenir',
   upC1: 'Vous allez être redirigé vers la page des offres pour souscrire à Elite. Votre accès Essential reste actif en attendant.',
   upC2: 'Confirmez-vous vouloir passer à Elite ?',
@@ -73,7 +74,8 @@ fr: {
 },
 en: {
   login: 'Sign in', loginT: 'Sign in', loginP: 'Sign in with your Google account to access your member area.',
-  loginSub: 'To subscribe to {p}, please sign in with your Google account first. You will come back to the plans page afterwards.',
+  loginSub: 'To subscribe to {p}, please sign in with your Google account first. You will come back to the plans page afterwards.', loginTrial: 'To activate your free Elite trial, please sign in with your Google account first. You will come back to the plans page afterwards.',
+  trialT: 'Free Elite trial', trialP: 'Full Elite access until {d}. No card was requested: nothing will be charged when the trial ends.', trialPill: 'Trial running',
   google: 'Continue with Google', redirect: 'Redirecting to Google…', loginErr: 'Sign-in could not start. Reload the page and try again.',
   legal: 'By continuing, you accept our <a href="confidentialite.html">privacy policy</a> (in French). We only receive your name and email address.',
   menu: 'Account menu', member: 'Member area', subscription: 'Subscription', logout: 'Sign out',
@@ -104,7 +106,7 @@ en: {
   payCanT: 'Payment cancelled', payCan: 'Nothing has been charged. You can resume your order anytime from the plans page.',
   toPay: 'Acceptance recorded (no. {n}). Redirecting to the secure payment page…',
   upDone: 'You are now on Elite. Amount paid today for the rest of the current period: €{v}. Then €{p} per month, from {d}. A confirmation is being sent to you by email.',
-  ev: {subscribed: 'Subscription paid', renewal: 'Renewal paid', payment_failed: 'Payment declined', upgrade: 'Upgraded to Elite', subscription_ended: 'Subscription ended', subscribe_consent: 'Subscription accepted', upgrade_consent: 'Upgrade to Elite accepted', upgrade_request: 'Upgrade to Elite requested', downgrade: 'Switch to Essential scheduled', undo_change: 'Plan change undone', cancel: 'Cancellation requested', reactivate: 'Cancellation undone', withdrawal_request: 'Withdrawal requested', withdrawal_accepted: 'Withdrawal accepted', withdrawal_refunded: 'Refund made', withdrawal_refused: 'Withdrawal refused', refund: 'Refund made'},
+  ev: {subscribed: 'Subscription paid', renewal: 'Renewal paid', payment_failed: 'Payment declined', upgrade: 'Upgraded to Elite', subscription_ended: 'Subscription ended', subscribe_consent: 'Subscription accepted', upgrade_consent: 'Upgrade to Elite accepted', upgrade_request: 'Upgrade to Elite requested', downgrade: 'Switch to Essential scheduled', undo_change: 'Plan change undone', cancel: 'Cancellation requested', reactivate: 'Cancellation undone', withdrawal_request: 'Withdrawal requested', withdrawal_accepted: 'Withdrawal accepted', withdrawal_refunded: 'Refund made', withdrawal_refused: 'Withdrawal refused', refund: 'Refund made', trial_start: 'Free Elite trial activated', trial_reminder: 'Trial ending reminder', trial_end: 'Free trial ended'},
   back: 'Back', cont: 'Continue', close: 'Close', last: 'Final confirmation', yes: 'Yes, I confirm', no: 'No, go back',
   upC1: 'You will be taken to the plans page to subscribe to Elite. Your Essential access stays active in the meantime.',
   upC2: 'Do you confirm you want to upgrade to Elite?',
@@ -297,7 +299,7 @@ const GICON = '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#FFC1
 function login(ctxPlan) {
   const m = modal();
   m.body.appendChild(E('h3', '', t('loginT')));
-  m.body.appendChild(E('p', '', ctxPlan === 'locked' ? t('loginLock') : ctxPlan ? f('loginSub', {p: PLAN_NAME[ctxPlan]}) : t('loginP')));
+  m.body.appendChild(E('p', '', ctxPlan === 'locked' ? t('loginLock') : ctxPlan === 'trial' ? t('loginTrial') : ctxPlan ? f('loginSub', {p: PLAN_NAME[ctxPlan]}) : t('loginP')));
   const g = E('div', 'acc-g'), b = E('button', 'gbtn'); b.type = 'button'; b.innerHTML = GICON; b.appendChild(E('span', '', t('google')));
   b.addEventListener('click', () => {
     if (!window.PleromaAuth) { msg(m.body, t('loginErr'), true); return; }
@@ -399,7 +401,12 @@ function drawSub(m, a, ev, cs) {
   m.body.appendChild(E('h3', '', t('subT')));
   const plan = a.plan;
   const card = E('div', 'acc-card' + (plan ? ' main' : '')); m.body.appendChild(card);
-  if (!plan) {
+  if (!plan && a.trial) {
+    card.className = 'acc-card main';
+    const p = E('div', 'acc-plan'); p.append(E('b', '', t('trialT')), E('span', 'acc-pill', t('trialPill'))); card.appendChild(p);
+    card.appendChild(E('div', 'acc-kv', f('trialP', {d: fdt(a.trial.ends_at)})));
+    const row = E('div', 'acc-row'); row.appendChild(btn(t('seeOffers'), 'primary', () => { m.close(); location.hash = 'offres'; })); m.body.appendChild(row);
+  } else if (!plan) {
     card.appendChild(E('b', '', t('none'))); card.querySelector('b').style.fontSize = '17px';
     card.appendChild(E('div', 'acc-kv', t('noneP')));
     if (a.withdrawal) card.appendChild(wdLine(a.withdrawal));
@@ -675,5 +682,5 @@ function placeInline(redraw) {
   }
 }
 
-window.PleromaAccount = {login: () => login(), openSub, subscribe};
+window.PleromaAccount = {login: c => login(c), openSub, subscribe, loadCgv, cgvVersion: CGV_VERSION};
 }
