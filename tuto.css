@@ -56,6 +56,16 @@ html[lang="en"] [data-l="fr"],html:not([lang="en"]) [data-l="en"]{display:none!i
 .tu .cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tu .why{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .tu .why span{border:1px solid rgba(148,70,224,.5);background:rgba(148,70,224,.12);border-radius:999px;padding:8px 14px;font-size:14.5px;color:#d9c4f7}
+.tu .rs-t{font:600 18px Inter,sans-serif;color:#b98cf5;margin:30px 0 14px}
+.tu .reasons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tu .rs{position:relative;padding:18px 18px 20px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,rgba(148,70,224,.10),rgba(148,70,224,0) 55%),var(--bg2);transition:border-color .2s,transform .2s}
+.tu .rs:hover{border-color:rgba(148,70,224,.7);transform:translateY(-2px)}
+.tu .rs-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tu .rs-i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(148,70,224,.16);border:1px solid rgba(148,70,224,.5);color:#d9c4f7}
+.tu .rs-i svg{width:19px;height:19px}
+.tu .rs-n{font:500 12px var(--mono);letter-spacing:.12em;color:var(--violet-2)}
+.tu .rs h4{font:600 15.5px/1.3 Inter,sans-serif;margin:0 0 8px;color:var(--text)}
+.tu .rs p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
 .tu .ccl{margin:18px 0 0;padding:6px 0 6px 18px;border-left:3px solid var(--violet);font:300 clamp(19px,1.7vw,23px)/1.55 var(--display);color:var(--text)}
 .tu .honest{margin-top:14px;padding:16px 18px;border:1px solid rgba(148,70,224,.35);border-radius:12px;font-size:14.5px;color:var(--muted)}
 .tu .honest b{color:var(--text)}
@@ -78,7 +88,9 @@ html[lang="en"] [data-l="fr"],html:not([lang="en"]) [data-l="en"]{display:none!i
 .tu .disc{font-size:12.5px;color:var(--dim);margin-top:22px}
 .tu-end{display:flex;justify-content:center;margin-top:30px}
 
-@media(max-width:980px){.tu .ex,.tu .sim{grid-template-columns:1fr}.tu .cards,.tu .cards.c2{grid-template-columns:1fr}}
+@media(max-width:1100px){.tu .reasons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.tu .ex,.tu .sim{grid-template-columns:1fr}.tu .cards,.tu .cards.c2{grid-template-columns:1fr}.tu .reasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tu .reasons{grid-template-columns:1fr}}
 @media(max-width:600px){.tu .pin{width:22px;height:22px;font-size:12px;line-height:22px;box-shadow:0 0 0 3px rgba(148,70,224,.55)}.tu .steps li{grid-template-columns:1fr}.tu .fig2{height:240px}}
 /* courbe en cloche en haut de la page Statistiques */
 .stu{border-bottom:1px solid var(--line);margin-bottom:clamp(28px,4vw,44px)}
