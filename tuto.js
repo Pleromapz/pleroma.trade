@@ -98,3 +98,37 @@ function showTuto() {
 window.addEventListener('hashchange', showTuto);
 showTuto();
 }
+
+/* ----- page Statistiques : deux onglets, Théorie (par défaut) et Statistiques ----- */
+{
+  const sp = document.getElementById('p-stats'), w = sp && sp.querySelector('.wrap');
+  if (w) {
+    const TT = {fr: [['Théorie', 'La distribution normale et nos zones'], ['Statistiques', 'Les chiffres de nos zones']],
+                en: [['Theory', 'The normal distribution and our zones'], ['Statistics', 'The numbers behind our zones']]};
+    const st = document.createElement('style');
+    st.textContent = `#p-stats .st-tabs{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 34px}
+#p-stats .st-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:220px;padding:12px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:600 16px Inter,sans-serif;cursor:pointer;text-align:left;transition:border-color .2s,background .2s,box-shadow .2s}
+#p-stats .st-tabs button small{font-weight:400;font-size:13.5px;color:var(--muted)}
+#p-stats .st-tabs button:hover{border-color:rgba(148,70,224,.6)}
+#p-stats .st-tabs button.on{border-color:var(--violet);background:rgba(148,70,224,.16);box-shadow:0 0 0 1px rgba(148,70,224,.45),0 10px 30px -14px rgba(148,70,224,.7)}
+#p-stats .st-tabs button.on small{color:#c9b3ec}
+#p-stats[data-st="theo"] .st-num,#p-stats[data-st="num"] .st-theo{display:none!important}
+@media(max-width:560px){#p-stats .st-tabs button{flex:1;min-width:0}}`;
+    document.head.appendChild(st);
+    /* Théorie = tout jusqu'à « Les chiffres » ; Statistiques = à partir de « Les chiffres » */
+    w.querySelectorAll(':scope > .tu').forEach(e => e.classList.add('st-theo'));
+    const head = w.querySelector(':scope > .head');
+    for (let e = head; e; e = e.nextElementSibling) { if (e.classList.contains('next2') || e.classList.contains('more')) break; e.classList.add('st-num'); }
+    const bar = document.createElement('div'); bar.className = 'st-tabs'; bar.setAttribute('role', 'tablist');
+    const top = w.querySelector(':scope > .stats-top'); (top || w.firstElementChild).after(bar);
+    const btns = ['theo', 'num'].map(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.addEventListener('click', () => set(k, true)); bar.appendChild(b); return b; });
+    const label = () => { const l = document.documentElement.lang === 'en' ? 'en' : 'fr'; btns.forEach((b, i) => { b.innerHTML = ''; b.append(TT[l][i][0]); const s = document.createElement('small'); s.textContent = TT[l][i][1]; b.appendChild(s); }); };
+    function set(k, user) {
+      sp.dataset.st = k; btns.forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      if (user) { window.dispatchEvent(new Event('resize')); const y = bar.getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > y) window.scrollTo({top: y}); }
+    }
+    label(); set('theo');
+    window.addEventListener('hashchange', () => { if (location.hash === '#stats') set('theo'); });
+    document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(label, 0)));
+  }
+}
