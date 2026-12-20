@@ -258,7 +258,7 @@ const css = `
 #p-methode .mx-legal .ll a{color:#b98cf5}
 @media (max-width:1000px){#p-methode .mx-axes,#p-methode .mx-steps{grid-template-columns:1fr 1fr}#p-methode .mx-sec{grid-template-columns:1fr}#p-methode .mx-side{position:static;grid-template-columns:auto 1fr;align-items:center;column-gap:16px}#p-methode .mx-side .mx-k{grid-row:span 3}}
 @media (max-width:760px){#p-methode .mx-hero{grid-template-columns:1fr}#p-methode .mx-viz{max-width:320px}#p-methode .mx-two{grid-template-columns:1fr}#p-methode .mx-row{grid-template-columns:70px 1fr}#p-methode .mx-row p{grid-column:1/-1}}
-@media (max-width:520px){#p-methode .mx-axes,#p-methode .mx-steps{grid-template-columns:1fr}#p-methode .mx-nav{margin:0 -18px;padding:8px 18px;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#p-methode .mx-nav::-webkit-scrollbar{display:none}#p-methode .mx-nav a{font-size:14px;padding:8px 13px;flex:none}}
+@media (max-width:520px){#p-methode .mx-axes,#p-methode .mx-steps{grid-template-columns:1fr}#p-methode .mx-nav{margin:0 -18px 24px;padding:8px 18px;gap:7px;flex-wrap:wrap}#p-methode .mx-nav a{font-size:13.5px;padding:8px 10px;flex:1 1 auto;text-align:center}}
 @media (prefers-reduced-motion:reduce){#p-methode .mx-viz *{animation:none!important}}`;
 
 const IC = {
