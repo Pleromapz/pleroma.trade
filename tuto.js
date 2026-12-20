@@ -132,3 +132,22 @@ showTuto();
     document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(label, 0)));
   }
 }
+
+/* ----- tuto : retour à l'écran « En cours / Historique » des analyses techniques ----- */
+{
+  const page = document.getElementById('p-tuto');
+  if (page) {
+  const goTA = e => {
+    e.preventDefault(); location.hash = '#vip';
+    let n = 0; const t = setInterval(() => { const c = [...document.querySelectorAll('#mHub a')].find(x => /Analyses techniques|Technical analyses/i.test(x.textContent));
+      if (c) { clearInterval(t); c.click(); } else if (++n > 40) clearInterval(t); }, 50);
+  };
+  page.querySelectorAll('.tuto-back').forEach(a => a.addEventListener('click', goTA));
+  /* même bouton, en violet, en bas du tuto */
+  const w = page.querySelector('.wrap');
+  if (w) { const d = document.createElement('div'); d.style.marginTop = '40px';
+    const b = document.createElement('a'); b.href = '#vip'; b.className = 'btn primary tuto-back';
+    b.innerHTML = '<span data-l="fr">← Retour aux analyses techniques</span><span data-l="en">← Back to technical analyses</span>';
+    b.addEventListener('click', goTA); d.appendChild(b); w.appendChild(d); }
+}
+}
