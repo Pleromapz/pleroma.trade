@@ -267,8 +267,8 @@ section.page{border-top:0;padding:36px 0 90px}
   .links.open a{padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
   .links.open a.on::after{display:none}
   .links.open a.on{color:var(--violet-2)}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,11,16,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--dim);font-size:10.5px;letter-spacing:.02em}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,11,16,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px;color:var(--dim);font-size:10px;letter-spacing:0;min-width:0;white-space:nowrap}
   .tabbar svg{width:21px;height:21px}
   .tabbar a.on{color:var(--violet-2)}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
