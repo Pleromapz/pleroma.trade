@@ -7,7 +7,7 @@
 const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
 const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
 const TOKEN_KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
-const CGV_VERSION = 'v3-2026-12-16';
+const CGV_VERSION = 'v4-2026-12-20';
 const LAUNCH_END = Date.parse('2027-01-30T00:00:00+01:00');
 const PLAN_NAME = {essential: 'Essential', elite: 'Elite', private: 'Accès privé'};
 const priceOf = p => (Date.now() < LAUNCH_END ? {essential: 30, elite: 100} : {essential: 50, elite: 150})[p];
@@ -41,7 +41,7 @@ fr: {
   history: 'Historique de mon compte', noHist: 'Aucune action pour le moment.',
   billT: 'Carte et factures', billP: 'Changer de carte bancaire, télécharger vos factures.',
   payProb: 'Le dernier paiement a échoué. Mettez à jour votre carte avec « Carte et factures » pour garder votre accès.',
-  lockL: 'Tarif de lancement garanti tant que votre abonnement reste actif.', lockS: 'Tarif garanti tant que votre abonnement reste actif.',
+  lockL: 'Vous conservez ce tarif de lancement, même si les tarifs changent, tant que votre abonnement reste actif.', lockS: 'Vous conservez ce tarif, même si les tarifs changent, tant que votre abonnement reste actif.',
   payOkT: 'Paiement reçu', payOk: 'Activation de votre abonnement…', payDone: 'Votre abonnement {p} est actif. La confirmation de commande vous est envoyée par e-mail.', payWait: 'Votre paiement est bien reçu. L’activation peut prendre une minute : rouvrez « Abonnement » dans un instant.',
   payCanT: 'Paiement annulé', payCan: 'Aucun montant n’a été prélevé. Vous pouvez reprendre la commande quand vous voulez depuis la page Offres.',
   toPay: 'Acceptation enregistrée (n° {n}). Redirection vers la page de paiement sécurisée…',
@@ -50,7 +50,7 @@ fr: {
   back: 'Retour', cont: 'Continuer', close: 'Fermer', last: 'Dernière confirmation', yes: 'Oui, je confirme', no: 'Non, revenir',
   upC1: 'Vous allez être redirigé vers la page des offres pour souscrire à Elite. Votre accès Essential reste actif en attendant.',
   upC2: 'Confirmez-vous vouloir passer à Elite ?',
-  downC1: 'Vous gardez l’accès Elite jusqu’au {d}. À cette date, votre abonnement passe à Essential, au prix Essential affiché aujourd’hui : {v} € par mois, puis garanti tant que l’abonnement reste actif. Vous n’aurez plus accès aux analyses macroéconomiques, au Gamma exposure ni au RORO Index.',
+  downC1: 'Vous gardez l’accès Elite jusqu’au {d}. À cette date, votre abonnement passe à Essential, au prix Essential affiché aujourd’hui : {v} € par mois, que vous conservez ensuite tant que l’abonnement reste actif. Vous n’aurez plus accès aux analyses macroéconomiques, au Gamma exposure ni au RORO Index.',
   downC2: 'Confirmez-vous le passage à Essential à partir du {d} ?',
   cancelC1: 'Votre abonnement {p} prendra fin le {d}. Vous gardez l’accès jusqu’à cette date, puis plus aucun paiement ne sera prélevé. Vous pourrez annuler cette résiliation avant cette date et garder votre tarif actuel. Une fois l’abonnement terminé, une nouvelle souscription se fera au tarif alors affiché.',
   cancelC2: 'Confirmez-vous la résiliation de votre abonnement {p} ?', cancelYes: 'Oui, je résilie',
@@ -60,8 +60,8 @@ fr: {
   done: 'C’est enregistré.',
   already: 'Vous êtes déjà abonné à {p}.', alreadyPriv: 'Vous avez un accès privé : tout le contenu est déjà inclus.', manageBtn: 'Gérer mon abonnement',
   subT2: 'Souscrire à {p}', upT2: 'Passer à Elite',
-  recap: 'Abonnement {p} : {v} € TTC par mois, renouvelé automatiquement chaque mois jusqu’à résiliation. Ce prix est garanti à vie tant que votre abonnement reste actif, même si les tarifs augmentent. S’il prend fin, une nouvelle souscription se fera au tarif alors affiché. Résiliable à tout moment depuis « Abonnement », sans frais : l’accès continue jusqu’à la fin de la période payée. Droit de rétractation de 14 jours.',
-  recapUp: 'Passage immédiat de votre abonnement Essential à Elite, au prix Elite affiché aujourd’hui : {v} € TTC par mois (votre prix Essential actuel ne s’applique plus). Vous payez maintenant la différence pour les jours restants jusqu’au {d}, calculée au prorata : environ {x} €. Ensuite, {v} € à chaque échéance, renouvelé automatiquement jusqu’à résiliation. Ce nouveau prix est garanti tant que votre abonnement reste actif. Résiliable à tout moment depuis « Abonnement », sans frais.',
+  recap: 'Abonnement {p} : {v} € TTC par mois, renouvelé automatiquement chaque mois jusqu’à résiliation. Vous conservez ce prix de souscription, même si les tarifs changent, tant que votre abonnement reste actif. S’il prend fin, une nouvelle souscription se fera au tarif alors affiché. Résiliable à tout moment depuis « Abonnement », sans frais : l’accès continue jusqu’à la fin de la période payée. Droit de rétractation de 14 jours.',
+  recapUp: 'Passage immédiat de votre abonnement Essential à Elite, au prix Elite affiché aujourd’hui : {v} € TTC par mois (votre prix Essential actuel ne s’applique plus). Vous payez maintenant la différence pour les jours restants jusqu’au {d}, calculée au prorata : environ {x} €. Ensuite, {v} € à chaque échéance, renouvelé automatiquement jusqu’à résiliation. Vous conservez ce nouveau prix, même si les tarifs changent, tant que votre abonnement reste actif. Résiliable à tout moment depuis « Abonnement », sans frais.',
   c_cgv: 'J’ai lu et j’accepte les conditions générales de vente (version {v}).',
   c_risk: 'J’ai lu l’avertissement : le contenu est fourni à titre informatif et éducatif, il ne constitue pas un conseil en investissement, et le trading comporte un risque élevé de perte pouvant dépasser le capital investi.',
   c_exec: 'Je demande à accéder au service immédiatement, avant la fin du délai de rétractation de 14 jours. Je reconnais que si je me rétracte, je devrai payer la part du service déjà fournie, calculée au prorata du prix.',
@@ -99,7 +99,7 @@ en: {
   history: 'Account history', noHist: 'No activity yet.',
   billT: 'Card and invoices', billP: 'Change your bank card, download your invoices.',
   payProb: 'The last payment failed. Update your card with “Card and invoices” to keep your access.',
-  lockL: 'Launch price guaranteed as long as your subscription stays active.', lockS: 'Price guaranteed as long as your subscription stays active.',
+  lockL: 'You keep this launch price, even if prices change, as long as your subscription stays active.', lockS: 'You keep this price, even if prices change, as long as your subscription stays active.',
   payOkT: 'Payment received', payOk: 'Activating your subscription…', payDone: 'Your {p} subscription is active. The order confirmation is being sent to you by email.', payWait: 'Your payment has been received. Activation can take a minute: reopen “Subscription” shortly.',
   payCanT: 'Payment cancelled', payCan: 'Nothing has been charged. You can resume your order anytime from the plans page.',
   toPay: 'Acceptance recorded (no. {n}). Redirecting to the secure payment page…',
@@ -108,7 +108,7 @@ en: {
   back: 'Back', cont: 'Continue', close: 'Close', last: 'Final confirmation', yes: 'Yes, I confirm', no: 'No, go back',
   upC1: 'You will be taken to the plans page to subscribe to Elite. Your Essential access stays active in the meantime.',
   upC2: 'Do you confirm you want to upgrade to Elite?',
-  downC1: 'You keep Elite access until {d}. On that date, your subscription moves to Essential, at the Essential price shown today: €{v} per month, then guaranteed as long as the subscription stays active. You will no longer have access to the macroeconomic analyses, Gamma exposure or the RORO Index.',
+  downC1: 'You keep Elite access until {d}. On that date, your subscription moves to Essential, at the Essential price shown today: €{v} per month, which you then keep as long as the subscription stays active. You will no longer have access to the macroeconomic analyses, Gamma exposure or the RORO Index.',
   downC2: 'Do you confirm the switch to Essential from {d}?',
   cancelC1: 'Your {p} subscription will end on {d}. You keep access until then, and no further payment will be taken. You can undo this cancellation before that date and keep your current price. Once the subscription has ended, a new subscription will be at the price shown at that time.',
   cancelC2: 'Do you confirm the cancellation of your {p} subscription?', cancelYes: 'Yes, cancel it',
@@ -118,8 +118,8 @@ en: {
   done: 'Saved.',
   already: 'You are already subscribed to {p}.', alreadyPriv: 'You have private access: all the content is already included.', manageBtn: 'Manage my subscription',
   subT2: 'Subscribe to {p}', upT2: 'Upgrade to Elite',
-  recap: '{p} subscription: €{v} per month including tax, renewed automatically every month until cancelled. This price is guaranteed for life as long as your subscription stays active, even if prices go up. If it ends, a new subscription will be at the price shown at that time. Cancel anytime from “Subscription”, free of charge: access continues until the end of the paid period. 14-day right of withdrawal.',
-  recapUp: 'Immediate upgrade of your Essential subscription to Elite, at the Elite price shown today: €{v} per month including tax (your current Essential price no longer applies). You pay now the difference for the days left until {d}, pro rata: about €{x}. Then €{v} at each renewal, renewed automatically until cancelled. This new price is guaranteed as long as your subscription stays active. Cancel anytime from “Subscription”, free of charge.',
+  recap: '{p} subscription: €{v} per month including tax, renewed automatically every month until cancelled. You keep this subscription price, even if prices change, as long as your subscription stays active. If it ends, a new subscription will be at the price shown at that time. Cancel anytime from “Subscription”, free of charge: access continues until the end of the paid period. 14-day right of withdrawal.',
+  recapUp: 'Immediate upgrade of your Essential subscription to Elite, at the Elite price shown today: €{v} per month including tax (your current Essential price no longer applies). You pay now the difference for the days left until {d}, pro rata: about €{x}. Then €{v} at each renewal, renewed automatically until cancelled. You keep this new price, even if prices change, as long as your subscription stays active. Cancel anytime from “Subscription”, free of charge.',
   c_cgv: 'I have read and accept the terms of sale (version {v}).',
   c_risk: 'I have read the warning: the content is provided for information and education only, it is not investment advice, and trading involves a high risk of loss that may exceed the capital invested.',
   c_exec: 'I ask for immediate access to the service, before the end of the 14-day withdrawal period. I acknowledge that if I withdraw, I will pay for the share of the service already provided, pro rata of the price.',
