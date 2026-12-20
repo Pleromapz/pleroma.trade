@@ -1,4 +1,4 @@
-/* ========= Page Méthode : la vision de marché de Pleroma (4 axes)  =========
+/* ========= Page Vision (ancienne page Méthode) : la vision de marché de Pleroma (4 axes)  =========
    Contenu accessible à tous. Texte en français et en anglais, redessiné au changement de langue. */
 {
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
@@ -6,7 +6,7 @@ const E = (tag, cls, html) => { const e = document.createElement(tag); if (cls) 
 
 const C = {
 fr: {
-  eyebrow: 'Méthode',
+  eyebrow: 'Vision',
   title: 'Une vision de marché unique',
   lead: 'Comme l’univers se décrit avec quatre dimensions, trois dimensions spatiales et une dimension temporelle, Pleroma lit les marchés selon quatre axes : <b>la valeur</b>, <b>la contrainte</b>, <b>le flux</b> et <b>la liquidité</b>. Chaque axe révèle une dimension du marché ; ensemble, ils dessinent l’espace où le prix se déplace.',
   navT: 'Sommaire',
@@ -90,7 +90,7 @@ fr: {
   ], links: [['mentions-legales.html', 'Mentions légales'], ['cgv.html', 'Conditions générales de vente']]},
 },
 en: {
-  eyebrow: 'Method',
+  eyebrow: 'Vision',
   title: 'A unique view of the market',
   lead: 'Just as the universe is described with four dimensions, three spatial dimensions and one temporal dimension, Pleroma reads markets along four axes: <b>value</b>, <b>constraint</b>, <b>flow</b> and <b>liquidity</b>. Each axis reveals one dimension of the market; together, they shape the space in which price moves.',
   navT: 'Contents',
