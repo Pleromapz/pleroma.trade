@@ -149,8 +149,14 @@ function card(a, big){
   c.addEventListener('click', e => { e.preventDefault(); const src = imgs[a.id + '|' + L()]; const lb = document.getElementById('lightbox'), li = document.getElementById('lbImg'); if(src && lb && li){ li.src = src; lb.style.display = 'flex'; } });
   return c;
 }
+/* ouvre directement « Analyses techniques » (zones en cours + historique) dans l'espace membre, pas la page de choix */
+function goTA(e){
+  e.preventDefault(); location.hash = '#vip';
+  let n = 0; const t = setInterval(() => { const c = [...document.querySelectorAll('#mHub a')].find(x => /Analyses techniques|Technical analyses/i.test(x.textContent));
+    if(c){ clearInterval(t); c.click(); } else if(++n > 40) clearInterval(t); }, 50);
+}
 function freeBanner(){
-  const a = E('a','pf-free'); a.href = '#vip';
+  const a = E('a','pf-free'); a.href = '#vip'; a.addEventListener('click', goTA);
   const ic = E('span','ic'); ic.innerHTML = STAR; a.appendChild(ic);
   const t = E('span'); t.appendChild(E('b','', P('bT')));
   t.appendChild(E('small','', P('bP'))); a.appendChild(t);
@@ -167,7 +173,7 @@ function render(){
   const grid = E('div','pf-grid'); box.appendChild(grid);
   rows.forEach((a, i) => grid.appendChild(card(a, i === 0)));
   /* carte verrouillée : la suite est déjà dans l'espace membre */
-  const lk = E('a','pf-lock'); lk.href = '#vip';
+  const lk = E('a','pf-lock'); lk.href = '#vip'; lk.addEventListener('click', goTA);
   lk.appendChild(E('div','bg none'));
   const inn = E('div','in'); const ic = E('div','lk'); ic.innerHTML = LOCK; inn.appendChild(ic);
   inn.appendChild(E('h4','', lockTxt()));
