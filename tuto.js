@@ -106,26 +106,34 @@ showTuto();
     const TT = {fr: [['Théorie', 'La distribution normale et nos zones'], ['Statistiques', 'Les chiffres de nos zones']],
                 en: [['Theory', 'The normal distribution and our zones'], ['Statistics', 'The numbers behind our zones']]};
     const st = document.createElement('style');
-    st.textContent = `#p-stats .st-tabs{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 34px}
+    st.textContent = `#p-stats .st-tabs{display:flex;gap:12px;flex-wrap:wrap;margin:6px -28px 34px;padding:10px 28px;position:sticky;top:68px;z-index:40;background:rgba(10,11,16,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+#p-stats .st-tabs.stuck{border-bottom-color:var(--line)}
+#p-stats .st-tabs.stuck button{padding:9px 16px;min-width:0}
+#p-stats .st-tabs.stuck button small{display:none}
+#p-stats .st-sent{height:0}
 #p-stats .st-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:220px;padding:12px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:600 16px Inter,sans-serif;cursor:pointer;text-align:left;transition:border-color .2s,background .2s,box-shadow .2s}
 #p-stats .st-tabs button small{font-weight:400;font-size:13.5px;color:var(--muted)}
 #p-stats .st-tabs button:hover{border-color:rgba(148,70,224,.6)}
 #p-stats .st-tabs button.on{border-color:var(--violet);background:rgba(148,70,224,.16);box-shadow:0 0 0 1px rgba(148,70,224,.45),0 10px 30px -14px rgba(148,70,224,.7)}
 #p-stats .st-tabs button.on small{color:#c9b3ec}
 #p-stats[data-st="theo"] .st-num,#p-stats[data-st="num"] .st-theo{display:none!important}
-@media(max-width:560px){#p-stats .st-tabs button{flex:1;min-width:0}}`;
+@media(max-width:520px){#p-stats .st-tabs{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}}
+@media(max-width:560px){#p-stats .st-tabs{gap:8px;padding-top:8px;padding-bottom:8px}#p-stats .st-tabs button{flex:1;min-width:0}#p-stats .st-tabs.stuck button{align-items:center;padding:10px 8px;font-size:15px}}`;
     document.head.appendChild(st);
     /* Théorie = tout jusqu'à « Les chiffres » ; Statistiques = à partir de « Les chiffres » */
     w.querySelectorAll(':scope > .tu').forEach(e => e.classList.add('st-theo'));
     const head = w.querySelector(':scope > .head');
     for (let e = head; e; e = e.nextElementSibling) { if (e.classList.contains('next2') || e.classList.contains('more')) break; e.classList.add('st-num'); }
     const bar = document.createElement('div'); bar.className = 'st-tabs'; bar.setAttribute('role', 'tablist');
-    const top = w.querySelector(':scope > .stats-top'); (top || w.firstElementChild).after(bar);
+    const top = w.querySelector(':scope > .stats-top'); const sent = document.createElement('div'); sent.className = 'st-sent'; (top || w.firstElementChild).after(sent); sent.after(bar);
+    const navH = () => { const n = document.querySelector('nav'); return n ? n.getBoundingClientRect().height : 68; };
+    const stuck = () => bar.classList.toggle('stuck', sp.classList.contains('on') && sent.getBoundingClientRect().top < navH() - 1);
+    window.addEventListener('scroll', stuck, {passive: true}); window.addEventListener('resize', stuck);
     const btns = ['theo', 'num'].map(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.addEventListener('click', () => set(k, true)); bar.appendChild(b); return b; });
     const label = () => { const l = document.documentElement.lang === 'en' ? 'en' : 'fr'; btns.forEach((b, i) => { b.innerHTML = ''; b.append(TT[l][i][0]); const s = document.createElement('small'); s.textContent = TT[l][i][1]; b.appendChild(s); }); };
     function set(k, user) {
       sp.dataset.st = k; btns.forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-      if (user) { window.dispatchEvent(new Event('resize')); const y = bar.getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > y) window.scrollTo({top: y}); }
+      if (user) { window.dispatchEvent(new Event('resize')); const y = sent.getBoundingClientRect().top + window.scrollY - navH(); if (window.scrollY > y) window.scrollTo({top: y}); stuck(); }
     }
     label(); set('theo');
     window.addEventListener('hashchange', () => { if (location.hash === '#stats') set('theo'); });
