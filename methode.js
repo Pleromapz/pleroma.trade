@@ -198,7 +198,7 @@ const css = `
 #p-methode .mx-k{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid rgba(148,70,224,.6);background:rgba(148,70,224,.16);color:#d9c4f7;font:600 18px var(--mono)}
 #p-methode .mx-axes b{font:600 19px Inter,sans-serif;color:#b98cf5}
 #p-methode .mx-axes span{color:#a9acb8;font-size:14.5px;line-height:1.55}
-#p-methode .mx-nav{position:sticky;top:68px;z-index:40;display:flex;gap:10px;flex-wrap:wrap;margin:0 -28px;padding:10px 28px;background:rgba(10,11,16,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#p-methode .mx-nav{position:sticky;top:68px;z-index:40;display:flex;gap:10px;flex-wrap:wrap;margin:0 -28px;padding:10px 28px;margin-bottom:24px;background:rgba(10,11,16,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2);box-shadow:0 14px 18px -6px rgba(10,11,16,.95)}
 #p-methode .mx-nav a{font:600 15px Inter,sans-serif;color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:9px 16px;background:var(--bg2);text-decoration:none;white-space:nowrap;transition:border-color .2s,background .2s,box-shadow .2s}
 #p-methode .mx-nav a:hover{border-color:rgba(148,70,224,.6)}
 #p-methode .mx-nav a.on{border-color:var(--violet);background:rgba(148,70,224,.16);box-shadow:0 0 0 1px rgba(148,70,224,.45),0 10px 30px -14px rgba(148,70,224,.7)}
