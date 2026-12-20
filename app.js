@@ -195,8 +195,10 @@ function renderProbs(){
 
 /* ========= Charts ========= */
 let charts=[];
+/* Chart.js n'est chargé que lorsqu'il sert (page Statistiques), puis en tâche de fond */
+window.loadChart=()=>window._chP||(window._chP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';s.async=true;s.onload=ok;s.onerror=()=>{window._chP=null;ko();};document.head.appendChild(s);}));
 function renderCharts(){
-  if(!window.Chart) return;
+  if(!window.Chart){loadChart().then(()=>{if(current==='stats'){renderCharts();if(typeof window.renderAmp==='function')window.renderAmp();}}).catch(()=>{});return;}
   charts.forEach(c=>c.destroy());charts=[];
   Chart.defaults.color='#8a8d99';Chart.defaults.font.family="'IBM Plex Mono', monospace";Chart.defaults.font.size=11;
   const grid={color:'#1f2230',drawTicks:false},border={display:false};
@@ -271,5 +273,6 @@ document.querySelectorAll('section.page').forEach(p=>{
 
 apply();
 route();
+window.addEventListener('load',()=>{const f=()=>loadChart().catch(()=>{});'requestIdleCallback' in window?requestIdleCallback(f,{timeout:4000}):setTimeout(f,2500);});
 /* ========= Accueil : apparition au défilement ========= */
 (()=>{const r=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){r.forEach(x=>x.classList.add('on'));return;}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}}),{threshold:.15});r.forEach(x=>io.observe(x));document.querySelectorAll('.nh-down').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();document.getElementById('accroche').scrollIntoView({behavior:'smooth'});}));})();
