@@ -198,9 +198,10 @@ const css = `
 #p-methode .mx-k{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid rgba(148,70,224,.6);background:rgba(148,70,224,.16);color:#d9c4f7;font:600 18px var(--mono)}
 #p-methode .mx-axes b{font:600 19px Inter,sans-serif;color:#b98cf5}
 #p-methode .mx-axes span{color:#a9acb8;font-size:14.5px;line-height:1.55}
-#p-methode .mx-nav{position:sticky;top:72px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;background:linear-gradient(180deg,var(--bg) 70%,rgba(10,11,16,0))}
-#p-methode .mx-nav a{font:600 13.5px Inter,sans-serif;color:#a9acb8;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;text-decoration:none;transition:.2s}
-#p-methode .mx-nav a:hover,#p-methode .mx-nav a.on{color:#d9c4f7;border-color:rgba(148,70,224,.6);background:rgba(148,70,224,.14)}
+#p-methode .mx-nav{position:sticky;top:68px;z-index:40;display:flex;gap:10px;flex-wrap:wrap;margin:0 -28px;padding:10px 28px;background:rgba(10,11,16,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#p-methode .mx-nav a{font:600 15px Inter,sans-serif;color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:9px 16px;background:var(--bg2);text-decoration:none;white-space:nowrap;transition:border-color .2s,background .2s,box-shadow .2s}
+#p-methode .mx-nav a:hover{border-color:rgba(148,70,224,.6)}
+#p-methode .mx-nav a.on{border-color:var(--violet);background:rgba(148,70,224,.16);box-shadow:0 0 0 1px rgba(148,70,224,.45),0 10px 30px -14px rgba(148,70,224,.7)}
 #p-methode .mx-sec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px);scroll-margin-top:130px}
 #p-methode .mx-side{position:sticky;top:130px;align-self:start;display:grid;gap:10px}
 #p-methode .mx-side .mx-k{width:56px;height:56px;font-size:26px;border-radius:14px}
@@ -257,7 +258,7 @@ const css = `
 #p-methode .mx-legal .ll a{color:#b98cf5}
 @media (max-width:1000px){#p-methode .mx-axes,#p-methode .mx-steps{grid-template-columns:1fr 1fr}#p-methode .mx-sec{grid-template-columns:1fr}#p-methode .mx-side{position:static;grid-template-columns:auto 1fr;align-items:center;column-gap:16px}#p-methode .mx-side .mx-k{grid-row:span 3}}
 @media (max-width:760px){#p-methode .mx-hero{grid-template-columns:1fr}#p-methode .mx-viz{max-width:320px}#p-methode .mx-two{grid-template-columns:1fr}#p-methode .mx-row{grid-template-columns:70px 1fr}#p-methode .mx-row p{grid-column:1/-1}}
-@media (max-width:520px){#p-methode .mx-axes,#p-methode .mx-steps{grid-template-columns:1fr}#p-methode .mx-nav{top:60px}}
+@media (max-width:520px){#p-methode .mx-axes,#p-methode .mx-steps{grid-template-columns:1fr}#p-methode .mx-nav{margin:0 -18px;padding:8px 18px;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#p-methode .mx-nav::-webkit-scrollbar{display:none}#p-methode .mx-nav a{font-size:14px;padding:8px 13px;flex:none}}
 @media (prefers-reduced-motion:reduce){#p-methode .mx-viz *{animation:none!important}}`;
 
 const IC = {
@@ -392,7 +393,7 @@ function render() {
     setTimeout(() => { const card = [...document.querySelectorAll('#mHub .mcard')].find(x => /gamma/i.test(x.textContent)); if (card) card.click(); }, 80); }));
   /* sommaire : met en évidence la section en cours de lecture */
   if (window.IntersectionObserver) { const links = [...nav.querySelectorAll('a')];
-    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(l => l.classList.toggle('on', l.dataset.to === en.target.id)); }), {rootMargin: '-40% 0px -55% 0px'});
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(l => { const on = l.dataset.to === en.target.id; l.classList.toggle('on', on); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: l.offsetLeft - nav.clientWidth / 2 + l.offsetWidth / 2, behavior: 'smooth'}); }); }), {rootMargin: '-40% 0px -55% 0px'});
     ['m-valeur', 'm-contrainte', 'm-flux', 'm-liquidite', 'm-syn'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); }); }
 }
 render();
