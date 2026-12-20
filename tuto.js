@@ -52,7 +52,8 @@ function setupSim(tu, l) {
   const c = [1, 2, 3].map(k => tu.querySelector('.c' + k));
   const T = l === 'en' ? { zone: 'Zone 68%', ext: 'Extension', dec: '.' } : { zone: 'Zone 68 %', ext: 'Extension', dec: ',' };
   let pts = [], timer = null;
-  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  /* théorème central limite : chaque point est la somme de 12 petits mouvements aléatoires uniformes (moyenne 0, variance 1) */
+  const gauss = () => { let x = -6; for (let i = 0; i < 12; i++) x += Math.random(); return x; };
   function draw() {
     if (!s.clientWidth) return;
     const W = s.clientWidth, H = s.clientHeight, pad = 20, base = H - 34, top = 24;

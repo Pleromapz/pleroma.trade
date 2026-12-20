@@ -11,12 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=39">
 <link rel="stylesheet" href="vip.css?v=40">
-<link rel="stylesheet" href="tuto.css?v=40">
+<link rel="stylesheet" href="tuto.css?v=41">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
 <script src="app.js?v=39" defer></script>
 <script src="vip.js?v=39" defer></script>
-<script src="tuto.js?v=40" defer></script>
+<script src="tuto.js?v=41" defer></script>
 <script src="stats.js?v=43" defer></script>
 <script src="offers.js?v=1" defer></script>
 <script src="proofs.js?v=2" defer></script>
@@ -129,11 +129,11 @@
     <div class="eyebrow stats-top" data-i18n="stats.eyebrow"></div>
   <div class="tu stu" data-l="fr">
     <div class="tu-s">
-      <h3 class="t">Pourquoi chaque analyse technique est accompagnée d’une courbe en cloche ?</h3>
-      <p class="lead">Autour d'un niveau important, le prix ne s'arrête jamais pile au même endroit : il se disperse. Cette dispersion suit une forme bien connue des mathématiciens, la loi normale. La plupart des réactions se font près du centre, très peu loin de lui. Lance la simulation pour le voir de tes yeux.</p>
+      <h3 class="t">Pourquoi chaque analyse technique est accompagnée d’une distribution normale ?</h3>
+      <p class="lead">Tout part d’un résultat majeur des mathématiques : le <b>théorème central limite</b> (TCL). Quand on additionne un grand nombre de petits effets aléatoires et indépendants, leur somme tend vers une distribution normale, quelle que soit la forme de chacun d’eux. Autour d’un niveau, le prix est le résultat de milliers d’ordres : ses réactions ont donc tendance à se disperser selon cette forme, la plupart près du centre, de moins en moins vers les bords. Lance la simulation pour le voir de tes yeux : chaque point est la somme de 12 petits mouvements aléatoires, et pourtant l’ensemble dessine une distribution normale.</p>
       <div class="sim">
         <div>
-          <div class="fig2"><svg class="bell" role="img" aria-label="Courbe en cloche avec les points simulés et les bandes 68, 95 et 99,7 pour cent"></svg></div>
+          <div class="fig2"><svg class="bell" role="img" aria-label="Distribution normale avec les points simulés et les bandes 68, 95 et 99,7 pour cent"></svg></div>
           <div class="simbtn"><button type="button" class="b2 run">Simuler 1 000 réactions de prix</button><button type="button" class="b2 g reset">Effacer</button></div>
         </div>
         <div class="cnt">
@@ -144,23 +144,39 @@
       </div>
     </div>
     <div class="tu-s">
+      <h3 class="t">Sur le long terme : des queues épaisses</h3>
+      <p class="lead">Quand on observe les variations de prix sur de longues périodes (les rendements), elles ne suivent pas exactement une distribution normale, mais une <b>distribution à queue épaisse</b> : les mouvements extrêmes y sont bien plus fréquents que ce que prévoit la loi normale.</p>
+      <div class="cards c2">
+        <div class="card"><div class="n">≈ 0</div><h4>En théorie gaussienne</h4><p>Avec une volatilité quotidienne habituelle d’environ 1 %, un krach de −20 % en une séance représente plus de 20 écarts-types. En distribution normale, il serait presque impossible : il ne devrait pas se produire une seule fois, même sur une durée des milliards de fois plus longue que l’âge de l’univers.</p></div>
+        <div class="card"><div class="n">−22,6 %</div><h4>Dans la réalité</h4><p>Le 19 octobre 1987, le Dow Jones a perdu 22,6 % en une seule séance. Et l’histoire des marchés compte bien d’autres krachs : ils arrivent plus souvent que la théorie ne le prévoit.</p></div>
+      </div>
+      <p class="lead" style="margin-top:22px">Les principales raisons :</p>
+      <div class="why"><span>Clustering de volatilité</span><span>Boucles de rétroaction</span><span>Liquidité et carnet d’ordres qui se vident</span><span>Chocs d’informations discontinus</span><span>Acteurs hétérogènes</span></div>
+      <p class="honest"><b>À retenir :</b> sur les rendements long terme, la distribution normale sous-estime le risque extrême.</p>
+    </div>
+    <div class="tu-s">
+      <h3 class="t">En intraday : la mécanique du marché</h3>
+      <p class="lead">En revanche, quand on ne regarde plus les rendements long terme mais uniquement les mécaniques de marché, surtout en intraday, on observe que le prix se déplace selon des <b>distributions d’occupation</b>, proches de la distribution normale et de ses caractéristiques statistiques.</p>
+      <p class="lead">Il est également reconnu que les gros acteurs du marché sont amenés à se placer en divisant leurs ordres sur de nombreux prix, pour éviter d’impacter leur entrée (un peu comme le DCA).</p>
+      <p class="ccl">Nous avons donc choisi d’exprimer nos zones statistiques sous la forme d’une distribution normale, car le prix n’est pas une énigme avec une seule réponse, mais un système complexe basé sur les probabilités.</p>
+    </div>
+    <div class="tu-s">
       <h3 class="t">Pourquoi c'est solide mathématiquement</h3>
       <p class="lead">Rien n'est placé « au feeling ». Tout découle d'une seule mesure et de règles statistiques utilisées partout, de la physique à la gestion des risques des banques.</p>
-      <div class="cards">
-        <div class="card"><div class="n">TCL</div><h4>Le théorème central limite</h4><p>Le prix est le résultat de milliers d'ordres indépendants. Quand on additionne beaucoup de petites décisions, leur somme tend vers une loi normale. C'est l'un des résultats les plus robustes des mathématiques.</p></div>
-        <div class="card"><div class="n">68 · 95 · 99,7</div><h4>La règle des trois sigmas</h4><p>Pour une loi normale, 68 % des valeurs tombent à ±1 écart-type (σ) du centre, 95 % à ±2σ et 99,7 % à ±3σ. Nos trois niveaux reprennent exactement ces seuils.</p></div>
+      <div class="cards c2">
+        <div class="card"><div class="n">68 · 95 · 99,7</div><h4>La règle des trois sigmas</h4><p>Pour une distribution normale, 68 % des valeurs tombent à ±1 écart-type (σ) du centre, 95 % à ±2σ et 99,7 % à ±3σ. Nos trois niveaux reprennent exactement ces seuils.</p></div>
         <div class="card"><div class="n">1 σ</div><h4>Une seule mesure, zéro arbitraire</h4><p>La hauteur de la zone fixe σ (σ = hauteur ÷ 2). L'extension et la limite en découlent automatiquement. Même méthode, chaque jour, sur chaque actif : c'est objectif et reproductible.</p></div>
       </div>
-      <p class="honest"><b>Ce que les maths ne promettent pas :</b> les marchés connaissent parfois des mouvements plus violents que la loi normale ne le prévoit. C'est justement pour ça que la limite à 99,7 % sert de seuil d'invalidation. Un cadre statistique te donne une probabilité et un plan, jamais une certitude.</p>
+      <p class="honest"><b>Ce que les maths ne promettent pas :</b> un cadre statistique te donne des probabilités, jamais une certitude.</p>
     </div>
   </div>
   <div class="tu stu" data-l="en">
     <div class="tu-s">
-      <h3 class="t">Why every technical analysis comes with a bell curve</h3>
-      <p class="lead">Around a key level, price never stops at exactly the same spot: it spreads out. That spread follows a shape mathematicians know well, the normal distribution. Most reactions happen near the centre, very few far from it. Run the simulation to see it for yourself.</p>
+      <h3 class="t">Why every technical analysis comes with a normal distribution</h3>
+      <p class="lead">It all starts with a major result in mathematics: the <b>central limit theorem</b> (CLT). When you add up a large number of small, independent random effects, their sum tends towards a normal distribution, whatever the shape of each one. Around a level, price is the outcome of thousands of orders, so its reactions tend to spread out in this shape: most near the centre, fewer and fewer towards the edges. Run the simulation to see it for yourself: each dot is the sum of 12 small random moves, and yet together they draw a normal distribution.</p>
       <div class="sim">
         <div>
-          <div class="fig2"><svg class="bell" role="img" aria-label="Bell curve with simulated points and the 68, 95 and 99.7 percent bands"></svg></div>
+          <div class="fig2"><svg class="bell" role="img" aria-label="Normal distribution with simulated points and the 68, 95 and 99.7 percent bands"></svg></div>
           <div class="simbtn"><button type="button" class="b2 run">Simulate 1,000 price reactions</button><button type="button" class="b2 g reset">Clear</button></div>
         </div>
         <div class="cnt">
@@ -171,14 +187,30 @@
       </div>
     </div>
     <div class="tu-s">
+      <h3 class="t">Over the long term: fat tails</h3>
+      <p class="lead">When you look at price changes over long periods (returns), they do not exactly follow a normal distribution but a <b>fat-tailed distribution</b>: extreme moves happen far more often than the normal distribution predicts.</p>
+      <div class="cards c2">
+        <div class="card"><div class="n">≈ 0</div><h4>In Gaussian theory</h4><p>With a typical daily volatility of about 1%, a −20% crash in one session is more than 20 standard deviations. Under a normal distribution it would be almost impossible: it should not happen even once, even over a span billions of times longer than the age of the universe.</p></div>
+        <div class="card"><div class="n">−22.6%</div><h4>In reality</h4><p>On 19 October 1987, the Dow Jones lost 22.6% in a single session. And market history has many other crashes: they happen more often than theory predicts.</p></div>
+      </div>
+      <p class="lead" style="margin-top:22px">The main reasons:</p>
+      <div class="why"><span>Volatility clustering</span><span>Feedback loops</span><span>Liquidity and order book drying up</span><span>Discontinuous information shocks</span><span>Heterogeneous players</span></div>
+      <p class="honest"><b>Key takeaway:</b> for long-term returns, the normal distribution underestimates extreme risk.</p>
+    </div>
+    <div class="tu-s">
+      <h3 class="t">Intraday: market mechanics</h3>
+      <p class="lead">However, when you stop looking at long-term returns and focus only on market mechanics, especially intraday, price is observed to move according to <b>occupancy distributions</b>, close to the normal distribution and its statistical properties.</p>
+      <p class="lead">It is also widely recognised that large market players tend to build positions by splitting their orders across many prices, to avoid moving price against their own entry (a bit like DCA).</p>
+      <p class="ccl">That is why we chose to express our statistical zones as a normal distribution: price is not a riddle with a single answer, but a complex system based on probabilities.</p>
+    </div>
+    <div class="tu-s">
       <h3 class="t">Why it is mathematically sound</h3>
       <p class="lead">Nothing is placed by gut feeling. Everything comes from a single measurement and statistical rules used everywhere, from physics to bank risk management.</p>
-      <div class="cards">
-        <div class="card"><div class="n">CLT</div><h4>The central limit theorem</h4><p>Price is the outcome of thousands of independent orders. When you add up many small decisions, their sum tends towards a normal distribution. It is one of the most robust results in mathematics.</p></div>
+      <div class="cards c2">
         <div class="card"><div class="n">68 · 95 · 99.7</div><h4>The three-sigma rule</h4><p>For a normal distribution, 68% of values fall within ±1 standard deviation (σ) of the centre, 95% within ±2σ and 99.7% within ±3σ. Our three levels use exactly these thresholds.</p></div>
         <div class="card"><div class="n">1 σ</div><h4>One measurement, nothing arbitrary</h4><p>The zone height sets σ (σ = height ÷ 2). The extension and the limit follow automatically. Same method, every day, on every asset: objective and repeatable.</p></div>
       </div>
-      <p class="honest"><b>What the maths does not promise:</b> markets sometimes move more violently than the normal distribution predicts. That is exactly why the 99.7% limit is the invalidation level. A statistical framework gives you a probability and a plan, never a certainty.</p>
+      <p class="honest"><b>What the maths does not promise:</b> a statistical framework gives you probabilities, never a certainty.</p>
     </div>
   </div>
     <div class="head"><div><h2 data-i18n="stats.title"></h2><p class="lead" data-i18n="stats.lead"></p></div></div>
