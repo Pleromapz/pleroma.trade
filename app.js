@@ -1,3 +1,7 @@
+/* ========= Sécurité : le site ne s'affiche pas dans le cadre d'un autre site (anti-clickjacking) ========= */
+if(window.top!==window.self){try{window.top.location.replace(window.self.location.href);}catch(e){document.documentElement.style.display='none';}}
+/* polices chargées sans bloquer l'affichage */
+(()=>{const f=document.getElementById('gfonts');if(f)f.media='all';})();
 /* ========= CONFIG : remplacez par vos liens ========= */
 const LINKS = {
   discord:   '#',   // ex: https://discord.gg/xxxx
@@ -196,7 +200,7 @@ function renderProbs(){
 /* ========= Charts ========= */
 let charts=[];
 /* Chart.js n'est chargé que lorsqu'il sert (page Statistiques), puis en tâche de fond */
-window.loadChart=()=>window._chP||(window._chP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';s.async=true;s.onload=ok;s.onerror=()=>{window._chP=null;ko();};document.head.appendChild(s);}));
+window.loadChart=()=>window._chP||(window._chP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js';s.integrity='sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG';s.crossOrigin='anonymous';s.async=true;s.onload=ok;s.onerror=()=>{window._chP=null;ko();};document.head.appendChild(s);}));
 function renderCharts(){
   if(!window.Chart){loadChart().then(()=>{if(current==='stats'){renderCharts();if(typeof window.renderAmp==='function')window.renderAmp();}}).catch(()=>{});return;}
   charts.forEach(c=>c.destroy());charts=[];
@@ -236,6 +240,9 @@ const notifyEl=document.getElementById('notify'), notifyHTML=notifyEl.innerHTML;
 function openNotify(p){notifyEl.innerHTML=notifyHTML;apply();document.getElementById('notifyTitle').textContent=T('notify.title')+p;notifyEl.style.display='flex';}
 function closeNotify(){notifyEl.style.display='none';}
 notifyEl.addEventListener('click',e=>{if(e.target===notifyEl)closeNotify();});
+notifyEl.addEventListener('submit',e=>{e.preventDefault();const p=document.createElement('p');p.style.color='var(--muted)';p.textContent=T('notify.ok');e.target.replaceChildren(p);setTimeout(closeNotify,1800);});
+notifyEl.addEventListener('click',e=>{if(e.target.closest('[data-close="notify"]'))closeNotify();});
+document.getElementById('lightbox').addEventListener('click',function(){this.style.display='none';});
 
 /* ========= Pages (navigation par onglets) ========= */
 const PAGES=['home','methode','preuves','stats','offres','communaute','equipe','faq'];
