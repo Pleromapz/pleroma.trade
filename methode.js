@@ -202,7 +202,9 @@ const css = `
 #p-methode .mx-nav a{font:600 15px Inter,sans-serif;color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:9px 16px;background:var(--bg2);text-decoration:none;white-space:nowrap;transition:border-color .2s,background .2s,box-shadow .2s}
 #p-methode .mx-nav a:hover{border-color:rgba(148,70,224,.6)}
 #p-methode .mx-nav a.on{border-color:var(--violet);background:rgba(148,70,224,.16);box-shadow:0 0 0 1px rgba(148,70,224,.45),0 10px 30px -14px rgba(148,70,224,.7)}
-#p-methode .mx-sec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px);scroll-margin-top:130px}
+#p-methode .mx-sec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px);scroll-margin-top:130px;position:relative}
+#p-methode .mx-sec~.mx-sec::before,#p-methode .mx-sec~.mx-syn::before{content:"";position:absolute;left:0;right:0;top:calc(clamp(40px,6vw,72px) / -2);height:1px;background:linear-gradient(90deg,rgba(148,70,224,0),rgba(148,70,224,.85) 18%,rgba(148,70,224,.85) 82%,rgba(148,70,224,0));box-shadow:0 0 12px rgba(148,70,224,.55)}
+#p-methode .mx-syn{position:relative}
 #p-methode .mx-side{position:sticky;top:130px;align-self:start;display:grid;gap:10px}
 #p-methode .mx-side .mx-k{width:56px;height:56px;font-size:26px;border-radius:14px}
 #p-methode .mx-side small{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
