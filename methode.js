@@ -234,7 +234,7 @@ const css = `
 #p-methode .mx-lv strong{font:600 15.5px Inter,sans-serif;color:#d9c4f7;grid-column:1/-1}
 #p-methode .mx-lv p{grid-column:1/-1;margin:0;color:#c9c9d3;font-size:15px;line-height:1.65}
 #p-methode .mx-quote{font:300 clamp(19px,1.6vw,23px)/1.55 var(--display);color:#ecebf2;border-left:3px solid var(--violet);padding:4px 0 4px 18px;margin:6px 0}
-#p-methode .mx-syn{border:1px solid var(--line2);border-radius:18px;padding:clamp(20px,3vw,34px);background:radial-gradient(80% 120% at 100% 0,rgba(148,70,224,.14),transparent 60%),var(--bg2);display:grid;gap:18px}
+#p-methode .mx-syn{border:1px solid rgba(148,70,224,.75);box-shadow:0 0 0 1px rgba(148,70,224,.25),0 0 34px -6px rgba(148,70,224,.55),0 18px 50px -20px rgba(148,70,224,.7);border-radius:18px;padding:clamp(20px,3vw,34px);background:radial-gradient(80% 120% at 100% 0,rgba(148,70,224,.14),transparent 60%),var(--bg2);display:grid;gap:18px}
 #p-methode .mx-syn h3{font:300 clamp(28px,3.2vw,40px)/1.1 var(--display);color:#b98cf5;margin:0}
 #p-methode .mx-row{display:grid;grid-template-columns:90px 200px 1fr;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 #p-methode .mx-row .mx-k{width:auto;min-width:58px;padding:0 10px}
