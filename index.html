@@ -7,20 +7,22 @@
 <meta name="description" content="Zones d'analyse annoncées à l'avance, validées publiquement. Adaptables à toutes les stratégies de trading.">
 <meta name="theme-color" content="#0a0b10">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://sqmwcbydxiacabnasmws.supabase.co; connect-src 'self' https://sqmwcbydxiacabnasmws.supabase.co wss://sqmwcbydxiacabnasmws.supabase.co https://cdn.jsdelivr.net; frame-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://sqmwcbydxiacabnasmws.supabase.co" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" id="gfonts">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
 <style>#p-communaute .com-soc{margin-top:90px;padding-top:60px;border-top:1px solid var(--line)}#p-communaute .about-txt p{color:#c9c9d3;font-size:16px;line-height:1.75;margin:0 0 14px}#p-communaute .avatar svg{width:26px;height:26px}#p-communaute .mission{margin-bottom:50px}#p-communaute .member{border-color:rgba(148,70,224,.85);box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6)}#p-communaute .member .avatar{border-color:rgba(148,70,224,.6);background:rgba(148,70,224,.14)}#p-communaute .team-h{font:300 clamp(30px,3.6vw,44px)/1.1 var(--display);margin:0 0 26px}</style>
 <link rel="stylesheet" href="style.css?v=40">
 <link rel="stylesheet" href="nh.css?v=4">
 <link rel="stylesheet" href="vip.css?v=41">
 <link rel="stylesheet" href="tuto.css?v=42">
-<script src="app.js?v=48" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
+<script src="app.js?v=49" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous" defer></script>
 <script src="vip.js?v=39" defer></script>
 <script src="tuto.js?v=46" defer></script>
 <script src="stats.js?v=45" defer></script>
@@ -376,16 +378,16 @@
   <a href="#vip" data-page="vip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg><span data-vi18n="nav.member">Membre</span></a>
 </div>
 
-<div id="lightbox" onclick="this.style.display='none'"><img id="lbImg" alt=""></div>
+<div id="lightbox"><img id="lbImg" alt=""></div>
 
 <!-- Notify dialog -->
 <div id="notify" style="display:none;position:fixed;inset:0;background:rgba(5,6,10,.75);z-index:100;align-items:center;justify-content:center;padding:20px">
-  <form style="background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:32px;max-width:420px;width:100%" onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;color:var(--muted)&quot;>'+T('notify.ok')+'</p>';setTimeout(closeNotify,1800)">
+  <form style="background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:32px;max-width:420px;width:100%">
     <h3 style="font-size:22px;margin-bottom:8px" id="notifyTitle"></h3>
     <p style="color:var(--muted);font-size:14px;margin-bottom:22px" data-i18n="notify.desc"></p>
     <input type="email" required placeholder="email@exemple.com" style="width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;color:var(--text);font:inherit;margin-bottom:14px">
     <div style="display:flex;gap:10px;justify-content:flex-end">
-      <button type="button" class="btn" onclick="closeNotify()" data-i18n="notify.cancel"></button>
+      <button type="button" class="btn" data-close="notify" data-i18n="notify.cancel"></button>
       <button class="btn primary" data-i18n="notify.send"></button>
     </div>
   </form>
