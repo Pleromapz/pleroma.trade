@@ -333,11 +333,6 @@ function render() {
   const ht = E('div'); ht.appendChild(E('div', 'eyebrow', c.eyebrow)); ht.appendChild(E('h2', '', c.title)); ht.appendChild(E('p', 'lead', c.lead)); hero.appendChild(ht);
   const vz = E('div', 'mx-viz'); hero.appendChild(vz); viz3d(vz, c); mx.appendChild(hero);
 
-  /* les 4 axes en un coup d'œil */
-  const ax = E('div', 'mx-axes');
-  c.axes.forEach(a => { const l = E('a'); l.href = '#methode'; l.dataset.to = a.id; l.innerHTML = `<span class="mx-k">${a.k}</span><b>${a.name}</b><span>${a.short}</span>`; ax.appendChild(l); });
-  mx.appendChild(ax);
-
   /* sommaire collant */
   const nav = E('div', 'mx-nav'); nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', c.navT);
   c.axes.forEach(a => { const l = E('a', '', `${a.k} · ${a.name}`); l.href = '#methode'; l.dataset.to = a.id; nav.appendChild(l); });
