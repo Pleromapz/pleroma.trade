@@ -283,3 +283,6 @@ route();
 window.addEventListener('load',()=>{const f=()=>loadChart().catch(()=>{});'requestIdleCallback' in window?requestIdleCallback(f,{timeout:4000}):setTimeout(f,2500);});
 /* ========= Accueil : apparition au défilement ========= */
 (()=>{const r=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){r.forEach(x=>x.classList.add('on'));return;}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}}),{threshold:.15});r.forEach(x=>io.observe(x));document.querySelectorAll('.nh-down').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();document.getElementById('accroche').scrollIntoView({behavior:'smooth'});}));})();
+/* petits freins dans l'espace membre : pas de menu « Enregistrer l'image » ni de glisser-déposer des visuels */
+{ const pv = document.getElementById('p-vip');
+  if (pv) ['contextmenu', 'dragstart'].forEach(ev => pv.addEventListener(ev, e => { if (e.target && e.target.closest && e.target.closest('img,canvas,svg')) e.preventDefault(); })); }
