@@ -241,3 +241,8 @@ nav .btn,.links a,.lang{white-space:nowrap;flex:none}
 @media (prefers-reduced-motion:reduce){.vl-n::before{animation:none}}
 @media (max-width:380px){nav .brand .wm{display:none}}
 footer .flinks{flex-wrap:wrap;row-gap:10px}
+
+.vip-copy{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;color:var(--dim);font-size:12.5px;line-height:1.6;max-width:900px}
+.vip-copy svg{width:14px;height:14px;flex:none;margin-top:3px}
+.vip-copy a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+#p-vip img,#p-vip canvas,#p-vip svg{-webkit-user-drag:none;-webkit-touch-callout:none}
