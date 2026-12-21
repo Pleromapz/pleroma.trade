@@ -7,7 +7,7 @@
 const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
 const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
 const TOKEN_KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
-const CGV_VERSION = 'v5-2026-12-20';
+const CGV_VERSION = 'v6-2026-12-21';
 const LAUNCH_END = Date.parse('2027-01-30T00:00:00+01:00');
 const PLAN_NAME = {essential: 'Essential', elite: 'Elite', private: 'Accès privé'};
 const priceOf = p => (Date.now() < LAUNCH_END ? {essential: 30, elite: 100} : {essential: 50, elite: 150})[p];
@@ -66,7 +66,8 @@ fr: {
   c_cgv: 'J’ai lu et j’accepte les conditions générales de vente (version {v}).',
   c_risk: 'J’ai lu l’avertissement : le contenu est fourni à titre informatif et éducatif, il ne constitue pas un conseil en investissement, et le trading comporte un risque élevé de perte pouvant dépasser le capital investi.',
   c_exec: 'Je demande à accéder au service immédiatement, avant la fin du délai de rétractation de 14 jours. Je reconnais que si je me rétracte, je devrai payer la part du service déjà fournie, calculée au prorata du prix.',
-  readCgv: 'Lire les conditions générales de vente', checkAll: 'Cochez les trois cases pour continuer.',
+  c_perso: 'Je m’engage à garder le contenu pour mon usage personnel : je ne le partagerai pas, je ne le diffuserai pas et je ne prêterai pas mon compte (article 11 des CGV).',
+  readCgv: 'Lire les conditions générales de vente', checkAll: 'Cochez les quatre cases pour continuer.',
   cgvT: 'Conditions générales de vente', cgvScroll: 'Faites défiler les conditions jusqu’en bas pour pouvoir cocher la première case.', cgvRead: '✓ Vous avez lu les conditions jusqu’au bout.', cgvLoad: 'Chargement des conditions…', cgvErr: 'Les conditions n’ont pas pu se charger. Rechargez la page puis réessayez.',
   verify: 'Vérifiez votre commande', order: 'Commander avec obligation de paiement', edit: 'Modifier',
   okT: 'Acceptation enregistrée', upOrder: 'Passer à Elite et payer',
@@ -125,7 +126,8 @@ en: {
   c_cgv: 'I have read and accept the terms of sale (version {v}).',
   c_risk: 'I have read the warning: the content is provided for information and education only, it is not investment advice, and trading involves a high risk of loss that may exceed the capital invested.',
   c_exec: 'I ask for immediate access to the service, before the end of the 14-day withdrawal period. I acknowledge that if I withdraw, I will pay for the share of the service already provided, pro rata of the price.',
-  readCgv: 'Read the terms of sale (in French)', checkAll: 'Tick all three boxes to continue.',
+  c_perso: 'I undertake to keep the content for my personal use: I will not share or distribute it and I will not lend my account (article 11 of the terms).',
+  readCgv: 'Read the terms of sale (in French)', checkAll: 'Tick all four boxes to continue.',
   cgvT: 'Terms of sale (in French)', cgvScroll: 'Scroll the terms all the way down to be able to tick the first box.', cgvRead: '✓ You have read the terms to the end.', cgvLoad: 'Loading the terms…', cgvErr: 'The terms could not load. Reload the page and try again.',
   verify: 'Review your order', order: 'Order with obligation to pay', edit: 'Edit',
   okT: 'Acceptance recorded', upOrder: 'Upgrade to Elite and pay',
@@ -546,8 +548,8 @@ function proEstimate(a, v) {
 function consentFlow(key, kind, a) {
   const m = modal(), v = priceOf(key), name = PLAN_NAME[key];
   const recap = f(kind === 'upgrade' ? 'recapUp' : 'recap', {p: name, v, d: a && a.paid_until ? fd(a.paid_until) : '…', x: proEstimate(a, v) || '…'});
-  const items = [['cgv', f('c_cgv', {v: CGV_VERSION})], ['risk', t('c_risk')], ['exec', t('c_exec')]];
-  const state = {cgv: false, risk: false, exec: false, read: false};
+  const items = [['cgv', f('c_cgv', {v: CGV_VERSION})], ['risk', t('c_risk')], ['exec', t('c_exec')], ['perso', t('c_perso')]];
+  const state = {cgv: false, risk: false, exec: false, perso: false, read: false};
   const stepA = () => {
     m.body.textContent = '';
     m.body.appendChild(E('h3', '', kind === 'upgrade' ? t('upT2') : f('subT2', {p: name})));
@@ -556,7 +558,7 @@ function consentFlow(key, kind, a) {
     const box = E('div', 'acc-cgv', t('cgvLoad')); box.tabIndex = 0; m.body.appendChild(box);
     const hint = E('div', 'acc-cgvh', t('cgvScroll')); m.body.appendChild(hint);
     const go = btn(t('cont'), 'primary');
-    const upd = () => { go.disabled = !(state.cgv && state.risk && state.exec); };
+    const upd = () => { go.disabled = !(state.cgv && state.risk && state.exec && state.perso); };
     let cgvBox = null;
     const setRead = () => { state.read = true; hint.textContent = t('cgvRead'); hint.classList.add('ok'); if (cgvBox) { cgvBox.disabled = false; cgvBox.parentNode.classList.remove('off'); } };
     const check = () => { if (!state.read && box.dataset.ok && box.scrollTop + box.clientHeight >= box.scrollHeight - 12) setRead(); };
