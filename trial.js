@@ -24,8 +24,9 @@ fr: {
   c_risk: 'J’ai lu l’avertissement : le contenu est fourni à titre informatif et éducatif, il ne constitue pas un conseil en investissement, et le trading comporte un risque élevé de perte pouvant dépasser le capital investi.',
   c_trial: 'Je comprends que l’essai est gratuit, sans carte bancaire, qu’il prend fin automatiquement le {d} sans aucun prélèvement, et qu’il n’est utilisable qu’une seule fois.',
   c_perso: 'Je m’engage à garder le contenu pour mon usage personnel : je ne le partagerai pas, je ne le diffuserai pas et je ne prêterai pas mon compte (article 11 des CGV).',
+  c_mark: 'Je suis informé(e) que les pages du site comportent un marquage invisible propre à mon compte, qui permet d’identifier le compte à l’origine d’une capture ou d’une diffusion.',
   scroll: 'Faites défiler les conditions jusqu’en bas pour pouvoir cocher la première case.', read: '✓ Vous avez lu les conditions jusqu’au bout.', loadCgv: 'Chargement des conditions…', errCgv: 'Les conditions n’ont pas pu se charger. Rechargez la page puis réessayez.',
-  check: 'Cochez les quatre cases pour continuer.', back: 'Retour', cont: 'Continuer', close: 'Fermer',
+  check: 'Cochez les cinq cases pour continuer.', back: 'Retour', cont: 'Continuer', close: 'Fermer',
   last: 'Dernière confirmation', lastP: 'Confirmez-vous l’activation de votre essai gratuit de la formule Elite, jusqu’au {d}, sans carte bancaire et sans aucun prélèvement ?', yes: 'Oui, activer mon essai', no: 'Non, revenir',
   loading: 'Activation…', okT: 'Votre essai est activé', ok: 'Votre essai gratuit Elite est actif jusqu’au {d}. Une confirmation vous est envoyée par e-mail.', proof: 'Acceptation n° {n} · CGV {v}',
   fail: 'L’activation n’a pas pu aboutir : {m}', who: 'Utilisé une seule fois par personne'
@@ -44,8 +45,9 @@ en: {
   c_risk: 'I have read the warning: the content is provided for information and education only, it is not investment advice, and trading involves a high risk of loss that may exceed the capital invested.',
   c_trial: 'I understand that the trial is free, with no bank card, that it ends automatically on {d} with no charge, and that it can only be used once.',
   c_perso: 'I undertake to keep the content for my personal use: I will not share or distribute it and I will not lend my account (article 11 of the terms).',
+  c_mark: 'I am informed that the site pages carry an invisible marking specific to my account, which makes it possible to identify the account behind a screenshot or a distribution.',
   scroll: 'Scroll the terms all the way down to be able to tick the first box.', read: '✓ You have read the terms to the end.', loadCgv: 'Loading the terms…', errCgv: 'The terms could not load. Reload the page and try again.',
-  check: 'Tick all four boxes to continue.', back: 'Back', cont: 'Continue', close: 'Close',
+  check: 'Tick all five boxes to continue.', back: 'Back', cont: 'Continue', close: 'Close',
   last: 'Final confirmation', lastP: 'Do you confirm the activation of your free Elite trial, until {d}, with no bank card and no charge?', yes: 'Yes, activate my trial', no: 'No, go back',
   loading: 'Activating…', okT: 'Your trial is active', ok: 'Your free Elite trial is active until {d}. A confirmation is being sent to you by email.', proof: 'Acceptance no. {n} · Terms {v}',
   fail: 'The activation could not be completed: {m}', who: 'Once per person'
@@ -156,8 +158,8 @@ async function start() {
   const ac = await account(true);
   if (ac && (ac.trial || ac.trial_used || ac.active)) { banner(); return; }
   const end = trialEnd(Date.now()), d = fdt(end), ver = (window.PleromaAccount && window.PleromaAccount.cgvVersion) || '';
-  const items = [['cgv', f('c_cgv', {v: ver})], ['risk', t('c_risk')], ['trial', f('c_trial', {d})], ['perso', t('c_perso')]];
-  const state = {cgv: false, risk: false, trial: false, perso: false, read: false};
+  const items = [['cgv', f('c_cgv', {v: ver})], ['risk', t('c_risk')], ['trial', f('c_trial', {d})], ['perso', t('c_perso')], ['mark', t('c_mark')]];
+  const state = {cgv: false, risk: false, trial: false, perso: false, mark: false, read: false};
   const recap = f('recap', {d});
   const m = modal();
   const stepA = () => {
@@ -167,7 +169,7 @@ async function start() {
     const box = E('div', 'acc-cgv', t('loadCgv')); box.tabIndex = 0; m.body.appendChild(box);
     const hint = E('div', 'acc-cgvh', t('scroll')); m.body.appendChild(hint);
     const go = btn(t('cont'), 'primary');
-    const upd = () => { go.disabled = !(state.cgv && state.risk && state.trial && state.perso); };
+    const upd = () => { go.disabled = !(state.cgv && state.risk && state.trial && state.perso && state.mark); };
     let cgvBox = null;
     const setRead = () => { state.read = true; hint.textContent = t('read'); hint.classList.add('ok'); if (cgvBox) { cgvBox.disabled = false; cgvBox.parentNode.classList.remove('off'); } };
     const check = () => { if (!state.read && box.dataset.ok && box.scrollTop + box.clientHeight >= box.scrollHeight - 12) setRead(); };
