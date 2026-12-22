@@ -72,7 +72,7 @@ function setupSim(tu, l) {
       + `<line x1="${pad}" x2="${W - pad}" y1="${base}" y2="${base}" stroke="#2a2e3e"/>`
       + [-3, -2, -1, 1, 2, 3].map(z => `<line x1="${X(z)}" x2="${X(z)}" y1="${base}" y2="${base + 5}" stroke="#8a8d99"/>`).join('')
       + (sm ? lab(-1, '-1σ') + lab(1, '+1σ') + lab(-3, '-3σ') + lab(3, '+3σ') : [-3, -2, -1, 1, 2, 3].map(z => lab(z, (z > 0 ? '+' : '') + z + 'σ')).join(''))
-      + `<text x="${X(0)}" y="${Yc(0) + 40}" fill="#fff" font-size="${sm ? 13 : 15}" font-weight="600" text-anchor="middle" font-family="Inter">${T.zone}</text>`
+      + `<text x="${X(0)}" y="${Math.round(Yc(1) + (base - Yc(1)) * .5 + 5)}" fill="#fff" font-size="${sm ? 13 : 15}" font-weight="600" text-anchor="middle" font-family="Inter">${T.zone}</text>`
       + (sm ? '' : `<text x="${X(-1.5)}" y="${base - 12}" fill="#D4BCF4" font-size="12" text-anchor="middle" font-family="Inter">${T.ext}</text><text x="${X(1.5)}" y="${base - 12}" fill="#D4BCF4" font-size="12" text-anchor="middle" font-family="Inter">${T.ext}</text>`)
       + dots;
     const n = pts.length, pc = f => n ? (pts.filter(z => Math.abs(z) <= f).length / n * 100).toFixed(1).replace('.', T.dec) + (l === 'en' ? '%' : ' %') : '–';
