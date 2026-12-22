@@ -212,7 +212,7 @@ window.PleromaGlobe = (() => {
       const nav = document.querySelector('nav'), hdr = nav ? nav.getBoundingClientRect().height : 68;
       const prev = root.previousElementSibling, tabsH = prev ? prev.getBoundingClientRect().height + 18 : 0;
       /* la mise en page téléphone ne dépend que de la largeur : un ordinateur portable peu haut (écran agrandi à 125-150 %) garde la vue complète, hologrammes compris */
-      const H = Math.max(innerHeight - hdr - tabsH - 22, 540), nar = cw < 900;
+      const H = Math.max(innerHeight - hdr - tabsH - 22, 640), nar = cw < 900;
       root.classList.toggle('pbg-nar', nar);
       if (nar) root.style.minHeight = ''; else { root.style.minHeight = H + 'px'; root.classList.toggle('pbg-cmp', H < 820); tighten(H); }
       /* on place la page tout de suite (avant le premier affichage) pour que les onglets et le bloc soient à l'écran, sans à-coup */
@@ -353,7 +353,8 @@ window.PleromaGlobe = (() => {
       ctx.restore();
     }
     function lens(b, tt) {
-      const e = ease(Math.min(1, lz)), LR = Math.min(W * .21, H * .345), gR = W * .29 + Math.min(W * .26, H * .42), LX = Math.min(W - LR - 46, Math.max(gR + LR + 60, (gR + W) / 2)), LY = H * .5, r = LR * e;
+      /* rayon de la loupe : assez petit pour que le titre au-dessus et les deux lignes en dessous restent toujours visibles */
+      const e = ease(Math.min(1, lz)), LR = Math.max(70, Math.min(W * .21, H * .5 - 82)), gR = W * .29 + Math.min(W * .26, H * .42), LX = Math.min(W - LR - 46, Math.max(gR + LR + 60, (gR + W) / 2)), LY = H * .5, r = LR * e;
       if (r < 2) return;
       /* lien entre le globe et la loupe */
       const q = P(b.p[0], b.p[1]);
