@@ -102,7 +102,7 @@ window.PleromaGlobe = (() => {
   function mount(rows, lang, opts) {
     opts = opts || {};
     const L = lang === 'en' ? 'en' : 'fr', t = T[L], loc = L === 'en' ? 'en-GB' : 'fr-FR', locked = !!opts.locked;
-    if (!document.getElementById('pbg-css')) { const x = E('link'); x.id = 'pbg-css'; x.rel = 'stylesheet'; x.href = 'bc-globe.css?v=1'; document.head.appendChild(x); }
+    if (!document.getElementById('pbg-css')) { const x = E('link'); x.id = 'pbg-css'; x.rel = 'stylesheet'; x.href = 'bc-globe.css?v=2'; document.head.appendChild(x); }
     const tx = o => o == null ? '' : typeof o === 'string' ? o : (o[L] != null && o[L] !== '' ? o[L] : (o.fr != null ? o.fr : ''));
     const txa = o => !o ? [] : Array.isArray(o) ? o : (o[L] && o[L].length ? o[L] : (o.fr || []));
     const byRow = {}; (rows || []).forEach(r => { if (r && r.id && META[r.id]) byRow[r.id] = r; });
