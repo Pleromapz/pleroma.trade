@@ -4,12 +4,12 @@
    t = heure exacte en UTC (null = toute la journée ou heure non fixée). edit = cellules modifiables et suppression de lignes. */
 window.PleromaEcon = (() => {
   const T = {
-    fr: {title: 'Calendrier économique', upd: 'Mis à jour le {d}', tz: 'Heures affichées', time: 'Heure', ctry: 'Pays', imp: 'Importance',
+    fr: {title: 'Calendrier économique', upd: 'Mis à jour le {d}', tz: 'Heures de votre appareil', tzH: 'Changements d’heure pris en compte automatiquement', time: 'Heure', ctry: 'Pays', imp: 'Importance',
       ev: 'Publication', fc: 'Prévision', pr: 'Précédent', ac: 'Réel', all: 'Journée', today: 'Aujourd’hui', tom: 'Demain', yest: 'Hier',
       next: 'Prochaine', inn: 'dans {t}', none: 'Aucune publication avec ces filtres.', countries: 'Pays', imps: 'Importance',
       high: 'Forte', med: 'Moyenne', low: 'Faible', hol: 'Férié', del: 'Supprimer la ligne', cyc: 'Cliquer pour changer l’importance',
       go: 'Aller à aujourd’hui', note: 'Horaires indicatifs : les instituts peuvent modifier leurs dates de publication.', empty: 'Aucune publication pour ce mois.'},
-    en: {title: 'Economic calendar', upd: 'Updated {d}', tz: 'Times shown in', time: 'Time', ctry: 'Country', imp: 'Impact',
+    en: {title: 'Economic calendar', upd: 'Updated {d}', tz: 'Your device time', tzH: 'Daylight saving changes handled automatically', time: 'Time', ctry: 'Country', imp: 'Impact',
       ev: 'Release', fc: 'Forecast', pr: 'Previous', ac: 'Actual', all: 'All day', today: 'Today', tom: 'Tomorrow', yest: 'Yesterday',
       next: 'Next', inn: 'in {t}', none: 'No release with these filters.', countries: 'Countries', imps: 'Impact',
       high: 'High', med: 'Medium', low: 'Low', hol: 'Holiday', del: 'Delete row', cyc: 'Click to change the impact',
@@ -42,6 +42,7 @@ window.PleromaEcon = (() => {
 .pec .ecf .ecg>span{font-size:12px;color:${C.mute};margin-right:4px;text-transform:uppercase;letter-spacing:.06em}
 .pec .ecf button{border:1px solid ${C.line2};background:none;color:${C.mute};border-radius:999px;padding:5px 11px;font:500 13px Inter,sans-serif;cursor:pointer}
 .pec .ecf button.on{border-color:${C.vio};color:${C.text};background:rgba(148,70,224,.16)}
+.pec .ecf .ectz{font:500 13px Inter,sans-serif;color:${C.text};padding:5px 10px;border:1px solid ${C.line2};border-radius:8px;background:#0d0f15;white-space:nowrap}
 .pec .ecf select{background:#0d0f15;border:1px solid ${C.line2};color:${C.text};border-radius:8px;padding:5px 8px;font:500 13px Inter,sans-serif;max-width:250px}
 .pec .ecd{padding:12px 16px 6px;font:600 16px Inter,sans-serif;border-top:1px solid ${C.line2};background:rgba(148,70,224,.07);display:flex;gap:10px;align-items:center}
 .pec .ecd:first-of-type{border-top:0}
@@ -99,13 +100,14 @@ window.PleromaEcon = (() => {
   let st = null;
   function state() {
     if (st) return st;
+    /* toujours le fuseau de l'appareil, comme la page Banques centrales ; l'ancien choix enregistré est oublié */
     st = {tz: browserTz, c: null, i: [3, 2, 1, 0]};
-    try { const z = localStorage.getItem(TZK); if (z && tzOk(z)) st.tz = z; } catch (e) {}
+    try { localStorage.removeItem(TZK); } catch (e) {}
     try { const f = JSON.parse(localStorage.getItem(FK) || 'null'); if (f && Array.isArray(f.i)) { st.i = f.i; st.c = Array.isArray(f.c) ? f.c : null; } } catch (e) {}
     if (!tzOk(st.tz)) st.tz = 'UTC';
     return st;
   }
-  const keep = () => { try { localStorage.setItem(TZK, st.tz); localStorage.setItem(FK, JSON.stringify({c: st.c, i: st.i})); } catch (e) {} };
+  const keep = () => { try { localStorage.setItem(FK, JSON.stringify({c: st.c, i: st.i})); } catch (e) {} };
 
   function render(root, data, lang, opts) {
     opts = opts || {};
@@ -129,13 +131,9 @@ window.PleromaEcon = (() => {
     present.forEach(c => { const b = E('button', cSel.includes(c) ? 'on' : ''); b.type = 'button'; const fe = flagEl(c); if (fe) b.appendChild(fe); b.appendChild(document.createTextNode((CT[c] || [c])[0])); if (CT[c]) b.title = CT[c][en ? 2 : 1];
       b.addEventListener('click', () => { const cur = s.c ? s.c.slice() : present.slice(); s.c = cur.includes(c) ? cur.filter(v => v !== c) : cur.concat(c); keep(); redraw(); }); g1.appendChild(b); });
     const g3 = E('div', 'ecg'); g3.appendChild(E('span', '', t.tz)); f.appendChild(g3);
-    const sel = E('select'); sel.setAttribute('aria-label', t.tz); g3.appendChild(sel);
-    const zones = TZ.filter(z => tzOk(z[0])).map(z => z.slice());
-    [s.tz, browserTz].forEach(z => { if (tzOk(z) && !zones.some(x => x[0] === z)) zones.push([z, z.split('/').pop().replace(/_/g, ' ')]); });
-    zones.map(z => ({id: z[0], city: z[1].split('|')[en ? 1 : 0] || z[1].split('|')[0], off: offOf(z[0])}))
-      .sort((a, b) => offMin(a.off) - offMin(b.off) || (a.id === 'UTC' ? -1 : b.id === 'UTC' ? 1 : 0))
-      .forEach(z => { const o = E('option', '', z.id === 'UTC' ? 'UTC' : 'UTC' + z.off + ' (' + z.city + ')'); o.value = z.id; if (z.id === s.tz) o.selected = true; sel.appendChild(o); });
-    sel.addEventListener('change', () => { s.tz = sel.value; keep(); redraw(); });
+    /* fuseau de l'appareil, sans choix : chaque heure est convertie à la date de l'annonce, changements d'heure compris */
+    const known = TZ.find(z => z[0] === s.tz), city = known ? (known[1].split('|')[en ? 1 : 0] || known[1].split('|')[0]).split(',')[0] : (s.tz === 'UTC' ? 'UTC' : s.tz.split('/').pop().replace(/_/g, ' '));
+    const tzv = E('b', 'ectz', s.tz === 'UTC' ? 'UTC' : city + ' · UTC' + offOf(s.tz).replace(/^([+-])0?(\d+):00$/, '$1$2')); tzv.title = t.tzH; g3.appendChild(tzv);
     if (!evs.length) { box.appendChild(E('div', 'ece', t.empty)); return; }
     /* lignes : jour et heure dans le fuseau choisi, tri par heure puis importance */
     const tz = s.tz, now = Date.now(), today = keyIn(new Date(), tz);
