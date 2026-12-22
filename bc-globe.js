@@ -211,7 +211,8 @@ window.PleromaGlobe = (() => {
       root.style.width = cw + 'px'; root.style.marginLeft = Math.round(-pl) + 'px';   /* bord à bord */
       const nav = document.querySelector('nav'), hdr = nav ? nav.getBoundingClientRect().height : 68;
       const prev = root.previousElementSibling, tabsH = prev ? prev.getBoundingClientRect().height + 18 : 0;
-      const H = innerHeight - hdr - tabsH - 22, nar = cw < 900 || H < 520;
+      /* la mise en page téléphone ne dépend que de la largeur : un ordinateur portable peu haut (écran agrandi à 125-150 %) garde la vue complète, hologrammes compris */
+      const H = Math.max(innerHeight - hdr - tabsH - 22, 540), nar = cw < 900;
       root.classList.toggle('pbg-nar', nar);
       if (nar) root.style.minHeight = ''; else { root.style.minHeight = H + 'px'; root.classList.toggle('pbg-cmp', H < 820); tighten(H); }
       /* on place la page tout de suite (avant le premier affichage) pour que les onglets et le bloc soient à l'écran, sans à-coup */
