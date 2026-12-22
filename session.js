@@ -61,9 +61,15 @@ async function ping() {
   } catch (e) {}
   busy = false;
 }
+/* page cachée, ordinateur mis en veille ou onglet fermé : cet appareil se retire tout de suite */
+function leave() {
+  const tk = tok(); if (!tk) return;
+  try { fetch(SB_URL + '/rest/v1/rpc/session_leave', {method: 'POST', keepalive: true, headers: {apikey: SB_KEY, Authorization: 'Bearer ' + tk.access_token, 'Content-Type': 'application/json'}, body: '{}'}); } catch (e) {}
+}
 try { if (sessionStorage.getItem(FLAG)) notice(); } catch (e) {}
 ping();
-setInterval(ping, 20000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) ping(); });
+setInterval(ping, 15000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); else ping(); });
+window.addEventListener('pagehide', leave);
 window.addEventListener('focus', ping);
 }
