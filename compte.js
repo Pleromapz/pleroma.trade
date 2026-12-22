@@ -7,7 +7,7 @@
 const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
 const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
 const TOKEN_KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
-const CGV_VERSION = 'v8-2026-12-21';
+const CGV_VERSION = 'v9-2026-12-22';
 const LAUNCH_END = Date.parse('2027-01-30T00:00:00+01:00');
 const PLAN_NAME = {essential: 'Essential', elite: 'Elite', private: 'Accès privé'};
 const priceOf = p => (Date.now() < LAUNCH_END ? {essential: 30, elite: 100} : {essential: 50, elite: 150})[p];
