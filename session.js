@@ -68,7 +68,7 @@ function leave() {
 }
 try { if (sessionStorage.getItem(FLAG)) notice(); } catch (e) {}
 ping();
-setInterval(ping, 15000);
+setInterval(ping, 5000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); else ping(); });
 window.addEventListener('pagehide', leave);
 window.addEventListener('focus', ping);
