@@ -22,7 +22,7 @@ fr: {
       ['Que contient l’analyse macroéconomique ?', 'Le suivi des principales banques centrales (taux, ton, prochaines réunions, déclarations récentes, vérifiés sur leurs sites officiels), l’actualité macro et le calendrier économique. Elle est incluse dans la formule Elite.']
     ]},
     {k: 'st', t: 'Statistiques et résultats', q: [
-      ['Comment est calculé le winrate ?', 'Chaque zone est suivie jusqu’à son terme, puis intégrée à nos statistiques : amplitude atteinte, objectif atteint ou non. Le winrate est la part des zones qui ont atteint leur objectif.'],
+      ['Que mesurez-vous sur chaque zone ?', 'Chaque zone est suivie jusqu’à son terme, puis on relève l’amplitude maximale atteinte par le prix après la réaction, en ticks. Une zone ne se gagne pas et ne se perd pas : elle se mesure. Toutes les amplitudes alimentent nos statistiques publiques (moyenne, médiane et dispersion par actif), visibles sur la page Statistiques.'],
       ['Où voir les résultats passés ?', 'La page <a href="#preuves">Preuves</a> montre les dernières analyses publiées. L’historique complet est consultable gratuitement dans l’espace membre, dès la création de votre compte. Les chiffres détaillés sont sur la page <a href="#stats">Statistiques</a>.'],
       ['Une zone peut-elle être modifiée après sa publication ?', 'Non. Une zone reste telle qu’elle a été publiée, puis elle est suivie jusqu’à son terme.'],
       ['Les résultats passés garantissent-ils les résultats futurs ?', 'Non. Les performances et statistiques passées ne préjugent pas des performances futures. Nos outils reposent uniquement sur des probabilités.']
@@ -71,7 +71,7 @@ en: {
       ['What does the macroeconomic analysis include?', 'Tracking of the main central banks (rates, tone, next meetings, recent statements, checked on their official websites), macro news and the economic calendar. It is included in the Elite plan.']
     ]},
     {k: 'st', t: 'Statistics and results', q: [
-      ['How is the win rate calculated?', 'Each zone is tracked to the end, then added to our statistics: range reached, target reached or not. Win rate is the share of zones that reached their target.'],
+      ['What do you measure on each zone?', 'Each zone is tracked to the end, then we record the maximum range reached by price after the reaction, in ticks. A zone is not won or lost: it is measured. Every range feeds our public statistics (average, median and spread per asset), shown on the Statistics page.'],
       ['Where can I see past results?', 'The <a href="#preuves">Track record</a> page shows the latest published analyses. The full history is free to browse in the member area as soon as you create an account. Detailed figures are on the <a href="#stats">Statistics</a> page.'],
       ['Can a zone be changed after it is published?', 'No. A zone stays as it was published, then it is tracked to the end.'],
       ['Do past results guarantee future results?', 'No. Past performance and statistics are not indicative of future results. Our tools are based solely on probabilities.']
