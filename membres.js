@@ -457,7 +457,7 @@ if(page && wrap){
   /* connexion ou déconnexion : le bouton du compte est redessiné, on recharge la formule */
   const ab = document.getElementById('authBtn');
   let wasIn = !!token();
-  if(ab && window.MutationObserver) new MutationObserver(() => { const now = !!token(); if(now !== wasIn){ wasIn = now; planKnown = false; loadPlan(); } }).observe(ab, {childList:true});
+  if(ab && window.MutationObserver) new MutationObserver(() => { const now = !!token(); if(now !== wasIn){ wasIn = now; planKnown = false; loadPlan(); if(now) lgInit(); } }).observe(ab, {childList:true});
   window.addEventListener('hashchange', show);
   /* bouton du compte (en haut à droite) : toujours la page de choix de l'espace membre, même depuis une sous-page */
   const acct = document.getElementById('authBtn');
@@ -484,6 +484,16 @@ if(page && wrap){
   else if(ro && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('ro'); loadPlan(); loadRoro(); }
   else if(gx && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('gx'); loadPlan(); loadGex(); }
   else show();
+  /* langue du compte : utilisée pour les notifications ; sur un nouvel appareil, on reprend la dernière langue choisie */
+  let lgSent = null;
+  function lgSync(){ const t = token(); if(!t) return; const l = L(), k = l + (t.user ? t.user.id : ''); if(lgSent === k) return; lgSent = k;
+    fetch(SB_URL + '/rest/v1/rpc/notif_lang_set', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token, 'Content-Type':'application/json'}, body:JSON.stringify({p_lang:l})}).catch(() => { lgSent = null; }); }
+  async function lgInit(){ const t = token(); if(!t) return; let local = null; try{ local = localStorage.getItem('pleroma-lang'); }catch(e){}
+    if(!local){ try{ const r = await fetch(SB_URL + '/rest/v1/notif_prefs?select=lang', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}}); const d = r.ok ? (await r.json())[0] : null;
+      if(d && (d.lang === 'fr' || d.lang === 'en')){ lgSent = d.lang + (t.user ? t.user.id : ''); if(d.lang !== L()){ const b = document.querySelector('.lang button[data-lang="' + d.lang + '"]'); if(b) b.click(); } return; } }catch(e){} }
+    lgSync(); }
+  if(window.MutationObserver) new MutationObserver(lgSync).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  setTimeout(lgInit, 1500);
   window.addEventListener('storage', e => { if(e.key === TOKEN_KEY){ loadPlan(); fetchAna().then(() => { if(page.classList.contains('mc')) drawMac(); }); if(page.classList.contains('gx')) loadGex(); if(page.classList.contains('ro')) loadRoro(); } });
 }
 /* compte, abonnement et souscription */
