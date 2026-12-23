@@ -184,7 +184,9 @@ en:{
  'months':['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov']
 }};
 let lang='fr';
-try{ const s=localStorage.getItem('pleroma-lang'); if(s) lang=s; else if(!(navigator.language||'fr').startsWith('fr')) lang='en'; }catch(e){}
+/* robots des moteurs de recherche (Google, Bing…) : toujours la version française, pour que les résultats de recherche soient en français */
+const isBot=/bot|crawl|spider|slurp|mediapartners|lighthouse|google-inspectiontool|facebookexternalhit/i.test(navigator.userAgent||'');
+try{ const s=localStorage.getItem('pleroma-lang'); if(s) lang=s; else if(!isBot && !(navigator.language||'fr').startsWith('fr')) lang='en'; }catch(e){}
 const T=k=>I18N[lang][k];
 
 /* ========= Lightbox ========= */
