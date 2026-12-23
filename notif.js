@@ -12,6 +12,7 @@ fr:{back:'← Espace membre', h:'Notifications', lead:'Choisissez ce que vous vo
   onS:'Vous recevez ici les notifications choisies ci-dessous.', blockedS:'Les notifications sont bloquées pour pleroma.trade dans les réglages de votre navigateur. Autorisez-les, puis rechargez la page.',
   unsup:'Ce navigateur ne prend pas en charge les notifications. Essayez Chrome, Edge, Firefox ou Safari.', act:'Activer les notifications', test:'Envoyer un test', stop:'Désactiver sur cet appareil', wait:'Un instant…', testOk:'Test envoyé : la notification arrive dans quelques secondes.', err:'Une erreur est survenue. Réessayez dans un instant.',
   ios:'<b>Sur iPhone ou iPad :</b> ajoutez d’abord Pleroma à l’écran d’accueil (Partager, puis « Sur l’écran d’accueil »), ouvrez-le depuis l’icône, puis activez ici.',
+  tutoL:'Sur iPhone ou iPad :', tutoB:'Tuto', tutoT:'Installer Pleroma sur l’écran d’accueil', tutoS:['Allez sur le site Pleroma avec votre iPhone ou iPad, dans Safari.','Appuyez sur le bouton Partager (ou sur « ••• » puis Partager).','Choisissez « Sur l’écran d’accueil », puis appuyez sur Ajouter.','Le site apparaît désormais sous forme d’application. Ouvrez-le depuis cette icône, puis activez les notifications ici.'], tutoR:'Résultat',
   iosNow:'Sur iPhone et iPad, les notifications fonctionnent uniquement depuis l’icône Pleroma de l’écran d’accueil : bouton Partager, puis « Sur l’écran d’accueil », puis ouvrez Pleroma depuis cette icône.',
   ta:'Analyses techniques', taOn:['Nouvelle analyse publiée','Une nouvelle zone de probabilité est en ligne'], taRes:['Résultat publié','L’amplitude maximale de la zone est mesurée'],
   gx:'Gamma exposure', gxOn:['Nouvelle analyse gamma exposure','Un nouveau rendu est publié pour l’actif'],
@@ -26,6 +27,7 @@ en:{back:'← Member area', h:'Notifications', lead:'Choose what you want to rec
   onS:'You receive the notifications chosen below here.', blockedS:'Notifications are blocked for pleroma.trade in your browser settings. Allow them, then reload the page.',
   unsup:'This browser does not support notifications. Try Chrome, Edge, Firefox or Safari.', act:'Turn on notifications', test:'Send a test', stop:'Turn off on this device', wait:'One moment…', testOk:'Test sent: the notification will arrive in a few seconds.', err:'Something went wrong. Please try again.',
   ios:'<b>On iPhone or iPad:</b> first add Pleroma to your Home Screen (Share, then “Add to Home Screen”), open it from the icon, then turn notifications on here.',
+  tutoL:'On iPhone or iPad:', tutoB:'Guide', tutoT:'Add Pleroma to your Home Screen', tutoS:['Go to the Pleroma website on your iPhone or iPad, in Safari.','Tap the Share button (or “•••” then Share).','Choose “Add to Home Screen”, then tap Add.','The site now appears as an app. Open it from this icon, then turn on notifications here.'], tutoR:'Result',
   iosNow:'On iPhone and iPad, notifications only work from the Pleroma icon on your Home Screen: Share button, then “Add to Home Screen”, then open Pleroma from that icon.',
   ta:'Technical analyses', taOn:['New analysis posted','A new probability zone is online'], taRes:['Result posted','The zone’s maximum amplitude is measured'],
   gx:'Gamma exposure', gxOn:['New gamma exposure analysis','A new chart is posted for the asset'],
@@ -53,7 +55,18 @@ const CSS = `
 #mNot .nacts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #mNot .nlink{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:400 13px var(--sans);padding:8px 0;min-height:36px}
 #mNot .nmsg{font-size:13px;color:var(--violet-2);min-height:18px;margin:0 0 6px}
-#mNot .nios{font-size:13px;color:var(--muted);margin:0 0 22px}#mNot .nios b{color:var(--text);font-weight:500}
+#mNot .nios{font-size:13px;color:var(--muted);margin:0 0 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}#mNot .nios b{color:var(--text);font-weight:500}
+#mNot .ntb{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(148,70,224,.6);background:rgba(148,70,224,.14);color:#d4bcf4;font:600 13px var(--sans);cursor:pointer}
+#mNot .ntb:hover{background:rgba(148,70,224,.24)}#mNot .ntb svg{width:15px;height:15px}
+#mNot .ntuto{border:1px solid var(--line2);background:var(--bg2);border-radius:14px;padding:18px;margin:-8px 0 22px}
+#mNot .ntuto h3{font:400 20px var(--display);margin:0 0 14px}
+#mNot .nsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){#mNot .nsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#mNot .nstep{display:flex;flex-direction:column;gap:10px}
+#mNot .nstep svg{width:100%;max-width:170px;height:auto;margin:0 auto;display:block}
+#mNot .nstep p{margin:0;font-size:13.5px;line-height:1.45;color:var(--text)}
+#mNot .nstep p b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--violet);color:#fff;font:600 12px var(--sans);margin-right:6px}
+#mNot .nstep.res p b{background:var(--up);color:#0a0b10}
 #mNot .nlay{max-width:820px;margin-bottom:20px}
 #mNot .ncards{display:grid;gap:14px;min-width:0}
 #mNot .ncard{border:1px solid var(--line2);background:var(--bg2);border-radius:14px;padding:18px;position:relative;min-width:0}
@@ -94,6 +107,7 @@ const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.p
 const standalone = () => !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
+let tutoOpen = null;
 let ctx = null, box = null, S = null, prefsFor = null, devState = 'off', busy = false, note = '', saveT = null;
 function L(){ return ctx.lang() === 'en' ? 'en' : 'fr'; }
 function M(k){ return T[L()][k]; }
@@ -152,6 +166,21 @@ async function stop(){
 }
 async function test(){ busy = true; draw(); try{ note = (await rpc('push_test')) ? M('testOk') : M('err'); }catch(e){ note = M('err'); } finally{ busy = false; draw(); } }
 
+/* petites illustrations d'iPhone pour le tuto (dessinées, pas de vraies captures) */
+function phone(inner){ return `<svg viewBox="0 0 160 300" role="img" aria-hidden="true"><rect x="4" y="4" width="152" height="292" rx="26" fill="#05060a" stroke="#3a3550" stroke-width="3"/><rect x="58" y="12" width="44" height="12" rx="6" fill="#1b1a24"/>${inner}</svg>`; }
+const MARKS = (x, y, r) => `<g transform="translate(${x} ${y})" stroke="#fff" stroke-width="${r / 9}" stroke-linecap="round"><path d="M0 ${-r}v${2 * r}M${-r} 0h${2 * r}M${-r * .7} ${-r * .7}l${1.4 * r} ${1.4 * r}M${r * .7} ${-r * .7}l${-1.4 * r} ${1.4 * r}"/><circle r="${r * .34}" fill="#0a0b10" stroke="#b07cf0"/></g>`;
+const SHARE = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-7 -1v9h14v-9"/><path d="M0 4v-14M-4.5 -6l4.5 -4.5 4.5 4.5"/></g>`;
+function tuto(){
+  const S = M('tutoS');
+  const site = `<rect x="14" y="32" width="132" height="210" rx="8" fill="#0d0f15"/>${MARKS(80, 100, 22)}<text x="80" y="150" fill="#e8e8ec" font-family="Jost,sans-serif" font-size="13" letter-spacing="3" text-anchor="middle">PLEROMA</text><rect x="38" y="168" width="84" height="6" rx="3" fill="#2a2e3e"/><rect x="48" y="182" width="64" height="6" rx="3" fill="#2a2e3e"/>`;
+  const bar = hi => `<rect x="14" y="248" width="132" height="34" rx="17" fill="#1b1d27"/><text x="62" y="269" fill="#cfcfda" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle">pleroma.trade</text>${SHARE(122, 264, 1, hi ? '#fff' : '#9a96ad')}${hi ? '<circle cx="122" cy="264" r="15" fill="none" stroke="#9446e0" stroke-width="3"/><circle cx="133" cy="278" r="5" fill="#b07cf0" opacity=".85"/>' : ''}`;
+  const sheet = `<rect x="14" y="32" width="132" height="250" rx="8" fill="#0d0f15" opacity=".5"/><rect x="10" y="108" width="140" height="178" rx="16" fill="#1d1f2a"/><rect x="66" y="116" width="28" height="4" rx="2" fill="#3a3550"/>
+    ${[['Copier', 132], ['Ajouter aux favoris', 166], ['Sur l’écran d’accueil', 200], ['Imprimer', 234]].map(([t, y], i) => `<rect x="18" y="${y}" width="124" height="28" rx="8" fill="${i === 2 ? 'rgba(148,70,224,.28)' : '#252836'}" ${i === 2 ? 'stroke="#9446e0" stroke-width="2"' : ''}/><text x="28" y="${y + 18}" fill="${i === 2 ? '#fff' : '#bdbcc8'}" font-family="Inter,sans-serif" font-size="${i === 2 ? 8.6 : 9.5}" font-weight="${i === 2 ? 600 : 400}">${t}</text>${i === 2 ? `<rect x="125" y="${y + 7.5}" width="12" height="12" rx="3" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M131 ${y + 10.5}v6M128 ${y + 13.5}h6" stroke="#fff" stroke-width="1.5"/>` : ''}`).join('')}<circle cx="132" cy="222" r="5" fill="#b07cf0" opacity=".85"/>`;
+  const home = `<rect x="14" y="32" width="132" height="250" rx="8" fill="#141224"/>${[0, 1, 2, 3].map(c => [0, 1, 2, 3].map(r => (c === 1 && r === 2) ? '' : `<rect x="${24 + c * 31}" y="${50 + r * 46}" width="22" height="22" rx="6" fill="${['#2b3446', '#3a2f4a', '#24392f', '#463226'][(c + r) % 4]}"/>`).join('')).join('')}
+    <rect x="55" y="142" width="22" height="22" rx="6" fill="#0a0b10" stroke="#9446e0" stroke-width="2"/>${MARKS(66, 153, 7)}<text x="66" y="176" fill="#fff" font-family="Inter,sans-serif" font-size="7.5" text-anchor="middle" font-weight="600">Pleroma</text><circle cx="66" cy="153" r="20" fill="none" stroke="#7cffa0" stroke-width="2" stroke-dasharray="4 4"/>`;
+  const pics = [phone(site + bar(false)), phone(site + bar(true)), phone(sheet), phone(home)];
+  return `<div class="ntuto"><h3>${esc(M('tutoT'))}</h3><div class="nsteps">${S.map((t, i) => `<div class="nstep${i === 3 ? ' res' : ''}">${pics[i]}<p><b>${i === 3 ? '✓' : i + 1}</b>${esc(t)}</p></div>`).join('')}</div></div>`;
+}
 function sw(id, on, t, d, first){ return `<label class="nrow${first ? ' first' : ''}"><span class="l">${esc(t)}<small>${esc(d)}</small></span><input type="checkbox" role="switch" class="nsw" data-s="${id}" ${on ? 'checked' : ''}></label>`; }
 function chips(g, list, sel){ return `<div class="nchips">${list.map(([k, a, b]) => `<button type="button" class="nchip" data-g="${g}" data-k="${k}" aria-pressed="${sel.includes(k)}">${esc(a)}<small>${esc(b)}</small></button>`).join('')}</div>`; }
 function head(ic, t, el){ return `<div class="nch">${svg(ic)}<h3>${esc(t)}</h3>${el ? '<span class="ntag">ELITE</span>' : ''}</div>`; }
@@ -176,6 +205,7 @@ function examples(member, elite){
 }
 function draw(){
   if(!box) return;
+  if(tutoOpen === null) tutoOpen = isIOS() && !standalone();
   const tok = ctx.token(), known = ctx.planKnown(), plan = ctx.plan(), member = !!(tok && plan), elite = plan === 'elite' || plan === 'private';
   if(tok && !known){ box.innerHTML = `<button class="nb" type="button">${esc(M('back'))}</button><h2>${esc(M('h'))}</h2><p class="nl">${esc(M('load'))}</p>`; box.querySelector('.nb').onclick = ctx.back; return; }
   const s = member ? S || DEF() : DEF();
@@ -190,7 +220,8 @@ function draw(){
   ${member ? '' : `<div class="ngate"><p><strong>${esc(M('gateT'))}</strong><span>${esc(M('gateS'))}</span></p><a class="nbtn p" href="#offres">${esc(M('offers'))}</a></div>`}
   <div class="ndev"><div class="ic">${svg('bell')}</div><div class="t"><strong>${esc(M('dev'))}</strong><span class="nst ${st[0]}"><i></i>${esc(st[1])}</span><small>${esc(st[2])}</small></div><div class="nacts">${acts}</div></div>
   <p class="nmsg" aria-live="polite">${esc(note)}</p>
-  ${devState === 'ios' ? '' : `<p class="nios">${M('ios')}</p>`}
+  <p class="nios"><b>${esc(M('tutoL'))}</b><button type="button" class="ntb" data-a="tuto" aria-expanded="${tutoOpen}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>${esc(M('tutoB'))}</button></p>
+  ${tutoOpen ? tuto() : ''}
   <div class="nlay"><div class="ncards ${member ? '' : 'nro'}">
     <section class="ncard">${head('ta', M('ta'))}${sw('ta.on', s.ta.on, ...M('taOn'), 1)}${sw('ta.res', s.ta.res, ...M('taRes'))}
       <div class="${s.ta.on || s.ta.res ? '' : 'ndim'}"><div class="nsub">${esc(M('assets'))}${allBtn('ta', s.ta.a.length, ASSETS.length)}</div>${chips('ta', ASSETS.map(x => [x[0], x[1], x[2]]), s.ta.a)}</div></section>
@@ -206,6 +237,7 @@ function draw(){
 }
 function onClick(e){
   const a = e.target.closest('[data-a]'), c = e.target.closest('.nchip'), all = e.target.closest('[data-all]');
+  if(a && a.dataset.a === 'tuto'){ tutoOpen = !tutoOpen; draw(); return; }
   if(!S || !(ctx.token() && ctx.plan())) return;
   if(a){ if(busy) return; const k = a.dataset.a; if(k === 'act') activate(); else if(k === 'test') test(); else if(k === 'stop') stop(); return; }
   if(c){ const g = c.dataset.g, arr = g === 'bc' ? S.bc.b : S[g].a, k = c.dataset.k, i = arr.indexOf(k); i < 0 ? arr.push(k) : arr.splice(i, 1); draw(); save(); return; }
