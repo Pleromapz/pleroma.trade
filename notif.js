@@ -54,8 +54,7 @@ const CSS = `
 #mNot .nlink{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:400 13px var(--sans);padding:8px 0;min-height:36px}
 #mNot .nmsg{font-size:13px;color:var(--violet-2);min-height:18px;margin:0 0 6px}
 #mNot .nios{font-size:13px;color:var(--muted);margin:0 0 22px}#mNot .nios b{color:var(--text);font-weight:500}
-#mNot .nlay{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start;margin-bottom:20px}
-@media (max-width:980px){#mNot .nlay{grid-template-columns:minmax(0,1fr)}#mNot .nside{position:static!important}}
+#mNot .nlay{max-width:820px;margin-bottom:20px}
 #mNot .ncards{display:grid;gap:14px;min-width:0}
 #mNot .ncard{border:1px solid var(--line2);background:var(--bg2);border-radius:14px;padding:18px;position:relative;min-width:0}
 #mNot .nch{display:flex;align-items:center;gap:12px;margin-bottom:10px}#mNot .nch svg{width:20px;height:20px;color:var(--violet-2);flex:none}
@@ -201,7 +200,7 @@ function draw(){
       <div class="nsub">${esc(M('when'))}</div>${Object.entries(T[L()].bct).map(([k, [t, d]], i) => sw('bc.t.' + k, s.bc.t[k], t, d, i === 0)).join('')}${member && !elite ? lock() : ''}</section>
     <section class="ncard">${head('mc', M('mc'), 1)}${sw('mc.ess', s.mc.ess, ...M('mcEss'), 1)}${sw('mc.dec', s.mc.dec, ...M('mcDec'))}${member && !elite ? lock() : ''}</section>
   </div>
-  <aside class="nside"><h4>${L() === 'en' ? 'Example notifications' : 'Exemples de notifications'}</h4><p>${L() === 'en' ? 'Based on your current choices. Tapping one opens the right page.' : 'Selon vos choix actuels. Un appui ouvre directement la bonne page.'}</p>${examples(member, elite)}</aside></div>
+  </div>
   <p class="nfoot">${esc(M('foot'))}${member ? `<span class="nsaved">✓ ${esc(M('saved'))}</span>` : ''}</p>`;
   box.querySelector('.nb').onclick = ctx.back;
 }
