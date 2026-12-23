@@ -246,7 +246,7 @@ window.PleromaGlobe = (() => {
       const fa = E('div', 'fa'); fic.appendChild(fa);
       const id = cel('idn'); id.appendChild(E('h3', '', b.n)); id.appendChild(E('div', 'sub', b.c));
       if (!locked) { const l2 = E('div', 'lk2'); [[t.com, d.com, nw.f.com], [t.cal, d.cal, nw.f.cal]].forEach(([k, v, n]) => { if (!v || !/^https?:\/\//.test(v[1] || '')) return;
-        const a = E('a', '', k + ' ↗'); a.href = v[1]; a.target = '_blank'; a.rel = 'noopener'; a.title = v[0]; const w = E('span'); if (n) w.appendChild(dot()); w.appendChild(a); l2.appendChild(w); }); id.appendChild(l2); }
+        const a = E('a', '', k + ' ↗'); a.href = v[1]; a.target = '_blank'; a.rel = 'noopener'; if (L === 'fr') a.title = v[0]; const w = E('span'); if (n) w.appendChild(dot()); w.appendChild(a); l2.appendChild(w); }); id.appendChild(l2); }
       fa.appendChild(id);
       const rc = cel('rate ' + lk); const rk = E('span', 'k', tx(d.rl) || t.rl); if (nw.f.r || nw.f.rl) rk.prepend(dot()); rc.appendChild(rk); const rb = E('b', '', d.r || '—'); rc.appendChild(rb); if (!locked && Array.isArray(d.rx) && d.rx.length) { const rx = E('div', 'rx'); d.rx.forEach(o => { const sp = E('span', '', tx(o.k)); if (nw.f.rx) sp.prepend(dot()); sp.appendChild(E('strong', '', o.v)); rx.appendChild(sp); }); rc.appendChild(rx); } fa.appendChild(rc);
       fa.appendChild(kv('', t.inf, tx(d.inf), nw.f.inf));
