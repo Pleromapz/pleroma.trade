@@ -439,7 +439,7 @@ function openGex(){ page.classList.remove('hub','mc','ro','nt'); page.classList.
 function openTA(){ page.classList.remove('hub','gx','mc','ro','nt'); try{ sessionStorage.removeItem('pleroma-m-not'); }catch(e){} try{ sessionStorage.setItem(FLAG,'1'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); }
 /* ---- Notifications : visible par tous, réglable par les membres (notif.js chargé à la demande) ---- */
 let ntBox = null;
-function notifLib(){ return window.PleromaNotif ? Promise.resolve() : (notifLib.p = notifLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'notif.js?v=1'; s.onload = ok; s.onerror = () => { notifLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function notifLib(){ return window.PleromaNotif ? Promise.resolve() : (notifLib.p = notifLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'notif.js?v=2'; s.onload = ok; s.onerror = () => { notifLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function drawNotif(){ if(!ntBox) return; notifLib().then(() => window.PleromaNotif.mount(ntBox, {url:SB_URL, key:SB_KEY, token, plan:() => plan, planKnown:() => planKnown, lang:L, back:openHub}), () => {}); }
 function openNotif(){ page.classList.remove('hub','gx','mc','ro'); page.classList.add('nt'); try{ sessionStorage.setItem('pleroma-m-not','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); drawNotif(); loadPlan(); }
 function openHub(){ page.classList.remove('gx','mc','ro','nt'); try{ sessionStorage.removeItem('pleroma-m-not'); }catch(e){} try{ sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
@@ -472,6 +472,8 @@ if(page && wrap){
       else if(/^gx-[A-Z]{2}$/.test(o)) sessionStorage.setItem('pleroma-m-gex', o.slice(3));
       else if(o === 'bc' || o === 'mc'){ sessionStorage.setItem('pleroma-m-mac','ana'); if(o === 'mc') anTab = 'news'; }
       else if(o === 'notif') sessionStorage.setItem('pleroma-m-not','1');
+      else if(o === 'cal') sessionStorage.setItem('pleroma-m-mac','cal');
+      else if(o === 'ro') sessionStorage.setItem('pleroma-m-roro','1');
       q.delete('ouvrir'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + '#vip'); } }catch(e){}
   let nt = false; try{ nt = sessionStorage.getItem('pleroma-m-not') === '1'; }catch(e){}
   let ta = false; try{ ta = sessionStorage.getItem(FLAG) === '1'; }catch(e){}
