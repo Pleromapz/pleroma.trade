@@ -7,9 +7,9 @@ const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
 const TOKEN_KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
 const TX = {
   fr: {notif: 'Notifications', msg: 'Messages importants', title: 'Messages importants', lead: 'Les annonces importantes de Pleroma, de la plus récente à la plus ancienne.',
-    none: 'Aucun message pour le moment.', load: 'Chargement…', err: 'Les messages n’ont pas pu se charger. Réessayez dans un instant.', open: 'Voir', close: 'Fermer', fresh: 'Nouveau'},
+    none: 'Aucun message pour le moment.', load: 'Chargement…', err: 'Les messages n’ont pas pu se charger. Réessayez dans un instant.', open: 'Voir', close: 'Fermer', fresh: 'Nouveau', hubD: 'Les annonces importantes de Pleroma et leur historique.', hubN1: '1 nouveau message', hubNn: '{n} nouveaux messages', go: 'Ouvrir', unreadL: '{n} message(s) non lu(s)'},
   en: {notif: 'Notifications', msg: 'Important messages', title: 'Important messages', lead: 'Important announcements from Pleroma, newest first.',
-    none: 'No messages yet.', load: 'Loading…', err: 'Messages could not load. Please try again shortly.', open: 'View', close: 'Close', fresh: 'New'}};
+    none: 'No messages yet.', load: 'Loading…', err: 'Messages could not load. Please try again shortly.', open: 'View', close: 'Close', fresh: 'New', hubD: 'Important announcements from Pleroma and their history.', hubN1: '1 new message', hubNn: '{n} new messages', go: 'Open', unreadL: '{n} unread message(s)'}};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const t = k => TX[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -21,10 +21,17 @@ function token() { try { const s = JSON.parse(localStorage.getItem(TOKEN_KEY) ||
 const uid = () => { const s = token(); return s && s.user ? s.user.id : ''; };
 
 { const st = document.createElement('style'); st.textContent = `
-.acc-dd button .pm-n{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:var(--violet,#9446e0);color:#fff;font:600 11.5px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.acc-dd button .pm-n{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:#e5484d;color:#fff;font:600 11.5px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
 .acc-mb,.burger{position:relative}
-.pm-dot{position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#b07cf0;box-shadow:0 0 0 2px var(--bg,#0a0b10),0 0 10px rgba(176,124,240,.9);pointer-events:none}
-.links .acc-m.pm .pm-n{margin-left:8px;display:inline-flex;min-width:20px;height:20px;border-radius:10px;background:var(--violet,#9446e0);color:#fff;font:600 11.5px Inter,sans-serif;align-items:center;justify-content:center;padding:0 6px;vertical-align:middle}
+.pm-dot{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;border-radius:10px;background:#e5484d;color:#fff;font:700 11px/19px Inter,sans-serif;text-align:center;padding:0 5px;box-shadow:0 0 0 2px var(--bg,#0a0b10);pointer-events:none}
+.pm-red{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:#e5484d;color:#fff;font:700 12px Inter,sans-serif;padding:0 7px}
+.mnotb.pmh{position:relative}
+.mnotb.pmh.un{border-color:rgba(148,70,224,.9);background:linear-gradient(90deg,rgba(148,70,224,.16),rgba(148,70,224,.04));box-shadow:0 0 0 1px rgba(148,70,224,.35),0 10px 34px -14px rgba(148,70,224,.8)}
+.mnotb.pmh .ic{position:relative}
+.mnotb.pmh .ic .pm-red{position:absolute;top:-8px;right:-10px;min-width:20px;height:20px;font-size:11px;box-shadow:0 0 0 2px var(--bg2,#0d0f15)}
+.mnotb.pmh .nw{display:block;color:#fff;font-size:14px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.mnotb.pmh .tx{min-width:0}
+.links .acc-m.pm .pm-n{margin-left:8px;display:inline-flex;min-width:20px;height:20px;border-radius:10px;background:#e5484d;color:#fff;font:600 11.5px Inter,sans-serif;align-items:center;justify-content:center;padding:0 6px;vertical-align:middle}
 .pm-list{display:grid;gap:12px;margin-top:14px}
 .pm-it{border:1px solid var(--line2,#2a2e3e);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.015)}
 .pm-it.new{border-color:rgba(148,70,224,.7);background:rgba(148,70,224,.08)}
@@ -52,8 +59,8 @@ function fetchList() {
 /* pastille sur le bouton du menu (ordinateur) et sur le menu principal (téléphone) */
 function badge() {
   const n = token() ? unread() : 0;
-  document.querySelectorAll('.acc-mb, #burger').forEach(b => { let d = b.querySelector('.pm-dot'); if (n && !d) { d = E('span', 'pm-dot'); d.setAttribute('aria-hidden', 'true'); b.appendChild(d); } if (!n && d) d.remove(); });
-  syncPhone();
+  document.querySelectorAll('.acc-mb, #burger').forEach(b => { let d = b.querySelector('.pm-dot'); if (n && !d) { d = E('span', 'pm-dot'); b.appendChild(d); } if (!n && d) d.remove(); if (d) { d.textContent = n > 9 ? '9+' : String(n); d.setAttribute('aria-label', t('unreadL').replace('{n}', n)); } });
+  syncPhone(); hub();
 }
 
 function openNotifPage() {
@@ -91,6 +98,28 @@ function openMessages() {
   fetchList().then(() => { if (ov.isConnected) draw(); });
   new MutationObserver(() => { if (ov.isConnected) draw(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 }
+
+/* espace membre : barre « Messages importants », juste sous « Notifications », mise en avant quand un message n'est pas lu */
+function hub() {
+  const h = document.getElementById('mHub'); if (!h) return;
+  let b = h.querySelector('.pmh');
+  if (!token()) { if (b) b.remove(); return; }
+  const anchor = h.querySelector('.mnotb:not(.pmh)'); if (!anchor) return;
+  if (!b) { b = E('a', 'mnotb pmh'); b.href = '#vip'; b.addEventListener('click', e => { e.preventDefault(); openMessages(); }); }
+  if (b.previousElementSibling !== anchor) anchor.after(b);
+  const n = unread(), last = (list || []).find(m => m.id > seen()), en = L() === 'en';
+  b.classList.toggle('un', !!n);
+  b.innerHTML = '<span class="ic">' + ICO.msg + '</span>';
+  if (n) { const r = E('span', 'pm-red', n > 9 ? '9+' : String(n)); r.setAttribute('aria-hidden', 'true'); b.querySelector('.ic').appendChild(r); }
+  const tx = E('span', 'tx'); tx.appendChild(E('b', '', t('msg')));
+  if (n && last) { tx.appendChild(E('span', 'd', (n === 1 ? t('hubN1') : t('hubNn').replace('{n}', n)))); tx.appendChild(E('span', 'nw', en ? last.te : last.tf)); }
+  else tx.appendChild(E('span', 'd', t('hubD')));
+  b.appendChild(tx); b.appendChild(E('span', 'go', t('go') + ' →'));
+  b.setAttribute('aria-label', t('msg') + (n ? ' · ' + t('unreadL').replace('{n}', n) : ''));
+}
+{ let mo = null; const watch = () => { const h = document.getElementById('mHub'); if (!h) return false; new MutationObserver(() => { if (!h.querySelector('.pmh') || h.querySelector('.pmh').previousElementSibling !== h.querySelector('.mnotb:not(.pmh)')) hub(); }).observe(h, {childList: true}); hub(); return true; };
+  if (!watch()) { mo = new MutationObserver(() => { if (watch()) mo.disconnect(); }); mo.observe(document.body, {childList: true, subtree: true}); } }
+new MutationObserver(() => hub()).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 
 /* menu déroulant du compte (ordinateur) : redessiné à chaque ouverture par compte.js, on ajoute nos deux entrées */
 function addToDD(dd) {
