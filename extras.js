@@ -57,7 +57,7 @@ const vipBox = document.getElementById('vipBox');
 const KEY = 'pleroma-ta-view';
 let view = null; try { view = sessionStorage.getItem(KEY); } catch (e) {}
 if (view !== 'live' && view !== 'done') view = null;
-const isTA = () => !!page && !['hub', 'gx', 'mc', 'ro'].some(c => page.classList.contains(c));
+const isTA = () => !!page && !['hub', 'gx', 'mc', 'ro', 'nt'].some(c => page.classList.contains(c));
 let wasTA = null, choice = null, back = null, want = null;
 const subBtns = () => vipBox ? Array.from(vipBox.querySelectorAll('.vip-sub button')) : [];
 const save = () => { try { if (view) sessionStorage.setItem(KEY, view); else sessionStorage.removeItem(KEY); } catch (e) {} };
@@ -160,7 +160,7 @@ run();
   /* changement d'écran dans l'espace membre (RORO, GEX, Macro, Analyses techniques…) */
   const vp = document.getElementById('p-vip');
   if (vp && window.MutationObserver) {
-    const sig = () => ['hub', 'gx', 'mc', 'ro', 'ta-choice', 'ta-in'].filter(c => vp.classList.contains(c)).join();
+    const sig = () => ['hub', 'gx', 'mc', 'ro', 'nt', 'ta-choice', 'ta-in'].filter(c => vp.classList.contains(c)).join();
     let last = sig();
     new MutationObserver(() => { const s = sig(); if (s !== last) { last = s; window.scrollTo(0, 0); } }).observe(vp, {attributes: true, attributeFilter: ['class']});
   }
