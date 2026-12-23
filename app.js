@@ -114,7 +114,7 @@ fr:{
  'final.title':'Accédez aux analyses dès aujourd’hui','final.lead':'Connectez-vous en un clic pour consulter l’historique, puis choisissez une formule pour suivre les zones en temps réel.',
  'cd':['jours','heures','min','sec'],
  'footer.risk':'Avertissement : le trading sur les marchés financiers comporte un risque élevé de perte en capital. Les performances passées ne préjugent pas des performances futures. Les contenus Pleroma sont fournis à titre informatif et éducatif et ne constituent pas un conseil en investissement personnalisé.',
- 'footer.rights':'Tous droits réservés',
+ 'footer.rights':'Tous droits réservés', 'footer.privacy':'Confidentialité',
  'notify.title':'Formule ','notify.desc':'Laissez votre email, nous vous préviendrons au lancement.','notify.send':'Me prévenir','notify.cancel':'Annuler','notify.ok':'Merci, c’est noté.',
  'months':['Déc','Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov']
 },
@@ -179,7 +179,7 @@ en:{
  'final.title':'Access the analyses today','final.lead':'Sign in with one click to browse the history, then pick a plan to follow zones in real time.',
  'cd':['days','hours','min','sec'],
  'footer.risk':'Risk warning: trading financial markets carries a high risk of capital loss. Past performance is not indicative of future results. Pleroma content is provided for informational and educational purposes and does not constitute personalized investment advice.',
- 'footer.rights':'All rights reserved',
+ 'footer.rights':'All rights reserved', 'footer.privacy':'Privacy',
  'notify.title':'Plan ','notify.desc':'Leave your email and we’ll let you know at launch.','notify.send':'Notify me','notify.cancel':'Cancel','notify.ok':'Thanks, you’re on the list.',
  'months':['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov']
 }};
