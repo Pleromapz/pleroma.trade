@@ -166,3 +166,20 @@ run();
   }
 }
 }
+
+/* ---- Pages légales : en anglais, les liens ouvrent la version anglaise (le texte français fait foi) ---- */
+{
+  const EN = {'cgv.html': 'terms.html', 'confidentialite.html': 'privacy.html', 'mentions-legales.html': 'legal-notice.html'};
+  const FR = Object.fromEntries(Object.entries(EN).map(([a, b]) => [b, a]));
+  const fix = a => {
+    if(!a || !a.getAttribute) return;
+    const h = a.getAttribute('href'); if(!h) return;
+    const m = h.match(/^(\/?)([a-z-]+\.html)(#.*)?$/); if(!m) return;
+    const en = document.documentElement.lang === 'en', to = en ? EN[m[2]] : FR[m[2]];
+    if(to) a.setAttribute('href', m[1] + to + (m[3] || ''));
+  };
+  ['pointerdown', 'focusin', 'click', 'auxclick', 'contextmenu'].forEach(ev => document.addEventListener(ev, e => fix(e.target.closest && e.target.closest('a[href]')), true));
+  const all = () => document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach(fix);
+  all();
+  if(window.MutationObserver) new MutationObserver(all).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+}
