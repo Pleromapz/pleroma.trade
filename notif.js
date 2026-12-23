@@ -4,7 +4,7 @@ const VAPID = 'BFJzFKL67qT2nTCtt3v1HaXD9Iqc8DE6-U8H_6ZVxrQfDPb_yb7T_12XJQbRQp5Wv
 const ASSETS = [['NQ','Nasdaq100','NQ1'],['ES','S&P500','ES1'],['GC','Gold','GC1'],['CL','Crude Oil','CL1'],['EU','EUR/USD','6E1'],['GU','GBP/USD','6B1']];
 const BANKS = {fr:[['fed','Fed','États-Unis'],['bce','BCE','Zone euro'],['boe','BoE','Royaume-Uni'],['boj','BoJ','Japon'],['bns','BNS','Suisse'],['boc','BoC','Canada'],['rba','RBA','Australie'],['pboc','PBoC','Chine']],
   en:[['fed','Fed','United States'],['bce','ECB','Euro area'],['boe','BoE','United Kingdom'],['boj','BoJ','Japan'],['bns','SNB','Switzerland'],['boc','BoC','Canada'],['rba','RBA','Australia'],['pboc','PBoC','China']]};
-const DEF = () => ({ta:{on:true,res:true,a:ASSETS.map(x => x[0])}, gx:{on:true,a:ASSETS.map(x => x[0])}, bc:{b:BANKS.fr.map(x => x[0]), t:{dec:true,inf:true,press:true,tone:false,next:false,rem:true}}, mc:{ess:true,dec:true}});
+const DEF = () => ({ta:{on:true,res:true,a:ASSETS.map(x => x[0])}, gx:{on:true,a:ASSETS.map(x => x[0])}, bc:{b:BANKS.fr.map(x => x[0]), t:{dec:true,inf:true,press:true,tone:false,next:false,rem:true}}, mc:{ess:true,dec:true}, cal:{m1:false,m10:false,m60:false}, ro:{ext:false}});
 const T = {
 fr:{back:'← Espace membre', h:'Notifications', lead:'Choisissez ce que vous voulez recevoir. La notification vous prévient qu’une nouveauté est publiée ; le contenu, lui, reste sur le site.',
   gateT:'Les notifications sont réservées aux membres.', gateS:'Souscrivez à une offre pour choisir vos alertes et les recevoir sur votre téléphone ou votre ordinateur.', offers:'Voir les offres', load:'Chargement…',
@@ -18,6 +18,9 @@ fr:{back:'← Espace membre', h:'Notifications', lead:'Choisissez ce que vous vo
   gx:'Gamma exposure', gxOn:['Nouvelle analyse gamma exposure','Un nouveau rendu est publié pour l’actif'],
   bc:'Banques centrales', banks:'BANQUES SUIVIES', when:'ÊTRE PRÉVENU QUAND…',
   bct:{dec:['Décision de taux publiée','Hausse, baisse ou maintien'], inf:['Inflation mise à jour','Nouveau chiffre d’inflation'], press:['Nouvelle info rapportée par la presse','Déclaration d’un dirigeant'], tone:['Ton et point de situation mis à jour','Lecture de la banque mise à jour'], next:['Date de la prochaine réunion','Annoncée ou modifiée'], rem:['Rappel 1 h avant la décision','Pour ne pas la manquer']},
+  cal:'Calendrier économique', calI:'Recevez un rappel avant chaque annonce du calendrier économique. Cochez un ou plusieurs délais : vous êtes prévenu 1 minute, 10 minutes et/ou 1 heure avant l’heure de l’annonce. L’heure s’adapte automatiquement à votre fuseau horaire et aux changements d’heure.', calM:{m1:['1 minute avant','Juste avant la publication'], m10:['10 minutes avant','Le temps de se préparer'], m60:['1 heure avant','Pour anticiper']},
+  ro:'RORO Index', roExt:['Alerte en cas d’extrême','Quand le score atteint l’euphorie excessive (+1,75) ou la panique (−2)'],
+  sumOn:'{n} alertes actives', sumOne:'1 alerte active', sumOff:'Aucune alerte', sumLock:'Offre Elite',
   mc:'Analyse macroéconomique', mcEss:['L’essentiel de la semaine mis à jour','Le résumé des faits marquants de la semaine'], mcDec:['Décryptage macro mis à jour','Nouvelle lecture ou nouvelles informations'],
   assets:'ACTIFS', all:'Tous', none:'Aucun', allF:'Toutes', noneF:'Aucune', elite:'Inclus dans l’offre Elite', up:'Passer à Elite',
   saved:'Enregistré', foot:'Vos choix sont enregistrés automatiquement et valent pour tous vos appareils. Si plusieurs nouveautés arrivent en même temps, elles sont regroupées en une seule notification.'},
@@ -33,6 +36,9 @@ en:{back:'← Member area', h:'Notifications', lead:'Choose what you want to rec
   gx:'Gamma exposure', gxOn:['New gamma exposure analysis','A new chart is posted for the asset'],
   bc:'Central banks', banks:'BANKS FOLLOWED', when:'NOTIFY ME WHEN…',
   bct:{dec:['Rate decision posted','Hike, cut or hold'], inf:['Inflation updated','New inflation figure'], press:['New information reported by the press','A policymaker’s statement'], tone:['Tone and outlook updated','The bank’s reading is updated'], next:['Next meeting date','Announced or changed'], rem:['Reminder 1 h before the decision','So you don’t miss it']},
+  cal:'Economic calendar', calI:'Get a reminder before each release in the economic calendar. Tick one or more lead times: you are notified 1 minute, 10 minutes and/or 1 hour before the release time. Times adjust automatically to your time zone and to daylight saving changes.', calM:{m1:['1 minute before','Right before the release'], m10:['10 minutes before','Time to get ready'], m60:['1 hour before','To plan ahead']},
+  ro:'RORO Index', roExt:['Extreme alert','When the score reaches excessive euphoria (+1.75) or panic (−2)'],
+  sumOn:'{n} active alerts', sumOne:'1 active alert', sumOff:'No alerts', sumLock:'Elite plan',
   mc:'Macroeconomic analysis', mcEss:['The week in brief updated','A summary of the week’s key events'], mcDec:['Macro analysis updated','New reading or new information'],
   assets:'ASSETS', all:'All', none:'None', allF:'All', noneF:'None', elite:'Included in the Elite plan', up:'Upgrade to Elite',
   saved:'Saved', foot:'Your choices are saved automatically and apply to all your devices. If several updates arrive at once, they are grouped into a single notification.'}};
@@ -70,6 +76,12 @@ const CSS = `
 #mNot .nlay{max-width:820px;margin-bottom:20px}
 #mNot .ncards{display:grid;gap:14px;min-width:0}
 #mNot .ncard{border:1px solid var(--line2);background:var(--bg2);border-radius:14px;padding:18px;position:relative;min-width:0}
+#mNot .ncard{padding:0}#mNot .nacc{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--text);cursor:pointer;text-align:left;padding:16px 18px;min-height:60px;border-radius:14px}
+#mNot .nacc:focus-visible{outline:2px solid var(--violet-2);outline-offset:-2px}#mNot .nacc svg{width:20px;height:20px;color:var(--violet-2);flex:none}
+#mNot .nacc .tt{flex:1;min-width:0}#mNot .nacc h3{font:400 20px var(--display);margin:0}#mNot .nacc small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}#mNot .nacc small.on{color:var(--up)}
+#mNot .nacc .chev{width:18px;height:18px;color:var(--muted);transition:transform .2s}#mNot .ncard.open .nacc .chev{transform:rotate(180deg)}
+#mNot .nbody{padding:0 18px 18px;position:relative}#mNot .ncard:not(.open) .nbody{display:none}
+#mNot .ninfo{font-size:13.5px;color:var(--muted);margin:0 0 6px;line-height:1.5}
 #mNot .nch{display:flex;align-items:center;gap:12px;margin-bottom:10px}#mNot .nch svg{width:20px;height:20px;color:var(--violet-2);flex:none}
 #mNot .nch h3{font:400 20px var(--display);margin:0;flex:1}
 #mNot .ntag{font:500 11px var(--mono);letter-spacing:.06em;color:#d4bcf4;border:1px solid rgba(148,70,224,.5);border-radius:999px;padding:3px 9px}
@@ -87,9 +99,9 @@ const CSS = `
 #mNot .nchip[aria-pressed=true]{border-color:rgba(148,70,224,.7);background:rgba(148,70,224,.14);color:#ead9ff}
 #mNot .nchip[aria-pressed=true]::after{content:"✓";position:absolute;top:5px;right:8px;font-size:12px;color:var(--violet-2)}
 #mNot .ndim{opacity:.45;pointer-events:none}
-#mNot .nlock{position:absolute;inset:0;border-radius:14px;background:rgba(10,11,16,.74);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:20px}
+#mNot .nlock{position:absolute;inset:0;border-radius:0 0 14px 14px;background:rgba(10,11,16,.74);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:20px}
 #mNot .nlock p{margin:0;font-size:14px;color:#d8cdef}#mNot .nlock svg{width:22px;height:22px;color:var(--violet-2)}
-#mNot .nro .ncard{pointer-events:none}#mNot .nro .ncard>*{opacity:.5}
+#mNot .nro .nbody{pointer-events:none;opacity:.5}
 #mNot .nside{position:sticky;top:84px;border:1px solid var(--line2);border-radius:18px;background:#07080c;padding:16px}
 #mNot .nside h4{font:400 18px var(--display);margin:0 0 4px}#mNot .nside>p{color:var(--muted);font-size:13px;margin:0 0 14px}
 #mNot .nt{display:flex;gap:11px;background:rgba(40,40,52,.72);border:1px solid #2c2c3a;border-radius:16px;padding:11px 12px;margin-bottom:9px}
@@ -99,7 +111,7 @@ const CSS = `
 #mNot .nfoot{font-size:12.5px;color:var(--muted);margin:0 0 30px}
 #mNot .nsaved{font:500 12px var(--mono);color:var(--up);margin-left:8px;opacity:0;transition:opacity .3s}#mNot .nsaved.on{opacity:1}
 `;
-const IC = {bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/>', ta:'<path d="M4 19V5M4 19h16"/><path d="m7 14 4-4 3 3 5-6"/>', gx:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>', bc:'<path d="M3 10h18L12 4 3 10Z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>', mc:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>', lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
+const IC = {cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>', ro:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>', bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/>', ta:'<path d="M4 19V5M4 19h16"/><path d="m7 14 4-4 3 3 5-6"/>', gx:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>', bc:'<path d="M3 10h18L12 4 3 10Z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>', mc:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>', lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${IC[k]}</svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const u8 = b => { const p = '='.repeat((4 - b.length % 4) % 4), r = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
@@ -125,7 +137,7 @@ async function loadPrefs(){
     const r = await fetch(ctx.url + '/rest/v1/notif_prefs?select=prefs', {headers:{apikey:ctx.key, Authorization:'Bearer ' + t.access_token}});
     const d = r.ok ? (await r.json())[0] : null;
     if(d && d.prefs && typeof d.prefs === 'object'){ const p = d.prefs, D = DEF();
-      S = {ta:Object.assign(D.ta, p.ta || {}), gx:Object.assign(D.gx, p.gx || {}), bc:Object.assign(D.bc, p.bc || {}), mc:Object.assign(D.mc, p.mc || {})};
+      S = {ta:Object.assign(D.ta, p.ta || {}), gx:Object.assign(D.gx, p.gx || {}), bc:Object.assign(D.bc, p.bc || {}), mc:Object.assign(D.mc, p.mc || {}), cal:Object.assign(D.cal, p.cal || {}), ro:Object.assign(D.ro, p.ro || {})};
       S.bc.t = Object.assign(DEF().bc.t, (p.bc && p.bc.t) || {}); }
   }catch(e){}
 }
@@ -183,6 +195,12 @@ function tuto(){
 }
 function sw(id, on, t, d, first){ return `<label class="nrow${first ? ' first' : ''}"><span class="l">${esc(t)}<small>${esc(d)}</small></span><input type="checkbox" role="switch" class="nsw" data-s="${id}" ${on ? 'checked' : ''}></label>`; }
 function chips(g, list, sel){ return `<div class="nchips">${list.map(([k, a, b]) => `<button type="button" class="nchip" data-g="${g}" data-k="${k}" aria-pressed="${sel.includes(k)}">${esc(a)}<small>${esc(b)}</small></button>`).join('')}</div>`; }
+const openSec = new Set(); let curMember = false;
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
+function sec(id, ic, title, el, n, locked, body){
+  const o = openSec.has(id), sum = locked ? M('sumLock') : !curMember ? '' : n === 1 ? M('sumOne') : n ? M('sumOn').replace('{n}', n) : M('sumOff');
+  return `<section class="ncard${o ? ' open' : ''}"><button type="button" class="nacc" data-sec="${id}" aria-expanded="${o}">${svg(ic)}<span class="tt"><h3>${esc(title)}</h3><small class="${n && !locked ? 'on' : ''}">${esc(sum)}</small></span>${el ? '<span class="ntag">ELITE</span>' : ''}${CHEV}</button><div class="nbody">${body}${locked ? lock() : ''}</div></section>`;
+}
 function head(ic, t, el){ return `<div class="nch">${svg(ic)}<h3>${esc(t)}</h3>${el ? '<span class="ntag">ELITE</span>' : ''}</div>`; }
 function lock(){ return `<div class="nlock">${svg('lock')}<p>${esc(M('elite'))}</p><a class="nbtn p" href="#offres">${esc(M('up'))}</a></div>`; }
 function allBtn(g, n, total, fem){ return `<button type="button" data-all="${g}">${esc(n === total ? M(fem ? 'noneF' : 'none') : M(fem ? 'allF' : 'all'))}</button>`; }
@@ -208,7 +226,7 @@ function draw(){
   if(tutoOpen === null) tutoOpen = isIOS() && !standalone();
   const tok = ctx.token(), known = ctx.planKnown(), plan = ctx.plan(), member = !!(tok && plan), elite = plan === 'elite' || plan === 'private';
   if(tok && !known){ box.innerHTML = `<button class="nb" type="button">${esc(M('back'))}</button><h2>${esc(M('h'))}</h2><p class="nl">${esc(M('load'))}</p>`; box.querySelector('.nb').onclick = ctx.back; return; }
-  const s = member ? S || DEF() : DEF();
+  const s = member ? S || DEF() : DEF(); curMember = member;
   const st = {on:['ok', M('on'), M('onS')], off:['', M('off'), M('offS')], blocked:['ko', M('blocked'), M('blockedS')], unsup:['', M('off'), M('unsup')], ios:['', M('off'), M('iosNow')]}[devState] || ['', M('off'), M('offS')];
   const B = BANKS[L()];
   let acts = '';
@@ -223,13 +241,15 @@ function draw(){
   <p class="nios"><b>${esc(M('tutoL'))}</b><button type="button" class="ntb" data-a="tuto" aria-expanded="${tutoOpen}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>${esc(M('tutoB'))}</button></p>
   ${tutoOpen ? tuto() : ''}
   <div class="nlay"><div class="ncards ${member ? '' : 'nro'}">
-    <section class="ncard">${head('ta', M('ta'))}${sw('ta.on', s.ta.on, ...M('taOn'), 1)}${sw('ta.res', s.ta.res, ...M('taRes'))}
-      <div class="${s.ta.on || s.ta.res ? '' : 'ndim'}"><div class="nsub">${esc(M('assets'))}${allBtn('ta', s.ta.a.length, ASSETS.length)}</div>${chips('ta', ASSETS.map(x => [x[0], x[1], x[2]]), s.ta.a)}</div></section>
-    <section class="ncard">${head('gx', M('gx'), 1)}${sw('gx.on', s.gx.on, ...M('gxOn'), 1)}
-      <div class="${s.gx.on ? '' : 'ndim'}"><div class="nsub">${esc(M('assets'))}${allBtn('gx', s.gx.a.length, ASSETS.length)}</div>${chips('gx', ASSETS, s.gx.a)}</div>${member && !elite ? lock() : ''}</section>
-    <section class="ncard">${head('bc', M('bc'), 1)}<div class="nsub" style="margin-top:0">${esc(M('banks'))}${allBtn('bc', s.bc.b.length, B.length, 1)}</div>${chips('bc', B, s.bc.b)}
-      <div class="nsub">${esc(M('when'))}</div>${Object.entries(T[L()].bct).map(([k, [t, d]], i) => sw('bc.t.' + k, s.bc.t[k], t, d, i === 0)).join('')}${member && !elite ? lock() : ''}</section>
-    <section class="ncard">${head('mc', M('mc'), 1)}${sw('mc.ess', s.mc.ess, ...M('mcEss'), 1)}${sw('mc.dec', s.mc.dec, ...M('mcDec'))}${member && !elite ? lock() : ''}</section>
+    ${sec('ta', 'ta', M('ta'), 0, (s.ta.on ? 1 : 0) + (s.ta.res ? 1 : 0), false, `${sw('ta.on', s.ta.on, ...M('taOn'), 1)}${sw('ta.res', s.ta.res, ...M('taRes'))}
+      <div class="${s.ta.on || s.ta.res ? '' : 'ndim'}"><div class="nsub">${esc(M('assets'))}${allBtn('ta', s.ta.a.length, ASSETS.length)}</div>${chips('ta', ASSETS.map(x => [x[0], x[1], x[2]]), s.ta.a)}</div>`)}
+    ${sec('cal', 'cal', M('cal'), 0, ['m1', 'm10', 'm60'].filter(k => s.cal[k]).length, false, `<p class="ninfo">${esc(M('calI'))}</p>${Object.entries(M('calM')).map(([k, [t, d]], i) => sw('cal.' + k, s.cal[k], t, d, i === 0)).join('')}`)}
+    ${sec('gx', 'gx', M('gx'), 1, s.gx.on ? 1 : 0, member && !elite, `${sw('gx.on', s.gx.on, ...M('gxOn'), 1)}
+      <div class="${s.gx.on ? '' : 'ndim'}"><div class="nsub">${esc(M('assets'))}${allBtn('gx', s.gx.a.length, ASSETS.length)}</div>${chips('gx', ASSETS, s.gx.a)}</div>`)}
+    ${sec('bc', 'bc', M('bc'), 1, s.bc.b.length ? Object.values(s.bc.t).filter(Boolean).length : 0, member && !elite, `<div class="nsub" style="margin-top:0">${esc(M('banks'))}${allBtn('bc', s.bc.b.length, B.length, 1)}</div>${chips('bc', B, s.bc.b)}
+      <div class="nsub">${esc(M('when'))}</div>${Object.entries(T[L()].bct).map(([k, [t, d]], i) => sw('bc.t.' + k, s.bc.t[k], t, d, i === 0)).join('')}`)}
+    ${sec('mc', 'mc', M('mc'), 1, (s.mc.ess ? 1 : 0) + (s.mc.dec ? 1 : 0), member && !elite, `${sw('mc.ess', s.mc.ess, ...M('mcEss'), 1)}${sw('mc.dec', s.mc.dec, ...M('mcDec'))}`)}
+    ${sec('ro', 'ro', M('ro'), 1, s.ro.ext ? 1 : 0, member && !elite, `${sw('ro.ext', s.ro.ext, ...M('roExt'), 1)}`)}
   </div>
   </div>
   <p class="nfoot">${esc(M('foot'))}${member ? `<span class="nsaved">✓ ${esc(M('saved'))}</span>` : ''}</p>`;
@@ -238,6 +258,7 @@ function draw(){
 function onClick(e){
   const a = e.target.closest('[data-a]'), c = e.target.closest('.nchip'), all = e.target.closest('[data-all]');
   if(a && a.dataset.a === 'tuto'){ tutoOpen = !tutoOpen; draw(); return; }
+  const sc = e.target.closest('[data-sec]'); if(sc){ const id = sc.dataset.sec; openSec.has(id) ? openSec.delete(id) : openSec.add(id); draw(); const b = box.querySelector(`[data-sec="${id}"]`); if(b) b.focus(); return; }
   if(!S || !(ctx.token() && ctx.plan())) return;
   if(a){ if(busy) return; const k = a.dataset.a; if(k === 'act') activate(); else if(k === 'test') test(); else if(k === 'stop') stop(); return; }
   if(c){ const g = c.dataset.g, arr = g === 'bc' ? S.bc.b : S[g].a, k = c.dataset.k, i = arr.indexOf(k); i < 0 ? arr.push(k) : arr.splice(i, 1); draw(); save(); return; }
