@@ -477,7 +477,11 @@ window.PleromaGlobe = (() => {
       if (!document.hidden && dprCap > 1.25) { if (!perf.t) perf.t = now; perf.n++; if (now - perf.t > 2500) { const fps = perf.n * 1000 / (now - perf.t); perf.n = 0; perf.t = now; if (fps < 40) { dprCap = dprCap > 1.75 ? 1.5 : 1.25; size(); } } }
     }
     ro = new ResizeObserver(() => { size(); draw(performance.now()); }); ro.observe(stg);
-    lock(B[0]);
+    /* ouverture depuis une notification : la banque concernée est affichée directement (paramètre bq dans l'adresse) */
+    { let want = null; try { const q = new URLSearchParams(location.search); want = q.get('bq'); if (want) { q.delete('bq'); history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } } catch (e) {}
+      const i0 = want ? B.findIndex(b => b.id === want) : -1;
+      if (i0 >= 0) { idx = i0; pauseUntil = performance.now() + 60000; nextAt = performance.now() + 60000; }
+      lock(B[Math.max(0, i0)]); }
     Promise.resolve().then(() => { if (!dead) { fit(); size(); } });   /* mise en place avant le premier affichage : pas de saut d'écran */
     if (!G) geo().then(g => { G = g; if (still) draw(performance.now()); }, () => {});
     if (still) requestAnimationFrame(() => { fit(); size(); draw(performance.now()); }); else raf = requestAnimationFrame(loop);
