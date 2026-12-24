@@ -13,7 +13,8 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || '/#vip', self.location.origin).href;
   e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(list => {
-    for (const c of list) { if (c.url.startsWith(self.location.origin) && 'focus' in c) { return c.navigate(url).then(w => (w || c).focus()).catch(() => c.focus()); } }
+    /* site déjà ouvert : on lui demande d'ouvrir la bonne page (l'iPhone ne sait pas toujours le faire depuis ici), puis on l'affiche */
+    for (const c of list) { if (c.url.startsWith(self.location.origin) && 'focus' in c) { try { c.postMessage({pleroma: 'open', url}); } catch (_) {} return c.navigate(url).then(w => (w || c).focus()).catch(() => c.focus().catch(() => {})); } }
     return self.clients.openWindow(url);
   }));
 });

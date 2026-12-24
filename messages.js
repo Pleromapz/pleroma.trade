@@ -162,4 +162,10 @@ new MutationObserver(() => syncPhone()).observe(document.documentElement, {attri
 { const ab = document.getElementById('authBtn'); if (ab) new MutationObserver(() => { list = null; fetchList(); }).observe(ab, {childList: true}); }
 setTimeout(badge, 1500);
 window.PleromaMessages = {open: openMessages, refresh: fetchList};
+/* clic sur une notification alors que le site est déjà ouvert : on ouvre la page demandée (bonne banque, bon actif…) */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', e => { const d = e.data; if (!d || d.pleroma !== 'open' || typeof d.url !== 'string') return;
+    try { const u = new URL(d.url, location.origin); if (u.origin !== location.origin) return; if (u.href === location.href) location.reload(); else location.assign(u.href); } catch (_) {} });
+  navigator.serviceWorker.getRegistration().then(r => { if (r) r.update().catch(() => {}); }).catch(() => {});
+}
 }
