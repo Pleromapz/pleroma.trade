@@ -59,6 +59,10 @@ let view = null; try { view = sessionStorage.getItem(KEY); } catch (e) {}
 if (view !== 'live' && view !== 'done') view = null;
 const isTA = () => !!page && !['hub', 'gx', 'mc', 'ro', 'nt'].some(c => page.classList.contains(c));
 let wasTA = null, choice = null, back = null, want = null;
+/* ouverture depuis une notification : directement les analyses en cours (ta=live) ou l'historique avec les résultats (ta=done) */
+try { const q = new URLSearchParams(location.search), v = q.get('ta');
+  if (v === 'live' || v === 'done') { view = v; want = v; save();
+    addEventListener('load', () => setTimeout(() => { try { const q2 = new URLSearchParams(location.search); q2.delete('ta'); history.replaceState(history.state, '', location.pathname + (q2.toString() ? '?' + q2 : '') + location.hash); } catch (e) {} }, 300)); } } catch (e) {}
 const subBtns = () => vipBox ? Array.from(vipBox.querySelectorAll('.vip-sub button')) : [];
 const save = () => { try { if (view) sessionStorage.setItem(KEY, view); else sessionStorage.removeItem(KEY); } catch (e) {} };
 const IC = {
