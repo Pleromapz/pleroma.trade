@@ -169,6 +169,28 @@
     window.addEventListener('storage', e => { if (e.key === KEY) outSync(); });
     setInterval(outSync, 3000); }
 
+  /* espace membre : les 4 cartes reprennent le visuel des 4 outils de l'accueil */
+  { const st = E('style');
+    st.textContent = '#mHub .mcard.nhs{background:linear-gradient(180deg,rgba(148,70,224,.10),rgba(148,70,224,0) 55%),var(--bg2,#0d0f15);padding:20px}'
+      + '#mHub .mcard.nhs .nh-mini{display:block;width:100%;height:auto;max-height:120px;margin:4px 0 16px}'
+      + '#mHub .mcard.nhs h3{font:600 18px Inter,sans-serif;color:#b98cf5;margin:2px 0 8px}'
+      + '#mHub .mcard.nhs p{color:#a9acb8;font-size:14px;line-height:1.6}';
+    document.head.appendChild(st); }
+  const ORDER = [0, 2, 1, 3]; /* cartes : analyses, macro, gamma, roro → visuels de l'accueil : zone, gamma, globe, jauge */
+  const looks = () => {
+    const src = document.querySelectorAll('#p-home .nh-tool .nh-mini'); if (src.length < 4) return;
+    document.querySelectorAll('#mHub .mgrid').forEach(g => {
+      [...g.children].filter(c => c.classList.contains('mcard')).slice(0, 4).forEach((c, i) => {
+        if (c.classList.contains('nhs')) return;
+        const s = src[ORDER[i]].cloneNode(true); s.setAttribute('aria-hidden', 'true');
+        const ic = c.querySelector('.ic'); if (ic) ic.replaceWith(s); else c.prepend(s);
+        c.classList.add('nhs');
+      });
+    });
+  };
+  looks();
+  new MutationObserver(looks).observe(document.body, {childList: true, subtree: true});
+
   /* pied de page : lien Sécurité dans la langue de la page */
   const sec = () => document.querySelectorAll('a[data-sec]').forEach(a => {
     const en = lang() === 'en', t = en ? 'Security' : 'Sécurité', h = en ? 'security.html' : 'securite.html';
