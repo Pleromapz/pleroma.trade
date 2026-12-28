@@ -176,7 +176,7 @@
       + '#mHub .mcard.nhs h3{font:600 18px Inter,sans-serif;color:#b98cf5;margin:2px 0 8px}'
       + '#mHub .mcard.nhs p{color:#a9acb8;font-size:14px;line-height:1.6}';
     document.head.appendChild(st); }
-  const ORDER = [0, 2, 1, 3]; /* cartes : analyses, macro, gamma, roro → visuels de l'accueil : zone, gamma, globe, jauge */
+  const ORDER = [0, 1, 2, 3]; /* cartes : analyses, macro, gamma, roro → visuels de l'accueil, dans le même ordre : zone, globe, gamma, jauge */
   const looks = () => {
     const src = document.querySelectorAll('#p-home .nh-tool .nh-mini'); if (src.length < 4) return;
     document.querySelectorAll('#mHub .mgrid').forEach(g => {
