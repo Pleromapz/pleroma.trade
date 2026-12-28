@@ -1,84 +1,65 @@
-/* ========= Page Offres : 2 formules, tarif de lancement conservé tant que l'abonnement reste actif + compte à rebours =========
-   Script autonome. Après la date limite, les nouveaux tarifs s'affichent automatiquement. */
+/* ========= Page Offres : Custom (outil par outil) ou Elite (tout), code promo à la souscription =========
+   Le prix affiché ici est indicatif : la base le recalcule et vérifie le code au moment de la commande. */
 {
-const DEADLINE = Date.parse('2027-01-30T00:00:00+01:00');
-const PLANS = [
-  {id:'Essential', now:30, next:50, feats:['off.f1']},
-  {id:'Elite', now:100, next:150, feats:['off.f1','off.f2','off.f3','off.f4'], top:true}
-];
-const FEATS = ['off.f1','off.f2','off.f3','off.f4'];
+const TOOLS = ['ta','mc','gx','ro'];
+const TP = {ta:50, mc:20, gx:30, ro:20}, ELITE = 99, SELK = 'pleroma-offer-sel';
 const OT = {
 fr:{
-  'lead':'Deux formules, selon ce que vous voulez suivre.',
-  'subBtn':'Souscrire',
-  'pill':'Tarif de lancement',
-  'hTitle':'Le prix d’aujourd’hui reste le vôtre.',
-  'hSub':'Les tarifs sont amenés à évoluer. Le prix auquel vous souscrivez reste le vôtre tant que votre abonnement reste actif.',
-  'cdL':'Fin du tarif de lancement dans',
-  'd':'jours','h':'heures','m':'min','s':'sec',
-  'cdDate':'Passage aux nouveaux tarifs le 30 janvier 2027',
+  'lead':'Composez votre formule outil par outil, ou prenez tout avec Elite.',
+  'subBtn':'Souscrire', 'subCu':'Souscrire · {v} / mois', 'pickOne':'Cochez au moins un outil',
   'top':'Le plus complet',
-  'from':'dès le 30/01/2027',
-  'then':'Puis {p} € / mois pour les nouveaux membres',
-  'save':'{s} € économisés chaque année',
   'lock':'Prix conservé tant que vous restez abonné',
   'month':' / mois',
-  'essD':'Toutes nos analyses de zones, en cours et historique.',
-  'eliD':'L’offre complète : analyses, lecture macroéconomique, Gamma exposure et RORO Index.',
-  'tlT':'Comment évoluent les prix',
-  'tl1t':'Aujourd’hui','tl1d':'Tarif de lancement : 30 € et 100 € par mois.',
-  'tl2t':'30 janvier 2027','tl2d':'Les tarifs passent à 50 € et 150 € par mois.',
-  'tl3t':'Ensuite','tl3d':'Hausses progressives au fil des nouveautés.',
-  'tlLock':'Vous conservez votre prix de souscription, même si les tarifs changent, tant que votre abonnement reste actif.',
-  'cmpT':'Comparer les offres','cmpF':'Contenu',
-  'fine':'Vous conservez votre prix de souscription, même si les tarifs changent, tant que votre abonnement reste actif sans interruption. Si l’abonnement prend fin, une nouvelle souscription se fait au tarif alors affiché. Passage d’Essential à Elite : c’est le tarif Elite affiché le jour du changement qui s’applique, puis il est conservé dans les mêmes conditions.',
+  'cuD':'Choisissez uniquement les outils qui vous intéressent.',
+  'eliD':'Tous nos outils réunis : analyses, lecture macroéconomique, Gamma exposure et RORO Index.',
+  'sep':'Séparément', 'nTools':'{n} outil', 'nToolsP':'{n} outils',
+  'nudge':'<b>Elite vous revient moins cher</b> et contient tous les outils.', 'nudgeGo':'Passer à Elite',
+  'pq':'Vous avez un code promo ?', 'pApply':'Appliquer', 'pPh':'CODE',
+  'pOk':'Code valide : −{p} % sur 3 outils maximum, conservé tant que vous restez abonné.',
+  'pPick':'Choisissez jusqu’à <b>3 outils</b> sur lesquels appliquer la réduction :',
+  'pBad':'Ce code n’existe pas ou n’est plus valable.', 'pUsed':'Vous avez déjà utilisé ce code sur votre compte.',
+  'pAuth':'Connectez-vous pour utiliser un code promo.', 'pLogin':'Se connecter', 'pErr':'Vérification impossible pour le moment. Réessayez dans un instant.',
+  'pNone':'Choisissez au moins un outil pour la réduction, ou retirez le code.',
+  'cmpT':'Comparer les offres','cmpF':'Contenu', 'cmpSel':'selon vos choix', 'cmpTot':'Total',
+  'fine':'Le prix auquel vous souscrivez, réduction comprise, reste le vôtre tant que votre abonnement reste actif sans interruption. Un code promo s’utilise une seule fois par compte, à la souscription de l’offre Custom. Vous pouvez ajouter ou retirer un outil, ou passer à Elite : le changement s’applique à votre prochaine échéance mensuelle. Un outil retiré perd définitivement sa réduction.',
   'secT':'Paiement sécurisé par Stripe',
   'secP':'Votre carte est saisie directement sur la page de Stripe, prestataire certifié au plus haut niveau de sécurité du secteur bancaire (PCI DSS niveau 1). Vos coordonnées bancaires ne passent jamais par Pleroma et ne sont jamais conservées par Pleroma.',
-  'after':'Nouveaux tarifs en vigueur',
-  'tile':'Les deux formules et leur comparatif.',
+  'tile':'Custom ou Elite, et leur comparatif.',
   'tileStats':'Activité, marchés suivis et amplitudes.',
   'tileCom':'Réseaux sociaux et équipe.',
-  'faq1':'Connectez-vous avec Google, puis choisissez une formule : Essential ou Elite. L’historique complet est consultable dès la connexion.',
-  'faq4':'Un indicateur propriétaire qui mesure le sentiment de marché (risk-on / risk-off) en temps réel. Il est inclus dans la formule Elite.'
+  'faq1':'Connectez-vous avec Google, puis choisissez une formule : Custom, avec les outils de votre choix, ou Elite, avec tous les outils. L’historique complet est consultable dès la connexion.',
+  'faq4':'Un indicateur propriétaire qui mesure le sentiment de marché (risk-on / risk-off) en temps réel. Il est inclus dans Elite, et disponible seul dans l’offre Custom.'
 },
 en:{
-  'lead':'Two plans, depending on what you want to follow.',
-  'subBtn':'Subscribe',
-  'pill':'Launch pricing',
-  'hTitle':'Today’s price stays yours.',
-  'hSub':'Prices are likely to change over time. The price you subscribe at stays yours as long as your subscription stays active.',
-  'cdL':'Launch pricing ends in',
-  'd':'days','h':'hours','m':'min','s':'sec',
-  'cdDate':'New prices from January 30, 2027',
+  'lead':'Build your plan tool by tool, or get everything with Elite.',
+  'subBtn':'Subscribe', 'subCu':'Subscribe · {v} / month', 'pickOne':'Tick at least one tool',
   'top':'Most complete',
-  'from':'from 01/30/2027',
-  'then':'Then €{p} / month for new members',
-  'save':'€{s} saved every year',
   'lock':'Price kept while you stay subscribed',
   'month':' / month',
-  'essD':'All our zone analyses, open and history.',
-  'eliD':'The complete plan: analyses, macro reading, Gamma exposure and RORO Index.',
-  'tlT':'How prices will change',
-  'tl1t':'Today','tl1d':'Launch pricing: €30 and €100 per month.',
-  'tl2t':'January 30, 2027','tl2d':'Prices move to €50 and €150 per month.',
-  'tl3t':'After that','tl3d':'Gradual increases as new features arrive.',
-  'tlLock':'You keep your subscription price, even if prices change, as long as your subscription stays active.',
-  'cmpT':'Compare plans','cmpF':'Content',
-  'fine':'You keep your subscription price, even if prices change, as long as your subscription stays active without interruption. If the subscription ends, a new subscription is charged at the price shown at that time. Upgrading from Essential to Elite: the Elite price shown on the day of the change applies, then it is kept under the same conditions.',
+  'cuD':'Pick only the tools you are interested in.',
+  'eliD':'All our tools together: analyses, macro reading, Gamma exposure and RORO Index.',
+  'sep':'Separately', 'nTools':'{n} tool', 'nToolsP':'{n} tools',
+  'nudge':'<b>Elite works out cheaper</b> and includes every tool.', 'nudgeGo':'Switch to Elite',
+  'pq':'Have a promo code?', 'pApply':'Apply', 'pPh':'CODE',
+  'pOk':'Valid code: −{p}% on up to 3 tools, kept as long as you stay subscribed.',
+  'pPick':'Choose up to <b>3 tools</b> to apply the discount to:',
+  'pBad':'This code does not exist or is no longer valid.', 'pUsed':'You have already used this code on your account.',
+  'pAuth':'Sign in to use a promo code.', 'pLogin':'Sign in', 'pErr':'Cannot check the code right now. Please try again shortly.',
+  'pNone':'Choose at least one tool for the discount, or remove the code.',
+  'cmpT':'Compare plans','cmpF':'Content', 'cmpSel':'your choice', 'cmpTot':'Total',
+  'fine':'The price you subscribe at, discount included, stays yours as long as your subscription stays active without interruption. A promo code can be used once per account, when subscribing to the Custom plan. You can add or remove a tool, or move to Elite: the change applies at your next monthly renewal. A removed tool permanently loses its discount.',
   'secT':'Secure payment by Stripe',
   'secP':'You enter your card directly on Stripe’s page, a provider certified to the highest security level of the banking industry (PCI DSS Level 1). Your bank details never go through Pleroma and are never stored by Pleroma.',
-  'after':'New prices in effect',
-  'tile':'Both plans side by side.',
+  'tile':'Custom or Elite, side by side.',
   'tileStats':'Activity, markets covered and ranges.',
   'tileCom':'Socials and team.',
-  'faq1':'Sign in with Google, then pick a plan: Essential or Elite. The full history is available as soon as you sign in.',
-  'faq4':'A proprietary indicator measuring market sentiment (risk-on / risk-off) in real time. It is included in the Elite plan.'
+  'faq1':'Sign in with Google, then pick a plan: Custom, with the tools of your choice, or Elite, with every tool. The full history is available as soon as you sign in.',
+  'faq4':'A proprietary indicator measuring market sentiment (risk-on / risk-off) in real time. It is included in Elite, and available on its own in the Custom plan.'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const O = k => OT[L()][k];
-const FT = {fr:{'off.f1':'Accès à toutes les analyses techniques membres','off.f2':'Accès aux analyses macroéconomiques','off.f3':'Accès au Gamma exposure','off.f4':'RORO Index Indicator'},
-            en:{'off.f1':'Access to all member technical analyses','off.f2':'Access to macroeconomic analyses','off.f3':'Access to Gamma exposure','off.f4':'RORO Index Indicator'}};
-const F = k => FT[L()][k];
+const TN = {fr:{ta:'Analyses techniques', mc:'Analyse macroéconomique', gx:'Gamma exposure', ro:'RORO Index'}, en:{ta:'Technical analyses', mc:'Macroeconomic analysis', gx:'Gamma exposure', ro:'RORO Index'}};
+const N = k => TN[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>';
 const LOCKI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
@@ -92,22 +73,6 @@ function patchTexts(){
 }
 
 { const st = document.createElement('style'); st.textContent = `
-.of-hero{position:relative;overflow:hidden;max-width:920px;margin-left:auto;margin-right:auto;border:1px solid rgba(148,70,224,.85);border-radius:16px;padding:34px 36px;margin-bottom:32px;
-  background:radial-gradient(120% 140% at 0% 0%,rgba(148,70,224,.22),rgba(148,70,224,0) 55%),var(--bg2);
-  box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6);display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center}
-.of-pill{display:inline-flex;align-items:center;gap:8px;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7CFFA0;
-  border:1px solid rgba(124,255,160,.35);background:rgba(124,255,160,.07);border-radius:999px;padding:5px 12px;margin-bottom:16px}
-.of-pill i{width:7px;height:7px;border-radius:50%;background:#7CFFA0;box-shadow:0 0 0 0 rgba(124,255,160,.6);animation:ofp 1.8s infinite}
-@keyframes ofp{0%{box-shadow:0 0 0 0 rgba(124,255,160,.55)}70%{box-shadow:0 0 0 9px rgba(124,255,160,0)}100%{box-shadow:0 0 0 0 rgba(124,255,160,0)}}
-.of-hero h3{font:300 clamp(26px,3.2vw,36px)/1.15 var(--display);margin:0 0 12px;color:var(--text)}
-.of-hero p{color:var(--muted);font-size:15px;line-height:1.6;margin:0;max-width:52ch}
-.of-cd{text-align:center}
-.of-cd small{display:block;font:12px var(--sans);color:var(--muted);margin-bottom:12px;letter-spacing:.02em}
-.of-cd .u{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.of-cd .u div{border:1px solid var(--line2);background:rgba(10,11,16,.6);border-radius:12px;padding:14px 6px 10px}
-.of-cd .u b{display:block;font:300 clamp(28px,3.4vw,40px)/1 var(--display);color:var(--text);font-variant-numeric:tabular-nums}
-.of-cd .u span{display:block;font:11px var(--sans);color:var(--dim);margin-top:7px;text-transform:uppercase;letter-spacing:.1em}
-.of-cd em{display:block;font:italic 12px var(--sans);color:var(--dim);margin-top:12px}
 .of-plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:920px;margin:0 auto}
 .of-plan{position:relative;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);padding:30px 30px 28px;display:flex;flex-direction:column}
 .of-plan.top{border-color:rgba(148,70,224,.85);box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6);
@@ -115,33 +80,16 @@ function patchTexts(){
 .of-badge{position:absolute;top:-12px;left:30px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--violet);color:#fff;border-radius:999px;padding:5px 12px}
 .of-plan .nm{font:400 22px var(--display);letter-spacing:.04em;color:var(--text)}
 .of-plan .ds{color:var(--muted);font-size:14px;margin:6px 0 20px;min-height:44px}
-.of-was{display:flex;align-items:baseline;gap:8px;font:13px var(--sans);color:var(--dim)}
-.of-was s{position:relative;display:inline-block;font:400 21px var(--display);color:#b9bcc8;text-decoration:none;padding:0 2px}
-.of-was s::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;border-radius:2px;background:#ff6b7f;transform:rotate(-18deg);transform-origin:center}
 .of-now{display:flex;align-items:baseline;gap:6px;margin:2px 0 6px}
 .of-now b{font:300 58px/1 var(--display);color:var(--text)}
 .of-plan.top .of-now b{color:#fff}
 .of-now span{color:var(--muted);font-size:15px}
-.of-save{display:inline-flex;align-self:flex-start;font:500 12.5px var(--sans);color:#7CFFA0;background:rgba(124,255,160,.08);border:1px solid rgba(124,255,160,.25);border-radius:6px;padding:4px 10px;margin-bottom:10px}
 .of-lock{display:flex;align-items:center;gap:8px;font:13px var(--sans);color:var(--violet-2);margin-bottom:6px}
 .of-lock svg{width:15px;height:15px;flex:0 0 auto}
-.of-then{font-size:12px;color:var(--dim);margin-bottom:20px}
 .of-plan ul{list-style:none;margin:0 0 24px;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:11px}
 .of-plan li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--text)}
 .of-plan li svg{width:17px;height:17px;flex:0 0 auto;color:#7CFFA0;margin-top:2px}
 .of-plan .btn{margin-top:auto;justify-content:center;width:100%}
-.of-tl{max-width:920px;margin:44px auto 0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:26px 28px}
-.of-tl h4{font:300 22px var(--display);margin:0 0 20px;color:var(--text)}
-.of-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
-.of-steps::before{content:"";position:absolute;left:8px;right:8px;top:7px;height:2px;background:linear-gradient(90deg,#7CFFA0,var(--violet) 50%,var(--line2))}
-.of-steps div{position:relative;padding:26px 14px 0 0}
-.of-steps div::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:2px solid var(--line2)}
-.of-steps div:nth-child(1)::before{border-color:#7CFFA0;background:#7CFFA0;box-shadow:0 0 0 5px rgba(124,255,160,.15)}
-.of-steps div:nth-child(2)::before{border-color:var(--violet)}
-.of-steps b{display:block;font:500 13.5px var(--sans);color:var(--text);margin-bottom:4px}
-.of-steps span{font-size:13px;color:var(--muted);line-height:1.5}
-.of-tl p{display:flex;gap:10px;align-items:center;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--violet-2)}
-.of-tl p svg{width:17px;height:17px;flex:0 0 auto}
 .of-sec{max-width:920px;margin:24px auto 0;display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(124,255,160,.7);border-radius:12px;padding:14px 18px;
   background:radial-gradient(120% 160% at 0% 0%,rgba(124,255,160,.10),rgba(124,255,160,0) 55%),var(--bg2);box-shadow:0 0 0 1px rgba(124,255,160,.3),0 10px 40px -12px rgba(124,255,160,.5)}
 .of-sec svg{width:20px;height:20px;flex:0 0 auto;color:#7CFFA0;margin-top:2px}
@@ -150,84 +98,141 @@ function patchTexts(){
 .of-fine{max-width:920px;margin:14px auto 0;font-size:11.5px;font-style:italic;color:var(--dim);text-align:center}
 #offersBox .cmp{max-width:920px;margin:56px auto 0}
 @media (max-width:620px){#offersBox .cmp table{min-width:0;font-size:14px}#offersBox .cmp th,#offersBox .cmp td{padding:13px 10px}}
-@media (max-width:860px){.of-hero{grid-template-columns:1fr;padding:26px 22px;gap:24px}.of-plans{grid-template-columns:1fr}.of-plan .ds{min-height:0}}
-@media (max-width:560px){.of-steps{grid-template-columns:1fr;gap:18px}.of-steps::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,#7CFFA0,var(--violet) 50%,var(--line2))}
-  .of-steps div{padding:0 0 0 30px}.of-now b{font-size:50px}}
+@media (max-width:860px){.of-plans{grid-template-columns:1fr}.of-plan .ds{min-height:0}.of-plan.top{order:-1}}
+@media (max-width:560px){.of-now b{font-size:50px}}
+
+.of-plan.cu{border-color:rgba(148,70,224,.5);background:linear-gradient(180deg,rgba(148,70,224,.07),rgba(148,70,224,0) 45%),var(--bg2)}
+.of-tools{display:grid;gap:8px;margin:14px 0 16px}
+.of-tool{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s;user-select:none;background:none;color:var(--text);font:inherit;text-align:left;width:100%}
+.of-tool:hover{border-color:rgba(148,70,224,.6)}
+.of-tool.on{border-color:rgba(148,70,224,.9);background:rgba(148,70,224,.12)}
+.of-tool .bx{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center}
+.of-tool.on .bx{background:var(--violet);border-color:var(--violet)}
+.of-tool .bx svg{width:13px;height:13px;color:#fff;opacity:0}.of-tool.on .bx svg{opacity:1}
+.of-tool .n{font-weight:500;font-size:14.5px}
+.of-tool .p{font:500 14px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.of-tool .p s{color:var(--dim);margin-right:6px;font-size:12.5px}.of-tool .p em{font-style:normal;color:#7CFFA0}
+.of-tag{display:inline-block;font:600 11px var(--sans);color:#7CFFA0;border:1px solid rgba(124,255,160,.5);border-radius:5px;padding:0 6px;margin-left:8px;vertical-align:1px}
+.of-promo{border-top:1px solid var(--line);padding-top:16px;margin-top:2px}
+.of-promo label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.of-prow{display:flex;gap:8px}
+.of-prow input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line2);border-radius:10px;color:var(--text);font:500 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:11px 12px}
+.of-prow button{background:none;border:1px solid var(--line2);border-radius:10px;color:var(--text);font:500 14px var(--sans);padding:0 16px;cursor:pointer}
+.of-prow button:hover{border-color:var(--violet-2)}
+.of-pmsg{font-size:13px;margin-top:8px;min-height:18px}.of-pmsg.ok{color:#7CFFA0}.of-pmsg.ko{color:#ff8fa8}
+.of-pmsg button{margin-left:8px;background:none;border:1px solid var(--line2);border-radius:8px;color:var(--text);font:500 12.5px var(--sans);padding:4px 10px;cursor:pointer}
+.of-pick{margin-top:6px;font-size:13px;color:var(--muted)}
+.of-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.of-chip{border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--text);background:none}
+.of-chip.on{border-color:#7CFFA0;color:#7CFFA0;background:rgba(124,255,160,.08)}
+.of-chip:disabled{opacity:.35;cursor:not-allowed}
+.of-nudge{margin:14px 0 0;border:1px solid rgba(124,255,160,.45);background:rgba(124,255,160,.06);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.of-nudge button{background:#7CFFA0;color:#0a1a10;border:0;border-radius:8px;font:600 13px var(--sans);padding:8px 12px;cursor:pointer;white-space:nowrap}
+.of-sum{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:12px 0 0}.of-sum b{color:var(--text);font-weight:500}
+.of-plan .btn:disabled{opacity:.45;cursor:not-allowed}
+.of-plan .btn{margin-top:16px}
+#offersBox .cmp td.px{font:500 13.5px var(--mono);color:var(--muted)}
 `; document.head.appendChild(st); }
 
 const box = document.getElementById('offersBox');
-let timer = null, cdEls = null;
-const pad = n => String(n).padStart(2, '0');
-function tick(){
-  if(!cdEls) return;
-  const ms = DEADLINE - Date.now();
-  if(ms <= 0){ clearInterval(timer); timer = null; render(); return; }
-  const s = Math.floor(ms / 1000);
-  cdEls[0].textContent = Math.floor(s / 86400);
-  cdEls[1].textContent = pad(Math.floor(s % 86400 / 3600));
-  cdEls[2].textContent = pad(Math.floor(s % 3600 / 60));
-  cdEls[3].textContent = pad(s % 60);
+/* sélection Custom, gardée le temps d'une connexion */
+let st = {tools:['ta'], code:'', pct:null, pt:[], msg:null};
+try{ const x = JSON.parse(sessionStorage.getItem(SELK) || 'null'); if(x && Array.isArray(x.tools)) st = Object.assign(st, x, {msg:null}); }catch(e){}
+const save = () => { try{ sessionStorage.setItem(SELK, JSON.stringify({tools:st.tools, code:st.code, pct:st.pct, pt:st.pt})); }catch(e){} };
+const sel = () => TOOLS.filter(k => st.tools.includes(k));
+const priceT = k => st.pct && st.pt.includes(k) ? Math.round(TP[k] * (100 - st.pct)) / 100 : TP[k];
+const total = () => sel().reduce((x, k) => x + priceT(k), 0);
+const eur = v => { const n = Number(v).toLocaleString(L()==='en' ? 'en-US' : 'fr-FR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2}); return L()==='en' ? '€' + n : n + ' €'; };
+const go = (plan, s) => { if(typeof openNotify === 'function') openNotify(plan, s); };
+async function applyCode(code){
+  st.code = String(code || '').trim().toUpperCase(); st.pct = null; st.pt = [];
+  if(!st.code){ st.msg = null; save(); return render(); }
+  st.msg = {k:'', t:'…'}; render();
+  let r = null;
+  try{ r = window.PleromaPromo ? await window.PleromaPromo(st.code) : null; }catch(e){ r = null; }
+  if(r && r.ok){ st.pct = r.pct; st.pt = sel().slice(0, 3); st.msg = {k:'ok', t:O('pOk').replace('{p}', r.pct)}; }
+  else if(r && r.why === 'auth') st.msg = {k:'ko', t:O('pAuth'), login:true};
+  else if(r && r.why === 'used') st.msg = {k:'ko', t:O('pUsed')};
+  else if(r) st.msg = {k:'ko', t:O('pBad')};
+  else st.msg = {k:'ko', t:O('pErr')};
+  save(); render();
 }
 function render(){
   if(!box) return;
-  const launch = Date.now() < DEADLINE, loc = L()==='en' ? 'en-US' : 'fr-FR';
-  const eur = v => L()==='en' ? '€' + v : v + ' €';
-  box.textContent = ''; cdEls = null;
-  /* 1) bandeau tarif de lancement + compte à rebours */
-  if(launch){
-    const h = E('div','of-hero'), a = E('div');
-    const pill = E('div','of-pill'); pill.appendChild(E('i')); pill.appendChild(document.createTextNode(O('pill')));
-    a.append(pill, E('h3','',O('hTitle')), E('p','',O('hSub')));
-    const cd = E('div','of-cd'); cd.appendChild(E('small','',O('cdL')));
-    const u = E('div','u'); cdEls = [];
-    ['d','h','m','s'].forEach(k=>{ const c = E('div'); const b = E('b','','–'); cdEls.push(b); c.append(b, E('span','',O(k))); u.appendChild(c); });
-    cd.append(u, E('em','',O('cdDate')));
-    h.append(a, cd); box.appendChild(h);
-  }
-  /* 2) les deux formules */
+  const ae = document.activeElement, keepCode = ae && ae.id === 'ofCode' ? ae.value : null;
+  box.textContent = '';
   const grid = E('div','of-plans'); box.appendChild(grid);
-  PLANS.forEach(p=>{
-    const c = E('div','of-plan' + (p.top ? ' top' : ''));
-    if(p.top) c.appendChild(E('div','of-badge',O('top')));
-    c.append(E('div','nm',p.id), E('div','ds',O(p.top ? 'eliD' : 'essD')));
-    if(launch){
-      const w = E('div','of-was'); w.appendChild(E('s','',eur(p.next))); w.appendChild(document.createTextNode(O('from'))); c.appendChild(w);
-    }
-    const n = E('div','of-now'); n.append(E('b','',eur(launch ? p.now : p.next)), E('span','',O('month'))); c.appendChild(n);
-    if(launch){
-      c.appendChild(E('div','of-save',O('save').replace('{s}',((p.next - p.now) * 12).toLocaleString(loc))));
-      const lk = E('div','of-lock'); lk.innerHTML = LOCKI; lk.appendChild(document.createTextNode(O('lock'))); c.appendChild(lk);
-      c.appendChild(E('div','of-then',O('then').replace('{p}',p.next)));
-    }
-    const ul = E('ul'); p.feats.forEach(f=>{ const li = E('li'); li.innerHTML = CHECK; li.appendChild(E('span','',F(f))); ul.appendChild(li); }); c.appendChild(ul);
-    const bt = E('button','btn' + (p.top ? ' primary' : ''), O('subBtn')); bt.type = 'button';
-    bt.addEventListener('click', ()=>{ if(typeof openNotify === 'function') openNotify(p.id); });
-    c.appendChild(bt); grid.appendChild(c);
+  /* --- Custom --- */
+  const c = E('div','of-plan cu');
+  c.append(E('div','nm','Custom'), E('div','ds',O('cuD')));
+  const t0 = total();
+  const n = E('div','of-now'); n.append(E('b','',eur(t0)), E('span','',O('month'))); c.appendChild(n);
+  const lk = E('div','of-lock'); lk.innerHTML = LOCKI; lk.appendChild(document.createTextNode(O('lock'))); c.appendChild(lk);
+  const tl = E('div','of-tools');
+  TOOLS.forEach(k => {
+    const on = st.tools.includes(k), dis = on && st.pct && st.pt.includes(k);
+    const b = E('button','of-tool' + (on ? ' on' : '')); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const bx = E('span','bx'); bx.innerHTML = CHECK;
+    const nm = E('span','n', N(k)); if(dis) nm.appendChild(E('span','of-tag','−' + st.pct + ' %'));
+    const pr = E('span','p'); if(dis){ pr.append(E('s','',eur(TP[k])), E('em','',eur(priceT(k)))); } else pr.textContent = eur(TP[k]);
+    b.append(bx, nm, pr);
+    b.addEventListener('click', () => { st.tools = on ? st.tools.filter(x => x !== k) : st.tools.concat(k); if(on) st.pt = st.pt.filter(x => x !== k); save(); render(); });
+    tl.appendChild(b);
   });
+  c.appendChild(tl);
+  /* code promo */
+  const pm = E('div','of-promo'); const lb = E('label','',O('pq')); lb.htmlFor = 'ofCode'; pm.appendChild(lb);
+  const row = E('div','of-prow'); const inp = E('input'); inp.id = 'ofCode'; inp.placeholder = O('pPh'); inp.autocomplete = 'off'; inp.spellcheck = false; inp.maxLength = 30; inp.value = keepCode != null ? keepCode : st.code;
+  const ap = E('button','',O('pApply')); ap.type = 'button'; ap.addEventListener('click', () => applyCode(inp.value));
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); applyCode(inp.value); } });
+  row.append(inp, ap); pm.appendChild(row);
+  const ms = E('div','of-pmsg' + (st.msg && st.msg.k ? ' ' + st.msg.k : ''), st.msg ? st.msg.t : '');
+  if(st.msg && st.msg.login){ const lg = E('button','',O('pLogin')); lg.type = 'button'; lg.addEventListener('click', () => { if(window.PleromaLogin) window.PleromaLogin(); }); ms.appendChild(lg); }
+  pm.appendChild(ms);
+  if(st.pct){
+    const pk = E('div','of-pick'); pk.innerHTML = O('pPick');
+    const ch = E('div','of-chips');
+    TOOLS.forEach(k => { const b = E('button','of-chip' + (st.pt.includes(k) ? ' on' : ''), N(k)); b.type = 'button';
+      b.disabled = !st.tools.includes(k) || (!st.pt.includes(k) && st.pt.length >= 3);
+      b.addEventListener('click', () => { st.pt = st.pt.includes(k) ? st.pt.filter(x => x !== k) : st.pt.concat(k); save(); render(); }); ch.appendChild(b); });
+    pk.appendChild(ch); pm.appendChild(pk);
+  }
+  c.appendChild(pm);
+  if(sel().length && t0 >= ELITE){ const nd = E('div','of-nudge'); const tx = E('span'); tx.innerHTML = O('nudge'); const b = E('button','',O('nudgeGo')); b.type = 'button';
+    b.addEventListener('click', () => { const el = grid.querySelector('.of-plan.top'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }); nd.append(tx, b); c.appendChild(nd); }
+  const k = sel().length;
+  if(k){ const sm = E('div','of-sum'); sm.append(E('span','',(k > 1 ? O('nToolsP') : O('nTools')).replace('{n}', k)), E('b','',eur(t0) + O('month'))); c.appendChild(sm); }
+  const bt = E('button','btn', k ? O('subCu').replace('{v}', eur(t0)) : O('pickOne')); bt.type = 'button'; bt.disabled = !k;
+  bt.addEventListener('click', () => {
+    if(st.pct && !st.pt.length){ st.msg = {k:'ko', t:O('pNone')}; return render(); }
+    go('custom', {tools: sel(), promo: st.pct ? st.code : null, pct: st.pct, promoTools: st.pct ? st.pt : []});
+  });
+  c.appendChild(bt); grid.appendChild(c);
+  /* --- Elite --- */
+  const e = E('div','of-plan top');
+  e.appendChild(E('div','of-badge',O('top')));
+  e.append(E('div','nm','Elite'), E('div','ds',O('eliD')));
+  const n2 = E('div','of-now'); n2.append(E('b','',eur(ELITE)), E('span','',O('month'))); e.appendChild(n2);
+  const lk2 = E('div','of-lock'); lk2.innerHTML = LOCKI; lk2.appendChild(document.createTextNode(O('lock'))); e.appendChild(lk2);
+  const ul = E('ul'); TOOLS.forEach(t => { const li = E('li'); li.innerHTML = CHECK; li.appendChild(E('span','',N(t))); ul.appendChild(li); }); e.appendChild(ul);
+  const sm2 = E('div','of-sum'); sm2.append(E('span','',O('sep')), E('b','',eur(TOOLS.reduce((x, t) => x + TP[t], 0)) + O('month'))); e.appendChild(sm2);
+  const b2 = E('button','btn primary',O('subBtn')); b2.type = 'button'; b2.addEventListener('click', () => go('elite')); e.appendChild(b2);
+  grid.appendChild(e);
   /* paiement sécurisé : la carte est saisie chez Stripe, jamais sur le site */
   const sec = E('div','of-sec'); sec.innerHTML = LOCKI; const sx = E('div'); sx.append(E('b','',O('secT')), E('span','',O('secP'))); sec.appendChild(sx); box.appendChild(sec);
-  /* 3) frise d'évolution des prix */
-  if(launch){
-    const tl = E('div','of-tl'); tl.appendChild(E('h4','',O('tlT')));
-    const st = E('div','of-steps');
-    [1,2,3].forEach(i=>{ const d = E('div'); d.append(E('b','',O('tl'+i+'t')), E('span','',O('tl'+i+'d'))); st.appendChild(d); });
-    tl.appendChild(st);
-    const pl = E('p'); pl.innerHTML = LOCKI; pl.appendChild(document.createTextNode(O('tlLock'))); tl.appendChild(pl);
-    box.appendChild(tl);
-  }
   box.appendChild(E('p','of-fine',O('fine')));
-  /* 4) comparatif */
+  /* comparatif */
   const cmp = E('div','cmp'); cmp.appendChild(E('h3','',O('cmpT')));
   const wr = E('div','cmp-wrap'), tb = E('table'), th = E('thead'), tr = E('tr');
-  tr.append(E('th','',O('cmpF')), E('th','','Essential'), E('th','hl','Elite')); th.appendChild(tr); tb.appendChild(th);
+  tr.append(E('th','',O('cmpF')), E('th','','Custom'), E('th','hl','Elite')); th.appendChild(tr); tb.appendChild(th);
   const bd = E('tbody');
-  FEATS.forEach(f=>{ const r = E('tr'); r.appendChild(E('td','',F(f)));
-    PLANS.forEach(p=>{ const td = E('td', p.top ? 'hl' : ''); if(p.feats.includes(f)){ const y = E('span','yes'); y.innerHTML = CHECK; td.appendChild(y); } else td.appendChild(E('span','no','—')); r.appendChild(td); });
-    bd.appendChild(r); });
+  TOOLS.forEach(t => { const r = E('tr'); r.appendChild(E('td','',N(t))); r.appendChild(E('td','px',eur(TP[t]) + O('month')));
+    const td = E('td','hl'); const y = E('span','yes'); y.innerHTML = CHECK; td.appendChild(y); r.appendChild(td); bd.appendChild(r); });
+  const rt = E('tr'); const t1 = E('td'); t1.appendChild(E('b','',O('cmpTot'))); rt.append(t1, E('td','px',O('cmpSel'))); const t2 = E('td','hl'); t2.appendChild(E('b','',eur(ELITE) + O('month'))); rt.appendChild(t2); bd.appendChild(rt);
   tb.appendChild(bd); wr.appendChild(tb); cmp.appendChild(wr); box.appendChild(cmp);
-  if(launch){ tick(); if(!timer) timer = setInterval(tick, 1000); }
+  if(keepCode != null){ const i2 = document.getElementById('ofCode'); if(i2){ i2.focus(); i2.setSelectionRange(i2.value.length, i2.value.length); } }
 }
 patchTexts();
 render();
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click', ()=>setTimeout(render, 0)));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click', ()=>setTimeout(()=>{ if(st.msg && st.msg.k === 'ok' && st.pct) st.msg.t = O('pOk').replace('{p}', st.pct); render(); }, 0)));
 }

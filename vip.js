@@ -82,8 +82,10 @@ const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 let sb = null, session = null, rows = null, tab = 'live', loading = false, failed = false, authMsg = '';
 let sub = null, liveN = null;
-const PLAN = {essential:'Essential', premium:'Premium', elite:'Elite'};
-const hasAccess = () => !!(sub && Date.parse(sub.paid_until) > Date.now());
+const PLAN = {essential:'Essential', premium:'Premium', elite:'Elite', custom:'Custom'};
+const subOn = () => !!(sub && Date.parse(sub.paid_until) > Date.now());
+/* analyses en cours : Elite, accès privé, ou Custom avec « Analyses techniques » */
+const hasAccess = () => subOn() && (sub.plan !== 'custom' || (Array.isArray(sub.tools) && sub.tools.includes('ta')));
 let pubRows = null, pubLoading = false, pubFailed = false;
 const hf = {r:'all', a:'all', g:'week', d:''}, pf = {r:'all', a:'all', g:'week', d:''}, lf = {a:'all'};
 /* Actifs du filtre : code affiché + mots reconnus dans le titre de l'analyse */
@@ -182,7 +184,7 @@ async function load(){
   loading = true; failed = false; render();
   const [an, sb2, lc] = await Promise.all([
     sb.from('analyses').select('id,created_at,title,asset,timeframe,description,status,result,closed_at,zones').order('created_at', { ascending:false }),
-    sb.from('subscriptions').select('plan,paid_until').maybeSingle(),
+    sb.from('subscriptions').select('plan,tools,paid_until').maybeSingle(),
     sb.rpc('live_count')
   ]);
   loading = false;
@@ -467,7 +469,7 @@ function render(){
   });
   const user = vEl('div','vip-user');
   const av = vEl('span','av', initials(session.user));
-  if(sub && PLAN[sub.plan]) user.appendChild(vEl('span', 'plan' + (acc ? '' : ' off'), PLAN[sub.plan] + (acc ? '' : ' · ' + V('sub.exp'))));
+  if(sub && PLAN[sub.plan]) user.appendChild(vEl('span', 'plan' + (subOn() ? '' : ' off'), PLAN[sub.plan] + (subOn() ? '' : ' · ' + V('sub.exp'))));
   const mail = vEl('span','', session.user?.email || '');
   const out = vEl('button','', V('vip.logout')); out.type='button'; out.addEventListener('click', signOut);
   user.append(av, mail, out);
@@ -497,7 +499,7 @@ function lockView(target){
   const cd = vEl('div','vl-card');
   const lk = vEl('div','vl-ic'); lk.innerHTML = LOCK; cd.appendChild(lk);
   cd.appendChild(vEl('div','vl-n', liveN ? (liveN===1 ? V('lock.n1') : V('lock.n').replace('{n}', liveN)) : V('lock.n0')));
-  const exp = sub && PLAN[sub.plan];
+  const exp = sub && PLAN[sub.plan] && !subOn();
   cd.appendChild(vEl('h3','', exp ? V('lock.exp').replace('{p}', PLAN[sub.plan]).replace('{d}', fmtDate(sub.paid_until)) : V('lock.t')));
   cd.appendChild(vEl('p','', V('lock.p')));
   const go = vEl('a','btn primary vl-go'); go.href = '#offres'; go.innerHTML = STAR; go.appendChild(vEl('span','', exp ? V('lock.renew') : V('lock.go'))); go.appendChild(vEl('span','ar','→'));
@@ -573,7 +575,7 @@ function askDisc(next){
 }
 if(typeof window.openNotify === 'function'){
   const openPlan = window.openNotify;
-  window.openNotify = plan => askDisc(()=>openPlan(plan));
+  window.openNotify = (plan, sel) => askDisc(()=>openPlan(plan, sel));
 }
 start();
 }

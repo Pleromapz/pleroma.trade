@@ -2,9 +2,9 @@
    Analyses techniques → page actuelle (en cours + historique). Les autres espaces : Elite (contenu à venir).
    Essential ou sans abonnement : titres visibles, reste flouté avec un lien vers l'offre Elite. */
 {
-const SB_URL = 'https://sqmwcbydxiacabnasmws.supabase.co';
-const SB_KEY = 'sb_publishable_ho8qvRNoJVnqQBcJyyGc1A_jNovTx-y';
-const TOKEN_KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
+const SB_URL = window.PLEROMA_URL;   /* adresse du projet, définie dans config.js */
+const SB_KEY = window.PLEROMA_KEY;   /* clé publique du projet, définie dans config.js */
+const TOKEN_KEY = window.PLEROMA_SESSION;   /* nom de la session enregistrée, défini dans config.js */
 const MT = {
 fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', open:'Ouvrir', soon:'Bientôt', back:'← Espace membre',
   up:'Passer à Elite', upT:'Inclus dans l’offre Elite', plan:'Votre formule : {p}', priv:'Accès privé',
@@ -15,7 +15,7 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   cal:['Calendrier économique','Les annonces économiques importantes du mois, avec prévision et chiffre précédent.'],
   mana:['Analyse macroéconomique','L’essentiel de la semaine, le décryptage macro et le ton des banques centrales.'],
   notif:['Notifications','Choisissez vos alertes : analyses, résultats, gamma exposure, banques centrales et macro.'],
-  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', tabBc:'Banques centrales', tabNews:'Actualité', cbLoad:'Chargement des banques centrales…', cbErr:'Les banques centrales n’ont pas pu se charger. Réessayez dans un instant.', roL:'Le sentiment de marché risk-on / risk-off, actualisé en temps réel toutes les 15 minutes.', roM:'Le RORO Index est calculé en continu par un modèle quantitatif qui combine plusieurs grands marchés pour mesurer l’appétit pour le risque. Il ne reflète le prix d’aucun actif en particulier.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', tabBc:'Banques centrales', tabNews:'Actualité', cbLoad:'Chargement des banques centrales…', cbErr:'Les banques centrales n’ont pas pu se charger. Réessayez dans un instant.', roL:'Le sentiment de marché risk-on / risk-off, actualisé en temps réel toutes les 15 minutes.', roM:'Le RORO Index est calculé en continu par un modèle quantitatif qui combine plusieurs grands marchés pour mesurer l’appétit pour le risque, utile pour l’<b>investissement</b>.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
@@ -25,7 +25,7 @@ en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Ope
   cal:['Economic calendar','This month’s key economic releases, with forecast and previous figure.'],
   mana:['Macroeconomic analysis','The week in brief, our macro read and central bank stances.'],
   notif:['Notifications','Choose your alerts: analyses, results, gamma exposure, central banks and macro.'],
-  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', tabBc:'Central banks', tabNews:'News', cbLoad:'Loading central banks…', cbErr:'Central banks could not load. Please try again shortly.', roL:'Risk-on / risk-off market sentiment, updated in real time every 15 minutes.', roM:'The RORO Index is calculated continuously by a quantitative model that combines several major markets to measure risk appetite. It does not reflect the price of any particular asset.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', tabBc:'Central banks', tabNews:'News', cbLoad:'Loading central banks…', cbErr:'Central banks could not load. Please try again shortly.', roL:'Risk-on / risk-off market sentiment, updated in real time every 15 minutes.', roM:'The RORO Index is calculated continuously by a quantitative model that combines several major markets to measure risk appetite, useful for <b>investing</b>.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -44,6 +44,7 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 { const st = document.createElement('style'); st.textContent = `
 #p-vip.hub .head,#p-vip.hub .tuto-cta,#p-vip.hub #vipBox,#p-vip.hub .vip-disc{display:none!important}
 #p-vip:not(.hub) #mHub{display:none}
+.rom b{color:var(--violet-2);font-weight:600}
 #p-vip.gx .head,#p-vip.gx .tuto-cta,#p-vip.gx #vipBox,#p-vip.gx #mHub,#p-vip.gx .wrap>.mback{display:none!important}
 #p-vip:not(.gx) #mGex{display:none}
 #p-vip.mc .head,#p-vip.mc .tuto-cta,#p-vip.mc #vipBox,#p-vip.mc #mHub,#p-vip.mc .wrap>.mback{display:none!important}
@@ -123,7 +124,7 @@ a.mcard:hover{border-color:var(--violet);transform:translateY(-3px);box-shadow:0
 
 const page = document.getElementById('p-vip');
 const wrap = page && page.querySelector('.wrap');
-let plan = null, planKnown = false;   /* null = pas connecté / sans abonnement, 'essential', 'elite', 'private' */
+let plan = null, tools = [], planKnown = false;   /* null = pas connecté / sans abonnement, 'custom', 'elite', 'private' ; tools = outils de l'offre Custom */
 let hub = null, back = null;
 
 function token(){ try{ const t = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null'); return t && t.access_token ? t : null; }catch(e){ return null; } }
@@ -131,15 +132,17 @@ async function loadPlan(retry){
   const t = token();
   if(!t){ plan = null; planKnown = true; draw(); return; }
   try{
-    const r = await fetch(SB_URL + '/rest/v1/subscriptions?select=plan,paid_until', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}});
+    const r = await fetch(SB_URL + '/rest/v1/subscriptions?select=plan,tools,paid_until', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}});
     if(r.status === 401 && !retry){ setTimeout(() => loadPlan(true), 1500); return; }   /* jeton en cours de renouvellement */
     const d = r.ok ? (await r.json())[0] : null;
-    plan = d && Date.parse(d.paid_until) > Date.now() ? d.plan : null;
-  }catch(e){ plan = null; }
+    plan = d && Date.parse(d.paid_until) > Date.now() ? d.plan : null; tools = plan && Array.isArray(d.tools) ? d.tools : [];
+  }catch(e){ plan = null; tools = []; }
   planKnown = true;
   draw();
 }
 const full = () => plan === 'elite' || plan === 'private';
+/* accès à un outil : ta = analyses techniques, mc = macro, gx = gamma, ro = RORO */
+const tool = k => full() || (plan === 'custom' && tools.includes(k)) || (plan === 'essential' && k === 'ta');
 
 function card(key, opts){
   const [t, d] = M(key);
@@ -178,7 +181,7 @@ function draw(){
   if(logo){ const l = logo.cloneNode(true); l.setAttribute('class','mark mlogo'); hub.appendChild(l); }
   hub.appendChild(E('h2','', M('title')));
   hub.appendChild(E('p','ml', M('lead')));
-  if(plan) hub.appendChild(E('span','mp', M('plan').replace('{p}', plan === 'private' ? M('priv') : plan === 'elite' ? 'Elite' : 'Essential')));
+  if(plan) hub.appendChild(E('span','mp', M('plan').replace('{p}', plan === 'private' ? M('priv') : plan === 'elite' ? 'Elite' : 'Custom')));
   const g = E('div','mgrid'); hub.appendChild(g);
   g.appendChild(card('ta', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openTA(); }}));
   ['macro','gex','roro'].forEach(k => g.appendChild(k === 'gex' ? gexCard() : k === 'macro' ? macroCard() : roroCard()));
@@ -188,7 +191,7 @@ function draw(){
   if(page.classList.contains('ro')) drawRoro();
   if(page.classList.contains('nt')) drawNotif();
   if(page.classList.contains('mc')) drawMac();
-  else (window.requestIdleCallback || setTimeout)(() => { prefetchGex(); prefetchMac(); if(full()) prefetchRoro(); });
+  else (window.requestIdleCallback || setTimeout)(() => { prefetchGex(); prefetchMac(); if(tool('ro')) prefetchRoro(); });
 }
 const FLAG = 'pleroma-m-ta';
 /* ---- Gamma exposure : visible par tous. Elite / privé : rendu complet (table gex_posts, protégée).
@@ -250,7 +253,7 @@ function drawGex(){
   const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); gxBox.appendChild(b);
   const h = E('div','gh'); h.appendChild(E('h2','', M('gxT'))); h.appendChild(E('p','', M('gxL'))); gxBox.appendChild(h);
   const note = txt => gxBox.appendChild(E('div','gxm', txt));
-  const real = (planKnown && !full()) ? [] : (gxPosts || []);   /* abonnement terminé : on n'utilise plus le cache */
+  const real = (planKnown && !tool('gx')) ? [] : (gxPosts || []);   /* abonnement terminé : on n'utilise plus le cache */
   const pub = {}; (gxList || []).forEach(x => { pub[x.asset] = x; }); real.forEach(x => { pub[x.asset] = pub[x.asset] || x; });
   if(!gxList && !real.length && (gxLReq || gxReq)) return note(M('gxLoad'));
   try{ const k = sessionStorage.getItem('pleroma-m-gex'); if(k && k !== '1' && !gxSel) gxSel = k; }catch(e){}
@@ -269,7 +272,7 @@ function drawGex(){
   if(!p) return v.appendChild(E('div','gxm', M('gxNo')));
   if(!window.PleromaGex) return v.appendChild(E('div','gxm', M('gxLoad')));
   if(r && r.data) return window.PleromaGex.render(v, Object.assign({}, r.data, {label:r.label, postedAt:r.posted_at}), L());
-  if(token() && gxData === 'load' && !(planKnown && !full())) return v.appendChild(E('div','gxm', M('gxLoad')));   /* abonné : on attend les vrais chiffres */
+  if(token() && gxData === 'load' && !(planKnown && !tool('gx'))) return v.appendChild(E('div','gxm', M('gxLoad')));   /* abonné : on attend les vrais chiffres */
   window.PleromaGex.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres'});
 }
 /* ---- Analyses macroéconomiques : onglet 1 = calendrier économique posté depuis l'outil (table econ_calendar, lisible par tous) ---- */
@@ -312,7 +315,7 @@ function fetchCb(){
 const TABIC = {bc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>',
   news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg>'};
 function drawBc(){
-  const elite = full(), waitPlan = token() && !planKnown;
+  const elite = tool('mc'), waitPlan = token() && !planKnown;
   if(!window.PleromaGlobe || waitPlan || (elite && !cbRows && cbReq) || (!elite && !cbStat && cbReq)){ mcBox.appendChild(E('div','gxm', M('cbLoad'))); return; }
   if(elite && !cbRows){ mcBox.appendChild(E('div','gxm', M('cbErr'))); return; }
   const rows = elite ? cbRows : [], chk = elite ? null : cbStat && cbStat.checked_at;
@@ -348,7 +351,7 @@ function drawMac(){
       x.addEventListener('click', () => { if(anTab === k) return; anTab = k; drawMac(); if(k === 'bc'){ globeLib().then(drawMac, () => {}); fetchCb().then(() => { if(page.classList.contains('mc') && mcView === 'ana' && anTab === 'bc') drawMac(); }); } });
       tabs.appendChild(x); });
     if(anTab === 'bc'){ drawBc(); return; }
-    const elite = full(), waitPlan = token() && !planKnown;
+    const elite = tool('mc'), waitPlan = token() && !planKnown;
     const rows = elite ? (anData || []) : [];
     if(!window.PleromaMacro || waitPlan || (elite ? !anData : !anList)){ mcBox.appendChild(E('div','gxm', M(anErr ? 'mcErr' : 'mcLoad'))); return; }
     const has = k => elite ? rows.find(x => x.kind === k) : (anList || []).find(x => x.kind === k);
@@ -374,7 +377,7 @@ function drawMac(){
   const r = mcCal.find(x => x.month === mcSel), v = E('div'); mcBox.appendChild(v);
   window.PleromaEcon.render(v, Object.assign({}, r.data, {month: r.month, postedAt: r.posted_at}), L());
 }
-function prefetchRoro(){ if(!token()) return; roroLib().catch(() => {}); if(!full()) return; if(!roCache.y || !prefetchRoro.done){ prefetchRoro.done = 1; const r0 = roRange; roRange = 'y'; fetchRoro(); roRange = r0; } }
+function prefetchRoro(){ if(!token()) return; roroLib().catch(() => {}); if(!tool('ro')) return; if(!roCache.y || !prefetchRoro.done){ prefetchRoro.done = 1; const r0 = roRange; roRange = 'y'; fetchRoro(); roRange = r0; } }
 function prefetchMac(){ macroLib().catch(() => {}); econLib().catch(() => {}); fetchAna(); fetchCal(); }
 function prefetchCb(){ globeLib().then(() => window.PleromaGlobe.preload()).catch(() => {}); fetchCb(); }
 function openAna(){ mcView = 'ana'; anTab = 'bc'; try{ sessionStorage.setItem('pleroma-m-mac','ana'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
@@ -398,7 +401,7 @@ function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p =
 function fetchRoro(){
   const t = token();
   if(!t){ roPts = []; return Promise.resolve(); }
-  if(planKnown && !full()) return Promise.resolve();   /* pas Elite : aperçu flouté avec des données fictives, rien à charger */
+  if(planKnown && !tool('ro')) return Promise.resolve();   /* pas d'accès RORO : aperçu flouté avec des données fictives, rien à charger */
   if(roReq && roReq.rg === roRange) return roReq;
   if(!fetchRoro.d){ fetchRoro.d = 1; fetch(SB_URL + '/rest/v1/rpc/roro_daily', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token, 'Content-Type':'application/json'}, body:'{}'})
     .then(r => r.ok ? r.json() : null).then(d => { if(Array.isArray(d)){ roDaily = d; roSave(); if(page.classList.contains('ro')) drawRoro(); } }).catch(() => { fetchRoro.d = 0; }); }
@@ -414,8 +417,8 @@ function drawRoro(){
   if(!roBox) return;
   roBox.textContent = '';
   const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); roBox.appendChild(b);
-  const h = E('div','gh'); h.appendChild(E('h2','', M('roro')[0])); h.appendChild(E('p','', M('roL'))); h.appendChild(E('p','rom', M('roM'))); roBox.appendChild(h);
-  if(planKnown && !full()){
+  const h = E('div','gh'); h.appendChild(E('h2','', M('roro')[0])); h.appendChild(E('p','', M('roL'))); { const pm = E('p','rom'); pm.innerHTML = M('roM'); h.appendChild(pm); } roBox.appendChild(h);
+  if(planKnown && !tool('ro')){
     if(!window.PleromaRoro){ roBox.appendChild(E('div','gxm', M(roErr ? 'gxErr' : 'gxLoad'))); return; }
     const lv = E('div'); roBox.appendChild(lv);
     window.PleromaRoro.render(lv, [], L(), {locked: true, href: '#offres', range: roRange, onRange: r => { roRange = r; drawRoro(); }});
@@ -499,5 +502,5 @@ if(page && wrap){
   window.addEventListener('storage', e => { if(e.key === TOKEN_KEY){ loadPlan(); fetchAna().then(() => { if(page.classList.contains('mc')) drawMac(); }); if(page.classList.contains('gx')) loadGex(); if(page.classList.contains('ro')) loadRoro(); } });
 }
 /* compte, abonnement et souscription */
-{ const cs = document.createElement('script'); cs.src = 'compte.js?v=1'; document.head.appendChild(cs); }
+{ const cs = document.createElement('script'); cs.src = 'compte.js?v=2'; document.head.appendChild(cs); }
 }
