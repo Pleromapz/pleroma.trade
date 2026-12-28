@@ -133,12 +133,12 @@ if (cta) {
   if (go) [...go.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });
   const st = document.createElement('style');
   st.textContent = `
-.tt-ov{position:fixed;inset:0;z-index:2147483000;background:#05060a;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px 40px}
-.tt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;max-width:1880px;margin:0 auto 14px}
-.tt-top h3{font:300 clamp(22px,2.4vw,34px)/1.2 var(--display);margin:0}.tt-top p{color:var(--muted);font-size:14px;margin:4px 0 0}
+.tt-ov{position:fixed;inset:0;z-index:2147483000;background:#05060a;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 20px}
+.tt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;max-width:1880px;margin:0 auto 12px}
+.tt-top h3{font:300 clamp(20px,2vw,30px)/1.2 var(--display);margin:0}.tt-top p{color:var(--muted);font-size:14px;margin:4px 0 0}
 .tt-x{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font-size:24px;cursor:pointer}
 .tt-x:hover{border-color:var(--violet-2)}
-.tt-w{position:relative;max-width:1880px;margin:0 auto;container-type:inline-size;border:1px solid rgba(148,70,224,.5);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(148,70,224,.5)}
+.tt-w{position:relative;max-width:1880px;width:min(100%,calc((100vh - 118px) * 1.7778));width:min(100%,calc((100dvh - 118px) * 1.7778));margin:0 auto;container-type:inline-size;border:1px solid rgba(148,70,224,.5);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(148,70,224,.5)}
 .tt-w img{display:block;width:100%;height:auto;background:#07040F;aspect-ratio:16/9}
 .tt-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tt-svg line{stroke:#7CFFA0;stroke-width:.12;stroke-dasharray:.5 .35}
@@ -156,8 +156,8 @@ if (cta) {
 .tt-list li.on{border-color:#7CFFA0}
 .tt-list b{display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:4px}.tt-list b i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#7CFFA0;color:#06140b;font-size:12px}
 .tt-list span{color:var(--muted);font-size:14px;line-height:1.55}
-@container (max-width:900px){.tt-b,.tt-svg line{display:none}.tt-pin{display:block}}
-@media (max-width:900px){.tt-list{display:grid}}
+@container (max-width:1100px){.tt-b,.tt-svg line{display:none}.tt-pin{display:block}}
+.tt-w.sm~.tt-list{display:grid}
 .tuto-cta .go::after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin:0 0 0 4px}`;
   document.head.appendChild(st);
   const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -192,6 +192,8 @@ if (cta) {
     });
     const amp = E('div', 'tt-amp'); amp.append(E('b', '', '389'), E('span', '', t.ampL)); w.appendChild(amp);
     ov.append(w, list);
+    /* image trop petite pour écrire dessus : pastilles numérotées + explications dessous */
+    const fit = () => w.classList.toggle('sm', w.clientWidth <= 1100); if (window.ResizeObserver) new ResizeObserver(fit).observe(w); setTimeout(fit, 0);
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
     document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden'; document.addEventListener('keydown', esc); x.focus();
     img.src = await loadImg(l);
