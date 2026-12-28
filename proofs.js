@@ -65,10 +65,10 @@ if(typeof I18N !== 'undefined'){ ['fr','en'].forEach(l=>{ I18N[l]['proofs.title'
 .pf-card .zm{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:9px;background:rgba(10,11,16,.7);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;opacity:0;transition:opacity .2s}
 .pf-card:hover .zm{opacity:1}
 .pf-card .zm svg{width:17px;height:17px}
-.pf-card .bot{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(180deg,rgba(5,6,10,0),rgba(5,6,10,.92));display:flex;align-items:baseline;justify-content:flex-end;gap:8px}   /* amplitude en bas à droite */
+.pf-card .bot{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:none;display:flex;align-items:baseline;justify-content:flex-end;gap:8px}   /* amplitude en bas à droite */
 .pf-card .bot b{font:300 30px/1 var(--display);color:#7CFFA0;text-shadow:0 0 22px rgba(124,255,160,.35)}
 .pf-card.big .bot b{font-size:44px}
-.pf-card .bot span{font-size:13px;color:#cfd2dc}
+.pf-card .bot span{font-size:13px;color:#dfe1e8;text-shadow:0 1px 5px rgba(0,0,0,.85)}
 .pf-lock{position:relative;overflow:hidden;margin-top:16px;border:1px dashed rgba(148,70,224,.7);border-radius:14px;min-height:220px;display:grid;place-items:center;text-align:center;padding:30px 20px;text-decoration:none;color:var(--text)}
 .pf-lock .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(18px) saturate(1.2);opacity:.35;transform:scale(1.1)}
 .pf-lock .bg.none{background:radial-gradient(60% 80% at 50% 50%,rgba(148,70,224,.35),rgba(148,70,224,0))}
