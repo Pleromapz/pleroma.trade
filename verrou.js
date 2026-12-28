@@ -43,6 +43,15 @@
     box.append(x, body); ov.appendChild(box); document.body.appendChild(ov); b.focus();
   }
 
+  /* fenêtre de connexion classique en anglais : le lien vers la politique de confidentialité mène à la version anglaise */
+  new MutationObserver(() => {
+    if (lang() !== 'en') return;
+    document.querySelectorAll('.acc-small a[href="confidentialite.html"]').forEach(l => {
+      l.setAttribute('href', 'privacy.html');
+      const n = l.nextSibling; if (n && n.nodeType === 3) n.textContent = n.textContent.replace(/^\s*\(in French\)/, '');
+    });
+  }).observe(document.body, {childList: true, subtree: true});
+
   window.addEventListener('click', e => {
     if (logged()) return;
     const a = e.target && e.target.closest ? e.target.closest('a[href="#offres"]') : null;
