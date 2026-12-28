@@ -183,7 +183,7 @@ async function load(){
   if(!sb || !session || loading) return;
   loading = true; failed = false; render();
   const [an, sb2, lc] = await Promise.all([
-    sb.from('analyses').select('id,created_at,title,asset,timeframe,description,status,result,closed_at,zones').order('created_at', { ascending:false }),
+    sb.from('analyses').select('id,created_at,title,asset,timeframe,description,status,result,closed_at,zones,amplitude').order('created_at', { ascending:false }),
     sb.from('subscriptions').select('plan,tools,paid_until').maybeSingle(),
     sb.rpc('live_count')
   ]);
@@ -224,7 +224,7 @@ function lazyMedia(media, a){
       const tg = vEl('div','an-tog');
       [[V('vip.vRes'), res], [V('vip.vAnn'), d.image]].forEach(([t, src], i)=>{
         const x = vEl('button', i ? '' : 'on', t); x.type = 'button';
-        x.addEventListener('click', e=>{ e.stopPropagation(); img.src = src; tg.querySelectorAll('button').forEach(y=>y.classList.toggle('on', y===x)); });
+        x.addEventListener('click', e=>{ e.stopPropagation(); img.src = src; media.classList.toggle('ann', i===1); tg.querySelectorAll('button').forEach(y=>y.classList.toggle('on', y===x)); });
         tg.appendChild(x);
       });
       media.appendChild(tg);
@@ -241,6 +241,10 @@ function card(a){
   const media = vEl('div','an-media ph');
   c.appendChild(media);
   lazyMedia(media, a);
+  /* zone terminée : amplitude max en ticks, en vert, en bas à droite du visuel (comme sur la page Preuves) */
+  if(a.status==='terminee' && a.amplitude!=null && a.amplitude!==''){
+    const bt = vEl('div','an-amp'); bt.append(vEl('b','', Number(a.amplitude).toLocaleString(L()==='en'?'en-US':'fr-FR')), vEl('span','', L()==='en' ? 'max ticks range' : 'ticks d’amplitude max')); media.appendChild(bt);
+  }
   const body = vEl('div','an-body');
   const top = vEl('div','an-top');
   const st = a.status!=='terminee' ? ['st-live',V('vip.stLive')] : ['st-done',V('vip.stDone')];
@@ -388,7 +392,7 @@ async function loadPub(){
   if(!sb){ pubFailed = true; return; }   /* bibliothèque non chargée (bloqueur, réseau) : message d'erreur au lieu d'une boucle */
   pubLoading = true; pubFailed = false; renderPub();
   const { data, error } = await sb.from('analyses')
-    .select('id,created_at,title,asset,timeframe,description,status,result,closed_at,zones')
+    .select('id,created_at,title,asset,timeframe,description,status,result,closed_at,zones,amplitude')
     .eq('status','terminee')
     .order('created_at', { ascending:false });
   pubLoading = false;
