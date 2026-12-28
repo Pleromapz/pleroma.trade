@@ -255,11 +255,13 @@ function keepPlace(redraw){
   if(wasTop) return;
   const now = [...document.querySelectorAll('#vipBox article.an[data-id]')];
   if(!now.length){ window.scrollTo(0, Math.min(y0, document.documentElement.scrollHeight)); return; }
-  /* même analyse si elle est encore là, sinon la plus proche dans le temps (liste du plus récent au plus ancien) */
+  /* même analyse si elle est encore là, sinon la plus proche juste au-dessus (liste du plus récent au plus ancien) */
   let tg = now.find(c => c.dataset.id === id);
-  if(!tg) tg = now.find(c => Date.parse(c.dataset.t) <= t) || now[now.length - 1];
-  const bar2 = document.querySelector('#vipBox .vip-hist'), top2 = bar2 ? bar2.offsetHeight + 76 + 12 : 0;
-  window.scrollTo(0, window.scrollY + tg.getBoundingClientRect().top - Math.max(off, top2));
+  if(!tg){ const up = now.filter(c => Date.parse(c.dataset.t) >= t); tg = up.length ? up[up.length - 1] : now[0]; }
+  /* on se cale sur la date affichée au-dessus (en-tête de la semaine / du mois / du jour) */
+  const grp = tg.closest('.vip-grp'), anchor = grp || tg;   /* le bloc, pas son en-tête collant */
+  const bar2 = document.querySelector('#vipBox .vip-hist'), top2 = bar2 ? (parseFloat(getComputedStyle(bar2).top) || 0) + bar2.offsetHeight + 12 : 12;   /* place de la barre une fois collée */
+  window.scrollTo(0, window.scrollY + anchor.getBoundingClientRect().top - top2);
 }
 function card(a){
   /* Présentation neutre : pas de validé / invalidé, seulement En cours ou Terminée */
