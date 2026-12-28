@@ -88,15 +88,34 @@ function setupSim(tu, l) {
   reset && reset.addEventListener('click', () => { clearInterval(timer); pts = []; draw(); });
 }
 
-/* ----- navigation vers la page du tuto ----- */
-function showTuto() {
-  if (location.hash !== '#tuto' || !page) return;
-  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-tuto'));
-  document.querySelectorAll('a[data-page]').forEach(a => a.classList.toggle('on', a.dataset.page === 'vip'));
-  window.scrollTo(0, 0);
+/* ----- le tuto s'ouvre sur place, sous le bandeau « Comment lire nos visuels ? » (comme le tuto iPhone / iPad des notifications) ----- */
+const cta = document.querySelector('#p-vip .tuto-cta');
+if (cta && page) {
+  const box = document.createElement('div'); box.className = 'tuto-inline'; box.id = 'tutoInline'; box.hidden = true;
+  page.querySelectorAll('.tu').forEach(t => box.appendChild(t));   /* le contenu (et ses animations) passe dans l'espace membre */
+  cta.after(box);
+  cta.setAttribute('role', 'button'); cta.setAttribute('aria-controls', 'tutoInline'); cta.setAttribute('aria-expanded', 'false');
+  const lbl = {fr: ['Voir le tuto', 'Ranger le tuto'], en: ['Open the guide', 'Close the guide']};
+  const go = cta.querySelector('.go');
+  if (go) [...go.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });   /* la flèche devient un chevron qui tourne */
+  const setLbl = () => { if (!go) return; const o = !box.hidden; go.querySelectorAll('[data-l]').forEach(s => { s.textContent = lbl[s.dataset.l][o ? 1 : 0]; }); };
+  const toggle = open => {
+    box.hidden = !open; cta.setAttribute('aria-expanded', open ? 'true' : 'false'); cta.classList.toggle('open', open); setLbl();
+    if (open) box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  };
+  cta.addEventListener('click', e => { e.preventDefault(); toggle(box.hidden); });
+  const st = document.createElement('style');
+  st.textContent = '.tuto-inline{margin:-14px 0 30px;padding:22px;border:1px solid rgba(148,70,224,.4);border-top:0;border-radius:0 0 14px 14px;background:rgba(148,70,224,.04)}'
+    + '.tuto-cta.open{border-bottom-left-radius:0;border-bottom-right-radius:0}'
+    + '.tuto-cta .go::after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 4px;transition:transform .2s}'
+    + '.tuto-cta.open .go::after{transform:rotate(-135deg);margin-top:3px}'
+    + '#p-vip.ta-choice .tuto-inline,#p-vip.hub .tuto-inline,#p-vip.gx .tuto-inline,#p-vip.mc .tuto-inline,#p-vip.ro .tuto-inline,#p-vip.nt .tuto-inline{display:none!important}'
+    + '@media (max-width:640px){.tuto-inline{padding:16px 12px}}';
+  document.head.appendChild(st);
+  /* ancien lien direct vers le tuto (#tuto) : on ouvre l'espace membre avec le tuto déplié */
+  const old = () => { if (location.hash === '#tuto') { history.replaceState(null, '', location.pathname + location.search + '#vip'); window.dispatchEvent(new HashChangeEvent('hashchange')); toggle(true); } };
+  window.addEventListener('hashchange', old); old();
 }
-window.addEventListener('hashchange', showTuto);
-showTuto();
 }
 
 /* ----- page Statistiques : deux onglets, Théorie (par défaut) et Statistiques ----- */

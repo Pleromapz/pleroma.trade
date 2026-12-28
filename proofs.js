@@ -148,7 +148,7 @@ function card(a, big){
   if(big) c.appendChild(top);
   const zm = E('span','zm'); zm.innerHTML = ZOOM; c.appendChild(zm);
   if(a.amplitude != null && a.amplitude !== ''){ const bt = E('div','bot'); bt.append(E('b','', fmt(a.amplitude)), E('span','', P('amp'))); c.appendChild(bt); }
-  c.addEventListener('click', e => { e.preventDefault(); const src = imgs[a.id + '|' + L()]; const lb = document.getElementById('lightbox'), li = document.getElementById('lbImg'); if(src && lb && li){ li.src = src; lb.style.display = 'flex'; } });
+  c.addEventListener('click', e => { e.preventDefault(); const src = imgs[a.id + '|' + L()]; const lb = document.getElementById('lightbox'), li = document.getElementById('lbImg'); if(src && lb && li){ li.src = src; if(window.PleromaLbAmp) window.PleromaLbAmp(a.amplitude); lb.style.display = 'flex'; } });
   return c;
 }
 /* ouvre directement « Analyses techniques » (zones en cours + historique) dans l'espace membre, pas la page de choix */
