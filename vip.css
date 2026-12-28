@@ -257,3 +257,6 @@ footer .brand svg.mark{padding:14px;margin:-14px}
 #p-vip #mHub .mlogo{box-sizing:content-box;padding:70px;margin:-70px auto -64px;border-radius:50%;background:radial-gradient(circle closest-side,rgba(148,70,224,.30),rgba(148,70,224,.10) 45%,transparent)}
 @media (max-width:980px){nav .brand svg.mark{padding:15px;margin:-15px}}
 @media (max-width:560px){#p-vip #mHub .mlogo{padding:52px;margin:-52px auto -46px}}
+
+/* page « Analyses techniques » : pas de bandeau « Comment lire nos visuels ? » sur l’écran de choix (il reste dans En cours et Historique) */
+#p-vip.ta-choice .tuto-cta{display:none!important}

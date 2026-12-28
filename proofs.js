@@ -88,8 +88,9 @@ const box = document.getElementById('proofsBox');
 let rows = null, failed = false, loading = false, live = null;
 let imgs = {};            /* cache des images : id|langue -> data URL */
 let imgLoading = {};
+let imgFresh = {};         /* images revérifiées auprès de la base depuis l'ouverture de la page */
 /* Cache navigateur : la page s'affiche instantanément aux visites suivantes, puis se met à jour */
-const CK = 'pleroma-pf-v1';
+const CK = 'pleroma-pf-v2';   /* v2 : les anciennes captures gardées en mémoire (sans les niveaux extrêmes) sont oubliées */
 try{ const c = JSON.parse(localStorage.getItem(CK) || 'null'); if(c && Array.isArray(c.rows)){ rows = c.rows; imgs = c.imgs || {}; live = c.live ?? null; } }catch(e){}
 function save(){
   try{ const keep = {}; (rows || []).forEach(a => ['fr','en'].forEach(l => { const k = a.id + '|' + l; if(imgs[k]) keep[k] = imgs[k]; }));
@@ -114,13 +115,14 @@ async function load(){
 /* toutes les images manquantes en une seule requête */
 async function loadImgs(){
   if(!rows) return;
-  const l = L(), miss = rows.filter(a => !imgs[a.id + '|' + l] && !imgLoading[a.id + '|' + l]).map(a => a.id);
+  /* l'image gardée en mémoire s'affiche tout de suite, puis elle est toujours revérifiée : une capture mise à jour (ex. niveaux extrêmes) remplace l'ancienne */
+  const l = L(), miss = rows.filter(a => !imgFresh[a.id + '|' + l] && !imgLoading[a.id + '|' + l]).map(a => a.id);
   if(!miss.length){ paint(); return; }
   miss.forEach(id => imgLoading[id + '|' + l] = true);
   const col = l === 'en' ? 'id,result_image_en,result_image' : 'id,result_image';
   try{
     const r = await fetch(SB_URL + '/rest/v1/analyses?select=' + col + '&id=in.(' + miss.map(encodeURIComponent).join(',') + ')', {headers:H});
-    (await r.json()).forEach(d => { imgs[d.id + '|' + l] = (l === 'en' && d.result_image_en) || d.result_image || null; });
+    (await r.json()).forEach(d => { imgs[d.id + '|' + l] = (l === 'en' && d.result_image_en) || d.result_image || null; imgFresh[d.id + '|' + l] = true; });
     save();
   }catch(e){}
   miss.forEach(id => delete imgLoading[id + '|' + l]);
