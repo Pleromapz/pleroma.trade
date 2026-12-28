@@ -1,5 +1,16 @@
 /* ========= Sécurité : le site ne s'affiche pas dans le cadre d'un autre site (anti-clickjacking) ========= */
 if(window.top!==window.self){try{window.top.location.replace(window.self.location.href);}catch(e){document.documentElement.style.display='none';}}
+/* ========= Ouverture du site : on arrive sur l'accueil =========
+   Safari (et l'icône ajoutée à l'écran d'accueil) rouvre la dernière page vue, par exemple l'espace membre.
+   Si le site n'a pas été utilisé depuis 30 minutes, l'espace membre n'est pas rouvert : on repart de l'accueil.
+   Un rechargement juste après, un retour de paiement ou un lien « ouvrir » gardent la page demandée. */
+(()=>{try{
+  const K='pleroma-last-seen', now=Date.now(), last=+localStorage.getItem(K)||0;
+  const keep=/[?&](paid|ouvrir|code|error)=/.test(location.search);
+  if(location.hash==='#vip' && !keep && last && now-last>30*60000) history.replaceState(null,'',location.pathname+location.search);
+  const mark=()=>{try{localStorage.setItem(K,String(Date.now()));}catch(e){}};
+  mark(); setInterval(mark,60000); addEventListener('pagehide',mark); document.addEventListener('visibilitychange',mark);
+}catch(e){}})();
 /* polices chargées sans bloquer l'affichage */
 (()=>{const f=document.getElementById('gfonts');if(f)f.media='all';})();
 /* ========= CONFIG : remplacez par vos liens ========= */
