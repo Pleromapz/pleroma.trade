@@ -88,32 +88,121 @@ function setupSim(tu, l) {
   reset && reset.addEventListener('click', () => { clearInterval(timer); pts = []; draw(); });
 }
 
-/* ----- le tuto s'ouvre sur place, sous le bandeau « Comment lire nos visuels ? » (comme le tuto iPhone / iPad des notifications) ----- */
+/* ----- tuto « Comment lire nos visuels ? » : un vrai visuel en grand, les explications posées directement dessus ----- */
 const cta = document.querySelector('#p-vip .tuto-cta');
-if (cta && page) {
-  const box = document.createElement('div'); box.className = 'tuto-inline'; box.id = 'tutoInline'; box.hidden = true;
-  page.querySelectorAll('.tu').forEach(t => box.appendChild(t));   /* le contenu (et ses animations) passe dans l'espace membre */
-  cta.after(box);
-  cta.setAttribute('role', 'button'); cta.setAttribute('aria-controls', 'tutoInline'); cta.setAttribute('aria-expanded', 'false');
-  const lbl = {fr: ['Voir le tuto', 'Ranger le tuto'], en: ['Open the guide', 'Close the guide']};
-  const go = cta.querySelector('.go');
-  if (go) [...go.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });   /* la flèche devient un chevron qui tourne */
-  const setLbl = () => { if (!go) return; const o = !box.hidden; go.querySelectorAll('[data-l]').forEach(s => { s.textContent = lbl[s.dataset.l][o ? 1 : 0]; }); };
-  const toggle = open => {
-    box.hidden = !open; cta.setAttribute('aria-expanded', open ? 'true' : 'false'); cta.classList.toggle('open', open); setLbl();
-    if (open) box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+if (cta) {
+  /* positions en % de l'image (1920 × 1080) : [cible x, cible y, boîte x, boîte y, largeur de boîte en %] */
+  const SPOTS = [
+    ['title', 33.6, 6.2, 3.5, 16.5, 22],
+    ['zone', 30, 57.8, 6, 71, 22],
+    ['ext', 40, 61, 30.5, 71, 21],
+    ['lim', 58, 63.3, 54, 71, 20],
+    ['curve', 83.6, 57.8, 75.5, 14.5, 21.5],
+    ['pills', 94.9, 51.4, 75.5, 33, 21.5],
+    ['amp', 85.5, 91.5, 76.5, 70.5, 21]
+  ];
+  const TX = {
+    fr: {
+      head: 'Lire un visuel Pleroma', sub: 'Exemple réel : S&P500 (ES1), unité de temps 5 minutes, zone terminée.',
+      close: 'Fermer le tuto', open: ['Voir le tuto', 'Ranger le tuto'],
+      title: ['Le sens et l’actif', '« Bullish Zone » : une réaction à la hausse est la plus probable dans la zone. « Bearish Zone » : à la baisse. Puis l’actif et l’unité de temps des bougies.'],
+      zone: ['La zone · 68 %', 'Le cœur de la distribution (±1σ). C’est là que la réaction du prix est la plus probable.'],
+      ext: ['L’extension · 95 %', 'La bande plus sombre, entre les tirets (±2σ). Le prix peut déborder jusqu’ici sans sortir du scénario.'],
+      lim: ['La limite · 99,7 %', 'La fine ligne pointillée (±3σ). Au-delà, le prix sort du cadre statistique de la zone.'],
+      curve: ['La distribution', 'La courbe en cloche montre comment se répartissent les réactions : 68 % dans la zone, de moins en moins vers les bords.'],
+      pills: ['Les niveaux de prix', 'Pastilles pleines : bords de la zone. Tirets : extension. Pointillés : limite.'],
+      amp: ['L’amplitude max', 'Sur une zone terminée : le plus grand écart atteint par le prix depuis la zone, mesuré en ticks.'],
+      ampL: 'ticks d’amplitude max'
+    },
+    en: {
+      head: 'Reading a Pleroma chart', sub: 'Real example: S&P500 (ES1), 5-minute timeframe, closed zone.',
+      close: 'Close the guide', open: ['Open the guide', 'Close the guide'],
+      title: ['Direction and asset', '“Bullish Zone”: an upward reaction is most likely in the zone. “Bearish Zone”: a downward one. Then the asset and the candle timeframe.'],
+      zone: ['The zone · 68%', 'The core of the distribution (±1σ). This is where a price reaction is most likely.'],
+      ext: ['The extension · 95%', 'The darker band between the dashes (±2σ). Price can spill into it without leaving the scenario.'],
+      lim: ['The limit · 99.7%', 'The thin dotted line (±3σ). Beyond it, price leaves the zone’s statistical frame.'],
+      curve: ['The distribution', 'The bell curve shows how reactions are spread: 68% in the zone, fewer and fewer towards the edges.'],
+      pills: ['Price levels', 'Solid tags: zone edges. Dashed: extension. Dotted: limit.'],
+      amp: ['Maximum range', 'On a closed zone: the largest distance price travelled from the zone, measured in ticks.'],
+      ampL: 'max ticks range'
+    }
   };
-  cta.addEventListener('click', e => { e.preventDefault(); toggle(box.hidden); });
+  const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
+  const T = () => TX[lang()];
+  const go = cta.querySelector('.go');
+  if (go) [...go.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });
   const st = document.createElement('style');
-  st.textContent = '.tuto-inline{margin:-14px 0 30px;padding:22px;border:1px solid rgba(148,70,224,.4);border-top:0;border-radius:0 0 14px 14px;background:rgba(148,70,224,.04)}'
-    + '.tuto-cta.open{border-bottom-left-radius:0;border-bottom-right-radius:0}'
-    + '.tuto-cta .go::after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 4px;transition:transform .2s}'
-    + '.tuto-cta.open .go::after{transform:rotate(-135deg);margin-top:3px}'
-    + '#p-vip.ta-choice .tuto-inline,#p-vip.hub .tuto-inline,#p-vip.gx .tuto-inline,#p-vip.mc .tuto-inline,#p-vip.ro .tuto-inline,#p-vip.nt .tuto-inline{display:none!important}'
-    + '@media (max-width:640px){.tuto-inline{padding:16px 12px}}';
+  st.textContent = `
+.tt-ov{position:fixed;inset:0;z-index:2147483000;background:#05060a;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px 40px}
+.tt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;max-width:1880px;margin:0 auto 14px}
+.tt-top h3{font:300 clamp(22px,2.4vw,34px)/1.2 var(--display);margin:0}.tt-top p{color:var(--muted);font-size:14px;margin:4px 0 0}
+.tt-x{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font-size:24px;cursor:pointer}
+.tt-x:hover{border-color:var(--violet-2)}
+.tt-w{position:relative;max-width:1880px;margin:0 auto;container-type:inline-size;border:1px solid rgba(148,70,224,.5);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(148,70,224,.5)}
+.tt-w img{display:block;width:100%;height:auto;background:#07040F;aspect-ratio:16/9}
+.tt-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tt-svg line{stroke:#7CFFA0;stroke-width:.12;stroke-dasharray:.5 .35}
+.tt-svg circle{fill:#7CFFA0}.tt-svg circle.r{fill:none;stroke:#7CFFA0;stroke-width:.12}
+.tt-b{position:absolute;background:rgba(8,6,16,.9);border:1px solid rgba(124,255,160,.55);border-radius:.6cqw;padding:.7cqw .85cqw;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.6)}
+.tt-b b{display:flex;align-items:center;gap:.5cqw;font:600 1.08cqw/1.25 var(--sans);color:#fff;margin-bottom:.3cqw}
+.tt-b b i{font-style:normal;display:inline-grid;place-items:center;width:1.45cqw;height:1.45cqw;border-radius:50%;background:#7CFFA0;color:#06140b;font-size:.85cqw;flex:none}
+.tt-b span{display:block;font:400 .9cqw/1.45 var(--sans);color:#cfd2dc}
+.tt-amp{position:absolute;right:1.6cqw;bottom:1.2cqw;display:flex;align-items:baseline;gap:.8cqw;pointer-events:none}
+.tt-amp b{font:300 4.6cqw/1 var(--display);color:#7CFFA0;text-shadow:0 0 2cqw rgba(124,255,160,.35)}
+.tt-amp span{font-size:1.25cqw;color:#cfd2dc}
+.tt-pin{display:none;position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#7CFFA0;color:#06140b;font:700 13px var(--sans);border:0;box-shadow:0 0 0 4px rgba(124,255,160,.25);cursor:pointer}
+.tt-list{display:none;max-width:1880px;margin:14px auto 0;padding:0;list-style:none;gap:10px}
+.tt-list li{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:var(--bg2)}
+.tt-list li.on{border-color:#7CFFA0}
+.tt-list b{display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:4px}.tt-list b i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#7CFFA0;color:#06140b;font-size:12px}
+.tt-list span{color:var(--muted);font-size:14px;line-height:1.55}
+@container (max-width:900px){.tt-b,.tt-svg line{display:none}.tt-pin{display:block}}
+@media (max-width:900px){.tt-list{display:grid}}
+.tuto-cta .go::after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin:0 0 0 4px}`;
   document.head.appendChild(st);
-  /* ancien lien direct vers le tuto (#tuto) : on ouvre l'espace membre avec le tuto déplié */
-  const old = () => { if (location.hash === '#tuto') { history.replaceState(null, '', location.pathname + location.search + '#vip'); window.dispatchEvent(new HashChangeEvent('hashchange')); toggle(true); } };
+  const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const loadImg = l => new Promise(ok => {
+    if (window.PLEROMA_TUTO_IMG && window.PLEROMA_TUTO_IMG[l]) return ok(window.PLEROMA_TUTO_IMG[l]);
+    const s = document.createElement('script'); s.src = 'tuto-img-' + l + '.js?v=1'; s.onload = () => ok((window.PLEROMA_TUTO_IMG || {})[l] || ''); s.onerror = () => ok(''); document.head.appendChild(s);
+  });
+  let ov = null;
+  const close = () => { if (!ov) return; ov.remove(); ov = null; document.documentElement.style.overflow = ''; document.removeEventListener('keydown', esc); cta.focus(); };
+  const esc = e => { if (e.key === 'Escape') close(); };
+  async function open() {
+    if (ov) return;
+    const t = T(), l = lang();
+    ov = E('div', 'tt-ov'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t.head);
+    const top = E('div', 'tt-top'), h = E('div'); h.append(E('h3', '', t.head), E('p', '', t.sub));
+    const x = E('button', 'tt-x', '×'); x.type = 'button'; x.setAttribute('aria-label', t.close); x.addEventListener('click', close);
+    top.append(h, x); ov.appendChild(top);
+    const w = E('div', 'tt-w'), img = E('img'); img.alt = t.sub; w.appendChild(img);
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'tt-svg'); svg.setAttribute('viewBox', '0 0 100 56.25'); svg.setAttribute('preserveAspectRatio', 'none'); w.appendChild(svg);
+    const list = E('ol', 'tt-list');
+    SPOTS.forEach(([k, tx, ty, bx, by, bw], i) => {
+      const [hd, body] = t[k], n = i + 1;
+      /* boîte posée sur le graphique, reliée à l'élément par un trait */
+      const b = E('div', 'tt-b'); b.style.left = bx + '%'; b.style.top = by + '%'; b.style.width = bw + '%';
+      const bb = E('b'); bb.append(E('i', '', String(n)), document.createTextNode(hd)); b.append(bb, E('span', '', body)); w.appendChild(b);
+      const Y = v => v * 0.5625, cx = Math.min(Math.max(tx, bx), bx + bw), cy = by > ty ? by : by + 8;
+      const ln = document.createElementNS(NS, 'line'); ln.setAttribute('x1', cx); ln.setAttribute('y1', Y(cy)); ln.setAttribute('x2', tx); ln.setAttribute('y2', Y(ty)); svg.appendChild(ln);
+      const c1 = document.createElementNS(NS, 'circle'); c1.setAttribute('cx', tx); c1.setAttribute('cy', Y(ty)); c1.setAttribute('r', '.45'); svg.appendChild(c1);
+      const c2 = document.createElementNS(NS, 'circle'); c2.setAttribute('class', 'r'); c2.setAttribute('cx', tx); c2.setAttribute('cy', Y(ty)); c2.setAttribute('r', '.75'); svg.appendChild(c2);
+      /* petit écran : pastilles numérotées sur le graphique, explications juste dessous */
+      const p = E('button', 'tt-pin', String(n)); p.type = 'button'; p.style.left = tx + '%'; p.style.top = ty + '%'; p.setAttribute('aria-label', hd);
+      const li = E('li'); const lb = E('b'); lb.append(E('i', '', String(n)), document.createTextNode(hd)); li.append(lb, E('span', '', body)); list.appendChild(li);
+      p.addEventListener('click', () => { list.querySelectorAll('li').forEach(z => z.classList.toggle('on', z === li)); li.scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
+      w.appendChild(p);
+    });
+    const amp = E('div', 'tt-amp'); amp.append(E('b', '', '389'), E('span', '', t.ampL)); w.appendChild(amp);
+    ov.append(w, list);
+    ov.addEventListener('click', e => { if (e.target === ov) close(); });
+    document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden'; document.addEventListener('keydown', esc); x.focus();
+    img.src = await loadImg(l);
+  }
+  cta.setAttribute('role', 'button');
+  cta.addEventListener('click', e => { e.preventDefault(); open(); });
+  /* ancien lien direct vers le tuto (#tuto) : espace membre + tuto ouvert */
+  const old = () => { if (location.hash === '#tuto') { history.replaceState(null, '', location.pathname + location.search + '#vip'); window.dispatchEvent(new HashChangeEvent('hashchange')); open(); } };
   window.addEventListener('hashchange', old); old();
 }
 }

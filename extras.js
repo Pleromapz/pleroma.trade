@@ -75,6 +75,34 @@ function pick(k) {
   view = k; want = k; save();
   sync(); goTo(back);
 }
+/* illustrations des 2 cartes, dans le style des outils de l'accueil */
+const MINI = {
+  live: '<svg class="nh-mini" viewBox="0 0 240 110" aria-hidden="true"><rect class="b3" x="30" y="34" width="200" height="46" rx="3"/><rect class="b1" x="30" y="46" width="200" height="22" rx="2"/>'
+    + '<line class="gm" x1="30" y1="22" x2="230" y2="22" stroke-dasharray="3 4"/><line class="gm" x1="30" y1="92" x2="230" y2="92" stroke-dasharray="3 4"/>'
+    + '<polyline class="ln" points="6,100 26,88 40,94 58,74 72,80 90,60 104,66 120,52 134,58 148,54"/><circle class="pt live tap-pulse" cx="148" cy="54" r="5"/><circle class="pt live" cx="148" cy="54" r="5"/></svg>',
+  /* historique : 3 zones passées sur une même courbe lisse, la plus ancienne plus estompée, repères de temps en bas */
+  done: (() => {
+    const P = [[4, 44], [46, 66], [84, 26], [120, 50], [156, 16], [192, 40], [236, 12]];
+    let d = 'M' + P[0];
+    for (let i = 0; i < P.length - 1; i++) { const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+      d += ' C' + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6] + ' ' + [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6] + ' ' + p2; }
+    const Z = [[24, 58, 46, .45], [96, 42, 120, .7], [168, 32, 192, 1]];
+    return '<svg class="nh-mini" viewBox="0 0 240 110" aria-hidden="true">'
+      + Z.map(([x, y, cx, o]) => '<g opacity="' + o + '"><rect class="b3" x="' + x + '" y="' + (y - 8) + '" width="48" height="32" rx="3"/><rect class="b1" x="' + x + '" y="' + y + '" width="48" height="16" rx="2"/>'
+        + '<line class="gm" x1="' + cx + '" y1="' + (y + 24) + '" x2="' + cx + '" y2="93" stroke-dasharray="2 3"/><circle class="pt" cx="' + cx + '" cy="96" r="3.5"/></g>').join('')
+      + '<path class="ln" d="' + d + '"/><line class="gm" x1="8" y1="96" x2="232" y2="96"/></svg>';
+  })()
+};
+{ const st = document.createElement('style');
+  st.textContent = '#p-vip .mcard.nhs{background:linear-gradient(180deg,rgba(148,70,224,.10),rgba(148,70,224,0) 55%),var(--bg2,#0d0f15);padding:20px}'
+    + '#p-vip .mcard.nhs .nh-mini{display:block;width:100%;height:auto;max-height:120px;margin:4px 0 16px}'
+    + '#p-vip .mcard.nhs h3{font:600 18px Inter,sans-serif;color:#b98cf5;margin:2px 0 8px}'
+    + '#p-vip .mcard.nhs p{color:#a9acb8;font-size:14px;line-height:1.6}'
+    + '#p-vip .mcard.nhs .tag.lvb{position:absolute;top:16px;right:16px}#p-vip .mcard.nhs{position:relative}'
+    + '.tap-pulse{transform-origin:148px 54px;transform-box:view-box;animation:tapP 1.8s ease-out infinite}'
+    + '@keyframes tapP{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}'
+    + '@media (prefers-reduced-motion:reduce){.tap-pulse{animation:none;opacity:0}}';
+  document.head.appendChild(st); }
 function drawChoice() {
   if (!choice) return;
   const bs = subBtns();
@@ -87,9 +115,9 @@ function drawChoice() {
   choice.appendChild(E('p', 'tap', t('pick')));
   const g = E('div', 'mgrid two'); choice.appendChild(g);
   [['live', num(bs[0])], ['done', num(bs[1])]].forEach(([k, n]) => {
-    const c = E('a', 'mcard main'); c.href = '#vip';
+    const c = E('a', 'mcard main nhs tap-' + k); c.href = '#vip';
     c.addEventListener('click', e => { e.preventDefault(); pick(k); });
-    const ic = E('div', 'ic'); ic.innerHTML = IC[k]; c.appendChild(ic);
+    { const t0 = document.createElement('div'); t0.innerHTML = MINI[k]; c.appendChild(t0.firstChild); }   /* même visuel que les cartes de l'accueil */
     c.appendChild(E('h3', '', t(k + 'T')));
     if (k === 'live') {
       const b = E('span', 'tag lvb'); b.style.margin = '0'; b.appendChild(E('i')); b.appendChild(document.createTextNode(t('live'))); c.appendChild(b);

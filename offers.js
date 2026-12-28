@@ -60,6 +60,9 @@ const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const O = k => OT[L()][k];
 const TN = {fr:{ta:'Analyses techniques', mc:'Analyse macroéconomique', gx:'Gamma exposure', ro:'RORO Index'}, en:{ta:'Technical analyses', mc:'Macroeconomic analysis', gx:'Gamma exposure', ro:'RORO Index'}};
 const N = k => TN[L()][k];
+/* courte description de chaque outil dans la carte Elite */
+const TDS = {fr:{ta:'Zones de réaction probables, en direct.', mc:'Calendrier et banques centrales.', gx:'Exposition gamma des options.', ro:'Appétit pour le risque des marchés.'},
+  en:{ta:'Probable reaction zones, live.', mc:'Calendar and central banks.', gx:'Options gamma exposure.', ro:'Market risk appetite.'}};
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>';
 const LOCKI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
@@ -90,6 +93,14 @@ function patchTexts(){
 .of-plan li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--text)}
 .of-plan li svg{width:17px;height:17px;flex:0 0 auto;color:#7CFFA0;margin-top:2px}
 .of-plan .btn{margin-top:auto;justify-content:center;width:100%}
+/* Elite : la liste des outils occupe toute la hauteur de la carte, en cases comme celles de Custom */
+.of-plan ul.of-eli{flex:1;grid-auto-rows:1fr;gap:10px;margin:14px 0 18px;padding:0;border-top:0}
+.of-eli li{align-items:center;gap:14px;border:1px solid rgba(148,70,224,.45);border-radius:12px;padding:10px 14px;background:linear-gradient(90deg,rgba(148,70,224,.14),rgba(148,70,224,.03))}
+.of-eli li svg{margin-top:0;width:19px;height:19px}
+.of-eli .tx{flex:1;min-width:0}.of-eli .tx b{display:block;font-weight:500;font-size:15px;color:var(--text)}
+.of-eli .tx span{display:block;font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:2px}
+.of-eli .p{font:500 13px var(--mono);color:var(--dim);white-space:nowrap}
+.of-plan .btn:disabled{opacity:.55;cursor:not-allowed}
 .of-sec{max-width:920px;margin:24px auto 0;display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(124,255,160,.7);border-radius:12px;padding:14px 18px;
   background:radial-gradient(120% 160% at 0% 0%,rgba(124,255,160,.10),rgba(124,255,160,0) 55%),var(--bg2);box-shadow:0 0 0 1px rgba(124,255,160,.3),0 10px 40px -12px rgba(124,255,160,.5)}
 .of-sec svg{width:20px;height:20px;flex:0 0 auto;color:#7CFFA0;margin-top:2px}
@@ -198,7 +209,7 @@ function render(){
     b.addEventListener('click', () => go('elite'));   /* même chose que « Souscrire » sur Elite */ nd.append(tx, b); c.appendChild(nd); }
   const k = sel().length;
   if(k){ const sm = E('div','of-sum'); sm.append(E('span','',(k > 1 ? O('nToolsP') : O('nTools')).replace('{n}', k)), E('b','',eur(t0) + O('month'))); c.appendChild(sm); }
-  const bt = E('button','btn', k ? O('subCu').replace('{v}', eur(t0)) : O('pickOne')); bt.type = 'button'; bt.disabled = !k;
+  const bt = E('button','btn primary', k ? O('subCu').replace('{v}', eur(t0)) : O('pickOne')); bt.type = 'button'; bt.disabled = !k;
   bt.addEventListener('click', () => {
     go('custom', {tools: sel(), promo: st.pct ? st.code : null, pct: st.pct, promoTools: st.pct ? st.pt : []});
   });
@@ -209,7 +220,7 @@ function render(){
   e.append(E('div','nm','Elite'), E('div','ds',O('eliD')));
   const n2 = E('div','of-now'); n2.append(E('b','',eur(ELITE)), E('span','',O('month'))); e.appendChild(n2);
   const lk2 = E('div','of-lock'); lk2.innerHTML = LOCKI; lk2.appendChild(document.createTextNode(O('lock'))); e.appendChild(lk2);
-  const ul = E('ul'); TOOLS.forEach(t => { const li = E('li'); li.innerHTML = CHECK; li.appendChild(E('span','',N(t))); ul.appendChild(li); }); e.appendChild(ul);
+  const ul = E('ul','of-eli'); TOOLS.forEach(t => { const li = E('li'); li.innerHTML = CHECK; const tx = E('div','tx'); tx.append(E('b','',N(t)), E('span','',TDS[L()][t])); li.append(tx, E('span','p',eur(TP[t]))); ul.appendChild(li); }); e.appendChild(ul);
   const sm2 = E('div','of-sum'); sm2.append(E('span','',O('sep')), E('b','',eur(TOOLS.reduce((x, t) => x + TP[t], 0)) + O('month'))); e.appendChild(sm2);
   const b2 = E('button','btn primary',O('subBtn')); b2.type = 'button'; b2.addEventListener('click', () => go('elite')); e.appendChild(b2);
   grid.appendChild(e);
