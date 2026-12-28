@@ -65,8 +65,8 @@ if(typeof I18N !== 'undefined'){ ['fr','en'].forEach(l=>{ I18N[l]['proofs.title'
 .pf-card .zm{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:9px;background:rgba(10,11,16,.7);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;opacity:0;transition:opacity .2s}
 .pf-card:hover .zm{opacity:1}
 .pf-card .zm svg{width:17px;height:17px}
-.pf-card .bot{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:none;display:flex;align-items:baseline;justify-content:flex-end;gap:8px}   /* amplitude en bas à droite */
-.pf-card .bot b{font:300 30px/1 var(--display);color:#7CFFA0;text-shadow:0 0 22px rgba(124,255,160,.35)}
+.pf-card .bot{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 5px;background:none;display:flex;align-items:baseline;justify-content:flex-end;gap:8px}   /* amplitude en bas à droite */
+.pf-card .bot b{font:300 30px/1 var(--display);color:#7CFFA0;text-shadow:0 0 10px rgba(124,255,160,.75),0 0 26px rgba(124,255,160,.45)}
 .pf-card.big .bot b{font-size:44px}
 .pf-card .bot span{font-size:13px;color:#dfe1e8;text-shadow:0 1px 5px rgba(0,0,0,.85)}
 .pf-lock{position:relative;overflow:hidden;margin-top:16px;border:1px dashed rgba(148,70,224,.7);border-radius:14px;min-height:220px;display:grid;place-items:center;text-align:center;padding:30px 20px;text-decoration:none;color:var(--text)}
@@ -81,7 +81,7 @@ if(typeof I18N !== 'undefined'){ ['fr','en'].forEach(l=>{ I18N[l]['proofs.title'
 .pf-lock .btn{background:var(--violet);border-color:var(--violet);color:#fff}
 .pf-msg{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:14px}
 @media (max-width:760px){.pf-free{grid-template-columns:1fr;text-align:left;gap:14px;padding:20px}.pf-free .ic{display:none}.pf-free .go{justify-content:center;white-space:normal;text-align:center;min-width:0;max-width:100%;box-sizing:border-box}
-  .pf-grid{grid-template-columns:1fr}.pf-card .bot{padding:28px 12px 10px}.pf-card .bot b,.pf-card.big .bot b{font-size:28px}.pf-card .bot span{font-size:12px}.pf-card .zm{display:none}.pf-card .top{left:10px;top:10px}}
+  .pf-grid{grid-template-columns:1fr}.pf-card .bot{padding:28px 12px 4px}.pf-card .bot b,.pf-card.big .bot b{font-size:28px}.pf-card .bot span{font-size:12px}.pf-card .zm{display:none}.pf-card .top{left:10px;top:10px}}
 `; document.head.appendChild(st); }
 
 const box = document.getElementById('proofsBox');

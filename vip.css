@@ -262,8 +262,8 @@ footer .brand svg.mark{padding:14px;margin:-14px}
 #p-vip.ta-choice .tuto-cta{display:none!important}
 
 /* historique : amplitude max en ticks, en bas à droite du visuel */
-.an-media .an-amp{position:absolute;right:0;bottom:0;z-index:2;padding:30px 14px 10px 40px;background:none;display:flex;align-items:baseline;gap:7px;pointer-events:none;border-bottom-right-radius:inherit}
-.an-media .an-amp b{font:300 26px/1 var(--display);color:#7CFFA0;text-shadow:0 0 20px rgba(124,255,160,.35)}
+.an-media .an-amp{position:absolute;right:0;bottom:0;z-index:2;padding:30px 14px 3px 40px;background:none;display:flex;align-items:baseline;gap:7px;pointer-events:none;border-bottom-right-radius:inherit}
+.an-media .an-amp b{font:300 26px/1 var(--display);color:#7CFFA0;text-shadow:0 0 10px rgba(124,255,160,.75),0 0 26px rgba(124,255,160,.45)}
 .an-media .an-amp span{font-size:12.5px;color:#dfe1e8;text-shadow:0 1px 5px rgba(0,0,0,.85)}
 .an-media.ann .an-amp{display:none}   /* visuel de l’annonce : pas d’amplitude */
 
