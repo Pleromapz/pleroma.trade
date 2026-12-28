@@ -250,3 +250,10 @@ footer .flinks{flex-wrap:wrap;row-gap:10px}
 .vip-copy svg{width:14px;height:14px;flex:none;margin-top:3px}
 .vip-copy a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 #p-vip img,#p-vip canvas,#p-vip svg{-webkit-user-drag:none;-webkit-touch-callout:none}
+
+/* halo violet derrière le logo (comme sur l'accueil) */
+.brand svg.mark{box-sizing:content-box;padding:18px;margin:-18px;border-radius:50%;background:radial-gradient(circle closest-side,rgba(148,70,224,.34),rgba(148,70,224,.12) 55%,transparent)}
+footer .brand svg.mark{padding:14px;margin:-14px}
+#p-vip #mHub .mlogo{box-sizing:content-box;padding:70px;margin:-70px auto -64px;border-radius:50%;background:radial-gradient(circle closest-side,rgba(148,70,224,.30),rgba(148,70,224,.10) 45%,transparent)}
+@media (max-width:980px){nav .brand svg.mark{padding:15px;margin:-15px}}
+@media (max-width:560px){#p-vip #mHub .mlogo{padding:52px;margin:-52px auto -46px}}

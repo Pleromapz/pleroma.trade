@@ -104,6 +104,71 @@
   new MutationObserver(() => { if (document.querySelector('.acc-dd') !== ddSeen) ctAll(); }).observe(document.body, {childList: true});
   new MutationObserver(ctAll).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 
+  /* menu aux 3 traits quand on n'est pas connecté (ordinateur) : se connecter, nous contacter, le reste grisé */
+  const OUT = {
+    fr: { in: 'Se connecter', member: 'Espace membre', sub: 'Abonnement', notif: 'Notifications', msg: 'Messages importants', need: 'Connectez-vous pour y accéder', menu: 'Menu' },
+    en: { in: 'Sign in', member: 'Member area', sub: 'Subscription', notif: 'Notifications', msg: 'Important messages', need: 'Sign in to access', menu: 'Menu' }
+  };
+  const SV = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + p + '</svg>';
+  const IO = {
+    in: SV('<path d="M10 17l5-5-5-5M15 12H3M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/>'),
+    member: SV('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>'),
+    sub: SV('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'),
+    notif: SV('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/>'),
+    msg: SV('<path d="M4 5h16v11H8l-4 4V5Z"/><path d="M12 8v3.5M12 14h.01"/>'),
+    lock: SV('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')
+  };
+  { const st = E('style');
+    st.textContent = '@media (min-width:981px){.acc-mb.ct-out{display:inline-flex}}'
+      + '.ct-dd{position:absolute;z-index:250;min-width:240px;background:var(--bg2,#0d0f15);border:1px solid rgba(148,70,224,.55);border-radius:12px;box-shadow:0 18px 50px -10px rgba(0,0,0,.7);padding:6px;display:none}'
+      + '.ct-dd.open{display:block}'
+      + '.ct-dd button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;color:var(--text,#e8e8ec);font:500 14.5px Inter,sans-serif;padding:11px 12px;cursor:pointer}'
+      + '.ct-dd button:not(:disabled):hover{background:rgba(148,70,224,.14)}'
+      + '.ct-dd button svg{width:17px;height:17px;color:var(--violet-2,#b07cf0);flex:none}'
+      + '.ct-dd button:disabled{opacity:.38;cursor:not-allowed}.ct-dd button:disabled svg{color:var(--muted,#a3a6b2)}'
+      + '.ct-dd button .lk{margin-left:auto;width:14px;height:14px;color:var(--muted,#a3a6b2)}'
+      + '.ct-dd hr{border:0;border-top:1px solid var(--line,#1f2230);margin:4px 6px}';
+    document.head.appendChild(st); }
+  let odd = null;
+  const oclose = () => { if (odd) odd.classList.remove('open'); const mb = document.querySelector('.acc-mb'); if (mb && !logged()) mb.setAttribute('aria-expanded', 'false'); };
+  function oopen(mb) {
+    const t = OUT[lang()];
+    if (!odd) { odd = E('div', 'ct-dd'); odd.setAttribute('role', 'menu'); document.body.appendChild(odd);
+      document.addEventListener('click', e => { if (odd.classList.contains('open') && !odd.contains(e.target) && !e.target.closest('.acc-mb')) oclose(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') oclose(); });
+      window.addEventListener('resize', oclose); window.addEventListener('hashchange', oclose); }
+    odd.textContent = '';
+    const it = (k, lbl, fn) => { const b = E('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.innerHTML = k === 'ct' ? ICM : IO[k]; b.appendChild(E('span', '', lbl));
+      if (fn) b.addEventListener('click', () => { oclose(); fn(); });
+      else { b.disabled = true; b.title = t.need; b.setAttribute('aria-disabled', 'true'); b.insertAdjacentHTML('beforeend', IO.lock); b.lastElementChild.setAttribute('class', 'lk'); }
+      odd.appendChild(b); };
+    it('in', t.in, () => { const a = document.getElementById('authBtn'); if (a) a.click(); else if (window.PleromaAuth) window.PleromaAuth.signIn(); });
+    it('ct', CT[lang()].m, contact);
+    odd.appendChild(E('hr'));
+    it('member', t.member); it('sub', t.sub); it('notif', t.notif); it('msg', t.msg);
+    const r = mb.getBoundingClientRect();
+    odd.style.top = (window.scrollY + r.bottom + 8) + 'px'; odd.style.left = Math.max(10, window.scrollX + r.right - 250) + 'px';
+    odd.classList.add('open'); mb.setAttribute('aria-expanded', 'true');
+  }
+  window.addEventListener('click', e => {
+    const mb = e.target && e.target.closest ? e.target.closest('.acc-mb') : null;
+    if (!mb || logged()) return;
+    e.preventDefault(); e.stopPropagation();
+    if (odd && odd.classList.contains('open')) oclose(); else oopen(mb);
+  }, true);
+  const outSync = () => {
+    const mb = document.querySelector('.acc-mb'); if (!mb) return false;
+    const off = !logged();
+    if (mb.classList.contains('ct-out') !== off) mb.classList.toggle('ct-out', off);
+    if (off && mb.getAttribute('aria-label') !== OUT[lang()].menu) mb.setAttribute('aria-label', OUT[lang()].menu);
+    if (!off) oclose();
+    return true;
+  };
+  { let w = null; const hook = () => { const mb = document.querySelector('.acc-mb'); if (!mb || mb === w) return; w = mb; new MutationObserver(outSync).observe(mb, {attributes: true, attributeFilter: ['class']}); outSync(); };
+    hook(); new MutationObserver(hook).observe(document.body, {childList: true, subtree: true});
+    window.addEventListener('storage', e => { if (e.key === KEY) outSync(); });
+    setInterval(outSync, 3000); }
+
   /* pied de page : lien Sécurité dans la langue de la page */
   const sec = () => document.querySelectorAll('a[data-sec]').forEach(a => {
     const en = lang() === 'en', t = en ? 'Security' : 'Sécurité', h = en ? 'security.html' : 'securite.html';
