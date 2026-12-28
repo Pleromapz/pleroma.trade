@@ -19,6 +19,10 @@
 .gbtn:hover{background:#f1f1f4}
 .gbtn svg{width:18px;height:18px}
 .gbtn[disabled]{opacity:.6;cursor:wait}
+.acc-or{display:flex;align-items:center;gap:12px;margin:18px 0 6px;color:#8f88a3;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.acc-or::before,.acc-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.acc-new{margin:6px 0 10px;text-align:center}
+.acc-offers{min-height:46px;width:100%;max-width:320px;justify-content:center}
 .vip-gate small{display:block;margin-top:18px;color:var(--dim);font-size:12.5px}
 .vip-gate small a{color:var(--muted);text-decoration:underline}
 .vip-msg{color:var(--muted);font-size:14px;margin-top:16px}

@@ -1,0 +1,54 @@
+/* Contenu verrouillé de l'espace membre quand on n'est pas connecté :
+   - les boutons « Voir les offres » mènent directement aux offres ;
+   - les boutons du type « Débloquer avec Elite » proposent deux choix :
+     se connecter (déjà abonné) ou découvrir les offres (nouveau client).
+   Écouteur placé sur window en phase de capture : il passe avant celui de compte.js. */
+(() => {
+  const KEY = 'sb-sqmwcbydxiacabnasmws-auth-token';
+  const logged = () => { try { const x = JSON.parse(localStorage.getItem(KEY) || 'null'); return !!(x && x.access_token); } catch (e) { return false; } };
+  const T = {
+    fr: { t: 'Accéder à ce contenu', p: 'Déjà abonné ? Connectez-vous avec votre compte Google pour retrouver votre accès.', g: 'Continuer avec Google', or: 'ou', n: 'Nouveau sur Pleroma ?', o: 'Découvrir les offres', x: 'Fermer', r: 'Redirection vers Google…', e: 'La connexion n’a pas pu démarrer. Rechargez la page puis réessayez.',
+      l: 'En continuant, vous acceptez notre <a href="confidentialite.html">politique de confidentialité</a>. Nous recevons uniquement votre nom et votre adresse e-mail.' },
+    en: { t: 'Access this content', p: 'Already a subscriber? Sign in with your Google account to get your access back.', g: 'Continue with Google', or: 'or', n: 'New to Pleroma?', o: 'Discover the plans', x: 'Close', r: 'Redirecting to Google…', e: 'Sign-in could not start. Reload the page and try again.',
+      l: 'By continuing, you accept our <a href="privacy.html">privacy policy</a>. We only receive your name and email address.' }
+  };
+  const lang = () => (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'fr';
+  const G = '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+  const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  function choose() {
+    const t = T[lang()];
+    document.querySelectorAll('.acc-ov').forEach(o => o.remove());
+    const ov = E('div', 'acc-ov'), box = E('div', 'acc-box'), body = E('div');
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t.t);
+    const x = E('button', 'acc-x', '×'); x.type = 'button'; x.setAttribute('aria-label', t.x);
+    const esc = e => { if (e.key === 'Escape') close(); };
+    function close() { ov.remove(); document.removeEventListener('keydown', esc); }
+    x.addEventListener('click', close); ov.addEventListener('click', e => { if (e.target === ov) close(); }); document.addEventListener('keydown', esc);
+    body.appendChild(E('h3', '', t.t)); body.appendChild(E('p', '', t.p));
+    const g = E('div', 'acc-g'), b = E('button', 'gbtn'); b.type = 'button'; b.innerHTML = G; b.appendChild(E('span', '', t.g));
+    const info = E('p', 'acc-msg');
+    b.addEventListener('click', () => {
+      if (!window.PleromaAuth) { info.textContent = t.e; return; }
+      info.textContent = t.r;
+      try { window.PleromaAuth.signIn(b); } catch (e) { info.textContent = t.e; }
+    });
+    g.appendChild(b); body.appendChild(g); body.appendChild(info);
+    const s = E('small', 'acc-small'); s.innerHTML = t.l; body.appendChild(s);
+    body.appendChild(E('div', 'acc-or', t.or));
+    body.appendChild(E('p', 'acc-new', t.n));
+    const o = E('div', 'acc-g'), ob = E('button', 'btn primary acc-offers', t.o); ob.type = 'button';
+    ob.addEventListener('click', () => { close(); location.hash = 'offres'; });
+    o.appendChild(ob); body.appendChild(o);
+    box.append(x, body); ov.appendChild(box); document.body.appendChild(ov); b.focus();
+  }
+
+  window.addEventListener('click', e => {
+    if (logged()) return;
+    const a = e.target && e.target.closest ? e.target.closest('a[href="#offres"]') : null;
+    if (!a || !a.closest('#p-vip')) return;
+    /* les boutons qui mènent explicitement aux offres : on laisse passer le lien, sans la fenêtre de connexion */
+    if (a.matches('[data-direct], .vl-go, .ngate a, .tile-link')) { e.stopPropagation(); return; }
+    e.preventDefault(); e.stopPropagation(); choose();
+  }, true);
+})();
