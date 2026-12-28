@@ -4,7 +4,7 @@ const VAPID = 'BFJzFKL67qT2nTCtt3v1HaXD9Iqc8DE6-U8H_6ZVxrQfDPb_yb7T_12XJQbRQp5Wv
 const ASSETS = [['NQ','Nasdaq100','NQ1'],['ES','S&P500','ES1'],['GC','Gold','GC1'],['CL','Crude Oil','CL1'],['EU','EUR/USD','6E1'],['GU','GBP/USD','6B1']];
 const BANKS = {fr:[['fed','Fed','États-Unis'],['bce','BCE','Zone euro'],['boe','BoE','Royaume-Uni'],['boj','BoJ','Japon'],['bns','BNS','Suisse'],['boc','BoC','Canada'],['rba','RBA','Australie'],['pboc','PBoC','Chine']],
   en:[['fed','Fed','United States'],['bce','ECB','Euro area'],['boe','BoE','United Kingdom'],['boj','BoJ','Japan'],['bns','SNB','Switzerland'],['boc','BoC','Canada'],['rba','RBA','Australia'],['pboc','PBoC','China']]};
-const DEF = () => ({ta:{on:true,res:true,a:ASSETS.map(x => x[0])}, gx:{on:true,a:ASSETS.map(x => x[0])}, bc:{b:BANKS.fr.map(x => x[0]), t:{dec:true,inf:true,press:true,tone:false,next:false,rem:true}}, mc:{ess:true,dec:true}, cal:{m1:false,m10:false,m60:false}, ro:{ext:false}});
+const DEF = () => ({ta:{on:true,res:true,a:ASSETS.map(x => x[0])}, gx:{on:true,a:ASSETS.map(x => x[0])}, bc:{b:BANKS.fr.map(x => x[0]), t:{dec:true,inf:true,press:true,tone:true,next:true,rem:true}}, mc:{ess:true,dec:true}, cal:{m1:true,m10:true,m60:true}, ro:{ext:true}});
 const T = {
 fr:{back:'← Espace membre', h:'Notifications', lead:'Choisissez ce que vous voulez recevoir. La notification vous prévient qu’une nouveauté est publiée ; le contenu, lui, reste sur le site.',
   gateT:'Les notifications sont réservées aux membres.', gateS:'Souscrivez à une offre pour choisir vos alertes et les recevoir sur votre téléphone ou votre ordinateur.', offers:'Voir les offres', load:'Chargement…',
