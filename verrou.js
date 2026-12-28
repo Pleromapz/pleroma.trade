@@ -188,8 +188,30 @@
       });
     });
   };
-  looks();
-  new MutationObserver(looks).observe(document.body, {childList: true, subtree: true});
+  /* page macro : « Analyse macroéconomique » d'abord, puis le calendrier, avec le même visuel */
+  const CALSVG = '<svg class="nh-mini" viewBox="0 0 240 110" aria-hidden="true"><rect class="gl" x="58" y="10" width="124" height="94" rx="10"/><line class="gm" x1="58" y1="32" x2="182" y2="32"/><rect class="pt" x="84" y="4" width="4" height="13" rx="2"/><rect class="pt" x="152" y="4" width="4" height="13" rx="2"/>'
+    + [0, 1, 2].map(r => [0, 1, 2, 3, 4, 5].map(c => { const x = 68 + c * 18.5, y = 40 + r * 20, k = r * 6 + c;
+        const cls = k === 8 ? 'pt live' : (k === 3 || k === 11 || k === 15) ? 'pt' : 'gm'; return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="11" height="11" rx="2.5"' + (cls === 'gm' ? ' fill="rgba(176,124,240,.12)"' : '') + '/>'; }).join('')).join('')
+    + '</svg>';
+  const looksMac = () => {
+    const src = document.querySelectorAll('#p-home .nh-tool .nh-mini'); if (src.length < 4) return;
+    document.querySelectorAll('#mMac .mgrid.two').forEach(g => {
+      const cs = [...g.children].filter(c => c.classList.contains('mcard')); if (cs.length !== 2 || cs[0].classList.contains('nhs')) return;
+      const [cal, ana] = cs;
+      const put = (c, s) => { const ic = c.querySelector('.ic'); if (ic) ic.replaceWith(s); else c.prepend(s); c.classList.add('nhs'); };
+      const t = document.createElement('div'); t.innerHTML = CALSVG; put(cal, t.firstChild);
+      const gl = src[1].cloneNode(true); gl.setAttribute('aria-hidden', 'true'); put(ana, gl);
+      g.insertBefore(ana, cal);
+    });
+  };
+  { const st = E('style');
+    st.textContent = '#mMac .mcard.nhs{background:linear-gradient(180deg,rgba(148,70,224,.10),rgba(148,70,224,0) 55%),var(--bg2,#0d0f15);padding:20px}'
+      + '#mMac .mcard.nhs .nh-mini{display:block;width:100%;height:auto;max-height:120px;margin:4px 0 16px}'
+      + '#mMac .mcard.nhs h3{font:600 18px Inter,sans-serif;color:#b98cf5;margin:2px 0 8px}'
+      + '#mMac .mcard.nhs p{color:#a9acb8;font-size:14px;line-height:1.6}';
+    document.head.appendChild(st); }
+  looks(); looksMac();
+  new MutationObserver(() => { looks(); looksMac(); }).observe(document.body, {childList: true, subtree: true});
 
   /* pied de page : lien Sécurité dans la langue de la page */
   const sec = () => document.querySelectorAll('a[data-sec]').forEach(a => {
