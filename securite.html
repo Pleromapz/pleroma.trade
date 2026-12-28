@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sécurité — Pleroma</title>
+<meta name="description" content="Comment Pleroma protège vos données : connexion Google, paiements Stripe, données hébergées dans l'Union européenne, sauvegardes chiffrées.">
+<meta name="theme-color" content="#0a0b10">
+<link rel="alternate" hreflang="en" href="https://pleroma.trade/security.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b10;--bg2:#0d0f15;--line:#1f2230;--line2:#2a2e3e;--text:#e8e8ec;--muted:#a3a6b2;--violet:#9446e0;--violet-2:#b07cf0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.7 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--violet-2)}
+.top{border-bottom:1px solid var(--line);padding:18px 0}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-family:'Jost',sans-serif;font-weight:300;letter-spacing:.42em;font-size:15px;color:var(--text);text-decoration:none}
+.back{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:7px 14px}
+.back:hover{color:var(--text);border-color:var(--muted)}
+main{padding:56px 0 80px}
+h1{font-family:'Jost',sans-serif;font-weight:300;font-size:clamp(30px,5vw,42px);line-height:1.15;margin-bottom:10px}
+.date{color:var(--muted);font-size:14px;margin-bottom:40px}
+h2{font-family:'Jost',sans-serif;font-weight:400;font-size:22px;margin:40px 0 12px}
+p,li{color:var(--muted)}
+p+p{margin-top:12px}
+ul{margin:10px 0 0 20px}
+li{margin:6px 0}
+strong{color:var(--text);font-weight:500}
+.box{border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:18px 20px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#6b6e7c;font-size:13px}
+.lng{display:flex;gap:10px;align-items:center}.lng a.l{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:7px 12px}.lng a.l:hover{color:var(--text);border-color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}.card{border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:16px 18px}.card b{display:block;color:var(--text);font-weight:500;font-size:15px;margin-bottom:4px}.card span{color:var(--muted);font-size:14px;line-height:1.55}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">PLEROMA</a><div class="lng"><a class="l" href="security.html" hreflang="en" lang="en">English</a><a class="back" href="/">← Retour au site</a></div></div></header>
+<main><div class="wrap">
+<h1>Sécurité</h1>
+<p class="date">Dernière mise à jour : 28 décembre 2026</p>
+<p>Protéger vos données fait partie de notre travail au quotidien. Voici, simplement, les mesures que nous appliquons. Aucun système n’est infaillible : c’est pourquoi nous les vérifions régulièrement et vous invitons à nous signaler tout problème.</p>
+
+<div class="cards">
+<div class="card"><b>Aucun mot de passe stocké</b><span>Vous vous connectez avec votre compte Google.</span></div>
+<div class="card"><b>Paiement chez Stripe</b><span>Nous ne voyons jamais votre carte bancaire.</span></div>
+<div class="card"><b>Données dans l’Union européenne</b><span>Hébergées en Irlande, limitées au strict minimum.</span></div>
+<div class="card"><b>Sauvegardes chaque nuit</b><span>Chiffrées, et restauration testée chaque semaine.</span></div>
+</div>
+
+<h2>Connexion</h2>
+<p>La connexion se fait uniquement avec <strong>« Continuer avec Google »</strong>. Nous ne créons et ne conservons aucun mot de passe : il n’y a donc rien de ce type à dérober chez nous.</p>
+<p>Notre conseil : activez la <strong>validation en deux étapes</strong> sur votre compte Google. C’est la meilleure protection pour votre accès à Pleroma, comme pour tous vos autres services.</p>
+
+<h2>Paiements</h2>
+<p>Les abonnements sont réglés via <strong>Stripe</strong>, un prestataire de paiement certifié au plus haut niveau de la norme bancaire PCI DSS. Votre numéro de carte est saisi et conservé uniquement chez Stripe : il ne passe jamais par nos serveurs et nous n’y avons jamais accès.</p>
+
+<h2>Vos données</h2>
+<ul>
+<li>Nous ne demandons que le nécessaire : votre <strong>nom, prénom et adresse e-mail</strong>.</li>
+<li>Elles sont hébergées dans l’<strong>Union européenne</strong> (Irlande).</li>
+<li>Chaque membre n’accède qu’à ses propres informations : cette règle est appliquée directement dans la base de données, pas seulement sur le site.</li>
+<li>Tous les échanges avec le site sont <strong>chiffrés (HTTPS)</strong>, et le site est protégé contre les attaques courantes par Cloudflare.</li>
+</ul>
+
+<h2>Sauvegardes</h2>
+<p>Une sauvegarde complète est réalisée <strong>chaque nuit</strong>. Elle est chiffrée avant d’être stockée, puis conservée 14 jours.</p>
+<p>Une sauvegarde qui n’a jamais été testée ne vaut pas grand-chose : c’est pourquoi, <strong>chaque semaine</strong>, une restauration complète est essayée automatiquement, puis vérifiée ligne par ligne.</p>
+
+<h2>Signaler un problème</h2>
+<p>Vous pensez avoir trouvé une faille ou un comportement anormal ? Écrivez-nous à <a href="mailto:pleroma.pz@gmail.com?subject=S%C3%A9curit%C3%A9">pleroma.pz@gmail.com</a> en décrivant ce que vous avez constaté. Nous vous répondrons dans les meilleurs délais.</p>
+<p>Merci de ne pas exploiter le problème ni de le rendre public avant qu’il soit corrigé : cela protège les autres membres.</p>
+
+<h2>En cas d’incident</h2>
+<p>Si un incident touchait vos données, nous vous en informerions, ainsi que la CNIL, dans les conditions et délais prévus par la loi.</p>
+
+<div class="box"><p>Pour savoir précisément quelles données nous collectons et comment exercer vos droits, consultez notre <a href="confidentialite.html">politique de confidentialité</a>.</p></div>
+</div></main>
+<footer>
+  <div class="wrap">© 2026 Pleroma · <a href="/">pleroma.trade</a></div>
+</footer>
+
+<div aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-image:url(wm1.svg);background-size:160px 160px;background-repeat:repeat"></div>
+</body>
+</html>

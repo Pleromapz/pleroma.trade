@@ -52,6 +52,15 @@
     });
   }).observe(document.body, {childList: true, subtree: true});
 
+  /* pied de page : lien Sécurité dans la langue de la page */
+  const sec = () => document.querySelectorAll('a[data-sec]').forEach(a => {
+    const en = lang() === 'en', t = en ? 'Security' : 'Sécurité', h = en ? 'security.html' : 'securite.html';
+    if (a.textContent !== t) a.textContent = t;
+    if (a.getAttribute('href') !== h) a.setAttribute('href', h);
+  });
+  sec();
+  new MutationObserver(sec).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+
   window.addEventListener('click', e => {
     if (logged()) return;
     const a = e.target && e.target.closest ? e.target.closest('a[href="#offres"]') : null;
