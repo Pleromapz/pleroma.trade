@@ -15,7 +15,7 @@ fr:{
   'sep':'Séparément', 'nTools':'{n} outil', 'nToolsP':'{n} outils',
   'nudge':'<b>Elite vous revient moins cher</b> et contient tous les outils.', 'nudgeGo':'Passer à Elite',
   'pq':'Vous avez un code promo ?', 'pApply':'Appliquer', 'pPh':'CODE',
-  'pOk':'Code valide : −{p} % sur 3 outils maximum, conservé tant que vous restez abonné.',
+  'pOk':'Code valide : −{p} %, appliqué automatiquement à vos 3 premiers outils cochés, et conservé tant que vous restez abonné.',
   'pPick':'Choisissez jusqu’à <b>3 outils</b> sur lesquels appliquer la réduction :',
   'pBad':'Ce code n’existe pas ou n’est plus valable.', 'pUsed':'Vous avez déjà utilisé ce code sur votre compte.',
   'pAuth':'Connectez-vous pour utiliser un code promo.', 'pLogin':'Se connecter', 'pErr':'Vérification impossible pour le moment. Réessayez dans un instant.',
@@ -41,7 +41,7 @@ en:{
   'sep':'Separately', 'nTools':'{n} tool', 'nToolsP':'{n} tools',
   'nudge':'<b>Elite works out cheaper</b> and includes every tool.', 'nudgeGo':'Switch to Elite',
   'pq':'Have a promo code?', 'pApply':'Apply', 'pPh':'CODE',
-  'pOk':'Valid code: −{p}% on up to 3 tools, kept as long as you stay subscribed.',
+  'pOk':'Valid code: −{p}%, applied automatically to the first 3 tools you ticked, and kept as long as you stay subscribed.',
   'pPick':'Choose up to <b>3 tools</b> to apply the discount to:',
   'pBad':'This code does not exist or is no longer valid.', 'pUsed':'You have already used this code on your account.',
   'pAuth':'Sign in to use a promo code.', 'pLogin':'Sign in', 'pErr':'Cannot check the code right now. Please try again shortly.',
@@ -140,6 +140,9 @@ let st = {tools:['ta'], code:'', pct:null, pt:[], msg:null};
 try{ const x = JSON.parse(sessionStorage.getItem(SELK) || 'null'); if(x && Array.isArray(x.tools)) st = Object.assign(st, x, {msg:null}); }catch(e){}
 const save = () => { try{ sessionStorage.setItem(SELK, JSON.stringify({tools:st.tools, code:st.code, pct:st.pct, pt:st.pt})); }catch(e){} };
 const sel = () => TOOLS.filter(k => st.tools.includes(k));
+/* réduction appliquée automatiquement aux 3 premiers outils cochés (dans l'ordre où ils ont été cochés) */
+const autoPt = () => { st.pt = st.pct ? st.tools.filter(k => TOOLS.includes(k)).slice(0, 3) : []; };
+autoPt();
 const priceT = k => st.pct && st.pt.includes(k) ? Math.round(TP[k] * (100 - st.pct)) / 100 : TP[k];
 const total = () => sel().reduce((x, k) => x + priceT(k), 0);
 const eur = v => { const n = Number(v).toLocaleString(L()==='en' ? 'en-US' : 'fr-FR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2}); return L()==='en' ? '€' + n : n + ' €'; };
@@ -150,7 +153,7 @@ async function applyCode(code){
   st.msg = {k:'', t:'…'}; render();
   let r = null;
   try{ r = window.PleromaPromo ? await window.PleromaPromo(st.code) : null; }catch(e){ r = null; }
-  if(r && r.ok){ st.pct = r.pct; st.pt = sel().slice(0, 3); st.msg = {k:'ok', t:O('pOk').replace('{p}', r.pct)}; }
+  if(r && r.ok){ st.pct = r.pct; autoPt(); st.msg = {k:'ok', t:O('pOk').replace('{p}', r.pct)}; }
   else if(r && r.why === 'auth') st.msg = {k:'ko', t:O('pAuth'), login:true};
   else if(r && r.why === 'used') st.msg = {k:'ko', t:O('pUsed')};
   else if(r) st.msg = {k:'ko', t:O('pBad')};
@@ -176,7 +179,7 @@ function render(){
     const nm = E('span','n', N(k)); if(dis) nm.appendChild(E('span','of-tag','−' + st.pct + ' %'));
     const pr = E('span','p'); if(dis){ pr.append(E('s','',eur(TP[k])), E('em','',eur(priceT(k)))); } else pr.textContent = eur(TP[k]);
     b.append(bx, nm, pr);
-    b.addEventListener('click', () => { st.tools = on ? st.tools.filter(x => x !== k) : st.tools.concat(k); if(on) st.pt = st.pt.filter(x => x !== k); save(); render(); });
+    b.addEventListener('click', () => { st.tools = on ? st.tools.filter(x => x !== k) : st.tools.concat(k); autoPt(); save(); render(); });
     tl.appendChild(b);
   });
   c.appendChild(tl);
@@ -190,14 +193,6 @@ function render(){
   const ms = E('div','of-pmsg' + (st.msg && st.msg.k ? ' ' + st.msg.k : ''), st.msg ? st.msg.t : '');
   if(st.msg && st.msg.login){ const lg = E('button','',O('pLogin')); lg.type = 'button'; lg.addEventListener('click', () => { if(window.PleromaLogin) window.PleromaLogin(); }); ms.appendChild(lg); }
   pm.appendChild(ms);
-  if(st.pct){
-    const pk = E('div','of-pick'); pk.innerHTML = O('pPick');
-    const ch = E('div','of-chips');
-    TOOLS.forEach(k => { const b = E('button','of-chip' + (st.pt.includes(k) ? ' on' : ''), N(k)); b.type = 'button';
-      b.disabled = !st.tools.includes(k) || (!st.pt.includes(k) && st.pt.length >= 3);
-      b.addEventListener('click', () => { st.pt = st.pt.includes(k) ? st.pt.filter(x => x !== k) : st.pt.concat(k); save(); render(); }); ch.appendChild(b); });
-    pk.appendChild(ch); pm.appendChild(pk);
-  }
   c.appendChild(pm);
   if(sel().length && t0 >= ELITE){ const nd = E('div','of-nudge'); const tx = E('span'); tx.innerHTML = O('nudge'); const b = E('button','',O('nudgeGo')); b.type = 'button';
     b.addEventListener('click', () => { const el = grid.querySelector('.of-plan.top'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }); nd.append(tx, b); c.appendChild(nd); }
@@ -205,7 +200,6 @@ function render(){
   if(k){ const sm = E('div','of-sum'); sm.append(E('span','',(k > 1 ? O('nToolsP') : O('nTools')).replace('{n}', k)), E('b','',eur(t0) + O('month'))); c.appendChild(sm); }
   const bt = E('button','btn', k ? O('subCu').replace('{v}', eur(t0)) : O('pickOne')); bt.type = 'button'; bt.disabled = !k;
   bt.addEventListener('click', () => {
-    if(st.pct && !st.pt.length){ st.msg = {k:'ko', t:O('pNone')}; return render(); }
     go('custom', {tools: sel(), promo: st.pct ? st.code : null, pct: st.pct, promoTools: st.pct ? st.pt : []});
   });
   c.appendChild(bt); grid.appendChild(c);
