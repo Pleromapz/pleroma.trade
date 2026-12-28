@@ -243,9 +243,27 @@ function lazyMedia(media, a){
 }
 
 /* ----- affichage ----- */
+/* changement de filtre : on reste à la même date au lieu de remonter en haut de la liste */
+function keepPlace(redraw){
+  const bar = document.querySelector('#vipBox .vip-hist'), top = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+  const cards = [...document.querySelectorAll('#vipBox article.an[data-id]')];
+  const ref = cards.find(c => c.getBoundingClientRect().bottom > top + 10);
+  const wasTop = !ref || window.scrollY < 40;
+  const off = ref ? ref.getBoundingClientRect().top : 0, id = ref && ref.dataset.id, t = ref ? Date.parse(ref.dataset.t) : 0;
+  const y0 = window.scrollY;
+  redraw();
+  if(wasTop) return;
+  const now = [...document.querySelectorAll('#vipBox article.an[data-id]')];
+  if(!now.length){ window.scrollTo(0, Math.min(y0, document.documentElement.scrollHeight)); return; }
+  /* même analyse si elle est encore là, sinon la plus proche dans le temps (liste du plus récent au plus ancien) */
+  let tg = now.find(c => c.dataset.id === id);
+  if(!tg) tg = now.find(c => Date.parse(c.dataset.t) <= t) || now[now.length - 1];
+  const bar2 = document.querySelector('#vipBox .vip-hist'), top2 = bar2 ? bar2.offsetHeight + 76 + 12 : 0;
+  window.scrollTo(0, window.scrollY + tg.getBoundingClientRect().top - Math.max(off, top2));
+}
 function card(a){
   /* Présentation neutre : pas de validé / invalidé, seulement En cours ou Terminée */
-  const c = vEl('article','an');
+  const c = vEl('article','an'); c.dataset.id = a.id; c.dataset.t = a.created_at || '';
   /* Les visuels sont chargés à part, seulement quand la carte arrive à l'écran : la liste s'affiche tout de suite */
   const media = vEl('div','an-media ph');
   c.appendChild(media);
@@ -279,7 +297,7 @@ function assetBar(all, f, redraw){
   [['all',V('vip.allA'),zc(all)]].concat(ASSETS.map(([k,,,fr,en])=>[k,(L()==='en'?en:fr)+' ('+k+')',zc(all.filter(a=>assetOf(a)===k))])).forEach(([k,lbl,c])=>{
     const b = vEl('button', (k===f.a?'on':'') + (c?'':' zero')); b.type='button';
     b.appendChild(document.createTextNode(lbl)); b.appendChild(vEl('b','', String(c)));
-    b.addEventListener('click', ()=>{ f.a=k; redraw(); });
+    b.addEventListener('click', ()=>{ f.a=k; keepPlace(redraw); });
     fa.appendChild(b);
   });
   return fa;
@@ -355,7 +373,7 @@ function periodBar(f, redraw){
   const seg = vEl('div','vp-seg'); seg.appendChild(vEl('span','vp-l', V('per.by')));
   [['week','per.week'],['month','per.month'],['day','per.day']].forEach(([k,t])=>{
     const b = vEl('button', !f.d && f.g===k ? 'on' : '', V(t)); b.type='button';
-    b.addEventListener('click', ()=>{ f.g=k; f.d=''; redraw(); });
+    b.addEventListener('click', ()=>{ f.g=k; f.d=''; keepPlace(redraw); });
     seg.appendChild(b);
   });
   bar.appendChild(seg);
@@ -363,12 +381,12 @@ function periodBar(f, redraw){
   dw.appendChild(vEl('span','vp-l', V('per.date')));
   const inp = vEl('input'); inp.type='date'; inp.value = f.d || '';
   /* On n'applique la date qu'une fois l'année complète (sinon la saisie de l'année est interrompue à chaque chiffre) */
-  const apply = () => { const v = inp.value; if(v === f.d) return; if(v && +v.slice(0,4) < 2000) return; f.d = v; redraw(); };
+  const apply = () => { const v = inp.value; if(v === f.d) return; if(v && +v.slice(0,4) < 2000) return; f.d = v; keepPlace(redraw); };
   inp.addEventListener('change', apply);
   inp.addEventListener('blur', apply);
   inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); apply(); } });
   dw.appendChild(inp);
-  if(f.d){ const x = vEl('button','vp-x','×'); x.type='button'; x.setAttribute('aria-label', V('per.clear')); x.addEventListener('click', e=>{ e.preventDefault(); f.d=''; redraw(); }); dw.appendChild(x); }
+  if(f.d){ const x = vEl('button','vp-x','×'); x.type='button'; x.setAttribute('aria-label', V('per.clear')); x.addEventListener('click', e=>{ e.preventDefault(); f.d=''; keepPlace(redraw); }); dw.appendChild(x); }
   bar.appendChild(dw);
   return bar;
 }
