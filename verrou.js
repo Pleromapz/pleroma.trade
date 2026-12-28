@@ -52,6 +52,58 @@
     });
   }).observe(document.body, {childList: true, subtree: true});
 
+  /* « Nous contacter » : menu du compte (ordinateur) et menu principal (téléphone) */
+  const MAIL = 'pleroma.pz' + '@' + 'gmail.com';
+  const CT = {
+    fr: { m: 'Nous contacter', t: 'Nous contacter', p: 'Une question, quelle qu’elle soit ? Écrivez-nous : nous vous répondons dans les meilleurs délais.', c: 'Copier l’adresse', ok: 'Adresse copiée', x: 'Fermer' },
+    en: { m: 'Contact us', t: 'Contact us', p: 'Any question at all? Write to us: we will get back to you as soon as possible.', c: 'Copy address', ok: 'Address copied', x: 'Close' }
+  };
+  const ICM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+  if (!document.getElementById('ct-css')) { const st = E('style'); st.id = 'ct-css';
+    st.textContent = '.links .ct-m{display:none}@media (max-width:980px){.links.open .ct-m{display:block}}.ct-mail{display:block;text-align:center;font:500 18px Inter,sans-serif;color:var(--violet-2,#b07cf0);text-decoration:none;border:1px solid rgba(148,70,224,.55);border-radius:12px;padding:14px;margin:6px 0 12px;word-break:break-all}.ct-mail:hover{background:rgba(148,70,224,.12)}.ct-copy{display:block;margin:0 auto;background:none;border:1px solid var(--line2,#2a2e3e);border-radius:999px;color:var(--muted,#a3a6b2);font:500 13.5px Inter,sans-serif;padding:8px 16px;cursor:pointer}.ct-copy:hover{color:var(--text,#e8e8ec)}';
+    document.head.appendChild(st); }
+  function contact() {
+    const t = CT[lang()];
+    document.querySelectorAll('.acc-ov').forEach(o => o.remove());
+    const ov = E('div', 'acc-ov'), box = E('div', 'acc-box');
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t.t);
+    const x = E('button', 'acc-x', '×'); x.type = 'button'; x.setAttribute('aria-label', t.x);
+    const esc = e => { if (e.key === 'Escape') close(); };
+    function close() { ov.remove(); document.removeEventListener('keydown', esc); }
+    x.addEventListener('click', close); ov.addEventListener('click', e => { if (e.target === ov) close(); }); document.addEventListener('keydown', esc);
+    const a = E('a', 'ct-mail', MAIL); a.href = 'mailto:' + MAIL;
+    const c = E('button', 'ct-copy', t.c); c.type = 'button';
+    c.addEventListener('click', () => { try { navigator.clipboard.writeText(MAIL).then(() => { c.textContent = t.ok; }); } catch (e) {} });
+    box.append(x, E('h3', '', t.t), E('p', '', t.p), a, c); ov.appendChild(box); document.body.appendChild(ov); a.focus();
+  }
+  const ctLabel = el => { const s = el.querySelector('span') || el; const m = CT[lang()].m; if (s.textContent !== m) s.textContent = m; };
+  function ctDD(dd) {
+    let b = dd.querySelector('[data-ct]');
+    if (!b) { b = E('button'); b.type = 'button'; b.dataset.ct = '1'; b.setAttribute('role', 'menuitem'); b.innerHTML = ICM; b.appendChild(E('span'));
+      b.addEventListener('click', () => { dd.classList.remove('open'); const mb = document.querySelector('.acc-mb'); if (mb) mb.setAttribute('aria-expanded', 'false'); contact(); }); }
+    ctLabel(b);
+    const hr = dd.querySelector('hr');
+    if (hr) { if (b.nextElementSibling !== hr) hr.before(b); } else if (!b.isConnected) dd.appendChild(b);
+  }
+  function ctLinks(links) {
+    let a = links.querySelector('.ct-m');
+    if (!a) { a = E('a', 'ct-m'); a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); links.classList.remove('open'); const bg = document.getElementById('burger'); if (bg) bg.setAttribute('aria-expanded', 'false'); contact(); }); }
+    ctLabel(a);
+    const out = links.querySelector('.acc-m[data-k="out"]');
+    if (out && out.classList.contains('on')) { if (a.nextElementSibling !== out) out.before(a); }
+    else if (links.lastElementChild !== a) links.appendChild(a);
+  }
+  let ddSeen = null;
+  const ctAll = () => {
+    const links = document.getElementById('links'); if (links) ctLinks(links);
+    const dd = document.querySelector('.acc-dd');
+    if (dd) { if (dd !== ddSeen) { ddSeen = dd; new MutationObserver(() => ctDD(dd)).observe(dd, {childList: true}); } ctDD(dd); }
+  };
+  ctAll();
+  { const links = document.getElementById('links'); if (links) new MutationObserver(ctAll).observe(links, {childList: true, subtree: true, attributes: true, attributeFilter: ['class']}); }
+  new MutationObserver(() => { if (document.querySelector('.acc-dd') !== ddSeen) ctAll(); }).observe(document.body, {childList: true});
+  new MutationObserver(ctAll).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+
   /* pied de page : lien Sécurité dans la langue de la page */
   const sec = () => document.querySelectorAll('a[data-sec]').forEach(a => {
     const en = lang() === 'en', t = en ? 'Security' : 'Sécurité', h = en ? 'security.html' : 'securite.html';
