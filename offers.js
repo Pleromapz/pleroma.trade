@@ -13,7 +13,7 @@ fr:{
   'cuD':'Choisissez uniquement les outils qui vous intéressent.',
   'eliD':'Tous nos outils réunis : analyses, lecture macroéconomique, Gamma exposure et RORO Index.',
   'sep':'Séparément', 'nTools':'{n} outil', 'nToolsP':'{n} outils',
-  'nudge':'<b>Elite vous revient moins cher</b> et contient tous les outils.', 'nudgeGo':'Passer à Elite',
+  'nudge':'<b>Elite vous revient moins cher</b> et contient tous les outils pour 99 €/mois.', 'nudgeGo':'Passer à Elite',
   'pq':'Vous avez un code promo ?', 'pApply':'Appliquer', 'pPh':'CODE',
   'pOk':'Code valide : −{p} %, appliqué automatiquement à vos 3 premiers outils cochés, et conservé tant que vous restez abonné.',
   'pPick':'Choisissez jusqu’à <b>3 outils</b> sur lesquels appliquer la réduction :',
@@ -39,7 +39,7 @@ en:{
   'cuD':'Pick only the tools you are interested in.',
   'eliD':'All our tools together: analyses, macro reading, Gamma exposure and RORO Index.',
   'sep':'Separately', 'nTools':'{n} tool', 'nToolsP':'{n} tools',
-  'nudge':'<b>Elite works out cheaper</b> and includes every tool.', 'nudgeGo':'Switch to Elite',
+  'nudge':'<b>Elite works out cheaper</b> and includes every tool for €99/month.', 'nudgeGo':'Switch to Elite',
   'pq':'Have a promo code?', 'pApply':'Apply', 'pPh':'CODE',
   'pOk':'Valid code: −{p}%, applied automatically to the first 3 tools you ticked, and kept as long as you stay subscribed.',
   'pPick':'Choose up to <b>3 tools</b> to apply the discount to:',
@@ -136,9 +136,10 @@ function patchTexts(){
 
 const box = document.getElementById('offersBox');
 /* sélection Custom, gardée le temps d'une connexion */
-let st = {tools:['ta'], code:'', pct:null, pt:[], msg:null};
-try{ const x = JSON.parse(sessionStorage.getItem(SELK) || 'null'); if(x && Array.isArray(x.tools)) st = Object.assign(st, x, {msg:null}); }catch(e){}
-const save = () => { try{ sessionStorage.setItem(SELK, JSON.stringify({tools:st.tools, code:st.code, pct:st.pct, pt:st.pt})); }catch(e){} };
+let st = {tools:[], code:'', pct:null, pt:[], msg:null};   /* aucun outil coché à l'arrivée */
+/* sélection gardée seulement le temps d'une connexion Google (15 min) ; sinon la page s'ouvre sans outil coché */
+try{ const x = JSON.parse(sessionStorage.getItem(SELK) || 'null'); if(x && Array.isArray(x.tools) && x.at && Date.now() - x.at < 15 * 60000) st = Object.assign(st, x, {msg:null}); }catch(e){}
+const save = () => { try{ sessionStorage.setItem(SELK, JSON.stringify({tools:st.tools, code:st.code, pct:st.pct, pt:st.pt, at:Date.now()})); }catch(e){} };
 const sel = () => TOOLS.filter(k => st.tools.includes(k));
 /* réduction appliquée automatiquement aux 3 premiers outils cochés (dans l'ordre où ils ont été cochés) */
 const autoPt = () => { st.pt = st.pct ? st.tools.filter(k => TOOLS.includes(k)).slice(0, 3) : []; };
@@ -195,7 +196,7 @@ function render(){
   pm.appendChild(ms);
   c.appendChild(pm);
   if(sel().length && t0 >= ELITE){ const nd = E('div','of-nudge'); const tx = E('span'); tx.innerHTML = O('nudge'); const b = E('button','',O('nudgeGo')); b.type = 'button';
-    b.addEventListener('click', () => { const el = grid.querySelector('.of-plan.top'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }); nd.append(tx, b); c.appendChild(nd); }
+    b.addEventListener('click', () => go('elite'));   /* même chose que « Souscrire » sur Elite */ nd.append(tx, b); c.appendChild(nd); }
   const k = sel().length;
   if(k){ const sm = E('div','of-sum'); sm.append(E('span','',(k > 1 ? O('nToolsP') : O('nTools')).replace('{n}', k)), E('b','',eur(t0) + O('month'))); c.appendChild(sm); }
   const bt = E('button','btn', k ? O('subCu').replace('{v}', eur(t0)) : O('pickOne')); bt.type = 'button'; bt.disabled = !k;
