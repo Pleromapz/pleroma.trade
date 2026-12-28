@@ -102,7 +102,7 @@ window.PleromaGlobe = (() => {
   function mount(rows, lang, opts) {
     opts = opts || {};
     const L = lang === 'en' ? 'en' : 'fr', t = T[L], loc = L === 'en' ? 'en-GB' : 'fr-FR', locked = !!opts.locked;
-    if (!document.getElementById('pbg-css')) { const x = E('link'); x.id = 'pbg-css'; x.rel = 'stylesheet'; x.href = 'bc-globe.css?v=2'; document.head.appendChild(x); }
+    if (!document.getElementById('pbg-css')) { const x = E('link'); x.id = 'pbg-css'; x.rel = 'stylesheet'; x.href = 'bc-globe.css?v=3'; document.head.appendChild(x); }
     const tx = o => o == null ? '' : typeof o === 'string' ? o : (o[L] != null && o[L] !== '' ? o[L] : (o.fr != null ? o.fr : ''));
     const txa = o => !o ? [] : Array.isArray(o) ? o : (o[L] && o[L].length ? o[L] : (o.fr || []));
     const byRow = {}; (rows || []).forEach(r => { if (r && r.id && META[r.id]) byRow[r.id] = r; });
@@ -332,8 +332,6 @@ window.PleromaGlobe = (() => {
       const rx = M.w * sc * 1.25, ry = rx * se;
       let g = ctx.createLinearGradient(0, by, 0, by - M.h * sc * 1.15); g.addColorStop(0, 'rgba(124,255,160,.16)'); g.addColorStop(1, 'rgba(124,255,160,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(bx - rx, by); ctx.lineTo(bx - rx * .75, by - M.h * sc * 1.15); ctx.lineTo(bx + rx * .75, by - M.h * sc * 1.15); ctx.lineTo(bx + rx, by); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = 'rgba(124,255,160,.55)'; ctx.lineWidth = 1; ctx.setLineDash([4, 5]); ctx.lineDashOffset = -tt * 20;
-      ctx.beginPath(); ctx.ellipse(bx, by, rx, ry, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(bx, by, rx * .7, ry * .7, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
       /* bâtiment en fil de fer, qui se construit de bas en haut */
       /* faces translucides (volume) */
       ctx.fillStyle = `rgba(124,255,160,${.045 * fl})`;
