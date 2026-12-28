@@ -150,3 +150,6 @@
 .pbg .side{transition:opacity .7s ease .15s,transform .7s cubic-bezier(.2,.8,.2,1) .15s}
 .pbg .fic{transition-delay:.2s}.pbg .tick{transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){.pbg *,.pbg *::before,.pbg *::after{animation:none!important;transition:none!important}}
+
+/* fond sans quadrillage */
+.pbg .grd{display:none}
