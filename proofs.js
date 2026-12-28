@@ -65,7 +65,7 @@ if(typeof I18N !== 'undefined'){ ['fr','en'].forEach(l=>{ I18N[l]['proofs.title'
 .pf-card .zm{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:9px;background:rgba(10,11,16,.7);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;opacity:0;transition:opacity .2s}
 .pf-card:hover .zm{opacity:1}
 .pf-card .zm svg{width:17px;height:17px}
-.pf-card .bot{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(180deg,rgba(5,6,10,0),rgba(5,6,10,.92));display:flex;align-items:baseline;gap:8px}
+.pf-card .bot{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(180deg,rgba(5,6,10,0),rgba(5,6,10,.92));display:flex;align-items:baseline;justify-content:flex-end;gap:8px}   /* amplitude en bas à droite */
 .pf-card .bot b{font:300 30px/1 var(--display);color:#7CFFA0;text-shadow:0 0 22px rgba(124,255,160,.35)}
 .pf-card.big .bot b{font-size:44px}
 .pf-card .bot span{font-size:13px;color:#cfd2dc}

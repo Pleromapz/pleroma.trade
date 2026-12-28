@@ -260,3 +260,9 @@ footer .brand svg.mark{padding:14px;margin:-14px}
 
 /* page « Analyses techniques » : pas de bandeau « Comment lire nos visuels ? » sur l’écran de choix (il reste dans En cours et Historique) */
 #p-vip.ta-choice .tuto-cta{display:none!important}
+
+/* historique : amplitude max en ticks, en bas à droite du visuel */
+.an-media .an-amp{position:absolute;right:0;bottom:0;z-index:2;padding:30px 14px 10px 40px;background:linear-gradient(200deg,rgba(5,6,10,0),rgba(5,6,10,.9) 60%);display:flex;align-items:baseline;gap:7px;pointer-events:none;border-bottom-right-radius:inherit}
+.an-media .an-amp b{font:300 26px/1 var(--display);color:#7CFFA0;text-shadow:0 0 20px rgba(124,255,160,.35)}
+.an-media .an-amp span{font-size:12.5px;color:#cfd2dc}
+.an-media.ann .an-amp{display:none}   /* visuel de l’annonce : pas d’amplitude */
