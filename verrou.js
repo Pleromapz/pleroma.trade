@@ -76,19 +76,74 @@
     c.addEventListener('click', () => { try { navigator.clipboard.writeText(MAIL).then(() => { c.textContent = t.ok; }); } catch (e) {} });
     box.append(x, E('h3', '', t.t), E('p', '', t.p), a, c); ov.appendChild(box); document.body.appendChild(ov); a.focus();
   }
+  /* « Codes promo actifs » : codes publiés depuis la tour (message important), à copier en un clic */
+  const PR = {
+    fr: { m: 'Codes promo actifs', p: 'Utilisez un code au moment de souscrire à l’offre Custom : la réduction s’applique sur 1 à 3 outils de votre choix, et vous la gardez tant que votre abonnement reste actif. Un code s’utilise une seule fois par compte.', none: 'Aucun code promo en ce moment. Revenez bientôt !', until: 'Jusqu’au {d}', noEnd: 'Sans date de fin', copy: 'Copier', ok: 'Copié', go: 'Voir les offres', load: 'Chargement…', err: 'Impossible de charger les codes pour le moment.' },
+    en: { m: 'Active promo codes', p: 'Use a code when subscribing to the Custom plan: the discount applies to 1 to 3 tools of your choice, and you keep it as long as your subscription stays active. Each code can be used once per account.', none: 'No promo code right now. Check back soon!', until: 'Until {d}', noEnd: 'No end date', copy: 'Copy', ok: 'Copied', go: 'See the plans', load: 'Loading…', err: 'Cannot load the codes right now.' }
+  };
+  const ICP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M9.5 14.5l5-5"/></svg>';
+  { const st = E('style');
+    st.textContent = '.links .pr-m{display:none}@media (max-width:980px){.links.open .pr-m{display:block}}'
+      + '.pr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(148,70,224,.55);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:rgba(148,70,224,.08)}'
+      + '.pr-row b{display:block;font:600 17px "IBM Plex Mono",monospace;letter-spacing:.06em;color:#fff}.pr-row small{display:block;color:var(--muted,#a3a6b2);font-size:12.5px;margin-top:2px}'
+      + '.pr-row .pc{font:600 13px Inter,sans-serif;color:#7CFFA0;border:1px solid rgba(124,255,160,.5);border-radius:6px;padding:2px 8px;margin-right:6px}'
+      + '.pr-row button{flex:none;background:var(--violet,#9446e0);border:0;border-radius:10px;color:#fff;font:600 13.5px Inter,sans-serif;padding:9px 14px;cursor:pointer}'
+      + '.pr-go{display:block;width:100%;margin-top:6px;background:none;border:1px solid var(--line2,#2a2e3e);border-radius:10px;color:var(--text,#e8e8ec);font:500 14px Inter,sans-serif;padding:11px;cursor:pointer}';
+    document.head.appendChild(st); }
+  async function promos() {
+    const t = PR[lang()];
+    document.querySelectorAll('.acc-ov').forEach(o => o.remove());
+    const ov = E('div', 'acc-ov'), box = E('div', 'acc-box');
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t.m);
+    const x = E('button', 'acc-x', '×'); x.type = 'button'; x.setAttribute('aria-label', CT[lang()].x);
+    const esc = e => { if (e.key === 'Escape') close(); };
+    function close() { ov.remove(); document.removeEventListener('keydown', esc); }
+    x.addEventListener('click', close); ov.addEventListener('click', e => { if (e.target === ov) close(); }); document.addEventListener('keydown', esc);
+    const list = E('div', '', t.load);
+    const go = E('button', 'pr-go', t.go); go.type = 'button'; go.addEventListener('click', () => { close(); location.hash = 'offres'; });
+    box.append(x, E('h3', '', t.m), E('p', '', t.p), list, go); ov.appendChild(box); document.body.appendChild(ov);
+    let rows = null;
+    try {
+      const r = await fetch(window.PLEROMA_URL + '/rest/v1/rpc/public_promos', {method: 'POST', headers: {apikey: window.PLEROMA_KEY, 'Content-Type': 'application/json'}, body: '{}'});
+      rows = r.ok ? await r.json() : null;
+    } catch (e) { rows = null; }
+    list.textContent = '';
+    if (!Array.isArray(rows)) { list.appendChild(E('p', '', t.err)); return; }
+    if (!rows.length) { list.appendChild(E('p', '', t.none)); return; }
+    rows.forEach(c => {
+      const row = E('div', 'pr-row'), l = E('div');
+      l.appendChild(E('b', '', c.code));
+      const sm = E('small'); sm.appendChild(E('span', 'pc', '−' + c.pct + ' %'));
+      sm.appendChild(document.createTextNode(c.ends_at ? t.until.replace('{d}', new Date(c.ends_at).toLocaleString(lang() === 'en' ? 'en-GB' : 'fr-FR', {timeZone: 'Europe/Paris', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})) : t.noEnd));
+      l.appendChild(sm);
+      const b = E('button', '', t.copy); b.type = 'button';
+      b.addEventListener('click', () => { const done = () => { b.textContent = t.ok; setTimeout(() => { b.textContent = t.copy; }, 1800); };
+        try { navigator.clipboard.writeText(c.code).then(done, () => {}); } catch (e) {}
+        try { sessionStorage.setItem('pleroma-promo-copied', c.code); } catch (e) {} });
+      row.append(l, b); list.appendChild(row);
+    });
+  }
   const ctLabel = el => { const s = el.querySelector('span') || el; const m = CT[lang()].m; if (s.textContent !== m) s.textContent = m; };
   function ctDD(dd) {
     let b = dd.querySelector('[data-ct]');
     if (!b) { b = E('button'); b.type = 'button'; b.dataset.ct = '1'; b.setAttribute('role', 'menuitem'); b.innerHTML = ICM; b.appendChild(E('span'));
       b.addEventListener('click', () => { dd.classList.remove('open'); const mb = document.querySelector('.acc-mb'); if (mb) mb.setAttribute('aria-expanded', 'false'); contact(); }); }
     ctLabel(b);
+    let pb = dd.querySelector('[data-pr]');
+    if (!pb) { pb = E('button'); pb.type = 'button'; pb.dataset.pr = '1'; pb.setAttribute('role', 'menuitem'); pb.innerHTML = ICP; pb.appendChild(E('span'));
+      pb.addEventListener('click', () => { dd.classList.remove('open'); const mb = document.querySelector('.acc-mb'); if (mb) mb.setAttribute('aria-expanded', 'false'); promos(); }); }
+    { const sp = pb.querySelector('span'); if (sp.textContent !== PR[lang()].m) sp.textContent = PR[lang()].m; }
     const hr = dd.querySelector('hr');
-    if (hr) { if (b.nextElementSibling !== hr) hr.before(b); } else if (!b.isConnected) dd.appendChild(b);
+    if (hr) { if (b.nextElementSibling !== hr) hr.before(b); if (pb.nextElementSibling !== b) b.before(pb); } else if (!b.isConnected) { dd.appendChild(pb); dd.appendChild(b); }
   }
   function ctLinks(links) {
     let a = links.querySelector('.ct-m');
     if (!a) { a = E('a', 'ct-m'); a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); links.classList.remove('open'); const bg = document.getElementById('burger'); if (bg) bg.setAttribute('aria-expanded', 'false'); contact(); }); }
     ctLabel(a);
+    let pa = links.querySelector('.pr-m');
+    if (!pa) { pa = E('a', 'pr-m'); pa.href = '#'; pa.addEventListener('click', e => { e.preventDefault(); links.classList.remove('open'); const bg = document.getElementById('burger'); if (bg) bg.setAttribute('aria-expanded', 'false'); promos(); }); }
+    if (pa.textContent !== PR[lang()].m) pa.textContent = PR[lang()].m;
+    if (pa.nextElementSibling !== a) a.before(pa);
     const out = links.querySelector('.acc-m[data-k="out"]');
     if (out && out.classList.contains('on')) { if (a.nextElementSibling !== out) out.before(a); }
     else if (links.lastElementChild !== a) links.appendChild(a);
@@ -138,11 +193,12 @@
       document.addEventListener('keydown', e => { if (e.key === 'Escape') oclose(); });
       window.addEventListener('resize', oclose); window.addEventListener('hashchange', oclose); }
     odd.textContent = '';
-    const it = (k, lbl, fn) => { const b = E('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.innerHTML = k === 'ct' ? ICM : IO[k]; b.appendChild(E('span', '', lbl));
+    const it = (k, lbl, fn) => { const b = E('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.innerHTML = k === 'ct' ? ICM : k === 'pr' ? ICP : IO[k]; b.appendChild(E('span', '', lbl));
       if (fn) b.addEventListener('click', () => { oclose(); fn(); });
       else { b.disabled = true; b.title = t.need; b.setAttribute('aria-disabled', 'true'); b.insertAdjacentHTML('beforeend', IO.lock); b.lastElementChild.setAttribute('class', 'lk'); }
       odd.appendChild(b); };
     it('in', t.in, () => { const a = document.getElementById('authBtn'); if (a) a.click(); else if (window.PleromaAuth) window.PleromaAuth.signIn(); });
+    it('pr', PR[lang()].m, promos);
     it('ct', CT[lang()].m, contact);
     odd.appendChild(E('hr'));
     it('member', t.member); it('sub', t.sub); it('notif', t.notif); it('msg', t.msg);

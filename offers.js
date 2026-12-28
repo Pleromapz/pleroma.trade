@@ -182,7 +182,8 @@ function render(){
   c.appendChild(tl);
   /* code promo */
   const pm = E('div','of-promo'); const lb = E('label','',O('pq')); lb.htmlFor = 'ofCode'; pm.appendChild(lb);
-  const row = E('div','of-prow'); const inp = E('input'); inp.id = 'ofCode'; inp.placeholder = O('pPh'); inp.autocomplete = 'off'; inp.spellcheck = false; inp.maxLength = 30; inp.value = keepCode != null ? keepCode : st.code;
+  const row = E('div','of-prow'); const inp = E('input'); inp.id = 'ofCode'; inp.placeholder = O('pPh'); inp.autocomplete = 'off'; inp.spellcheck = false; inp.maxLength = 30; let cp0 = ''; try{ cp0 = sessionStorage.getItem('pleroma-promo-copied') || ''; }catch(e){}
+  inp.value = keepCode != null ? keepCode : (st.code || cp0);   /* code copié depuis « Codes promo actifs » : prérempli */
   const ap = E('button','',O('pApply')); ap.type = 'button'; ap.addEventListener('click', () => applyCode(inp.value));
   inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); applyCode(inp.value); } });
   row.append(inp, ap); pm.appendChild(row);
