@@ -266,3 +266,11 @@ footer .brand svg.mark{padding:14px;margin:-14px}
 .an-media .an-amp b{font:300 26px/1 var(--display);color:#7CFFA0;text-shadow:0 0 20px rgba(124,255,160,.35)}
 .an-media .an-amp span{font-size:12.5px;color:#cfd2dc}
 .an-media.ann .an-amp{display:none}   /* visuel de l’annonce : pas d’amplitude */
+
+/* visuel agrandi : l'amplitude max reste visible, en bas à droite de l'image */
+#lightbox .lbw{position:relative;display:inline-block;line-height:0}
+#lightbox .lbw img{display:block;max-width:calc(100vw - 60px);max-height:calc(100vh - 60px)}
+#lightbox .an-amp{position:absolute;right:1px;bottom:1px;z-index:2;padding:34px 18px 12px 48px;background:linear-gradient(200deg,rgba(5,6,10,0),rgba(5,6,10,.9) 60%);display:flex;align-items:baseline;gap:8px;pointer-events:none;border-bottom-right-radius:8px;line-height:1}
+#lightbox .an-amp[hidden]{display:none}
+#lightbox .an-amp b{font:300 34px/1 var(--display);color:#7CFFA0;text-shadow:0 0 22px rgba(124,255,160,.35)}
+#lightbox .an-amp span{font-size:14px;color:#cfd2dc}
