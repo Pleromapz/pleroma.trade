@@ -35,7 +35,7 @@ const fmt = v => Math.round(+v).toLocaleString(L()==='en' ? 'en-US' : 'fr-FR');
 if(typeof I18N !== 'undefined'){ ['fr','en'].forEach(l=>{ I18N[l]['proofs.title'] = PT[l].title; I18N[l]['proofs.lead'] = PT[l].lead; }); if(typeof apply === 'function') apply(); }
 
 { const st = document.createElement('style'); st.textContent = `
-.pf-free{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:22px 24px;margin:0 0 40px;border:1px solid rgba(148,70,224,.85);border-radius:16px;
+.pf-free{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:22px 24px;margin:28px 0 0;border:1px solid rgba(148,70,224,.85);border-radius:16px;
   background:radial-gradient(120% 160% at 0% 0%,rgba(148,70,224,.28),rgba(148,70,224,.06) 55%),var(--bg2);box-shadow:0 0 0 1px rgba(148,70,224,.4),0 10px 40px -12px rgba(148,70,224,.6);
   color:var(--text);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .pf-free:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(148,70,224,.6),0 16px 50px -12px rgba(148,70,224,.75)}
@@ -166,9 +166,8 @@ function freeBanner(){
 function render(){
   if(!box) return;
   box.textContent = '';
-  box.appendChild(freeBanner());
-  if(failed){ box.appendChild(E('div','pf-msg', P('err'))); return; }
-  if(!rows){ box.appendChild(E('div','pf-msg', P('load'))); return; }
+  if(failed){ box.appendChild(E('div','pf-msg', P('err'))); box.appendChild(freeBanner()); return; }
+  if(!rows){ box.appendChild(E('div','pf-msg', P('load'))); box.appendChild(freeBanner()); return; }
   const hd = E('div','pf-hd'); hd.appendChild(E('h3','', P('last'))); const au = E('span'); au.appendChild(E('i')); au.appendChild(document.createTextNode(P('auto'))); hd.appendChild(au); box.appendChild(hd);
   const grid = E('div','pf-grid'); box.appendChild(grid);
   rows.forEach((a, i) => grid.appendChild(card(a, i === 0)));
@@ -179,6 +178,7 @@ function render(){
   inn.appendChild(E('h4','', lockTxt()));
   inn.appendChild(E('p','', P('lockP')));
   const lb = E('span','btn', P('lockGo') + ' →'); inn.appendChild(lb); lk.appendChild(inn); box.appendChild(lk);
+  box.appendChild(freeBanner());   /* bandeau sous les captures */
   paint(); loadImgs();
 }
 function show(){ if(location.hash !== '#preuves') return; render(); load(); }
