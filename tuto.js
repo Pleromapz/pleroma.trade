@@ -161,10 +161,7 @@ if (cta) {
 .tuto-cta .go::after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin:0 0 0 4px}`;
   document.head.appendChild(st);
   const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  const loadImg = l => new Promise(ok => {
-    if (window.PLEROMA_TUTO_IMG && window.PLEROMA_TUTO_IMG[l]) return ok(window.PLEROMA_TUTO_IMG[l]);
-    const s = document.createElement('script'); s.src = 'tuto-img-' + l + '.js?v=1'; s.onload = () => ok((window.PLEROMA_TUTO_IMG || {})[l] || ''); s.onerror = () => ok(''); document.head.appendChild(s);
-  });
+  const loadImg = l => Promise.resolve('tuto-exemple-' + l + '.webp?v=1');   /* vrai visuel S&P500, FR ou EN */
   let ov = null;
   const close = () => { if (!ov) return; ov.remove(); ov = null; document.documentElement.style.overflow = ''; document.removeEventListener('keydown', esc); cta.focus(); };
   const esc = e => { if (e.key === 'Escape') close(); };
