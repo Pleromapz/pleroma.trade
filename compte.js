@@ -7,7 +7,7 @@
 const SB_URL = window.PLEROMA_URL;   /* adresse du projet, définie dans config.js */
 const SB_KEY = window.PLEROMA_KEY;   /* clé publique du projet, définie dans config.js */
 const TOKEN_KEY = window.PLEROMA_SESSION;   /* nom de la session enregistrée, défini dans config.js */
-const CGV_VERSION = 'v10-2026-12-28';
+const CGV_VERSION = 'v11-2026-12-29';
 const PLAN_NAME = {essential: 'Essential', elite: 'Elite', custom: 'Custom', private: 'Accès privé'};
 /* formules : Elite (tous les outils) ou Custom (outil par outil) ; prix mensuels TTC */
 const TOOLS = ['ta', 'mc', 'gx', 'ro'];
@@ -49,7 +49,7 @@ fr: {
   payOkT: 'Paiement reçu', payOk: 'Activation de votre abonnement…', payDone: 'Votre abonnement {p} est actif. La confirmation de commande vous est envoyée par e-mail.', payWait: 'Votre paiement est bien reçu. L’activation peut prendre une minute : rouvrez « Abonnement » dans un instant.',
   payCanT: 'Paiement annulé', payCan: 'Aucun montant n’a été prélevé. Vous pouvez reprendre la commande quand vous voulez depuis la page Offres.',
   toPay: 'Acceptation enregistrée (n° {n}). Redirection vers la page de paiement sécurisée…',
-    ev: {subscribed: 'Abonnement payé', renewal: 'Échéance payée', payment_failed: 'Paiement refusé', upgrade: 'Passage à Elite', subscription_ended: 'Abonnement terminé', subscribe_consent: 'Souscription acceptée', upgrade_consent: 'Changement de formule accepté', plan_change: 'Changement de formule programmé', plan_change: 'Changement de formule programmé', upgrade_request: 'Demande de passage à Elite', downgrade: 'Passage à Essential programmé', undo_change: 'Changement de formule annulé', cancel: 'Résiliation demandée', reactivate: 'Résiliation annulée', withdrawal_request: 'Demande de rétractation', withdrawal_accepted: 'Rétractation acceptée', withdrawal_refunded: 'Remboursement effectué', refund: 'Remboursement effectué', withdrawal_refused: 'Rétractation refusée', trial_start: 'Essai gratuit Elite activé', trial_reminder: 'Rappel de fin d’essai', trial_end: 'Essai gratuit terminé'},
+    ev: {subscribed: 'Abonnement payé', renewal: 'Échéance payée', payment_failed: 'Paiement refusé', upgrade: 'Changement immédiat de formule', subscription_ended: 'Abonnement terminé', subscribe_consent: 'Souscription acceptée', upgrade_consent: 'Changement de formule accepté', plan_change: 'Changement de formule programmé', plan_change: 'Changement de formule programmé', upgrade_request: 'Demande de passage à Elite', downgrade: 'Passage à Essential programmé', undo_change: 'Changement de formule annulé', cancel: 'Résiliation demandée', reactivate: 'Résiliation annulée', withdrawal_request: 'Demande de rétractation', withdrawal_accepted: 'Rétractation acceptée', withdrawal_refunded: 'Remboursement effectué', refund: 'Remboursement effectué', withdrawal_refused: 'Rétractation refusée', trial_start: 'Essai gratuit Elite activé', trial_reminder: 'Rappel de fin d’essai', trial_end: 'Essai gratuit terminé'},
   back: 'Retour', cont: 'Continuer', close: 'Fermer', last: 'Dernière confirmation', yes: 'Oui, je confirme', no: 'Non, revenir',
           cancelC1: 'Votre abonnement {p} prendra fin le {d}. Vous gardez l’accès jusqu’à cette date, puis plus aucun paiement ne sera prélevé. Vous pourrez annuler cette résiliation avant cette date et garder votre tarif actuel. Une fois l’abonnement terminé, une nouvelle souscription se fera au tarif alors affiché.',
   cancelC2: 'Confirmez-vous la résiliation de votre abonnement {p} ?', cancelYes: 'Oui, je résilie',
@@ -62,8 +62,13 @@ fr: {
     stChange: 'Changement de formule programmé',
   changeOn: 'Vous gardez votre formule actuelle jusqu’au {d}. Ensuite : {n}, à {v} € / mois.',
   undoT: 'Annuler le changement de formule',
-  chT: 'Modifier ma formule', chP: 'Ajouter ou retirer des outils, ou passer à Elite. Le changement s’applique à votre prochaine échéance.',
-  chPick: 'Choisissez votre nouvelle formule. Elle prendra effet le {d}, à votre prochaine échéance : rien n’est prélevé aujourd’hui.',
+  chT: 'Modifier ma formule', chP: 'Ajouter un outil ou passer à Elite : c’est immédiat, vous payez seulement la différence pour les jours restants. Retirer un outil : à votre prochaine échéance.',
+  chPick: 'Choisissez votre nouvelle formule. Ajout d’outil ou passage à Elite : immédiat, au prorata. Retrait d’outil : le {d}, à votre prochaine échéance.',
+  chLater: 'Ce changement retire un outil : il prendra effet le {d}, à votre prochaine échéance. Rien n’est prélevé aujourd’hui.', chMixP: 'Nouveaux outils accessibles tout de suite. Prélevé aujourd’hui : {x} € (différence au prorata jusqu’au {d}). Les outils retirés restent accessibles jusqu’au {d}. Ensuite {v} € par mois.',
+  chDoneMix: 'C’est fait : vos nouveaux outils sont accessibles dès maintenant, {x} € ont été prélevés aujourd’hui (différence au prorata). Les outils retirés restent accessibles jusqu’au {d}, puis vous passez à {n}, à {v} € par mois. Une confirmation vous est envoyée par e-mail.',
+  recapMix: 'Changement de formule vers {p}, à {v} € TTC par mois{r}, renouvelé automatiquement chaque mois jusqu’à résiliation. Les outils ajoutés sont accessibles tout de suite : prélevé aujourd’hui {x} € TTC, différence au prorata des jours restants jusqu’à votre prochaine échéance du {d}. Si ce paiement échoue, votre formule ne change pas. Les outils retirés restent accessibles jusqu’au {d}, sans remboursement, et perdent définitivement leur éventuelle réduction. Vous conservez ce nouveau prix, même si les tarifs changent, tant que votre abonnement reste actif. Résiliable à tout moment depuis « Abonnement », sans frais.', chNowP: 'Accès immédiat. Prélevé aujourd’hui : {x} € (différence au prorata jusqu’au {d}). Ensuite {v} € par mois.', chCalc: 'Calcul du montant à payer aujourd’hui…',
+  chDoneNow: 'C’est fait : vous êtes passé à {n}, vos nouveaux outils sont accessibles dès maintenant. {x} € ont été prélevés aujourd’hui (différence au prorata). Ensuite {v} € par mois à partir du {d}. Une confirmation vous est envoyée par e-mail.',
+  recapUp: 'Changement immédiat de formule : {p}, à {v} € TTC par mois{r}, renouvelé automatiquement chaque mois jusqu’à résiliation. Prélevé aujourd’hui : {x} € TTC, différence au prorata des jours restants jusqu’à votre prochaine échéance du {d}. Si le paiement échoue, votre formule ne change pas. Vous conservez ce nouveau prix, même si les tarifs changent, tant que votre abonnement reste actif. Résiliable à tout moment depuis « Abonnement », sans frais.',
   chElite: 'Elite · tous les outils', chCustom: 'Custom · outils au choix', chNone: 'Cochez au moins un outil.',
   chKeep: 'Votre réduction de {p} % reste appliquée sur les outils que vous gardez. Un outil retiré perd définitivement sa réduction.',
   chSame: 'C’est déjà votre formule actuelle.', chOrder: 'Valider le changement', chNew: 'Nouveau prix',
@@ -109,7 +114,7 @@ en: {
   payOkT: 'Payment received', payOk: 'Activating your subscription…', payDone: 'Your {p} subscription is active. The order confirmation is being sent to you by email.', payWait: 'Your payment has been received. Activation can take a minute: reopen “Subscription” shortly.',
   payCanT: 'Payment cancelled', payCan: 'Nothing has been charged. You can resume your order anytime from the plans page.',
   toPay: 'Acceptance recorded (no. {n}). Redirecting to the secure payment page…',
-    ev: {subscribed: 'Subscription paid', renewal: 'Renewal paid', payment_failed: 'Payment declined', upgrade: 'Upgraded to Elite', subscription_ended: 'Subscription ended', subscribe_consent: 'Subscription accepted', upgrade_consent: 'Plan change accepted', plan_change: 'Plan change scheduled', upgrade_request: 'Upgrade to Elite requested', downgrade: 'Switch to Essential scheduled', undo_change: 'Plan change undone', cancel: 'Cancellation requested', reactivate: 'Cancellation undone', withdrawal_request: 'Withdrawal requested', withdrawal_accepted: 'Withdrawal accepted', withdrawal_refunded: 'Refund made', withdrawal_refused: 'Withdrawal refused', refund: 'Refund made', trial_start: 'Free Elite trial activated', trial_reminder: 'Trial ending reminder', trial_end: 'Free trial ended'},
+    ev: {subscribed: 'Subscription paid', renewal: 'Renewal paid', payment_failed: 'Payment declined', upgrade: 'Immediate plan change', subscription_ended: 'Subscription ended', subscribe_consent: 'Subscription accepted', upgrade_consent: 'Plan change accepted', plan_change: 'Plan change scheduled', upgrade_request: 'Upgrade to Elite requested', downgrade: 'Switch to Essential scheduled', undo_change: 'Plan change undone', cancel: 'Cancellation requested', reactivate: 'Cancellation undone', withdrawal_request: 'Withdrawal requested', withdrawal_accepted: 'Withdrawal accepted', withdrawal_refunded: 'Refund made', withdrawal_refused: 'Withdrawal refused', refund: 'Refund made', trial_start: 'Free Elite trial activated', trial_reminder: 'Trial ending reminder', trial_end: 'Free trial ended'},
   back: 'Back', cont: 'Continue', close: 'Close', last: 'Final confirmation', yes: 'Yes, I confirm', no: 'No, go back',
           cancelC1: 'Your {p} subscription will end on {d}. You keep access until then, and no further payment will be taken. You can undo this cancellation before that date and keep your current price. Once the subscription has ended, a new subscription will be at the price shown at that time.',
   cancelC2: 'Do you confirm the cancellation of your {p} subscription?', cancelYes: 'Yes, cancel it',
@@ -122,8 +127,13 @@ en: {
     stChange: 'Plan change scheduled',
   changeOn: 'You keep your current plan until {d}. After that: {n}, at €{v} / month.',
   undoT: 'Undo the plan change',
-  chT: 'Change my plan', chP: 'Add or remove tools, or move to Elite. The change applies at your next renewal.',
-  chPick: 'Choose your new plan. It takes effect on {d}, at your next renewal: nothing is charged today.',
+  chT: 'Change my plan', chP: 'Adding a tool or moving to Elite is immediate: you only pay the difference for the remaining days. Removing a tool: at your next renewal.',
+  chPick: 'Choose your new plan. Adding a tool or moving to Elite: immediate, prorated. Removing a tool: on {d}, at your next renewal.',
+  chLater: 'This change removes a tool: it takes effect on {d}, at your next renewal. Nothing is charged today.', chMixP: 'New tools available right away. Charged today: €{x} (prorated difference until {d}). Removed tools stay available until {d}. Then €{v} per month.',
+  chDoneMix: 'Done: your new tools are available right away, and €{x} was charged today (prorated difference). Removed tools stay available until {d}, then you move to {n} at €{v} per month. A confirmation is on its way by email.',
+  recapMix: 'Plan change to {p}, at €{v} per month including tax{r}, renewed automatically every month until cancelled. Added tools are available right away: €{x} including tax charged today, the prorated difference for the remaining days until your next renewal on {d}. If this payment fails, your plan does not change. Removed tools stay available until {d}, with no refund, and permanently lose any discount. You keep this new price, even if prices change, as long as your subscription stays active. Cancel anytime from “Subscription”, free of charge.', chNowP: 'Immediate access. Charged today: €{x} (prorated difference until {d}). Then €{v} per month.', chCalc: 'Working out the amount due today…',
+  chDoneNow: 'Done: you are now on {n}, and your new tools are available right away. €{x} was charged today (prorated difference). Then €{v} per month from {d}. A confirmation is on its way by email.',
+  recapUp: 'Immediate plan change: {p}, at €{v} per month including tax{r}, renewed automatically every month until cancelled. Charged today: €{x} including tax, the prorated difference for the remaining days until your next renewal on {d}. If the payment fails, your plan does not change. You keep this new price, even if prices change, as long as your subscription stays active. Cancel anytime from “Subscription”, free of charge.',
   chElite: 'Elite · all tools', chCustom: 'Custom · tools of your choice', chNone: 'Tick at least one tool.',
   chKeep: 'Your {p}% discount stays on the tools you keep. A removed tool permanently loses its discount.',
   chSame: 'This is already your current plan.', chOrder: 'Confirm the change', chNew: 'New price',
@@ -538,9 +548,24 @@ async function subscribe(planId, sel) {
     if (plan === key && cur.join() === tools.join()) return info(f('already', {p: planLabel(key, tools)}), true);
     /* déjà abonné : le changement s'applique à la prochaine échéance (sans code promo) */
     if (!a.stripe) return info(t('already').replace('{p}', planLabel(plan, a.tools)), true);
-    return consentFlow(key, 'change', a, {tools});
+    return changeTo(key, a, tools).catch(e => info(f('fail', {m: e.message})));
   }
   consentFlow(key, 'subscription', a, {tools, promo: sel.promo || null, pct: sel.pct || null, promoTools: sortT(sel.promoTools).filter(k => tools.includes(k)).slice(0, 3)});
+}
+/* ajout d'outil ou passage à Elite : immédiat, différence au prorata (montant demandé à Stripe avant l'acceptation) */
+/* vrai s'il y a quelque chose à AJOUTER (outil en plus ou Elite) : cette partie est immédiate ; un retrait éventuel attend l'échéance */
+const isUp = (a, plan, tl) => a.plan !== 'elite' && (plan === 'elite' || tl.some(k => !sortT(a.tools).includes(k)));
+const pvCache = {};
+function previewFor(plan, tl) {
+  const k = plan + ':' + tl.join(','), c = pvCache[k];
+  if (c && Date.now() - c.at < 10 * 60 * 1000) return c.p;
+  const p = pay('preview', {plan, tools: tl}).catch(e => { delete pvCache[k]; throw e; });
+  pvCache[k] = {at: Date.now(), p}; return p;
+}
+async function changeTo(key, a, tl) {
+  if (!isUp(a, key, tl)) return consentFlow(key, 'change', a, {tools: tl});
+  const pv = await previewFor(key, tl);
+  consentFlow(key, 'change', a, {tools: tl, pv: pv && pv.upgrade ? pv : null});
 }
 /* changement de formule depuis « Abonnement » : Elite ou Custom, outils à cocher */
 function changePick(a) {
@@ -559,7 +584,12 @@ function changePick(a) {
     if (plan === 'custom' && a.promo_pct && (a.promo_tools || []).length) m.body.appendChild(E('div', 'acc-kv', f('chKeep', {p: a.promo_pct})));
     const same = plan === a.plan && (plan === 'elite' || sortT(a.tools).join() === tl.join());
     const rc = E('div', 'acc-recap'); rc.appendChild(E('b', '', t('chNew') + ' : ' + (tl.length ? f('perMonth', {v: money(combo(plan, tl, kp.length ? a.promo_pct : null, kp))}) : '—'))); m.body.appendChild(rc);
-    const go = btn(t('cont'), 'primary', () => { if (!tl.length) return msg(m.body, t('chNone'), true); if (same) return msg(m.body, t('chSame'), true); m.close(); consentFlow(plan, 'change', a, {tools: tl}); });
+    if (tl.length && !same) {
+      const up = isUp(a, plan, tl), nv = money(combo(plan, tl, kp.length ? a.promo_pct : null, kp)), ln = E('div', 'acc-kv', up ? t('chCalc') : f('chLater', {d: fd(a.paid_until)})); m.body.appendChild(ln);
+      if (up) { const me = draw.n = (draw.n || 0) + 1; previewFor(plan, tl).then(pv => { if (draw.n === me && pv && pv.upgrade) ln.textContent = f(pv.later ? 'chMixP' : 'chNowP', {x: money(pv.now), d: fd(pv.until), v: nv}); }).catch(e => { if (draw.n === me) ln.textContent = f('fail', {m: e.message}); }); }
+    }
+    const go = btn(t('cont'), 'primary', async () => { if (!tl.length) return msg(m.body, t('chNone'), true); if (same) return msg(m.body, t('chSame'), true);
+      go.disabled = true; try { const pv = isUp(a, plan, tl) ? await previewFor(plan, tl) : null; m.close(); consentFlow(plan, 'change', a, {tools: tl, pv: pv && pv.upgrade ? pv : null}); } catch (e) { go.disabled = false; msg(m.body, f('fail', {m: e.message}), true); } });
     const row = E('div', 'acc-row'); row.append(btn(t('back'), '', m.close), go); m.body.appendChild(row);
   };
   draw();
@@ -578,13 +608,15 @@ function loadCgv() {
 }
 function consentFlow(key, kind, a, sel) {
   sel = sel || {};
+  const m = modal();
   const tools = key === 'elite' ? TOOLS : sortT(sel.tools), n = TOOL_N[L() === 'en' ? 'en' : 'fr'];
   /* réduction : code saisi à la souscription, ou réduction déjà obtenue conservée sur les outils gardés */
   const pt = kind === 'change' ? (key === 'custom' ? (a && a.promo_tools || []).filter(k => tools.includes(k)) : []) : (sel.pct ? sortT(sel.promoTools) : []);
   const pct = pt.length ? (kind === 'change' ? a.promo_pct : sel.pct) : null;
   const vNum = combo(key, tools, pct, pt), v = money(vNum), name = planLabel(key, tools);
   const r0 = pct ? f('promoR', {x: pct, t: pt.map(k => n[k]).join(', ')}) : '';
-  const recap = f(kind === 'change' ? 'recapCh' : 'recap', {p: name, v, r: r0, d: a && a.paid_until ? fd(a.paid_until) : '…'});
+  const pv = sel.pv || null;   /* changement immédiat : montant au prorata prélevé aujourd'hui */
+  const recap = f(kind === 'change' ? (pv ? (pv.later ? 'recapMix' : 'recapUp') : 'recapCh') : 'recap', {p: name, v, r: r0, d: pv ? fd(pv.until) : a && a.paid_until ? fd(a.paid_until) : '…', x: pv ? money(pv.now) : ''});
   const items = [['cgv', f('c_cgv', {v: CGV_VERSION})], ['risk', t('c_risk')], ['exec', t('c_exec')], ['perso', t('c_perso')], ['mark', t('c_mark')]];
   const state = {cgv: false, risk: false, exec: false, perso: false, mark: false, read: false};
   const stepA = () => {
@@ -628,7 +660,7 @@ function consentFlow(key, kind, a, sel) {
         /* le prix est recalculé par la base : s'il diffère de l'affichage, on ne va pas plus loin */
         if (Math.abs(Number(r.price) - vNum) > 0.011) { order.disabled = false; return msg(m.body, f('priceChanged', {v: money(r.price)}), true); }
         if (kind === 'change') {
-          const u = await pay('change', {consent_id: r.id});
+          const u = await pay('change', pv ? {consent_id: r.id, pd: pv.pd, expect: pv.now} : {consent_id: r.id});
           const na = await rpc('my_account').catch(() => null);
           return stepC(r, u, na);
         }
@@ -642,7 +674,7 @@ function consentFlow(key, kind, a, sel) {
   const stepC = (r, u, na) => {
     m.body.textContent = '';
     m.body.appendChild(E('h3', '', t('chT')));
-    m.body.appendChild(E('p', '', f('chDone', {d: fd(u && u.from || (a && a.paid_until)), n: name, v: money(u && u.next_price != null ? u.next_price : vNum)})));
+    m.body.appendChild(E('p', '', u && u.now ? f(u.later ? 'chDoneMix' : 'chDoneNow', {n: name, x: money(u.paid), v: money(u.next_price), d: fd(u.until)}) : f('chDone', {d: fd(u && u.from || (a && a.paid_until)), n: name, v: money(u && u.next_price != null ? u.next_price : vNum)})));
     m.body.appendChild(E('div', 'acc-hash', f('proof', {h: r.hash})));
     const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), 'primary', () => { m.close(); if (na) { manageOpen = true; openSubWith(na); } })); m.body.appendChild(row);
   };
