@@ -502,5 +502,5 @@ if(page && wrap){
   window.addEventListener('storage', e => { if(e.key === TOKEN_KEY){ loadPlan(); fetchAna().then(() => { if(page.classList.contains('mc')) drawMac(); }); if(page.classList.contains('gx')) loadGex(); if(page.classList.contains('ro')) loadRoro(); } });
 }
 /* compte, abonnement et souscription */
-{ const cs = document.createElement('script'); cs.src = 'compte.js?v=3'; document.head.appendChild(cs); }
+{ const cs = document.createElement('script'); cs.src = 'compte.js?v=4'; document.head.appendChild(cs); }
 }

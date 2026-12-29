@@ -64,11 +64,12 @@ fr: {
   undoT: 'Annuler le changement de formule',
   chT: 'Modifier ma formule', chP: 'Ajouter un outil ou passer à Elite : c’est immédiat, vous payez seulement la différence pour les jours restants. Retirer un outil : à votre prochaine échéance.',
   chPick: 'Choisissez votre nouvelle formule. Ajout d’outil ou passage à Elite : immédiat, au prorata. Retrait d’outil : le {d}, à votre prochaine échéance.',
-  chLater: 'Ce changement retire un outil : il prendra effet le {d}, à votre prochaine échéance. Rien n’est prélevé aujourd’hui.', chMixP: 'Nouveaux outils accessibles tout de suite. Prélevé aujourd’hui : {x} € (différence au prorata jusqu’au {d}). Les outils retirés restent accessibles jusqu’au {d}. Ensuite {v} € par mois.',
+  chLater: 'Ce changement retire un outil : il prendra effet le {d}, à votre prochaine échéance. Rien n’est prélevé aujourd’hui.', chMixP: 'À payer maintenant : {x} € (différence au prorata jusqu’au {d}), sur la page de paiement sécurisée Stripe : les nouveaux outils s’ouvrent dès le paiement confirmé. Les outils retirés restent accessibles jusqu’au {d}. Ensuite {v} € par mois.',
   chDoneMix: 'C’est fait : vos nouveaux outils sont accessibles dès maintenant, {x} € ont été prélevés aujourd’hui (différence au prorata). Les outils retirés restent accessibles jusqu’au {d}, puis vous passez à {n}, à {v} € par mois. Une confirmation vous est envoyée par e-mail.',
-  recapMix: 'Changement de formule vers {p}, à {v} € TTC par mois{r}, renouvelé automatiquement chaque mois jusqu’à résiliation. Les outils ajoutés sont accessibles tout de suite : prélevé aujourd’hui {x} € TTC, différence au prorata des jours restants jusqu’à votre prochaine échéance du {d}. Si ce paiement échoue, votre formule ne change pas. Les outils retirés restent accessibles jusqu’au {d}, sans remboursement, et perdent définitivement leur éventuelle réduction. Vous conservez ce nouveau prix, même si les tarifs changent, tant que votre abonnement reste actif. Résiliable à tout moment depuis « Abonnement », sans frais.', chNowP: 'Accès immédiat. Prélevé aujourd’hui : {x} € (différence au prorata jusqu’au {d}). Ensuite {v} € par mois.', chCalc: 'Calcul du montant à payer aujourd’hui…',
+  recapMix: 'Changement de formule vers {p}, à {v} € TTC par mois{r}, renouvelé automatiquement chaque mois jusqu’à résiliation. Les outils ajoutés s’ouvrent dès le paiement confirmé : à payer maintenant, sur la page de paiement sécurisée Stripe, {x} € TTC, différence au prorata des jours restants jusqu’à votre prochaine échéance du {d}. Sans paiement, votre formule ne change pas. Les outils retirés restent accessibles jusqu’au {d}, sans remboursement, et perdent définitivement leur éventuelle réduction. Vous conservez ce nouveau prix, même si les tarifs changent, tant que votre abonnement reste actif. Résiliable à tout moment depuis « Abonnement », sans frais.', chNowP: 'À payer maintenant : {x} € (différence au prorata jusqu’au {d}), sur la page de paiement sécurisée Stripe. Vos nouveaux outils s’ouvrent dès le paiement confirmé. Ensuite {v} € par mois.', chCalc: 'Calcul du montant à payer aujourd’hui…',
+  chPay: 'Valider et payer {x} €', payUpT: 'Paiement reçu', payUp: 'Paiement reçu : nous activons vos nouveaux outils…', payUpDone: 'C’est fait : vos nouveaux outils sont accessibles. Votre formule : {p}.', payUpLater: 'Le retrait d’outil demandé est programmé pour votre prochaine échéance.', payUpWait: 'Le paiement est bien reçu. L’activation prend parfois une minute : rechargez la page dans un instant.', payUpCan: 'Paiement annulé : votre formule n’a pas changé.',
   chDoneNow: 'C’est fait : vous êtes passé à {n}, vos nouveaux outils sont accessibles dès maintenant. {x} € ont été prélevés aujourd’hui (différence au prorata). Ensuite {v} € par mois à partir du {d}. Une confirmation vous est envoyée par e-mail.',
-  recapUp: 'Changement immédiat de formule : {p}, à {v} € TTC par mois{r}, renouvelé automatiquement chaque mois jusqu’à résiliation. Prélevé aujourd’hui : {x} € TTC, différence au prorata des jours restants jusqu’à votre prochaine échéance du {d}. Si le paiement échoue, votre formule ne change pas. Vous conservez ce nouveau prix, même si les tarifs changent, tant que votre abonnement reste actif. Résiliable à tout moment depuis « Abonnement », sans frais.',
+  recapUp: 'Changement immédiat de formule : {p}, à {v} € TTC par mois{r}, renouvelé automatiquement chaque mois jusqu’à résiliation. À payer maintenant, sur la page de paiement sécurisée Stripe : {x} € TTC, différence au prorata des jours restants jusqu’à votre prochaine échéance du {d}. Le changement s’applique dès le paiement confirmé ; sans paiement, votre formule ne change pas. Vous conservez ce nouveau prix, même si les tarifs changent, tant que votre abonnement reste actif. Résiliable à tout moment depuis « Abonnement », sans frais.',
   chElite: 'Elite · tous les outils', chCustom: 'Custom · outils au choix', chNone: 'Cochez au moins un outil.',
   chKeep: 'Votre réduction de {p} % reste appliquée sur les outils que vous gardez. Un outil retiré perd définitivement sa réduction.',
   chSame: 'C’est déjà votre formule actuelle.', chOrder: 'Valider le changement', chNew: 'Nouveau prix',
@@ -129,11 +130,12 @@ en: {
   undoT: 'Undo the plan change',
   chT: 'Change my plan', chP: 'Adding a tool or moving to Elite is immediate: you only pay the difference for the remaining days. Removing a tool: at your next renewal.',
   chPick: 'Choose your new plan. Adding a tool or moving to Elite: immediate, prorated. Removing a tool: on {d}, at your next renewal.',
-  chLater: 'This change removes a tool: it takes effect on {d}, at your next renewal. Nothing is charged today.', chMixP: 'New tools available right away. Charged today: €{x} (prorated difference until {d}). Removed tools stay available until {d}. Then €{v} per month.',
+  chLater: 'This change removes a tool: it takes effect on {d}, at your next renewal. Nothing is charged today.', chMixP: 'To pay now: €{x} (prorated difference until {d}), on Stripe’s secure payment page: new tools open as soon as the payment is confirmed. Removed tools stay available until {d}. Then €{v} per month.',
   chDoneMix: 'Done: your new tools are available right away, and €{x} was charged today (prorated difference). Removed tools stay available until {d}, then you move to {n} at €{v} per month. A confirmation is on its way by email.',
-  recapMix: 'Plan change to {p}, at €{v} per month including tax{r}, renewed automatically every month until cancelled. Added tools are available right away: €{x} including tax charged today, the prorated difference for the remaining days until your next renewal on {d}. If this payment fails, your plan does not change. Removed tools stay available until {d}, with no refund, and permanently lose any discount. You keep this new price, even if prices change, as long as your subscription stays active. Cancel anytime from “Subscription”, free of charge.', chNowP: 'Immediate access. Charged today: €{x} (prorated difference until {d}). Then €{v} per month.', chCalc: 'Working out the amount due today…',
+  recapMix: 'Plan change to {p}, at €{v} per month including tax{r}, renewed automatically every month until cancelled. Added tools open once the payment is confirmed: €{x} including tax to pay now on Stripe’s secure payment page, the prorated difference for the remaining days until your next renewal on {d}. Without payment, your plan does not change. Removed tools stay available until {d}, with no refund, and permanently lose any discount. You keep this new price, even if prices change, as long as your subscription stays active. Cancel anytime from “Subscription”, free of charge.', chNowP: 'To pay now: €{x} (prorated difference until {d}), on Stripe’s secure payment page. Your new tools open as soon as the payment is confirmed. Then €{v} per month.', chCalc: 'Working out the amount due today…',
+  chPay: 'Confirm and pay €{x}', payUpT: 'Payment received', payUp: 'Payment received: activating your new tools…', payUpDone: 'Done: your new tools are available. Your plan: {p}.', payUpLater: 'The tool removal you asked for is scheduled for your next renewal.', payUpWait: 'Your payment was received. Activation can take a minute: reload the page shortly.', payUpCan: 'Payment cancelled: your plan has not changed.',
   chDoneNow: 'Done: you are now on {n}, and your new tools are available right away. €{x} was charged today (prorated difference). Then €{v} per month from {d}. A confirmation is on its way by email.',
-  recapUp: 'Immediate plan change: {p}, at €{v} per month including tax{r}, renewed automatically every month until cancelled. Charged today: €{x} including tax, the prorated difference for the remaining days until your next renewal on {d}. If the payment fails, your plan does not change. You keep this new price, even if prices change, as long as your subscription stays active. Cancel anytime from “Subscription”, free of charge.',
+  recapUp: 'Immediate plan change: {p}, at €{v} per month including tax{r}, renewed automatically every month until cancelled. To pay now, on Stripe’s secure payment page: €{x} including tax, the prorated difference for the remaining days until your next renewal on {d}. The change applies once the payment is confirmed; without payment, your plan does not change. You keep this new price, even if prices change, as long as your subscription stays active. Cancel anytime from “Subscription”, free of charge.',
   chElite: 'Elite · all tools', chCustom: 'Custom · tools of your choice', chNone: 'Tick at least one tool.',
   chKeep: 'Your {p}% discount stays on the tools you keep. A removed tool permanently loses its discount.',
   chSame: 'This is already your current plan.', chOrder: 'Confirm the change', chNew: 'New price',
@@ -649,7 +651,7 @@ function consentFlow(key, kind, a, sel) {
     m.body.appendChild(E('h3', '', t('verify')));
     const rc = E('div', 'acc-recap'); rc.append(E('b', '', name + ' · ' + f('perMonth', {v})), document.createTextNode(recap)); m.body.appendChild(rc);
     items.forEach(([, txt]) => m.body.appendChild(E('p', '', '✓ ' + txt)));
-    const order = btn(kind === 'change' ? t('chOrder') : t('order'), 'primary');
+    const order = btn(kind === 'change' ? (pv && pv.now >= 0.5 ? f('chPay', {x: money(pv.now)}) : t('chOrder')) : t('order'), 'primary');
     const row = E('div', 'acc-row'); row.append(btn(t('edit'), '', stepA), order); m.body.appendChild(row);
     order.addEventListener('click', async () => {
       order.disabled = true; msg(m.body, t('loading'));
@@ -661,6 +663,8 @@ function consentFlow(key, kind, a, sel) {
         if (Math.abs(Number(r.price) - vNum) > 0.011) { order.disabled = false; return msg(m.body, f('priceChanged', {v: money(r.price)}), true); }
         if (kind === 'change') {
           const u = await pay('change', pv ? {consent_id: r.id, pd: pv.pd, expect: pv.now} : {consent_id: r.id});
+          /* ajout : le client paie lui-même la différence sur la page Stripe, puis revient ici */
+          if (u && u.url) { try { sessionStorage.setItem('pleroma-up', JSON.stringify({plan: key === 'elite' ? 'elite' : 'custom', tools: key === 'elite' ? [] : sortT([...new Set([...(a.plan === 'custom' ? a.tools || [] : []), ...tools])]), later: !!pv.later})); } catch (e) {} msg(m.body, t('loading')); location.href = u.url; return; }
           const na = await rpc('my_account').catch(() => null);
           return stepC(r, u, na);
         }
@@ -732,7 +736,28 @@ function placeInline(redraw) {
   if (st) {
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
     const m = modal();
-    if (st === 'ok' && token()) {
+    if (st === 'upgrade' || (st === 'cancel' && location.hash === '#vip' && sessionStorage.getItem('pleroma-up'))) {
+      let want = null; try { want = JSON.parse(sessionStorage.getItem('pleroma-up') || 'null'); sessionStorage.removeItem('pleroma-up'); } catch (e) {}
+      if (st === 'cancel') { m.body.appendChild(E('h3', '', t('chT'))); m.body.appendChild(E('p', '', t('payUpCan'))); const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), 'primary', m.close)); m.body.appendChild(row); }
+      else {
+        m.body.appendChild(E('h3', '', t('payUpT'))); msg(m.body, t('payUp'));
+        let n = 0;
+        const poll = async () => {
+          let a = null; try { a = await rpc('my_account'); } catch (e) {}
+          const ok = a && want && (want.plan === 'elite' ? a.plan === 'elite' : a.plan === 'custom' && want.tools.every(k => (a.tools || []).includes(k)));
+          if (ok) {
+            try { window.dispatchEvent(new Event('pleroma-account-changed')); } catch (e) {}
+            m.body.textContent = ''; m.body.appendChild(E('h3', '', t('payUpT'))); m.body.appendChild(E('p', '', f('payUpDone', {p: planLabel(a.plan, a.tools)})));
+            if (want.later) m.body.appendChild(E('p', '', t('payUpLater')));
+            const row = E('div', 'acc-row'); row.append(btn(t('subscription'), '', () => { manageOpen = false; openSubWith(a); }), btn(t('member'), 'primary', () => { m.close(); location.hash = 'vip'; })); m.body.appendChild(row);
+            return;
+          }
+          if (++n < 12) setTimeout(poll, 2500);
+          else { msg(m.body, t('payUpWait')); const row = E('div', 'acc-row'); row.appendChild(btn(t('close'), 'primary', m.close)); m.body.appendChild(row); }
+        };
+        setTimeout(poll, 1200);
+      }
+    } else if (st === 'ok' && token()) {
       m.body.appendChild(E('h3', '', t('payOkT'))); msg(m.body, t('payOk'));
       let n = 0;
       const poll = async () => {
