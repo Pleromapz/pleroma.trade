@@ -1,3 +1,5 @@
+/* versions des fichiers chargés à la demande : réglées dans index.html (window.PLEROMA_V), pour ne pas avoir à republier ce fichier */
+var PV = (k, d) => { try { return (window.PLEROMA_V && window.PLEROMA_V[k]) || d; } catch (e) { return d; } };
 /* ========= Espace membre : page d'accueil avec choix de l'espace (comme l'artéfact) =========
    Analyses techniques → page actuelle (en cours + historique). Les autres espaces : Elite (contenu à venir).
    Essential ou sans abonnement : titres visibles, reste flouté avec un lien vers l'offre Elite. */
@@ -203,7 +205,7 @@ const GXC = 'pleroma-gex-v1', GXL = 'pleroma-gexl-v1';   /* caches locaux : affi
 const uid = () => { const t = token(); return t && t.user ? t.user.id : null; };
 try{ const c = JSON.parse(localStorage.getItem(GXC) || 'null'); if(c && Array.isArray(c.p) && c.u && c.u === uid()) gxPosts = c.p; else localStorage.removeItem(GXC); }catch(e){}
 try{ const c = JSON.parse(localStorage.getItem(GXL) || 'null'); if(c && Array.isArray(c.l)) gxList = c.l; }catch(e){}
-function gexLib(){ return window.PleromaGex ? Promise.resolve() : (gexLib.p = gexLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'gex-view.js?v=5'; s.onload = ok; s.onerror = () => { gexLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function gexLib(){ return window.PleromaGex ? Promise.resolve() : (gexLib.p = gexLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'gex-view.js?v=' + PV('gex', 5); s.onload = ok; s.onerror = () => { gexLib.p = null; ko(); }; document.head.appendChild(s); })); }
 const once30 = (set) => setTimeout(() => set(null), 30000);   /* une seule requête par 30 s */
 function fetchList(){
   if(gxLReq) return gxLReq;
@@ -282,7 +284,7 @@ const MCK = 'pleroma-econcal-v1', ANK = 'pleroma-macro-v3', ANL = 'pleroma-macro
 let anData = null, anList = null, anErr = false, anReq = null, anLReq = null;
 try{ const c = JSON.parse(localStorage.getItem(ANK) || 'null'); if(c && Array.isArray(c.r) && c.u && c.u === uid()) anData = c.r; else localStorage.removeItem(ANK); }catch(e){}
 try{ const c = JSON.parse(localStorage.getItem(ANL) || 'null'); if(c && Array.isArray(c.l)) anList = c.l; }catch(e){}
-function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=5'; s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function macroLib(){ return window.PleromaMacro ? Promise.resolve() : (macroLib.p = macroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'macro-view.js?v=' + PV('macro', 5); s.onload = ok; s.onerror = () => { macroLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchAna(){
   if(anReq) return anReq;
   const t = token();
@@ -300,7 +302,7 @@ try{ const c = JSON.parse(localStorage.getItem(MCK) || 'null'); if(c && Array.is
 let anTab = 'bc', cbRows = null, cbStat = null, cbErr = false, cbReq = null, cbEl = null, cbKey = '';
 const CBK = 'pleroma-cb-v1';
 try{ const c = JSON.parse(localStorage.getItem(CBK) || 'null'); if(c && Array.isArray(c.r) && c.u && c.u === uid()) cbRows = c.r; else localStorage.removeItem(CBK); }catch(e){}
-function globeLib(){ return window.PleromaGlobe ? Promise.resolve() : (globeLib.p = globeLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'bc-globe.js?v=1'; s.onload = ok; s.onerror = () => { globeLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function globeLib(){ return window.PleromaGlobe ? Promise.resolve() : (globeLib.p = globeLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'bc-globe.js?v=' + PV('globe', 1); s.onload = ok; s.onerror = () => { globeLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchCb(){
   if(cbReq) return cbReq;
   const t = token(), h = {apikey:SB_KEY, Authorization:'Bearer ' + (t ? t.access_token : SB_KEY)};
@@ -323,7 +325,7 @@ function drawBc(){
   if(!cbEl || cbEl._dead || key !== cbKey){ if(cbEl && cbEl._destroy) cbEl._destroy(); cbEl = window.PleromaGlobe.mount(rows, L(), elite ? {} : {locked:true, href:'#offres', checkedAt:chk}); cbKey = key; }
   mcBox.appendChild(cbEl);
 }
-function econLib(){ return window.PleromaEcon ? Promise.resolve() : (econLib.p = econLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'econ-view.js?v=4'; s.onload = ok; s.onerror = () => { econLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function econLib(){ return window.PleromaEcon ? Promise.resolve() : (econLib.p = econLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'econ-view.js?v=' + PV('econ', 5); s.onload = ok; s.onerror = () => { econLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchCal(){
   if(mcReq) return mcReq;
   mcReq = fetch(SB_URL + '/rest/v1/econ_calendar?select=month,data,posted_at&order=month', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY}})
@@ -398,7 +400,7 @@ const ROC = 'pleroma-roro-v1';
 let roCache = {};
 try{ const c = JSON.parse(localStorage.getItem(ROC) || 'null'); if(c && c.u && c.u === uid()){ roCache = c.s || {}; roDaily = c.d || null; roPts = roCache.y || null; if(roPts) roFor = 'y'; } else localStorage.removeItem(ROC); }catch(e){}
 const roSave = () => { try{ localStorage.setItem(ROC, JSON.stringify({u: uid(), s: roCache, d: roDaily})); }catch(e){} };
-function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p = roroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'roro-view.js?v=9'; s.onload = ok; s.onerror = () => { roroLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function roroLib(){ return window.PleromaRoro ? Promise.resolve() : (roroLib.p = roroLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'roro-view.js?v=' + PV('roro', 9); s.onload = ok; s.onerror = () => { roroLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchRoro(){
   const t = token();
   if(!t){ roPts = []; return Promise.resolve(); }
@@ -443,7 +445,7 @@ function openGex(){ page.classList.remove('hub','mc','ro','nt'); page.classList.
 function openTA(){ page.classList.remove('hub','gx','mc','ro','nt'); try{ sessionStorage.removeItem('pleroma-m-not'); }catch(e){} try{ sessionStorage.setItem(FLAG,'1'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); }
 /* ---- Notifications : visible par tous, réglable par les membres (notif.js chargé à la demande) ---- */
 let ntBox = null;
-function notifLib(){ return window.PleromaNotif ? Promise.resolve() : (notifLib.p = notifLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'notif.js?v=4'; s.onload = ok; s.onerror = () => { notifLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function notifLib(){ return window.PleromaNotif ? Promise.resolve() : (notifLib.p = notifLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'notif.js?v=' + PV('notif', 4); s.onload = ok; s.onerror = () => { notifLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function drawNotif(){ if(!ntBox) return; notifLib().then(() => window.PleromaNotif.mount(ntBox, {url:SB_URL, key:SB_KEY, token, plan:() => plan, planKnown:() => planKnown, lang:L, back:openHub}), () => {}); }
 function openNotif(){ page.classList.remove('hub','gx','mc','ro'); page.classList.add('nt'); try{ sessionStorage.setItem('pleroma-m-not','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); drawNotif(); loadPlan(); }
 function openHub(){ page.classList.remove('gx','mc','ro','nt'); try{ sessionStorage.removeItem('pleroma-m-not'); }catch(e){} try{ sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
@@ -503,5 +505,5 @@ if(page && wrap){
   window.addEventListener('storage', e => { if(e.key === TOKEN_KEY){ loadPlan(); fetchAna().then(() => { if(page.classList.contains('mc')) drawMac(); }); if(page.classList.contains('gx')) loadGex(); if(page.classList.contains('ro')) loadRoro(); } });
 }
 /* compte, abonnement et souscription */
-{ const cs = document.createElement('script'); cs.src = 'compte.js?v=4'; document.head.appendChild(cs); }
+{ const cs = document.createElement('script'); cs.src = 'compte.js?v=' + PV('compte', 4); document.head.appendChild(cs); }
 }
