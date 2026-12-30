@@ -15,11 +15,13 @@ window.PleromaEcon = (() => {
       high: 'High', med: 'Medium', low: 'Low', fImp: 'Impact', fHi: 'High', fMd: 'Medium', hol: 'Holiday', del: 'Delete row', cyc: 'Click to change the impact',
       go: 'Jump to today', note: 'Indicative times: agencies may change their release dates.', empty: 'No release for this month.'}
   };
-  const CT = {USD: ['US', 'États-Unis', 'United States'], EUR: ['EU', 'Zone euro', 'Euro area'], GBP: ['UK', 'Royaume-Uni', 'United Kingdom'],
+  const CT = {USD: ['US', 'États-Unis', 'United States'], EUR: ['EU', 'Zone euro', 'Euro area'], DEU: ['DE', 'Allemagne', 'Germany'], FRA: ['FR', 'France', 'France'], GBP: ['UK', 'Royaume-Uni', 'United Kingdom'],
     JPY: ['JP', 'Japon', 'Japan'], CNY: ['CN', 'Chine', 'China'], CHF: ['CH', 'Suisse', 'Switzerland'], CAD: ['CA', 'Canada', 'Canada'],
     AUD: ['AU', 'Australie', 'Australia'], NZD: ['NZ', 'Nouvelle-Zélande', 'New Zealand']};
   const ORDER = Object.keys(CT);
   const FLAG = {
+    DEU: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg>',
+    FRA: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg>',
     USD: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.6h30M0 14.7h30M0 17.8h30" stroke="#fff" stroke-width="1.55"/><rect width="13" height="10.8" fill="#3c3b6e"/></svg>',
     EUR: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#039"/><g fill="#fc0"><circle cx="21.00" cy="10.00" r=".95"/><circle cx="20.20" cy="13.00" r=".95"/><circle cx="18.00" cy="15.20" r=".95"/><circle cx="15.00" cy="16.00" r=".95"/><circle cx="12.00" cy="15.20" r=".95"/><circle cx="9.80" cy="13.00" r=".95"/><circle cx="9.00" cy="10.00" r=".95"/><circle cx="9.80" cy="7.00" r=".95"/><circle cx="12.00" cy="4.80" r=".95"/><circle cx="15.00" cy="4.00" r=".95"/><circle cx="18.00" cy="4.80" r=".95"/><circle cx="20.20" cy="7.00" r=".95"/></g></svg>',
     GBP: '<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="7"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="2.5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="11"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="6.5"/></svg>'
