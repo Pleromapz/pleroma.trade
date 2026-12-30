@@ -82,7 +82,7 @@ const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 let sb = null, session = null, rows = null, tab = 'live', loading = false, failed = false, authMsg = '';
 let sub = null, liveN = null;
-const PLAN = {essential:'Essential', premium:'Premium', elite:'Elite', custom:'Custom'};
+const PLAN = {essential:'Custom', premium:'Elite', elite:'Elite', custom:'Custom'};
 const subOn = () => !!(sub && Date.parse(sub.paid_until) > Date.now());
 /* analyses en cours : Elite, accès privé, ou Custom avec « Analyses techniques » */
 const hasAccess = () => subOn() && (sub.plan !== 'custom' || (Array.isArray(sub.tools) && sub.tools.includes('ta')));
