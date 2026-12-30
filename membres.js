@@ -323,7 +323,7 @@ function drawBc(){
   if(!cbEl || cbEl._dead || key !== cbKey){ if(cbEl && cbEl._destroy) cbEl._destroy(); cbEl = window.PleromaGlobe.mount(rows, L(), elite ? {} : {locked:true, href:'#offres', checkedAt:chk}); cbKey = key; }
   mcBox.appendChild(cbEl);
 }
-function econLib(){ return window.PleromaEcon ? Promise.resolve() : (econLib.p = econLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'econ-view.js?v=2'; s.onload = ok; s.onerror = () => { econLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function econLib(){ return window.PleromaEcon ? Promise.resolve() : (econLib.p = econLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'econ-view.js?v=3'; s.onload = ok; s.onerror = () => { econLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function fetchCal(){
   if(mcReq) return mcReq;
   mcReq = fetch(SB_URL + '/rest/v1/econ_calendar?select=month,data,posted_at&order=month', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY}})
@@ -364,7 +364,8 @@ function drawMac(){
   }
   if(!mcCal || !window.PleromaEcon){ mcBox.appendChild(E('div','gxm', M(mcErr ? 'mcErr' : 'mcLoad'))); return; }
   if(!mcCal.length){ mcBox.appendChild(E('div','gxm', M('mcNone'))); return; }
-  const now = new Date().toISOString().slice(0, 7), months = mcCal.map(x => x.month);
+  /* le mois en cours et les suivants (un mois d'avance) ; les mois passés ne sont plus proposés */
+  const now = new Date().toISOString().slice(0, 7), allM = mcCal.map(x => x.month), months = allM.filter(m => m >= now).length ? allM.filter(m => m >= now) : allM.slice(-1);
   if(!mcSel || !months.includes(mcSel)) mcSel = months.includes(now) ? now : (months.find(m => m > now) || months[months.length - 1]);
   if(months.length > 1){
     const bar = E('div','gxa'); mcBox.appendChild(bar);
@@ -442,7 +443,7 @@ function openGex(){ page.classList.remove('hub','mc','ro','nt'); page.classList.
 function openTA(){ page.classList.remove('hub','gx','mc','ro','nt'); try{ sessionStorage.removeItem('pleroma-m-not'); }catch(e){} try{ sessionStorage.setItem(FLAG,'1'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); }
 /* ---- Notifications : visible par tous, réglable par les membres (notif.js chargé à la demande) ---- */
 let ntBox = null;
-function notifLib(){ return window.PleromaNotif ? Promise.resolve() : (notifLib.p = notifLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'notif.js?v=2'; s.onload = ok; s.onerror = () => { notifLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function notifLib(){ return window.PleromaNotif ? Promise.resolve() : (notifLib.p = notifLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'notif.js?v=3'; s.onload = ok; s.onerror = () => { notifLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function drawNotif(){ if(!ntBox) return; notifLib().then(() => window.PleromaNotif.mount(ntBox, {url:SB_URL, key:SB_KEY, token, plan:() => plan, planKnown:() => planKnown, lang:L, back:openHub}), () => {}); }
 function openNotif(){ page.classList.remove('hub','gx','mc','ro'); page.classList.add('nt'); try{ sessionStorage.setItem('pleroma-m-not','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); drawNotif(); loadPlan(); }
 function openHub(){ page.classList.remove('gx','mc','ro','nt'); try{ sessionStorage.removeItem('pleroma-m-not'); }catch(e){} try{ sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
