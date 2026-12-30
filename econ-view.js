@@ -61,11 +61,12 @@ window.PleromaEcon = (() => {
 .pec th.ecv,.pec td.ecv{text-align:right}
 .pec td{padding:10px 12px;border-bottom:1px solid ${C.line};vertical-align:middle}
 .pec td.t{font-variant-numeric:tabular-nums;white-space:nowrap}
-.pec tr.grp td.t{color:transparent}
-.pec .fl{display:inline-block;width:21px;height:14px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.18);flex:none}
+/* drapeaux ronds, avec un léger reflet et un contour fin */
+.pec .fl{position:relative;display:inline-block;width:20px;height:20px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.45);flex:none}
 .pec .fl svg{display:block;width:100%;height:100%}
+.pec .fl::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(0,0,0,.18))}
 .pec td.c .cw{display:inline-flex;align-items:center;gap:7px}
-.pec .ecf button .fl{width:18px;height:12px;margin-right:6px;vertical-align:-1px}
+.pec .ecf button .fl{width:17px;height:17px;margin-right:7px;vertical-align:-4px}
 .pec td.c span.cc{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;border:1px solid ${C.line2};border-radius:6px;padding:2px 6px}
 .pec td.e{overflow-wrap:anywhere}
 .pec td.ecv{font-variant-numeric:tabular-nums;color:${C.mute};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -95,7 +96,7 @@ window.PleromaEcon = (() => {
 .pec .ecx:hover{color:#f3c4d3;background:rgba(224,100,92,.15)}
 @media(max-width:640px){.pec th.ecp,.pec td.ecp,.pec col.ecp,.pec th.i,.pec td.i,.pec col.i{display:none}.pec col.t{width:50px}.pec col.c{width:46px}.pec col.ecv{width:66px}
 .pec td,.pec th{padding:9px 6px;font-size:13px}.pec td.c .cw{flex-direction:column;align-items:flex-start;gap:4px}.pec .ecm{display:flex;margin-top:5px}.pec td.c span.cc{padding:1px 4px}.pec tr.nx td.e b{display:block;width:fit-content;margin:4px 0 0}}`;
-  const flagEl = c => { if (!FLAG[c]) return null; const f = document.createElement('span'); f.className = 'fl'; f.innerHTML = FLAG[c]; return f; };
+  const flagEl = c => { if (!FLAG[c]) return null; const f = document.createElement('span'); f.className = 'fl'; f.innerHTML = FLAG[c]; const sv = f.querySelector('svg'); if (sv) sv.setAttribute('preserveAspectRatio', 'xMidYMid slice'); return f; };
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const tzOk = z => { try { new Intl.DateTimeFormat('en', {timeZone: z}); return true; } catch (e) { return false; } };
   const browserTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } })();
