@@ -7,12 +7,12 @@ window.PleromaEcon = (() => {
     fr: {title: 'Calendrier économique', upd: 'Mis à jour le {d}', tz: 'Heures de votre appareil', tzH: 'Changements d’heure pris en compte automatiquement', time: 'Heure', ctry: 'Pays', imp: 'Importance',
       ev: 'Publication', fc: 'Prévision', pr: 'Précédent', ac: 'Réel', all: 'Journée', today: 'Aujourd’hui', tom: 'Demain', yest: 'Hier',
       next: 'Prochaine', inn: 'dans {t}', none: 'Aucune publication avec ces filtres.', countries: 'Pays', imps: 'Importance',
-      high: 'Forte', med: 'Moyenne', low: 'Faible', hol: 'Férié', del: 'Supprimer la ligne', cyc: 'Cliquer pour changer l’importance',
+      high: 'Forte', med: 'Moyenne', low: 'Faible', fImp: 'Impact', fHi: 'Fort', fMd: 'Moyen', hol: 'Férié', del: 'Supprimer la ligne', cyc: 'Cliquer pour changer l’importance',
       go: 'Aller à aujourd’hui', note: 'Horaires indicatifs : les instituts peuvent modifier leurs dates de publication.', empty: 'Aucune publication pour ce mois.'},
     en: {title: 'Economic calendar', upd: 'Updated {d}', tz: 'Your device time', tzH: 'Daylight saving changes handled automatically', time: 'Time', ctry: 'Country', imp: 'Impact',
       ev: 'Release', fc: 'Forecast', pr: 'Previous', ac: 'Actual', all: 'All day', today: 'Today', tom: 'Tomorrow', yest: 'Yesterday',
       next: 'Next', inn: 'in {t}', none: 'No release with these filters.', countries: 'Countries', imps: 'Impact',
-      high: 'High', med: 'Medium', low: 'Low', hol: 'Holiday', del: 'Delete row', cyc: 'Click to change the impact',
+      high: 'High', med: 'Medium', low: 'Low', fImp: 'Impact', fHi: 'High', fMd: 'Medium', hol: 'Holiday', del: 'Delete row', cyc: 'Click to change the impact',
       go: 'Jump to today', note: 'Indicative times: agencies may change their release dates.', empty: 'No release for this month.'}
   };
   const CT = {USD: ['US', 'États-Unis', 'United States'], EUR: ['EU', 'Zone euro', 'Euro area'], GBP: ['UK', 'Royaume-Uni', 'United Kingdom'],
@@ -42,6 +42,11 @@ window.PleromaEcon = (() => {
 .pec .ecf .ecg>span{font-size:12px;color:${C.mute};margin-right:4px;text-transform:uppercase;letter-spacing:.06em}
 .pec .ecf button{border:1px solid ${C.line2};background:none;color:${C.mute};border-radius:999px;padding:5px 11px;font:500 13px Inter,sans-serif;cursor:pointer}
 .pec .ecf button.on{border-color:${C.vio};color:${C.text};background:rgba(148,70,224,.16)}
+.pec .ecf .eib{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 11px;font-weight:600}
+.pec .ecf .eib .imp{height:13px}
+.pec .ecf .eib:not(.on) .imp i{background:${C.line2}!important}
+.pec .ecf .eib.l3.on{border-color:${C.hi};background:rgba(224,100,92,.14)}
+.pec .ecf .eib.l2.on{border-color:${C.md};background:rgba(232,163,61,.14)}
 .pec .ecf .ectz{font:500 13px Inter,sans-serif;color:${C.text};padding:5px 10px;border:1px solid ${C.line2};border-radius:8px;background:#0d0f15;white-space:nowrap}
 .pec .ecf select{background:#0d0f15;border:1px solid ${C.line2};color:${C.text};border-radius:8px;padding:5px 8px;font:500 13px Inter,sans-serif;max-width:250px}
 .pec .ecd{padding:12px 16px 6px;font:600 16px Inter,sans-serif;border-top:1px solid ${C.line2};background:rgba(148,70,224,.07);display:flex;gap:10px;align-items:center}
@@ -101,13 +106,14 @@ window.PleromaEcon = (() => {
   function state() {
     if (st) return st;
     /* toujours le fuseau de l'appareil, comme la page Banques centrales ; l'ancien choix enregistré est oublié */
-    st = {tz: browserTz, c: null, i: [3, 2, 1, 0]};
+    st = {tz: browserTz, c: null, i: [3, 2, 1, 0], m: [3, 2]};
     try { localStorage.removeItem(TZK); } catch (e) {}
-    try { const f = JSON.parse(localStorage.getItem(FK) || 'null'); if (f && Array.isArray(f.i)) { st.i = f.i; st.c = Array.isArray(f.c) ? f.c : null; } } catch (e) {}
+    try { const f = JSON.parse(localStorage.getItem(FK) || 'null'); if (f && Array.isArray(f.i)) { st.i = f.i; st.c = Array.isArray(f.c) ? f.c : null; } if (f && Array.isArray(f.m) && f.m.length) st.m = f.m.filter(v => v === 2 || v === 3);
+      if (!st.m.length) st.m = [3, 2]; } catch (e) {}
     if (!tzOk(st.tz)) st.tz = 'UTC';
     return st;
   }
-  const keep = () => { try { localStorage.setItem(FK, JSON.stringify({c: st.c, i: st.i})); } catch (e) {} };
+  const keep = () => { try { localStorage.setItem(FK, JSON.stringify({c: st.c, i: st.i, m: st.m})); } catch (e) {} };
 
   function render(root, data, lang, opts) {
     opts = opts || {};
@@ -130,6 +136,11 @@ window.PleromaEcon = (() => {
     const g1 = E('div', 'ecg'); g1.appendChild(E('span', '', t.countries)); f.appendChild(g1);
     present.forEach(c => { const b = E('button', cSel.includes(c) ? 'on' : ''); b.type = 'button'; const fe = flagEl(c); if (fe) b.appendChild(fe); b.appendChild(document.createTextNode((CT[c] || [c])[0])); if (CT[c]) b.title = CT[c][en ? 2 : 1];
       b.addEventListener('click', () => { const cur = s.c ? s.c.slice() : present.slice(); s.c = cur.includes(c) ? cur.filter(v => v !== c) : cur.concat(c); keep(); redraw(); }); g1.appendChild(b); });
+    /* impact : fort et/ou moyen (les deux peuvent être choisis ; on ne peut pas tout décocher) */
+    const g2 = E('div', 'ecg eci'); g2.appendChild(E('span', '', t.fImp)); f.appendChild(g2);
+    [[3, t.fHi], [2, t.fMd]].forEach(([lv, lab]) => { const on = s.m.includes(lv), b = E('button', 'eib l' + lv + (on ? ' on' : '')); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const ic = E('span', 'imp l' + lv); ic.appendChild(E('i')); ic.appendChild(E('i')); ic.appendChild(E('i')); b.appendChild(ic); b.appendChild(document.createTextNode(lab));
+      b.addEventListener('click', () => { const cur = s.m.slice(); if (cur.includes(lv)) { if (cur.length === 1) return; s.m = cur.filter(v => v !== lv); } else s.m = cur.concat(lv); keep(); redraw(); }); g2.appendChild(b); });
     const g3 = E('div', 'ecg'); g3.appendChild(E('span', '', t.tz)); f.appendChild(g3);
     /* fuseau de l'appareil, sans choix : chaque heure est convertie à la date de l'annonce, changements d'heure compris */
     const known = TZ.find(z => z[0] === s.tz), city = known ? (known[1].split('|')[en ? 1 : 0] || known[1].split('|')[0]).split(',')[0] : (s.tz === 'UTC' ? 'UTC' : s.tz.split('/').pop().replace(/_/g, ' '));
@@ -138,7 +149,7 @@ window.PleromaEcon = (() => {
     /* lignes : jour et heure dans le fuseau choisi, tri par heure puis importance */
     const tz = s.tz, now = Date.now(), today = keyIn(new Date(), tz);
     const rows = evs.map(x => { const d = x.e.t ? new Date(x.e.t) : null; return Object.assign({}, x, {d, k: d && !isNaN(d) ? keyIn(d, tz) : x.e.day, imp: x.e.imp == null ? 1 : +x.e.imp}); })
-      .filter(r => r.k && (cSel.includes(r.e.c) || !present.includes(r.e.c)) )
+      .filter(r => r.k && (cSel.includes(r.e.c) || !present.includes(r.e.c)) && (r.imp < 2 || s.m.includes(r.imp)))
       .sort((a, b) => a.k.localeCompare(b.k) || (a.d ? 1 : 0) - (b.d ? 1 : 0) || (a.d && b.d ? a.d - b.d : 0) || b.imp - a.imp || (a.e.en || '').localeCompare(b.e.en || ''));
     if (!rows.length) { box.appendChild(E('div', 'ece', t.none)); return; }
     const next = rows.find(r => r.d && r.d.getTime() > now && r.imp > 0);
