@@ -80,6 +80,12 @@ window.PleromaEcon = (() => {
 .pec tr.nx td{background:rgba(148,70,224,.12)}
 .pec tr.nx td.e b{display:inline-block;margin-left:8px;font:600 11px Inter,sans-serif;color:#fff;background:${C.vio};border-radius:999px;padding:2px 8px;vertical-align:1px}
 .pec tr.h3 td.e{font-weight:600}
+/* ordinateur : impact bien visible (trait épais, ligne teintée, heure en couleur) */
+.pec:not(.ed) tbody tr.h3{background:linear-gradient(90deg,rgba(224,100,92,.2),rgba(224,100,92,.05) 45%,transparent 80%)}
+.pec:not(.ed) tbody tr.h2{background:linear-gradient(90deg,rgba(232,163,61,.14),rgba(232,163,61,.03) 45%,transparent 80%)}
+.pec:not(.ed) tbody tr.h3 td.t{box-shadow:inset 5px 0 0 ${C.hi};color:#ff8a80;font-weight:600}
+.pec:not(.ed) tbody tr.h2 td.t{box-shadow:inset 5px 0 0 ${C.md};color:#f5b95a;font-weight:600}
+.pec:not(.ed) tbody td.t{padding-left:18px}
 .pec .imp{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 .pec .imp i{width:4px;border-radius:1px;background:${C.line2}}
 .pec .imp i:nth-child(1){height:6px}.pec .imp i:nth-child(2){height:10px}.pec .imp i:nth-child(3){height:14px}
@@ -127,8 +133,10 @@ window.PleromaEcon = (() => {
 .pec:not(.ed) table,.pec:not(.ed) tbody{display:block}
 .pec:not(.ed) colgroup,.pec:not(.ed) thead{display:none}
 .pec:not(.ed) tbody tr{display:grid;grid-template-columns:58px 30px minmax(0,auto) minmax(0,1fr);grid-template-areas:"t f e e" "t . a b";column-gap:0;row-gap:4px;align-items:center;padding:12px 14px 12px 14px;border-bottom:1px solid ${C.line};box-shadow:inset 3px 0 0 transparent}
-.pec:not(.ed) tbody tr.h3{box-shadow:inset 3px 0 0 ${C.hi}}
-.pec:not(.ed) tbody tr.h2{box-shadow:inset 3px 0 0 ${C.md}}
+.pec:not(.ed) tbody tr.h3{box-shadow:inset 6px 0 0 ${C.hi};background:linear-gradient(90deg,rgba(224,100,92,.22),rgba(224,100,92,.05) 55%,transparent)}
+.pec:not(.ed) tbody tr.h2{box-shadow:inset 6px 0 0 ${C.md};background:linear-gradient(90deg,rgba(232,163,61,.16),rgba(232,163,61,.03) 55%,transparent)}
+.pec:not(.ed) tbody tr.h3 td.t{color:#ff8a80}
+.pec:not(.ed) tbody tr.h2 td.t{color:#f5b95a}
 .pec:not(.ed) tbody tr.nx{background:rgba(148,70,224,.12)}
 .pec:not(.ed) tbody td{display:block;padding:0;border:0;background:none!important;font-size:14px}
 .pec:not(.ed) td.t{grid-area:t;align-self:start;font:600 16px Inter,sans-serif;font-variant-numeric:tabular-nums;padding-top:1px}
