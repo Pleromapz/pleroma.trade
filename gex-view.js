@@ -7,7 +7,7 @@ window.PleromaGex = (() => {
       take: 'Les dealers sont en gamma {r} tant que le prix reste au-dessus de {f}. Le call wall est à {c} et le put wall à {p}.',
       takeNeg: 'Les dealers sont en gamma {r} : sous {f}, leurs couvertures amplifient les mouvements. Le call wall est à {c} et le put wall à {p}.',
       pos: 'positif', neg: 'négatif', Pos: 'Positif', Neg: 'Négatif',
-      ref: 'Prix de référence', refD: 'au moment de l’export', refU: 'à la mise à jour 0DTE de {h}', liv: '0DTE recalculé à {h} selon le temps restant', lvB: 'En direct', lvT: 'Recalculé automatiquement toutes les 5 minutes · dernier calcul à {h}', lvL: 'Les éléments marqués « Direct » se recalculent seuls toutes les 5 minutes, selon le temps restant avant l’expiration du 0DTE.', lvA: 'Direct', lvAT: 'Recalculé automatiquement toutes les 5 minutes', livX: '0DTE expiré : courbe recalculée sur les échéances suivantes',
+      ref: 'Prix de référence', refD: 'au moment de l’export', refU: 'relevé à {h}', refUD: 'relevé le {d} à {h}', liv: '0DTE recalculé à {h} selon le temps restant', lvB: 'En direct', lvT: 'Recalculé automatiquement toutes les 5 minutes · dernier calcul à {h}', lvL: 'Les éléments marqués « Direct » se recalculent seuls toutes les 5 minutes, selon le temps restant avant l’expiration du 0DTE.', lvA: 'Direct', lvAT: 'Recalculé automatiquement toutes les 5 minutes', livX: '0DTE expiré : courbe recalculée sur les échéances suivantes',
       reg: 'Régime gamma', regD: 'gamma net des dealers au prix actuel',
       flip: 'Gamma flip', flipD: 'sous ce prix, le régime devient négatif', flipNone: 'pas de passage par zéro proche',
       cw: 'Call wall', cwD: 'plus forte concentration de calls',
@@ -37,7 +37,7 @@ window.PleromaGex = (() => {
       take: 'Dealers are in {r} gamma as long as price holds above {f}. The call wall is at {c} and the put wall at {p}.',
       takeNeg: 'Dealers are in {r} gamma: below {f}, their hedging amplifies moves. The call wall is at {c} and the put wall at {p}.',
       pos: 'positive', neg: 'negative', Pos: 'Positive', Neg: 'Negative',
-      ref: 'Reference price', refD: 'at export time', refU: 'at the {h} 0DTE update', liv: '0DTE recalculated at {h} from the time left', lvB: 'Live', lvT: 'Recalculated automatically every 5 minutes · last update at {h}', lvL: 'Items marked “Live” recalculate on their own every 5 minutes, based on the time left before the 0DTE expiry.', lvA: 'Live', lvAT: 'Recalculated automatically every 5 minutes', livX: '0DTE expired: curve recalculated on the next expiries',
+      ref: 'Reference price', refD: 'at export time', refU: 'taken at {h}', refUD: 'taken on {d} at {h}', liv: '0DTE recalculated at {h} from the time left', lvB: 'Live', lvT: 'Recalculated automatically every 5 minutes · last update at {h}', lvL: 'Items marked “Live” recalculate on their own every 5 minutes, based on the time left before the 0DTE expiry.', lvA: 'Live', lvAT: 'Recalculated automatically every 5 minutes', livX: '0DTE expired: curve recalculated on the next expiries',
       reg: 'Gamma regime', regD: 'dealers’ net gamma at current price',
       flip: 'Gamma flip', flipD: 'below this price, the regime turns negative', flipNone: 'no zero crossing nearby',
       cw: 'Call wall', cwD: 'largest call concentration',
@@ -201,7 +201,9 @@ window.PleromaGex = (() => {
     const tile = (grid, l, v, dsc, cls, auto) => { const x = E('div', 't' + (cls ? ' ' + cls : '')); const lb = E('div', 'l', l); if (auto && isLive) lb.appendChild(au()); x.appendChild(lb); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); grid.appendChild(x); return x; };
     const tw = E('div', 'tw'); w.appendChild(tw);
     const g1 = E('div', 'tl'); tw.appendChild(g1);
-    tile(g1, t.ref, f(d.ref, Math.max(dec, 1)), d.updAt ? t.refU.replace('{h}', new Date(d.updAt).toLocaleTimeString(loc, {hour: '2-digit', minute: '2-digit'})) : t.refD);
+    const rAt = d.updAt || d.postedAt, rD = rAt ? new Date(rAt) : null, today = rD && rD.toDateString() === new Date().toDateString();
+    const rTxt = !rD || isNaN(rD) ? t.refD : (today ? t.refU : t.refUD).replace('{h}', rD.toLocaleTimeString(loc, {hour: '2-digit', minute: '2-digit'})).replace('{d}', rD.toLocaleDateString(loc, {day: 'numeric', month: 'short'}));
+    tile(g1, t.ref, f(d.ref, Math.max(dec, 1)), rTxt);
     tile(g1, t.reg, pos ? t.Pos : t.Neg, t.regD, pos ? 'up' : 'dn', 1);
     tile(g1, t.flip, f(d.flip), d.flip == null ? t.flipNone : t.flipD, 'fl', 1);
     tile(g1, t.cw, f(d.callWall), t.cwD, 'up');
