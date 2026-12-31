@@ -44,6 +44,7 @@ window.PleromaEcon = (() => {
 .pec .ecf{position:sticky;top:var(--pec-top,0px);z-index:4;background:${C.panel};box-shadow:0 8px 18px -12px rgba(0,0,0,.8)}
 .pec .ecd{position:sticky;top:calc(var(--pec-top,0px) + var(--pec-f,0px));z-index:3;background:#191a26!important;box-shadow:0 1px 0 ${C.line2}}
 .pec .ecd.past{background:#15161f!important}
+.pec thead th{position:sticky;top:calc(var(--pec-top,0px) + var(--pec-f,0px) + var(--pec-d,0px));z-index:2;background:${C.panel};box-shadow:inset 0 -1px 0 ${C.line2}}
 @media(max-width:760px){.pec .ecf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 12px;gap:8px 16px}.pec .ecf::-webkit-scrollbar{display:none}.pec .ecf .ecg{flex:none}}
 .pec .ecf .ecg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pec .ecf .ecg>span{font-size:12px;color:${C.mute};margin-right:4px;text-transform:uppercase;letter-spacing:.06em}
@@ -139,7 +140,7 @@ window.PleromaEcon = (() => {
     const box = E('div', 'ecb'); w.appendChild(box);
     /* hauteur du menu fixe de la page (site : barre du haut) et de la barre des filtres, pour coller la date juste en dessous */
     const fixTop = () => { let top = 0; document.querySelectorAll('nav, header, .topbar').forEach(hd => { if (w.contains(hd) || hd.contains(w)) return; const cs = getComputedStyle(hd), r = hd.getBoundingClientRect(); if ((cs.position === 'fixed' || cs.position === 'sticky') && parseFloat(cs.top || '0') <= 1 && r.height < 200 && r.width > innerWidth * .5) top = Math.max(top, r.height); });
-      w.style.setProperty('--pec-top', Math.round(top) + 'px'); const f = box.querySelector('.ecf'); if (f) w.style.setProperty('--pec-f', f.offsetHeight + 'px'); };
+      w.style.setProperty('--pec-top', Math.round(top) + 'px'); const f = box.querySelector('.ecf'); if (f) w.style.setProperty('--pec-f', f.offsetHeight + 'px'); const dh = box.querySelector('.ecd'); if (dh) w.style.setProperty('--pec-d', dh.offsetHeight + 'px'); };
     requestAnimationFrame(fixTop); window.addEventListener('resize', fixTop, {passive: true}); if (window.ResizeObserver) new ResizeObserver(fixTop).observe(box);
     /* filtres : pays présents, importance, fuseau */
     const present = ORDER.filter(c => evs.some(x => x.e.c === c)).concat([...new Set(evs.map(x => x.e.c))].filter(c => c && !CT[c]));
