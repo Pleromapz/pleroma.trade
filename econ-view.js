@@ -38,8 +38,13 @@ window.PleromaEcon = (() => {
 .pec .ech{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
 .pec .ech h2{font:300 clamp(28px,3.6vw,40px)/1.05 Jost,Inter,sans-serif;margin:0;}
 .pec .ech .ecu{color:${C.mute};font-size:13px}
-.pec .ecb{border:1px solid rgba(148,70,224,.45);border-radius:16px;background:${C.panel};box-shadow:0 0 0 1px rgba(148,70,224,.12),0 14px 40px -20px rgba(148,70,224,.6);overflow:hidden}
+.pec .ecb{border:1px solid rgba(148,70,224,.45);border-radius:16px;background:${C.panel};box-shadow:0 0 0 1px rgba(148,70,224,.12),0 14px 40px -20px rgba(148,70,224,.6);overflow:hidden;overflow:clip}
 .pec .ecf{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 16px;border-bottom:1px solid ${C.line2}}
+/* la barre des filtres et la date du jour restent visibles en faisant défiler ; la date change dès qu'on passe au jour suivant */
+.pec .ecf{position:sticky;top:var(--pec-top,0px);z-index:4;background:${C.panel};box-shadow:0 8px 18px -12px rgba(0,0,0,.8)}
+.pec .ecd{position:sticky;top:calc(var(--pec-top,0px) + var(--pec-f,0px));z-index:3;background:#191a26!important;box-shadow:0 1px 0 ${C.line2}}
+.pec .ecd.past{background:#15161f!important}
+@media(max-width:760px){.pec .ecf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 12px;gap:8px 16px}.pec .ecf::-webkit-scrollbar{display:none}.pec .ecf .ecg{flex:none}}
 .pec .ecf .ecg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pec .ecf .ecg>span{font-size:12px;color:${C.mute};margin-right:4px;text-transform:uppercase;letter-spacing:.06em}
 .pec .ecf button{border:1px solid ${C.line2};background:none;color:${C.mute};border-radius:999px;padding:5px 11px;font:500 13px Inter,sans-serif;cursor:pointer}
@@ -132,6 +137,10 @@ window.PleromaEcon = (() => {
     hd.appendChild(E('h2', '', t.title + (mo ? ' · ' + mo.charAt(0).toUpperCase() + mo.slice(1) : '')));
     if (data.postedAt) hd.appendChild(E('div', 'ecu', t.upd.replace('{d}', new Date(data.postedAt).toLocaleDateString(loc, {day: 'numeric', month: 'long', year: 'numeric'}))));
     const box = E('div', 'ecb'); w.appendChild(box);
+    /* hauteur du menu fixe de la page (site : barre du haut) et de la barre des filtres, pour coller la date juste en dessous */
+    const fixTop = () => { let top = 0; document.querySelectorAll('nav, header, .topbar').forEach(hd => { if (w.contains(hd) || hd.contains(w)) return; const cs = getComputedStyle(hd), r = hd.getBoundingClientRect(); if ((cs.position === 'fixed' || cs.position === 'sticky') && parseFloat(cs.top || '0') <= 1 && r.height < 200 && r.width > innerWidth * .5) top = Math.max(top, r.height); });
+      w.style.setProperty('--pec-top', Math.round(top) + 'px'); const f = box.querySelector('.ecf'); if (f) w.style.setProperty('--pec-f', f.offsetHeight + 'px'); };
+    requestAnimationFrame(fixTop); window.addEventListener('resize', fixTop, {passive: true}); if (window.ResizeObserver) new ResizeObserver(fixTop).observe(box);
     /* filtres : pays présents, importance, fuseau */
     const present = ORDER.filter(c => evs.some(x => x.e.c === c)).concat([...new Set(evs.map(x => x.e.c))].filter(c => c && !CT[c]));
     const cSel = s.c ? s.c.filter(c => present.includes(c)) : present.slice();
