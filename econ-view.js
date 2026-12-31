@@ -83,9 +83,9 @@ window.PleromaEcon = (() => {
 /* ordinateur : impact bien visible (trait épais, ligne teintée, heure en couleur) */
 .pec:not(.ed) tbody tr.h3{background:linear-gradient(90deg,rgba(224,100,92,.2),rgba(224,100,92,.05) 45%,transparent 80%)}
 .pec:not(.ed) tbody tr.h2{background:linear-gradient(90deg,rgba(232,163,61,.14),rgba(232,163,61,.03) 45%,transparent 80%)}
-.pec:not(.ed) tbody tr.h3 td.t{box-shadow:inset 5px 0 0 ${C.hi};color:#ff8a80;font-weight:600}
+@media(min-width:761px){.pec:not(.ed) tbody tr.h3 td.t{box-shadow:inset 5px 0 0 ${C.hi};color:#ff8a80;font-weight:600}
 .pec:not(.ed) tbody tr.h2 td.t{box-shadow:inset 5px 0 0 ${C.md};color:#f5b95a;font-weight:600}
-.pec:not(.ed) tbody td.t{padding-left:18px}
+.pec:not(.ed) tbody td.t{padding-left:18px}}
 .pec .imp{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 .pec .imp i{width:4px;border-radius:1px;background:${C.line2}}
 .pec .imp i:nth-child(1){height:6px}.pec .imp i:nth-child(2){height:10px}.pec .imp i:nth-child(3){height:14px}
@@ -132,7 +132,7 @@ window.PleromaEcon = (() => {
 .pec:not(.ed):not(.shp) .pday{display:none}
 .pec:not(.ed) table,.pec:not(.ed) tbody{display:block}
 .pec:not(.ed) colgroup,.pec:not(.ed) thead{display:none}
-.pec:not(.ed) tbody tr{display:grid;grid-template-columns:58px 30px minmax(0,auto) minmax(0,1fr);grid-template-areas:"t f e e" "t . a b";column-gap:0;row-gap:4px;align-items:center;padding:12px 14px 12px 14px;border-bottom:1px solid ${C.line};box-shadow:inset 3px 0 0 transparent}
+.pec:not(.ed) tbody tr{display:grid;grid-template-columns:60px 44px minmax(0,auto) minmax(0,1fr);grid-template-areas:"t f e e" "t . a b";column-gap:0;row-gap:4px;align-items:center;padding:12px 14px 12px 14px;border-bottom:1px solid ${C.line};box-shadow:inset 3px 0 0 transparent}
 .pec:not(.ed) tbody tr.h3{box-shadow:inset 6px 0 0 ${C.hi};background:linear-gradient(90deg,rgba(224,100,92,.22),rgba(224,100,92,.05) 55%,transparent)}
 .pec:not(.ed) tbody tr.h2{box-shadow:inset 6px 0 0 ${C.md};background:linear-gradient(90deg,rgba(232,163,61,.16),rgba(232,163,61,.03) 55%,transparent)}
 .pec:not(.ed) tbody tr.h3 td.t{color:#ff8a80}
@@ -141,9 +141,10 @@ window.PleromaEcon = (() => {
 .pec:not(.ed) tbody td{display:block;padding:0;border:0;background:none!important;font-size:14px}
 .pec:not(.ed) td.t{grid-area:t;align-self:start;font:600 16px Inter,sans-serif;font-variant-numeric:tabular-nums;padding-top:1px}
 .pec:not(.ed) td.c{grid-area:f}
-.pec:not(.ed) td.c .cc,.pec:not(.ed) td.c .ecm,.pec:not(.ed) td.i{display:none!important}
+.pec:not(.ed) td.c .ecm,.pec:not(.ed) td.i{display:none!important}
+.pec:not(.ed) td.c{align-self:start}.pec:not(.ed) td.c .cw{display:flex;flex-direction:column;align-items:center;gap:4px}.pec:not(.ed) td.c span.cc{font-size:10px;padding:1px 4px}
 .pec:not(.ed) td.e{grid-area:e;line-height:1.3;min-width:0}
-.pec:not(.ed) td.ecv,.pec:not(.ed) td.ecp{display:block;grid-area:a;text-align:left;font-size:12px;color:${C.mute};margin-right:14px}
+.pec:not(.ed) td.ecv,.pec:not(.ed) td.ecp{display:block;grid-area:a;text-align:left;font-size:12px;color:${C.mute};margin-right:14px;overflow:visible;text-overflow:clip}
 .pec:not(.ed) td.ecp{grid-area:b}
 .pec:not(.ed) td.ecv::before{content:attr(data-l) ' ';color:${C.dim}}
 .pec:not(.ed) td.ecv.ne{display:none}
