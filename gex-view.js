@@ -7,7 +7,7 @@ window.PleromaGex = (() => {
       take: 'Les dealers sont en gamma {r} tant que le prix reste au-dessus de {f}. Le call wall est à {c} et le put wall à {p}.',
       takeNeg: 'Les dealers sont en gamma {r} : sous {f}, leurs couvertures amplifient les mouvements. Le call wall est à {c} et le put wall à {p}.',
       pos: 'positif', neg: 'négatif', Pos: 'Positif', Neg: 'Négatif',
-      ref: 'Prix de référence', refD: 'au moment de l’export',
+      ref: 'Prix de référence', refD: 'au moment de l’export', refU: 'à la mise à jour 0DTE de {h}', liv: '0DTE recalculé à {h} selon le temps restant', livX: '0DTE expiré : courbe recalculée sur les échéances suivantes',
       reg: 'Régime gamma', regD: 'gamma net des dealers au prix actuel',
       flip: 'Gamma flip', flipD: 'sous ce prix, le régime devient négatif', flipNone: 'pas de passage par zéro proche',
       cw: 'Call wall', cwD: 'plus forte concentration de calls',
@@ -37,7 +37,7 @@ window.PleromaGex = (() => {
       take: 'Dealers are in {r} gamma as long as price holds above {f}. The call wall is at {c} and the put wall at {p}.',
       takeNeg: 'Dealers are in {r} gamma: below {f}, their hedging amplifies moves. The call wall is at {c} and the put wall at {p}.',
       pos: 'positive', neg: 'negative', Pos: 'Positive', Neg: 'Negative',
-      ref: 'Reference price', refD: 'at export time',
+      ref: 'Reference price', refD: 'at export time', refU: 'at the {h} 0DTE update', liv: '0DTE recalculated at {h} from the time left', livX: '0DTE expired: curve recalculated on the next expiries',
       reg: 'Gamma regime', regD: 'dealers’ net gamma at current price',
       flip: 'Gamma flip', flipD: 'below this price, the regime turns negative', flipNone: 'no zero crossing nearby',
       cw: 'Call wall', cwD: 'largest call concentration',
@@ -109,6 +109,42 @@ window.PleromaGex = (() => {
   const E = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const S = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; };
 
+  /* ---------- recalcul du 0DTE dans la journée ----------
+     d.live = {S0, S, kc, kp, k:[strikes], ex:[{c:code, d:dte, F, T0 (années), x:expiration ms | null, oi:[[calls, puts] par strike]}], ivD, ivW (décimales), sm:[[strike, iv %]]}
+     Le gamma de chaque strike est recalculé (Black-76) avec le vrai temps restant avant chaque expiration ; OI fixe (publiée une fois par jour). */
+  const pdf = x => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+  const g76 = (F, K, T, s) => { const v = s * Math.sqrt(T), d1 = (Math.log(F / K) + v * v / 2) / v; return pdf(d1) / (F * v); };
+  const YR = 31557600000, TMIN = 10 / 525960;
+  const ivFn = (sm, flat) => { const p = (sm || []).filter(q => q && q[0] > 0 && q[1] > 0).sort((a, b) => a[0] - b[0]); if (p.length < 3) return () => flat;
+    return k => { if (k <= p[0][0]) return p[0][1] / 100; if (k >= p[p.length - 1][0]) return p[p.length - 1][1] / 100; let i = 1; while (p[i][0] < k) i++; const a = p[i - 1], b = p[i]; return (a[1] + (b[1] - a[1]) * (k - a[0]) / (b[0] - a[0])) / 100; }; };
+  const tLeft = (e, now) => (e.x == null ? e.T0 : (e.x - now) / YR);
+  function side(L, P, now, ivD, sm) {
+    const iv = ivFn(sm, ivD); let c = 0, p = 0;
+    L.ex.forEach(e => { const tl = tLeft(e, now); if (e.x != null && tl <= 0) return; const T = Math.max(tl, TMIN), Fp = e.F + (P - L.S0);
+      e.oi.forEach((o, i) => { if (!o[0] && !o[1]) return; const k = L.k[i], s = e.d <= 1 ? iv(k) : L.ivW, gk = g76(Fp, k, T, s) * Fp * .01; c += o[0] * gk; p += o[1] * gk; }); });
+    return [c, p];
+  }
+  /* upd (mise à jour 0DTE) = {S: prix lu sur la capture, ivD: vol. à la monnaie en %, sm: smile} : recale aussi le prix de référence et la fourchette du jour */
+  function recalc(d, now, upd) {
+    const L = d.live; if (!L || !L.ex || !L.kc && !L.kp) return d;
+    const S = upd && upd.S > 0 ? upd.S : (L.S || L.S0), ivD = upd && upd.ivD > 0 ? upd.ivD / 100 : L.ivD, sm = upd && upd.sm && upd.sm.length >= 3 ? upd.sm : L.sm;
+    const span = Math.max(.025, Math.min(.12, L.ivW * Math.sqrt(7 / 365) * 1.7)), lo = S * (1 - span), hi = S * (1 + span), N = 120, dec = d.dec || 0;
+    const r = v => (v == null ? null : +v.toFixed(dec)), curve = [];
+    for (let i = 0; i <= N; i++) { const P = lo + (hi - lo) * i / N, [c, p] = side(L, P, now, ivD, sm); curve.push([+P.toFixed(4), +(L.kc * c - L.kp * p).toFixed(1)]); }
+    let flip = null, best = Infinity;
+    for (let i = 0; i < N; i++) { const [x1, y1] = curve[i], [x2, y2] = curve[i + 1]; if ((y1 <= 0 && y2 > 0) || (y1 >= 0 && y2 < 0)) { const x = x1 + (0 - y1) * (x2 - x1) / (y2 - y1); if (Math.abs(x - S) < best) { best = Math.abs(x - S); flip = x; } } }
+    const [c0, p0] = side(L, S, now, ivD, sm), gc = L.kc * c0, gp = L.kp * p0;
+    const live = L.ex.filter(e => e.x == null || e.x > now), gone = L.ex.some(e => e.d <= 1 && e.x != null && e.x <= now);
+    const out = {...d, curve, flip: r(flip), gexCall: Math.round(gc), gexPut: Math.round(gp), gexNet: Math.round(gc - gp), regime: gc - gp >= 0 ? 'pos' : 'neg',
+      live: {...L, S, ivD, sm}, liveAt: now, liveGone: gone && !live.some(e => e.d <= 1)};
+    if (upd) {
+      const e0 = live.find(e => e.d <= 1) || live[0];
+      if (e0) { const m = S * ivD * Math.sqrt(Math.max(tLeft(e0, now), TMIN)); out.dayLow = r(S - m); out.dayHigh = r(S + m); }
+      out.ref = +S.toFixed(Math.max(dec, 1)); out.updAt = new Date(now).toISOString();
+    }
+    return out;
+  }
+
   const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   function render(root, d, lang, opt) {
     const t = T[lang === 'en' ? 'en' : 'fr'];
@@ -121,6 +157,9 @@ window.PleromaGex = (() => {
     const fi = v => f(v == null ? v : Math.round(v) || 0, 0);
     root.textContent = '';
     if (root._ro) root._ro.disconnect();
+    if (root._gxT) { clearTimeout(root._gxT); root._gxT = null; }
+    if (d.live && !(opt && opt.static)) { const d0 = d; d = recalc(d0, Date.now());
+      root._gxT = setTimeout(() => { if (root.isConnected) render(root, d0, lang, opt); }, 5 * 60000); }
     const w = E('div', 'gxp' + (locked ? ' lock' : '')); root.appendChild(w);
 
     // lecture (en premier)
@@ -136,6 +175,8 @@ window.PleromaGex = (() => {
     if (d.postedAt) m.appendChild(E('span', '', t.upd.replace('{d}', new Date(d.postedAt).toLocaleDateString(loc, {day: 'numeric', month: 'long', year: 'numeric'}))));
     if (d.und && !locked) m.appendChild(E('span', '', t.und.replace('{u}', d.und)));
     if (d.near && d.near.length && !locked) m.appendChild(E('span', '', t.exps.replace('{e}', d.near.join(', ').replace(/ j\)/g, lang === 'en' ? ' d)' : ' j)'))));
+    const hm = v => new Date(v).toLocaleTimeString(loc, {hour: '2-digit', minute: '2-digit'});
+    if (d.liveAt && !locked) m.appendChild(E('span', '', d.liveGone ? t.livX : t.liv.replace('{h}', hm(d.liveAt))));
 
     const pos = d.regime !== 'neg';
     const tk = E('p', 'tk'); w.appendChild(tk);
@@ -148,7 +189,7 @@ window.PleromaGex = (() => {
     const tile = (grid, l, v, dsc, cls) => { const x = E('div', 't' + (cls ? ' ' + cls : '')); x.appendChild(E('div', 'l', l)); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); grid.appendChild(x); return x; };
     const tw = E('div', 'tw'); w.appendChild(tw);
     const g1 = E('div', 'tl'); tw.appendChild(g1);
-    tile(g1, t.ref, f(d.ref, Math.max(dec, 1)), t.refD);
+    tile(g1, t.ref, f(d.ref, Math.max(dec, 1)), d.updAt ? t.refU.replace('{h}', new Date(d.updAt).toLocaleTimeString(loc, {hour: '2-digit', minute: '2-digit'})) : t.refD);
     tile(g1, t.reg, pos ? t.Pos : t.Neg, t.regD, pos ? 'up' : 'dn');
     tile(g1, t.flip, f(d.flip), d.flip == null ? t.flipNone : t.flipD, 'fl');
     tile(g1, t.cw, f(d.callWall), t.cwD, 'up');
@@ -283,5 +324,5 @@ window.PleromaGex = (() => {
     if (typeof ResizeObserver !== 'undefined') { root._ro = new ResizeObserver(redraw); root._ro.observe(w); }
     requestAnimationFrame(redraw);
   }
-  return {render};
+  return {render, recalc, side};
 })();
