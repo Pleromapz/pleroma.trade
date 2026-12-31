@@ -7,7 +7,7 @@ window.PleromaGex = (() => {
       take: 'Les dealers sont en gamma {r} tant que le prix reste au-dessus de {f}. Le call wall est à {c} et le put wall à {p}.',
       takeNeg: 'Les dealers sont en gamma {r} : sous {f}, leurs couvertures amplifient les mouvements. Le call wall est à {c} et le put wall à {p}.',
       pos: 'positif', neg: 'négatif', Pos: 'Positif', Neg: 'Négatif',
-      ref: 'Prix de référence', refD: 'au moment de l’export', refU: 'à la mise à jour 0DTE de {h}', liv: '0DTE recalculé à {h} selon le temps restant', livX: '0DTE expiré : courbe recalculée sur les échéances suivantes',
+      ref: 'Prix de référence', refD: 'au moment de l’export', refU: 'à la mise à jour 0DTE de {h}', liv: '0DTE recalculé à {h} selon le temps restant', lvB: 'En direct', lvT: 'Recalculé automatiquement toutes les 5 minutes · dernier calcul à {h}', lvL: 'Les éléments marqués « Direct » se recalculent seuls toutes les 5 minutes, selon le temps restant avant l’expiration du 0DTE.', lvA: 'Direct', lvAT: 'Recalculé automatiquement toutes les 5 minutes', livX: '0DTE expiré : courbe recalculée sur les échéances suivantes',
       reg: 'Régime gamma', regD: 'gamma net des dealers au prix actuel',
       flip: 'Gamma flip', flipD: 'sous ce prix, le régime devient négatif', flipNone: 'pas de passage par zéro proche',
       cw: 'Call wall', cwD: 'plus forte concentration de calls',
@@ -37,7 +37,7 @@ window.PleromaGex = (() => {
       take: 'Dealers are in {r} gamma as long as price holds above {f}. The call wall is at {c} and the put wall at {p}.',
       takeNeg: 'Dealers are in {r} gamma: below {f}, their hedging amplifies moves. The call wall is at {c} and the put wall at {p}.',
       pos: 'positive', neg: 'negative', Pos: 'Positive', Neg: 'Negative',
-      ref: 'Reference price', refD: 'at export time', refU: 'at the {h} 0DTE update', liv: '0DTE recalculated at {h} from the time left', livX: '0DTE expired: curve recalculated on the next expiries',
+      ref: 'Reference price', refD: 'at export time', refU: 'at the {h} 0DTE update', liv: '0DTE recalculated at {h} from the time left', lvB: 'Live', lvT: 'Recalculated automatically every 5 minutes · last update at {h}', lvL: 'Items marked “Live” recalculate on their own every 5 minutes, based on the time left before the 0DTE expiry.', lvA: 'Live', lvAT: 'Recalculated automatically every 5 minutes', livX: '0DTE expired: curve recalculated on the next expiries',
       reg: 'Gamma regime', regD: 'dealers’ net gamma at current price',
       flip: 'Gamma flip', flipD: 'below this price, the regime turns negative', flipNone: 'no zero crossing nearby',
       cw: 'Call wall', cwD: 'largest call concentration',
@@ -104,6 +104,15 @@ window.PleromaGex = (() => {
 .gxp .bn{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;border:1px solid ${C.vio};border-radius:14px;padding:14px 18px;background:rgba(148,70,224,.12)}
 .gxp .bn span{font-size:14.5px;display:flex;align-items:center;gap:10px}
 .gxp .bn svg{width:18px;height:18px;color:${C.vio2};flex:none}
+.gxp .lv{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;border:1px solid rgba(76,195,138,.4);background:rgba(76,195,138,.08);border-radius:12px;padding:10px 14px;font-size:13.5px;color:${C.text}}
+.gxp .lv b{display:inline-flex;align-items:center;gap:7px;color:${C.up};font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.gxp .lv b i,.gxp .au i{width:7px;height:7px;border-radius:50%;background:${C.up};box-shadow:0 0 0 0 rgba(76,195,138,.6);animation:gxpu 2s infinite;display:inline-block}
+.gxp .lv span{color:${C.mute}}
+.gxp .au{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px;border-radius:999px;border:1px solid rgba(76,195,138,.45);color:${C.up};font-size:10.5px;font-weight:600;letter-spacing:.04em;vertical-align:2px;white-space:nowrap}
+.gxp .au i{width:5px;height:5px}
+.gxp h3 .au{font-size:11px}
+@keyframes gxpu{0%{box-shadow:0 0 0 0 rgba(76,195,138,.55)}70%{box-shadow:0 0 0 6px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+@media(prefers-reduced-motion:reduce){.gxp .lv b i,.gxp .au i{animation:none}}
 @media(max-width:560px){.gxp .tl{grid-template-columns:1fr 1fr;gap:10px}.gxp .t{padding:12px}.gxp .t .v{font-size:20px;white-space:normal}.gxp .t .d{display:none}.gxp .tk{font-size:15.5px}}`;
   const NS = 'http://www.w3.org/2000/svg';
   const E = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -176,7 +185,10 @@ window.PleromaGex = (() => {
     if (d.und && !locked) m.appendChild(E('span', '', t.und.replace('{u}', d.und)));
     if (d.near && d.near.length && !locked) m.appendChild(E('span', '', t.exps.replace('{e}', d.near.join(', ').replace(/ j\)/g, lang === 'en' ? ' d)' : ' j)'))));
     const hm = v => new Date(v).toLocaleTimeString(loc, {hour: '2-digit', minute: '2-digit'});
-    if (d.liveAt && !locked) m.appendChild(E('span', '', d.liveGone ? t.livX : t.liv.replace('{h}', hm(d.liveAt))));
+    const isLive = !!(d.liveAt && !locked);
+    const au = () => { const x = E('span', 'au'); x.title = t.lvAT; x.appendChild(E('i')); x.appendChild(document.createTextNode(t.lvA)); return x; };
+    if (isLive) { const lv = E('div', 'lv'), b = E('b'); b.appendChild(E('i')); b.appendChild(document.createTextNode(t.lvB)); lv.appendChild(b);
+      lv.appendChild(E('span', '', d.liveGone ? t.livX : t.lvT.replace('{h}', hm(d.liveAt)))); lv.title = t.lvL; w.appendChild(lv); }
 
     const pos = d.regime !== 'neg';
     const tk = E('p', 'tk'); w.appendChild(tk);
@@ -186,19 +198,19 @@ window.PleromaGex = (() => {
       if (map[p]) { const b = E('b', '', map[p][0]); b.style.color = map[p][1]; tk.appendChild(b); } else tk.appendChild(document.createTextNode(p));
     });
 
-    const tile = (grid, l, v, dsc, cls) => { const x = E('div', 't' + (cls ? ' ' + cls : '')); x.appendChild(E('div', 'l', l)); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); grid.appendChild(x); return x; };
+    const tile = (grid, l, v, dsc, cls, auto) => { const x = E('div', 't' + (cls ? ' ' + cls : '')); const lb = E('div', 'l', l); if (auto && isLive) lb.appendChild(au()); x.appendChild(lb); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); grid.appendChild(x); return x; };
     const tw = E('div', 'tw'); w.appendChild(tw);
     const g1 = E('div', 'tl'); tw.appendChild(g1);
     tile(g1, t.ref, f(d.ref, Math.max(dec, 1)), d.updAt ? t.refU.replace('{h}', new Date(d.updAt).toLocaleTimeString(loc, {hour: '2-digit', minute: '2-digit'})) : t.refD);
-    tile(g1, t.reg, pos ? t.Pos : t.Neg, t.regD, pos ? 'up' : 'dn');
-    tile(g1, t.flip, f(d.flip), d.flip == null ? t.flipNone : t.flipD, 'fl');
+    tile(g1, t.reg, pos ? t.Pos : t.Neg, t.regD, pos ? 'up' : 'dn', 1);
+    tile(g1, t.flip, f(d.flip), d.flip == null ? t.flipNone : t.flipD, 'fl', 1);
     tile(g1, t.cw, f(d.callWall), t.cwD, 'up');
     tile(g1, t.pw, f(d.putWall), t.pwD, 'dn');
     if (d.putWall2 != null) tile(g1, t.pw2, f(d.putWall2), t.pw2D, 'dn');
     const g2 = E('div', 'tl'); tw.appendChild(g2);
-    tile(g2, t.net, fi(d.gexNet), t.netD, d.gexNet >= 0 ? 'up' : 'dn');
-    tile(g2, t.gc, fi(d.gexCall), t.gcD, 'up');
-    tile(g2, t.gp, fi(d.gexPut), t.gpD, 'dn');
+    tile(g2, t.net, fi(d.gexNet), t.netD, d.gexNet >= 0 ? 'up' : 'dn', 1);
+    tile(g2, t.gc, fi(d.gexCall), t.gcD, 'up', 1);
+    tile(g2, t.gp, fi(d.gexPut), t.gpD, 'dn', 1);
     tile(g2, t.emD, f(d.dayLow) + ' – ' + f(d.dayHigh), t.emDD);
     if (d.weekLow != null) tile(g2, t.emW.replace('{n}', d.weekDte), f(d.weekLow) + ' – ' + f(d.weekHigh), t.emWD.replace('{c}', d.weekCode || ''));
 
@@ -213,7 +225,7 @@ window.PleromaGex = (() => {
     if (locked) { c1.style.position = 'relative'; lockOver(c1); }
     // courbe
     const c2 = E('section', 'cd'); w.appendChild(c2);
-    c2.appendChild(E('h3', '', t.cur)); c2.appendChild(E('p', 'c', t.curC));
+    { const h = E('h3', '', t.cur); if (isLive) h.appendChild(au()); c2.appendChild(h); } c2.appendChild(E('p', 'c', t.curC));
     const ch2 = E('div', 'ch'); c2.appendChild(ch2);
     if (locked) { c2.style.position = 'relative'; lockOver(c2); }
     /* la mention légale est affichée en bas de la page par le site */
