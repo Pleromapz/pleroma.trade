@@ -257,8 +257,14 @@ window.PleromaGex = (() => {
       svg.appendChild(S('line', {x1: mg.l, x2: W - mg.r, y1: Y(0), y2: Y(0), stroke: C.mute, 'stroke-opacity': .6}));
       svg.appendChild(S('path', {d: 'M' + pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('L'), fill: 'none', stroke: C.vio2, 'stroke-width': 2.2}));
       const mark = (v, lab, col, right) => { if (v == null || v < x0 || v > x1) return; svg.appendChild(S('line', {x1: X(v), x2: X(v), y1: mg.t, y2: H - mg.b, stroke: col, 'stroke-dasharray': '4 3'})); svg.appendChild(S('text', {x: X(v) + (right ? 5 : -5), y: mg.t - 6, 'text-anchor': right ? 'start' : 'end', fill: col, 'font-size': 11.5, 'font-weight': 600, 'font-family': 'Inter'}, lab)); };
-      mark(d.flip, 'Flip ' + f(d.flip), C.flip, false);
-      mark(d.ref, t.price + ' ' + f(d.ref, Math.max(dec, 1)), C.text, true);
+      /* étiquettes « Prix » et « Flip » : chacune du côté extérieur de sa ligne, pour ne jamais se chevaucher */
+      { const ms = [[d.flip, 'Flip ' + f(d.flip), C.flip], [d.ref, t.price + ' ' + f(d.ref, Math.max(dec, 1)), C.text]].filter(m => m[0] != null && m[0] >= x0 && m[0] <= x1).sort((a, b) => a[0] - b[0]);
+        const tw = s => s.length * 6.6 + 6;
+        ms.forEach((m, i) => { let right = ms.length < 2 ? m[1].startsWith('Flip') ? false : true : i === 1;
+          if (right && X(m[0]) + tw(m[1]) > W) right = false; if (!right && X(m[0]) - tw(m[1]) < 0) right = true; m.push(right); });
+        if (ms.length === 2 && ms[0][3] === ms[1][3]) { const a = ms[0], b = ms[1]; const ea = a[3] ? X(a[0]) + tw(a[1]) : X(a[0]), sb = b[3] ? X(b[0]) : X(b[0]) - tw(b[1]); if (ea > sb) a.push(true); }
+        ms.forEach(m => { if (m[4]) { svg.appendChild(S('line', {x1: X(m[0]), x2: X(m[0]), y1: mg.t, y2: H - mg.b, stroke: m[2], 'stroke-dasharray': '4 3'})); svg.appendChild(S('text', {x: X(m[0]) + (m[3] ? 5 : -5), y: mg.t + 12, 'text-anchor': m[3] ? 'start' : 'end', fill: m[2], 'font-size': 11, 'font-weight': 600, 'font-family': 'Inter'}, m[1])); }
+          else mark(m[0], m[1], m[2], m[3]); }); }
       svg.appendChild(S('text', {x: W - mg.r - 4, y: Y(0) - 7, 'text-anchor': 'end', fill: C.up, 'font-size': 11, 'font-family': 'Inter'}, t.damp));
       svg.appendChild(S('text', {x: mg.l + 6, y: Y(0) + 16, fill: C.down, 'font-size': 11, 'font-family': 'Inter'}, t.ampl));
       const dot = S('circle', {r: 4, fill: C.vio2, style: 'display:none'}); svg.appendChild(dot);
