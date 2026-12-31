@@ -8,12 +8,12 @@ window.PleromaEcon = (() => {
       ev: 'Publication', fc: 'Prévision', pr: 'Précédent', ac: 'Réel', all: 'Journée', today: 'Aujourd’hui', tom: 'Demain', yest: 'Hier',
       next: 'Prochaine', inn: 'dans {t}', none: 'Aucune publication avec ces filtres.', countries: 'Pays', imps: 'Importance',
       high: 'Forte', med: 'Moyenne', low: 'Faible', fImp: 'Impact', fHi: 'Fort', fMd: 'Moyen', hol: 'Férié', del: 'Supprimer la ligne', cyc: 'Cliquer pour changer l’importance',
-      go: 'Aller à aujourd’hui', note: 'Horaires indicatifs : les instituts peuvent modifier leurs dates de publication.', empty: 'Aucune publication pour ce mois.'},
+      go: 'Aller à aujourd’hui', flt: 'Filtres', ok: 'Voir les résultats', past: 'Voir les jours passés ({n})', hidePast: 'Masquer les jours passés', note: 'Horaires indicatifs : les instituts peuvent modifier leurs dates de publication.', empty: 'Aucune publication pour ce mois.'},
     en: {title: 'Economic calendar', upd: 'Updated {d}', tz: 'Your device time', tzH: 'Daylight saving changes handled automatically', time: 'Time', ctry: 'Country', imp: 'Impact',
       ev: 'Release', fc: 'Forecast', pr: 'Previous', ac: 'Actual', all: 'All day', today: 'Today', tom: 'Tomorrow', yest: 'Yesterday',
       next: 'Next', inn: 'in {t}', none: 'No release with these filters.', countries: 'Countries', imps: 'Impact',
       high: 'High', med: 'Medium', low: 'Low', fImp: 'Impact', fHi: 'High', fMd: 'Medium', hol: 'Holiday', del: 'Delete row', cyc: 'Click to change the impact',
-      go: 'Jump to today', note: 'Indicative times: agencies may change their release dates.', empty: 'No release for this month.'}
+      go: 'Jump to today', flt: 'Filters', ok: 'Show results', past: 'Show past days ({n})', hidePast: 'Hide past days', note: 'Indicative times: agencies may change their release dates.', empty: 'No release for this month.'}
   };
   const CT = {USD: ['US', 'États-Unis', 'United States'], EUR: ['EU', 'Zone euro', 'Euro area'], DEU: ['DE', 'Allemagne', 'Germany'], FRA: ['FR', 'France', 'France'], GBP: ['UK', 'Royaume-Uni', 'United Kingdom'],
     JPY: ['JP', 'Japon', 'Japan'], CNY: ['CN', 'Chine', 'China'], CHF: ['CH', 'Suisse', 'Switzerland'], CAD: ['CA', 'Canada', 'Canada'],
@@ -33,7 +33,7 @@ window.PleromaEcon = (() => {
     ['Asia/Kolkata', 'Bombay|Mumbai'], ['Asia/Bangkok', 'Bangkok'], ['Asia/Singapore', 'Singapour, Hong Kong|Singapore, Hong Kong'], ['Asia/Tokyo', 'Tokyo'],
     ['Australia/Sydney', 'Sydney'], ['Pacific/Noumea', 'Nouméa|Noumea'], ['Pacific/Auckland', 'Auckland']];
   const C = {panel: '#12141c', line: '#1f2230', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', dim: '#5d6070', vio: '#9446e0', hi: '#e0645c', md: '#e8a33d', lo: '#8a8d99'};
-  const css = `
+  let css = `
 .pec{color:${C.text};font-family:Inter,system-ui,sans-serif;display:grid;gap:16px}
 .pec .ech{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
 .pec .ech h2{font:300 clamp(28px,3.6vw,40px)/1.05 Jost,Inter,sans-serif;margin:0;}
@@ -102,6 +102,65 @@ window.PleromaEcon = (() => {
 .pec .ecx:hover{color:#f3c4d3;background:rgba(224,100,92,.15)}
 @media(max-width:640px){.pec th.ecp,.pec td.ecp,.pec col.ecp,.pec th.i,.pec td.i,.pec col.i{display:none}.pec col.t{width:50px}.pec col.c{width:46px}.pec col.ecv{width:66px}
 .pec td,.pec th{padding:9px 6px;font-size:13px}.pec td.c .cw{flex-direction:column;align-items:flex-start;gap:4px}.pec .ecm{display:flex;margin-top:5px}.pec td.c span.cc{padding:1px 4px}.pec tr.nx td.e b{display:block;width:fit-content;margin:4px 0 0}}`;
+  css += `
+/* ===== téléphone : bande des jours + bouton Filtres, annonces en cartes, jours passés repliés ===== */
+.pec .ecmb,.pec .ecpb{display:none}
+.pecs{display:none}
+@media(max-width:760px){
+.pec{contain:inline-size;min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+.pec>*{min-width:0}
+.pec:not(.ed) .ecf{display:none}
+.pec:not(.ed) .ecmb{min-width:0;display:flex;align-items:center;gap:8px;position:sticky;top:var(--pec-top,0px);z-index:4;background:${C.panel};border-bottom:1px solid ${C.line2};padding:8px 8px 8px 10px;box-shadow:0 8px 18px -12px rgba(0,0,0,.8)}
+.pec .ecds{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:2px 0}
+.pec .ecds::-webkit-scrollbar{display:none}
+.pec .ecds button{flex:none;min-width:48px;height:50px;border-radius:12px;border:1px solid ${C.line2};background:#171925;color:${C.text};font:500 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 6px;text-transform:capitalize}
+.pec .ecds button b{font:600 17px Inter,sans-serif}
+.pec .ecds button.pd{opacity:.45}
+.pec .ecds button.td{border-color:${C.vio}}
+.pec .ecds button.on{background:${C.vio};border-color:${C.vio};color:#fff;opacity:1;box-shadow:0 4px 14px -4px rgba(148,70,224,.8)}
+.pec .ecfb{flex:none;height:50px;border-radius:12px;border:1px solid ${C.line2};background:#171925;color:${C.text};font:600 13px Inter,sans-serif;padding:0 12px;display:flex;align-items:center;gap:7px}
+.pec .ecfb svg{width:17px;height:17px}
+.pec .ecfb i{font-style:normal;background:${C.vio};color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.pec:not(.ed) .ecd{position:static;padding:14px 14px 8px;font-size:15px;scroll-margin-top:calc(var(--pec-top,0px) + var(--pec-s,66px) + 4px)}
+.pec:not(.ed) .ecpb{display:block;width:calc(100% - 24px);margin:12px;padding:12px;border-radius:12px;border:1px dashed ${C.line2};background:none;color:${C.mute};font:500 13px Inter,sans-serif}
+.pec:not(.ed):not(.shp) .pday{display:none}
+.pec:not(.ed) table,.pec:not(.ed) tbody{display:block}
+.pec:not(.ed) colgroup,.pec:not(.ed) thead{display:none}
+.pec:not(.ed) tbody tr{display:grid;grid-template-columns:58px 30px minmax(0,auto) minmax(0,1fr);grid-template-areas:"t f e e" "t . a b";column-gap:0;row-gap:4px;align-items:center;padding:12px 14px 12px 14px;border-bottom:1px solid ${C.line};box-shadow:inset 3px 0 0 transparent}
+.pec:not(.ed) tbody tr.h3{box-shadow:inset 3px 0 0 ${C.hi}}
+.pec:not(.ed) tbody tr.h2{box-shadow:inset 3px 0 0 ${C.md}}
+.pec:not(.ed) tbody tr.nx{background:rgba(148,70,224,.12)}
+.pec:not(.ed) tbody td{display:block;padding:0;border:0;background:none!important;font-size:14px}
+.pec:not(.ed) td.t{grid-area:t;align-self:start;font:600 16px Inter,sans-serif;font-variant-numeric:tabular-nums;padding-top:1px}
+.pec:not(.ed) td.c{grid-area:f}
+.pec:not(.ed) td.c .cc,.pec:not(.ed) td.c .ecm,.pec:not(.ed) td.i{display:none!important}
+.pec:not(.ed) td.e{grid-area:e;line-height:1.3;min-width:0}
+.pec:not(.ed) td.ecv,.pec:not(.ed) td.ecp{display:block;grid-area:a;text-align:left;font-size:12px;color:${C.mute};margin-right:14px}
+.pec:not(.ed) td.ecp{grid-area:b}
+.pec:not(.ed) td.ecv::before{content:attr(data-l) ' ';color:${C.dim}}
+.pec:not(.ed) td.ecv.ne{display:none}
+.pec:not(.ed) .fl{width:20px;height:20px}
+.pec:not(.ed) tr.nx td.e b{display:block;width:fit-content;margin:5px 0 0}
+.pecs{display:block;position:fixed;inset:0;z-index:300;pointer-events:none}
+.pecs .bk{position:absolute;inset:0;background:rgba(4,5,8,.6);opacity:0;transition:opacity .2s}
+.pecs .sh{position:absolute;left:0;right:0;bottom:0;background:#141621;border-top:1px solid ${C.line2};border-radius:20px 20px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;max-height:85vh;overflow:auto;font-family:Inter,sans-serif;color:${C.text}}
+.pecs.op{pointer-events:auto}.pecs.op .bk{opacity:1}.pecs.op .sh{transform:none}
+.pecs .gr{width:40px;height:4px;border-radius:9px;background:${C.line2};margin:0 auto 14px}
+.pecs h4{margin:16px 0 10px;font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${C.mute}}
+.pecs .ro{display:flex;flex-wrap:wrap;gap:8px}
+.pecs .ro button{height:46px;padding:0 16px;border-radius:12px;border:1px solid ${C.line2};background:#1a1c28;color:${C.mute};font:600 15px Inter,sans-serif;display:inline-flex;align-items:center;gap:9px}
+.pecs .ro button .fl{position:relative;display:inline-block;width:22px;height:22px;border-radius:50%;overflow:hidden}
+.pecs .ro button .fl svg{width:100%;height:100%;display:block}
+.pecs .ro button.on{border-color:${C.vio};background:rgba(148,70,224,.2);color:#fff}
+.pecs .ro button.l3.on{border-color:${C.hi};background:rgba(224,100,92,.16)}
+.pecs .ro button.l2.on{border-color:${C.md};background:rgba(232,163,61,.14)}
+.pecs .ro button .imp{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.pecs .ro button .imp i{width:3px;border-radius:1px;background:${C.dim}}
+.pecs .ro button .imp i:nth-child(1){height:5px}.pecs .ro button .imp i:nth-child(2){height:9px}.pecs .ro button .imp i:nth-child(3){height:13px}
+.pecs .ro button.l3 .imp i{background:${C.hi}}.pecs .ro button.l2 .imp i:nth-child(-n+2){background:${C.md}}
+.pecs .tz{font-size:14px;color:${C.text};background:#1a1c28;border:1px solid ${C.line2};border-radius:12px;padding:12px 14px}
+.pecs .go{margin-top:20px;width:100%;height:52px;border:0;border-radius:14px;background:${C.vio};color:#fff;font:600 16px Inter,sans-serif}
+}`;
   const flagEl = c => { if (!FLAG[c]) return null; const f = document.createElement('span'); f.className = 'fl'; f.innerHTML = FLAG[c]; const sv = f.querySelector('svg'); if (sv) sv.setAttribute('preserveAspectRatio', 'xMidYMid slice'); return f; };
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const tzOk = z => { try { new Intl.DateTimeFormat('en', {timeZone: z}); return true; } catch (e) { return false; } };
@@ -139,8 +198,8 @@ window.PleromaEcon = (() => {
     if (data.postedAt) hd.appendChild(E('div', 'ecu', t.upd.replace('{d}', new Date(data.postedAt).toLocaleDateString(loc, {day: 'numeric', month: 'long', year: 'numeric'}))));
     const box = E('div', 'ecb'); w.appendChild(box);
     /* hauteur du menu fixe de la page (site : barre du haut) et de la barre des filtres, pour coller la date juste en dessous */
-    const fixTop = () => { let top = 0; document.querySelectorAll('nav, header, .topbar').forEach(hd => { if (w.contains(hd) || hd.contains(w)) return; const cs = getComputedStyle(hd), r = hd.getBoundingClientRect(); if ((cs.position === 'fixed' || cs.position === 'sticky') && parseFloat(cs.top || '0') <= 1 && r.height < 200 && r.width > innerWidth * .5) top = Math.max(top, r.height); });
-      w.style.setProperty('--pec-top', Math.round(top) + 'px'); const f = box.querySelector('.ecf'); if (f) w.style.setProperty('--pec-f', f.offsetHeight + 'px'); const dh = box.querySelector('.ecd'); if (dh) w.style.setProperty('--pec-d', dh.offsetHeight + 'px'); };
+    const fixTop = () => { let top = 0; document.querySelectorAll('nav, header, .topbar').forEach(hd => { if (w.contains(hd) || hd.contains(w)) return; const cs = getComputedStyle(hd), r = hd.getBoundingClientRect(); if ((cs.position === 'fixed' || cs.position === 'sticky') && parseFloat(cs.top || '0') <= 1 && r.height < 200 && r.width > Math.min(innerWidth, document.documentElement.clientWidth) * .5) top = Math.max(top, r.height); });
+      w.style.setProperty('--pec-top', Math.round(top) + 'px'); const f = box.querySelector('.ecf'); if (f) w.style.setProperty('--pec-f', f.offsetHeight + 'px'); const dh = box.querySelector('.ecd'); if (dh) w.style.setProperty('--pec-d', dh.offsetHeight + 'px'); const mb = box.querySelector('.ecmb'); if (mb && mb.offsetHeight) w.style.setProperty('--pec-s', mb.offsetHeight + 'px'); };
     requestAnimationFrame(fixTop); window.addEventListener('resize', fixTop, {passive: true}); if (window.ResizeObserver) new ResizeObserver(fixTop).observe(box);
     /* filtres : pays présents, importance, fuseau */
     const present = ORDER.filter(c => evs.some(x => x.e.c === c)).concat([...new Set(evs.map(x => x.e.c))].filter(c => c && !CT[c]));
@@ -158,6 +217,31 @@ window.PleromaEcon = (() => {
     /* fuseau de l'appareil, sans choix : chaque heure est convertie à la date de l'annonce, changements d'heure compris */
     const known = TZ.find(z => z[0] === s.tz), city = known ? (known[1].split('|')[en ? 1 : 0] || known[1].split('|')[0]).split(',')[0] : (s.tz === 'UTC' ? 'UTC' : s.tz.split('/').pop().replace(/_/g, ' '));
     const tzv = E('b', 'ectz', s.tz === 'UTC' ? 'UTC' : city + ' · UTC' + offOf(s.tz).replace(/^([+-])0?(\d+):00$/, '$1$2')); tzv.title = t.tzH; g3.appendChild(tzv);
+    /* téléphone : bande des jours + bouton Filtres (ouvre un panneau en bas de l'écran avec les mêmes choix) */
+    if (root._pecOff) { root._pecOff(); root._pecOff = null; }
+    const nOff = (present.length - cSel.length) + (s.m.length < 2 ? 1 : 0);
+    const mb = E('div', 'ecmb'), ds = E('div', 'ecds'), fb = E('button', 'ecfb'); fb.type = 'button';
+    fb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+    fb.appendChild(document.createTextNode(t.flt)); if (nOff) fb.appendChild(E('i', '', String(nOff)));
+    mb.appendChild(ds); mb.appendChild(fb); if (!edit) box.appendChild(mb);
+    if (!edit) {
+      const old = document.getElementById('pec-sheet'); if (old) old.remove();
+      const sw = E('div', 'pecs' + (s.open ? ' op' : '')); sw.id = 'pec-sheet'; const bk = E('div', 'bk'), sh = E('div', 'sh'); sw.appendChild(bk); sw.appendChild(sh); sh.appendChild(E('div', 'gr'));
+      const close = () => { s.open = false; sw.classList.remove('op'); };
+      bk.addEventListener('click', close);
+      sh.appendChild(E('h4', '', t.countries)); const r1 = E('div', 'ro'); sh.appendChild(r1);
+      present.forEach(c => { const b = E('button', cSel.includes(c) ? 'on' : ''); b.type = 'button'; const fe = flagEl(c); if (fe) b.appendChild(fe); b.appendChild(document.createTextNode(CT[c] ? CT[c][en ? 2 : 1] : c));
+        b.addEventListener('click', () => { const cur = s.c ? s.c.slice() : present.slice(); s.c = cur.includes(c) ? cur.filter(v => v !== c) : cur.concat(c); keep(); s.open = true; redraw(); }); r1.appendChild(b); });
+      sh.appendChild(E('h4', '', t.fImp)); const r2 = E('div', 'ro'); sh.appendChild(r2);
+      [[3, t.fHi], [2, t.fMd]].forEach(([lv, lab]) => { const b = E('button', 'l' + lv + (s.m.includes(lv) ? ' on' : '')); b.type = 'button';
+        const ic = E('span', 'imp'); ic.appendChild(E('i')); ic.appendChild(E('i')); ic.appendChild(E('i')); b.appendChild(ic); b.appendChild(document.createTextNode(lab));
+        b.addEventListener('click', () => { const cur = s.m.slice(); if (cur.includes(lv)) { if (cur.length === 1) return; s.m = cur.filter(v => v !== lv); } else s.m = cur.concat(lv); keep(); s.open = true; redraw(); }); r2.appendChild(b); });
+      sh.appendChild(E('h4', '', t.tz)); sh.appendChild(E('div', 'tz', tzv.textContent));
+      const okb = E('button', 'go', t.ok); okb.type = 'button'; okb.addEventListener('click', close); sh.appendChild(okb);
+      fb.addEventListener('click', () => { s.open = true; sw.classList.add('op'); });
+      document.body.appendChild(sw);
+      root._pecOff = () => { sw.remove(); };
+    }
     if (!evs.length) { box.appendChild(E('div', 'ece', t.empty)); return; }
     /* lignes : jour et heure dans le fuseau choisi, tri par heure puis importance */
     const tz = s.tz, now = Date.now(), today = keyIn(new Date(), tz);
@@ -172,10 +256,18 @@ window.PleromaEcon = (() => {
     const ed = (el, field, r) => { if (!edit) return; el.contentEditable = 'plaintext-only'; el.spellcheck = false;
       el.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); el.blur(); } });
       el.addEventListener('blur', () => { const v = el.textContent.trim().replace(/^—$/, ''); if (v !== (r.e[field] || '')) { r.e[field] = v; if (opts.onChange) opts.onChange(data); } }); };
+    const pastN = [...byDay.keys()].filter(k => k < today).length;
+    if (!edit && pastN && [...byDay.keys()].some(k => k >= today)) { const pb = E('button', 'ecpb', s.past ? t.hidePast : t.past.replace('{n}', pastN)); pb.type = 'button';
+      if (s.past) w.classList.add('shp'); pb.addEventListener('click', () => { s.past = !s.past; redraw(); }); box.appendChild(pb); }
+    else if (!edit) w.classList.add('shp');
     byDay.forEach((list, k) => {
+      if (!edit) { const sb = E('button', (k < today ? 'pd ' : '') + (k === today ? 'td' : '')); sb.type = 'button'; sb.dataset.k = k;
+        sb.appendChild(document.createTextNode(lbl(k, {weekday: 'short'}).replace('.', ''))); sb.appendChild(E('b', '', String(+k.slice(8))));
+        sb.addEventListener('click', () => { if (k < today && !s.past) { s.past = true; s.jump = k; redraw(); return; } const el = box.querySelector('.ecd[data-k="' + k + '"]'); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+        ds.appendChild(sb); }
       const lab = lbl(k, {weekday: 'long', day: 'numeric', month: 'long'}), rl = rel(k);
-      const dh = E('div', 'ecd' + (k < today ? ' past' : '')); dh.dataset.k = k; dh.appendChild(document.createTextNode(lab.charAt(0).toUpperCase() + lab.slice(1))); if (rl) dh.appendChild(E('small', '', rl)); box.appendChild(dh);
-      const tb = E('table'), cg = E('colgroup'); ['t', 'c', 'i', 'e', 'ecv', 'ecv ecp'].concat(edit ? ['ecx'] : []).forEach(c => cg.appendChild(E('col', c))); tb.appendChild(cg);
+      const pc = k < today ? ' pday' : ''; const dh = E('div', 'ecd' + (k < today ? ' past' : '') + pc); dh.dataset.k = k; dh.appendChild(document.createTextNode(lab.charAt(0).toUpperCase() + lab.slice(1))); if (rl) dh.appendChild(E('small', '', rl)); box.appendChild(dh);
+      const tb = E('table', pc.trim() || null), cg = E('colgroup'); ['t', 'c', 'i', 'e', 'ecv', 'ecv ecp'].concat(edit ? ['ecx'] : []).forEach(c => cg.appendChild(E('col', c))); tb.appendChild(cg);
       const th = E('tr'); [[t.time, ''], [t.ctry, ''], [t.imp, 'i'], [t.ev, ''], [t.fc, 'ecv'], [t.pr, 'ecv ecp']].concat(edit ? [['', '']] : []).forEach(([x, c]) => th.appendChild(E('th', c, x)));
       const thead = E('thead'); thead.appendChild(th); tb.appendChild(thead);
       const body = E('tbody'); tb.appendChild(body);
@@ -193,12 +285,24 @@ window.PleromaEcon = (() => {
         if (r === next && !edit) { const m = Math.max(1, Math.round((r.d - now) / 60000)); const d = m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : Math.round(m / 1440) + (en ? ' d' : ' j');
           te.appendChild(E('b', '', t.next + ' · ' + t.inn.replace('{t}', d))); }
         tr.appendChild(te);
-        [['fc', 'ecv'], ['pr', 'ecv ecp']].forEach(([fl, cl]) => { const td = E('td', cl); const sp = E('span', '', r.e[fl] || '—'); ed(sp, fl, r); td.appendChild(sp); tr.appendChild(td); });
+        [['fc', 'ecv'], ['pr', 'ecv ecp']].forEach(([fl, cl]) => { const td = E('td', cl + (r.e[fl] ? '' : ' ne')); td.dataset.l = fl === 'fc' ? t.fc : t.pr; const sp = E('span', '', r.e[fl] || '—'); ed(sp, fl, r); td.appendChild(sp); tr.appendChild(td); });
         if (edit) { const xd = E('td'); const xb = E('button', 'ecx', '×'); xb.type = 'button'; xb.title = t.del; xb.addEventListener('click', () => { data.events.splice(data.events.indexOf(r.e), 1); changed(); }); xd.appendChild(xb); tr.appendChild(xd); }
         body.appendChild(tr);
       });
       box.appendChild(tb);
     });
+    /* téléphone : le jour affiché s'allume dans la bande et reste visible */
+    if (!edit) {
+      let cur = null;
+      const spy = () => { if (!mb.offsetHeight) return; const lim = mb.getBoundingClientRect().bottom + 8; let k = null;
+        box.querySelectorAll('.ecd').forEach(d => { if (d.offsetParent && d.getBoundingClientRect().top <= lim) k = d.dataset.k; });
+        if (!k) { const f0 = [...box.querySelectorAll('.ecd')].find(d => d.offsetParent); k = f0 && f0.dataset.k; }
+        if (k === cur) return; cur = k; ds.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+        const b = ds.querySelector('button.on'); if (b) ds.scrollTo({left: b.offsetLeft - ds.clientWidth / 2 + b.offsetWidth / 2}); };
+      window.addEventListener('scroll', spy, {passive: true}); requestAnimationFrame(spy);
+      const prev = root._pecOff; root._pecOff = () => { window.removeEventListener('scroll', spy); if (prev) prev(); };
+      if (s.jump) { const jk = s.jump; s.jump = null; requestAnimationFrame(() => { const el = box.querySelector('.ecd[data-k="' + jk + '"]'); if (el) el.scrollIntoView({block: 'start'}); }); }
+    }
     /* bouton « Aujourd'hui » : uniquement sur le mois en cours, vers le jour même ou la prochaine date publiée */
     if (!edit && (!data.month || data.month === today.slice(0, 7))) {
       const days = [...byDay.keys()], tk = days.find(k => k >= today) || days[days.length - 1];
