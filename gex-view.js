@@ -369,26 +369,26 @@ window.PleromaGex = (() => {
   /* ---------- Zones clés : analyse personnelle rédigée dans la tour (d.zk) ----------
      d.zk = {reg:'acc'|'amo'|'neu', flip:[a,b], res:[a,b], sup:[a,b], sup2:[a,b], amp:[a,b], unit, com, who, conf:'none'|'may', at:ISO} */
   const ZT = {
-    fr: {at: 'Analyse rédigée le {d} à {h} (heure de Paris)', reg: 'Lecture du régime', regD: 'mon ressenti sur le comportement probable du marché',
-      acc: 'Plutôt accélérateur', amo: 'Plutôt amortisseur', neu: 'Plutôt neutre',
-      flip: 'Zone de bascule', flipD: 'où, selon moi, le comportement pourrait changer', res: 'Résistance possible', resD: 'zone où le prix pourrait ralentir',
+    fr: {at: 'Analyse rédigée le {d} à {h} (heure de Paris)', reg: 'Lecture du régime', regD: 'comportement probable du marché selon notre lecture',
+      flipNo: 'Aucune pour l’instant', acc: 'Plutôt accélérateur', amo: 'Plutôt amortisseur', neu: 'Plutôt neutre',
+      flip: 'Zone de bascule', flipD: 'zone où le comportement pourrait changer', res: 'Résistance possible', resD: 'zone où le prix pourrait ralentir',
       sup: 'Soutien possible', supD: 'zone où le prix pourrait ralentir à la baisse', sup2: 'Soutien secondaire', sup2D: 'si le premier soutien cède',
-      amp: 'Amplitude envisagée', ampD: 'variation que j’estime plausible sur la séance', ampV: '≈ {a} à {b} {u}', pts: 'points', pips: 'pips',
-      by: 'Rédigé par {w}, analyste Pleroma · analyse non personnalisée', byNo: 'Analyse non personnalisée',
-      hp: {reg: 'Mon avis sur la façon dont le marché pourrait réagir pendant la séance : plutôt en accélérant les mouvements, ou plutôt en les freinant.', flip: 'La zone autour de laquelle, selon mon analyse, le comportement du marché pourrait changer.', res: 'Une zone où le prix pourrait ralentir ou marquer une pause à la hausse. Ce n’est qu’un repère.', sup: 'Une zone où le prix pourrait ralentir ou marquer une pause à la baisse. Ce n’est qu’un repère.', sup2: 'La zone suivante à surveiller si le premier soutien ne tient pas.', amp: 'L’ordre de grandeur de variation que j’estime plausible sur la séance. Le prix peut en sortir.'},
+      amp: 'Amplitude envisagée', ampD: 'variation jugée plausible sur la séance', ampV: '≈ {a} à {b} {u}', pts: 'points', pips: 'pips',
+      by: 'Revu et validé par {w}, analyste Pleroma · analyse non personnalisée', byNo: 'Analyse non personnalisée',
+      hp: {reg: 'Notre lecture de la façon dont le marché pourrait réagir pendant la séance : plutôt en accélérant les mouvements, ou plutôt en les freinant.', flip: 'La zone autour de laquelle, selon notre lecture, le comportement du marché pourrait changer.', res: 'Une zone où le prix pourrait ralentir ou marquer une pause à la hausse. Ce n’est qu’un repère.', sup: 'Une zone où le prix pourrait ralentir ou marquer une pause à la baisse. Ce n’est qu’un repère.', sup2: 'La zone suivante à surveiller si le premier soutien ne tient pas.', amp: 'L’ordre de grandeur de variation jugé plausible sur la séance. Le prix peut en sortir.'},
       hpL: 'Que signifie cette case ?',
-      warnT: 'À lire avant d’utiliser cette analyse.', warn: 'Analyse personnelle à caractère purement informatif, établie à partir de sources publiques et de l’analyse technique de son auteur. Elle exprime une opinion à la date et à l’heure indiquées, peut être erronée et peut devenir obsolète à tout moment. Les zones sont approximatives et ne sont pas des données de marché officielles. Elle ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier ; elle ne tient pas compte de votre situation. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi.',
+      warnT: 'À lire avant d’utiliser cette analyse.', warn: 'Analyse à caractère purement informatif, établie par un modèle propriétaire à partir de données de positionnement institutionnel, puis revue et ajustée par son auteur. Elle exprime une lecture à la date et à l’heure indiquées, peut être erronée et peut devenir obsolète à tout moment. Les zones sont approximatives. Elle ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier ; elle ne tient pas compte de votre situation. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi.',
       confT: 'Conflits d’intérêts :', confN: 'l’auteur ne détient pas de position sur l’instrument mentionné au moment de la rédaction.', confM: 'l’auteur peut détenir une position sur l’instrument mentionné au moment de la rédaction.', confE: 'Chacun reste seul responsable de ses décisions.',
       lkT: 'Analyse réservée à l’offre Elite', lkB: 'Débloquer avec Elite', lkS: 'Les zones et le commentaire de cette analyse sont réservés aux abonnés Elite.'},
-    en: {at: 'Analysis written on {d} at {h} (Paris time)', reg: 'Regime reading', regD: 'my view of the market’s likely behaviour',
-      acc: 'Rather accelerating', amo: 'Rather dampening', neu: 'Rather neutral',
-      flip: 'Pivot zone', flipD: 'where, in my view, behaviour could change', res: 'Possible resistance', resD: 'zone where price could slow down',
+    en: {at: 'Analysis written on {d} at {h} (Paris time)', reg: 'Regime reading', regD: 'likely market behaviour according to our reading',
+      flipNo: 'None for now', acc: 'Rather accelerating', amo: 'Rather dampening', neu: 'Rather neutral',
+      flip: 'Pivot zone', flipD: 'zone where behaviour could change', res: 'Possible resistance', resD: 'zone where price could slow down',
       sup: 'Possible support', supD: 'zone where price could slow its fall', sup2: 'Secondary support', sup2D: 'if the first support gives way',
-      amp: 'Expected range', ampD: 'move I consider plausible for the session', ampV: '≈ {a} to {b} {u}', pts: 'points', pips: 'pips',
-      by: 'Written by {w}, Pleroma analyst · non-personalised analysis', byNo: 'Non-personalised analysis',
-      hp: {reg: 'My view of how the market could behave during the session: rather accelerating moves, or rather slowing them down.', flip: 'The zone around which, in my analysis, market behaviour could change.', res: 'A zone where price could slow down or pause on the way up. It is only a reference.', sup: 'A zone where price could slow down or pause on the way down. It is only a reference.', sup2: 'The next zone to watch if the first support does not hold.', amp: 'The order of magnitude of move I consider plausible for the session. Price can go beyond it.'},
+      amp: 'Expected range', ampD: 'move considered plausible for the session', ampV: '≈ {a} to {b} {u}', pts: 'points', pips: 'pips',
+      by: 'Reviewed and approved by {w}, Pleroma analyst · non-personalised analysis', byNo: 'Non-personalised analysis',
+      hp: {reg: 'Our reading of how the market could behave during the session: rather accelerating moves, or rather slowing them down.', flip: 'The zone around which, in our reading, market behaviour could change.', res: 'A zone where price could slow down or pause on the way up. It is only a reference.', sup: 'A zone where price could slow down or pause on the way down. It is only a reference.', sup2: 'The next zone to watch if the first support does not hold.', amp: 'The order of magnitude of move considered plausible for the session. Price can go beyond it.'},
       hpL: 'What does this box mean?',
-      warnT: 'Read before using this analysis.', warn: 'Personal analysis for information purposes only, based on public sources and its author’s technical analysis. It expresses an opinion at the date and time shown, may be wrong and may become outdated at any time. Zones are approximate and are not official market data. It is neither investment advice, nor a personalised recommendation, nor an invitation to buy or sell any financial instrument; it does not take your situation into account. Trading futures and leveraged products carries a high risk of loss, which may exceed the capital invested.',
+      warnT: 'Read before using this analysis.', warn: 'Analysis for information purposes only, produced by a proprietary model from institutional positioning data, then reviewed and adjusted by its author. It expresses a reading at the date and time shown, may be wrong and may become outdated at any time. Zones are approximate. It is neither investment advice, nor a personalised recommendation, nor an invitation to buy or sell any financial instrument; it does not take your situation into account. Trading futures and leveraged products carries a high risk of loss, which may exceed the capital invested.',
       confT: 'Conflicts of interest:', confN: 'the author holds no position in the instrument mentioned at the time of writing.', confM: 'the author may hold a position in the instrument mentioned at the time of writing.', confE: 'Everyone remains solely responsible for their decisions.',
       lkT: 'Analysis reserved for the Elite plan', lkB: 'Unlock with Elite', lkS: 'The zones and comment of this analysis are reserved for Elite subscribers.'}
   };
@@ -456,7 +456,7 @@ window.PleromaGex = (() => {
       x.appendChild(lb); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); g.appendChild(x); };
     const reg = z.reg === 'amo' ? 'amo' : z.reg === 'neu' ? 'neu' : 'acc';
     tile('reg', t.reg, t[reg], t.regD, reg === 'acc' ? 'dn' : reg === 'amo' ? 'up' : 'wh');
-    tile('flip', t.flip, rg(z.flip), t.flipD, 'fl');
+    tile('flip', t.flip, rg(z.flip) === '—' ? t.flipNo : rg(z.flip), t.flipD, 'fl');
     tile('res', t.res, rg(z.res), t.resD, 'up');
     tile('sup', t.sup, rg(z.sup), t.supD, 'dn');
     tile('sup2', t.sup2, rg(z.sup2), t.sup2D, 'dn');
