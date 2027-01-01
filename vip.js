@@ -114,6 +114,36 @@ try{
     sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{flowType:'pkce', detectSessionInUrl:true, persistSession:true, autoRefreshToken:true}});
   }
 }catch(e){ sb = null; }
+/* Session expirée (ordinateur en veille, onglet resté ouvert) : si une demande à la base revient « 401 » avec un ancien jeton,
+   on rafraîchit la session une seule fois et on relance la même demande avec le nouveau jeton. Évite « Impossible de charger votre abonnement ». */
+(function(){
+  if(!sb || !window.fetch) return;
+  const orig = window.fetch.bind(window);
+  let pending = null;
+  const fresh = () => pending || (pending = (async () => {
+    try{
+      let s = (await sb.auth.getSession()).data.session;
+      if(!s || (s.expires_at || 0) * 1000 < Date.now() + 30000){ const r = await sb.auth.refreshSession(); s = r && r.data && r.data.session; }
+      return s || null;
+    }catch(e){ return null; }
+    finally{ setTimeout(() => { pending = null; }, 1500); }
+  })());
+  window.PleromaFreshSession = fresh;
+  window.fetch = async (input, init) => {
+    const url = typeof input === 'string' ? input : '';
+    if(!url.startsWith(SB_URL) || url.indexOf('/auth/v1/') >= 0 || !init || !init.headers) return orig(input, init);
+    const res = await orig(input, init);
+    if(res.status !== 401) return res;
+    const h = new Headers(init.headers), auth = h.get('Authorization') || '';
+    if(!/^Bearer /.test(auth) || auth === 'Bearer ' + SB_KEY) return res;
+    const s = await fresh();
+    if(!s || !s.access_token || 'Bearer ' + s.access_token === auth) return res;
+    h.set('Authorization', 'Bearer ' + s.access_token);
+    return orig(input, Object.assign({}, init, {headers: h}));
+  };
+  /* au retour sur l'onglet, on rafraîchit la session tout de suite si elle a expiré */
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') fresh(); });
+})();
 
 function initials(u){
   const n = (u && (u.user_metadata?.full_name || u.user_metadata?.name || u.email)) || '?';
