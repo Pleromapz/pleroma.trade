@@ -9,7 +9,7 @@ window.PleromaGex = (() => {
       pos: 'positif', neg: 'négatif', Pos: 'Positif', Neg: 'Négatif',
       ref: 'Prix de référence', refD: 'au moment de l’export', refU: 'relevé à {h}', refUD: 'relevé le {d} à {h}', liv: '0DTE recalculé à {h} selon le temps restant', lvB: 'En direct', lvT: 'Les éléments avec un point vert se recalculent toutes les 5 minutes · dernier calcul à {h}', lvL: 'Les éléments marqués d’un point vert se recalculent seuls toutes les 5 minutes, selon le temps restant avant l’expiration du 0DTE.', lvA: 'Direct', lvAT: 'Recalculé automatiquement toutes les 5 minutes', livX: '0DTE expiré : courbe recalculée sur les échéances suivantes',
       reg: 'Régime gamma', regD: 'gamma net des dealers au prix actuel',
-      flip: 'Gamma flip', flipD: 'sous ce prix, le régime devient négatif', flipNone: 'pas de passage par zéro proche',
+      flip: 'Gamma flip', flipD: 'sous ce prix, le régime devient négatif', flipNone: 'pas de passage par zéro proche', flipNo: 'Aucun', flipNoN: 'gamma négatif sur toute la zone analysée · le plus proche de zéro vers {z}', flipNoP: 'gamma positif sur toute la zone analysée · le plus proche de zéro vers {z}', takeNoN: 'Les dealers sont en gamma {r} sur toute la zone analysée : pour l’instant, aucun niveau ne fait basculer le régime et leurs couvertures amplifient les mouvements, un peu moins vers {z}. Le call wall est à {c} et le put wall à {p}.', takeNoP: 'Les dealers sont en gamma {r} sur toute la zone analysée : pour l’instant, aucun niveau ne fait basculer le régime et leurs couvertures freinent les mouvements, un peu moins vers {z}. Le call wall est à {c} et le put wall à {p}.',
       cw: 'Call wall', cwD: 'plus forte concentration de calls',
       pw: 'Put wall', pwD: 'plus forte concentration de puts',
       pw2: 'Put wall sous le prix', pw2D: 'plus forte concentration de puts sous le prix',
@@ -39,7 +39,7 @@ window.PleromaGex = (() => {
       pos: 'positive', neg: 'negative', Pos: 'Positive', Neg: 'Negative',
       ref: 'Reference price', refD: 'at export time', refU: 'taken at {h}', refUD: 'taken on {d} at {h}', liv: '0DTE recalculated at {h} from the time left', lvB: 'Live', lvT: 'Items with a green dot recalculate every 5 minutes · last update at {h}', lvL: 'Items with a green dot recalculate on their own every 5 minutes, based on the time left before the 0DTE expiry.', lvA: 'Live', lvAT: 'Recalculated automatically every 5 minutes', livX: '0DTE expired: curve recalculated on the next expiries',
       reg: 'Gamma regime', regD: 'dealers’ net gamma at current price',
-      flip: 'Gamma flip', flipD: 'below this price, the regime turns negative', flipNone: 'no zero crossing nearby',
+      flip: 'Gamma flip', flipD: 'below this price, the regime turns negative', flipNone: 'no zero crossing nearby', flipNo: 'None', flipNoN: 'negative gamma across the whole range analysed · closest to zero near {z}', flipNoP: 'positive gamma across the whole range analysed · closest to zero near {z}', takeNoN: 'Dealers are in {r} gamma across the whole range analysed: for now, no level flips the regime and their hedging amplifies moves, a little less near {z}. The call wall is at {c} and the put wall at {p}.', takeNoP: 'Dealers are in {r} gamma across the whole range analysed: for now, no level flips the regime and their hedging dampens moves, a little less near {z}. The call wall is at {c} and the put wall at {p}.',
       cw: 'Call wall', cwD: 'largest call concentration',
       pw: 'Put wall', pwD: 'largest put concentration',
       pw2: 'Put wall below price', pw2D: 'largest put concentration below price',
@@ -189,10 +189,13 @@ window.PleromaGex = (() => {
       lv.appendChild(E('span', '', d.liveGone ? t.livX : t.lvT.replace('{h}', hm(d.liveAt)))); lv.title = t.lvL; w.appendChild(lv); }
 
     const pos = d.regime !== 'neg';
+    /* pas de Gamma flip : la courbe garde le même signe sur toute la zone -> on le dit, avec le prix où elle se rapproche le plus de zéro */
+    const cv = Array.isArray(d.curve) && d.curve.length ? d.curve : null, noFlip = d.flip == null && !!cv && !locked;
+    const zP = noFlip ? cv.reduce((a, q) => (Math.abs(q[1]) < Math.abs(a[1]) ? q : a))[0] : null;
     const tk = E('p', 'tk'); w.appendChild(tk);
-    const parts = (pos ? t.take : t.takeNeg).split(/(\{[rfcp]\})/);
+    const parts = (noFlip ? (pos ? t.takeNoP : t.takeNoN) : pos ? t.take : t.takeNeg).split(/(\{[rfcpz]\})/);
     parts.forEach(p => {
-      const map = {'{r}': [pos ? t.pos : t.neg, pos ? C.up : C.down], '{f}': [f(d.flip), C.flip], '{c}': [f(d.callWall), C.up], '{p}': [f(d.putWall), C.down]};
+      const map = {'{r}': [pos ? t.pos : t.neg, pos ? C.up : C.down], '{f}': [f(d.flip), C.flip], '{z}': [f(zP), C.flip], '{c}': [f(d.callWall), C.up], '{p}': [f(d.putWall), C.down]};
       if (map[p]) { const b = E('b', '', map[p][0]); b.style.color = map[p][1]; tk.appendChild(b); } else tk.appendChild(document.createTextNode(p));
     });
 
@@ -203,7 +206,7 @@ window.PleromaGex = (() => {
     const rTxt = !rD || isNaN(rD) ? t.refD : (today ? t.refU : t.refUD).replace('{h}', rD.toLocaleTimeString(loc, {hour: '2-digit', minute: '2-digit'})).replace('{d}', rD.toLocaleDateString(loc, {day: 'numeric', month: 'short'}));
     tile(g1, t.ref, f(d.ref, Math.max(dec, 1)), rTxt);
     tile(g1, t.reg, pos ? t.Pos : t.Neg, t.regD, pos ? 'up' : 'dn', 1);
-    tile(g1, t.flip, f(d.flip), d.flip == null ? t.flipNone : t.flipD, 'fl', 1);
+    tile(g1, t.flip, noFlip ? t.flipNo : f(d.flip), noFlip ? (pos ? t.flipNoP : t.flipNoN).replace('{z}', f(zP)) : d.flip == null ? t.flipNone : t.flipD, 'fl', 1);
     tile(g1, t.cw, f(d.callWall), t.cwD, 'up');
     tile(g1, t.pw, f(d.putWall), t.pwD, 'dn');
     if (d.putWall2 != null) tile(g1, t.pw2, f(d.putWall2), t.pw2D, 'dn');
