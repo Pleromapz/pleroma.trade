@@ -178,7 +178,8 @@ window.PleromaGex = (() => {
     if (d.live && !(opt && opt.static)) { const d0 = d; d = recalc(d0, Date.now());
       root._gxT = setTimeout(() => { if (root.isConnected) render(root, d0, lang, opt); }, 5 * 60000); }
     const w = E('div', 'gxp' + (locked ? ' lock' : '')); root.appendChild(w);
-    { const pi = E('p', 'in'); pi.innerHTML = t.intro; w.appendChild(pi); }
+    const embed = !!(opt && opt.embed);   /* dans l'espace membre : titre, « En direct » et intro sont déjà affichés au-dessus */
+    if (!embed) { const pi = E('p', 'in'); pi.innerHTML = t.intro; w.appendChild(pi); }
 
     if (locked) { const bn = E('div', 'bn'), sp = E('span'); sp.innerHTML = LOCK; sp.appendChild(document.createTextNode(t.lkS)); bn.appendChild(sp); bn.appendChild(cta()); w.appendChild(bn); }
 
@@ -191,7 +192,8 @@ window.PleromaGex = (() => {
     const hm = v => new Date(v).toLocaleTimeString(loc, {hour: '2-digit', minute: '2-digit'});
     const isLive = !!(d.liveAt && !locked);
     const au = () => { const x = E('span', 'au'); x.title = t.lvAT; x.setAttribute('aria-label', t.lvAT); return x; };
-    if (isLive) { const lv = E('div', 'lv'), b = E('b'); b.appendChild(E('i')); b.appendChild(document.createTextNode(t.lvB)); lv.appendChild(b);
+    if (isLive && embed) m.appendChild(E('span', '', d.liveGone ? t.livX : t.liv.replace('{h}', hm(d.liveAt))));
+    if (isLive && !embed) { const lv = E('div', 'lv'), b = E('b'); b.appendChild(E('i')); b.appendChild(document.createTextNode(t.lvB)); lv.appendChild(b);
       lv.appendChild(E('span', '', d.liveGone ? t.livX : t.lvT.replace('{h}', hm(d.liveAt)))); lv.title = t.lvL; w.appendChild(lv); }
 
     const pos = d.regime !== 'neg';
