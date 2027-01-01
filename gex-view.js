@@ -212,7 +212,7 @@ window.PleromaGex = (() => {
     if (!root._gxHelp) { root._gxHelp = 1; document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.hi')) { const b = document.querySelector('.gxh.on'); if (b) b.classList.remove('on'); document.querySelectorAll('.gxp .hi.on').forEach(x => x.classList.remove('on')); } }, true);
       window.addEventListener('scroll', () => { const b = document.querySelector('.gxh.on'); if (b) b.classList.remove('on'); document.querySelectorAll('.gxp .hi.on').forEach(x => x.classList.remove('on')); }, {passive: true}); }
     const tile = (grid, l, v, dsc, cls, auto, hk) => { const x = E('div', 't' + (cls ? ' ' + cls : '')); const lb = E('div', 'l', l); if (auto && isLive) lb.appendChild(au());
-      if (hk && t.hp && t.hp[hk] && !locked) { const hi = E('button', 'hi', 'i'); hi.type = 'button'; hi.setAttribute('aria-label', t.hpL);
+      if (hk && t.hp && t.hp[hk]) { const hi = E('button', 'hi', 'i'); hi.type = 'button'; hi.setAttribute('aria-label', t.hpL);
         hi.addEventListener('mouseenter', () => hShow(hi, l, t.hp[hk])); hi.addEventListener('mouseleave', hHide); hi.addEventListener('focus', () => hShow(hi, l, t.hp[hk])); hi.addEventListener('blur', hHide);
         hi.addEventListener('click', e => { e.preventDefault(); if (hOn === hi && hb.classList.contains('on')) hHide(); else hShow(hi, l, t.hp[hk]); }); lb.appendChild(hi); }
       x.appendChild(lb); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); grid.appendChild(x); return x; };
