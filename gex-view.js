@@ -24,7 +24,7 @@ window.PleromaGex = (() => {
       curC: 'Gamma net des dealers si le prix bougeait. Au-dessus de zéro ils freinent les mouvements, en dessous ils les amplifient.',
       damp: 'Amorti', ampl: 'Amplifié',
       strike: 'Strike', gCall: 'Gamma calls', gPut: 'Gamma puts', gNet: 'Gamma net', oi: 'Open interest calls / puts',
-      read: 'Comment lire les niveaux',
+      read: 'Comment lire les niveaux', hpL: 'Que signifie cette case ?', hp: {ref: 'Prix du contrat future utilisé pour tous les calculs de cette analyse, relevé à l’heure indiquée. Ce n’est pas un prix en direct.', reg: 'Indique comment les teneurs de marché (dealers) se couvrent au prix actuel. Positif : ils achètent quand le prix baisse et vendent quand il monte, ce qui tend à freiner les mouvements. Négatif : ils font l’inverse, ce qui tend à les amplifier.', flip: 'Le prix où le gamma des dealers change de signe. D’un côté de ce niveau, leurs couvertures tendent à freiner les mouvements, de l’autre à les amplifier. « Aucun » : le régime ne bascule nulle part dans la zone analysée.', cw: 'Le strike où se concentre le plus de gamma sur les options d’achat (calls). Ce niveau agit souvent comme une résistance : le prix a tendance à y ralentir tant qu’il n’est pas franchi.', pw: 'Le strike où se concentre le plus de gamma sur les options de vente (puts). Ce niveau agit souvent comme un support, surtout à l’approche de l’échéance.', pw2: 'La plus forte concentration de gamma sur les puts en dessous du prix actuel : le prochain support potentiel si le prix baisse.', net: 'Gamma des calls moins gamma des puts, pour un mouvement de 1 % du prix. Positif : les couvertures des dealers tendent à freiner les mouvements. Négatif : à les amplifier. Plus le chiffre est loin de zéro, plus l’effet est marqué.', gc: 'Somme du gamma de toutes les options d’achat (calls) prises en compte, pour un mouvement de 1 % du prix. C’est la partie positive du GEX net.', gp: 'Somme du gamma de toutes les options de vente (puts) prises en compte, pour un mouvement de 1 % du prix. C’est la partie négative du GEX net.', emD: 'Fourchette dans laquelle le prix a environ 68 % de chances de rester jusqu’à la fin de la séance, d’après la volatilité implicite des options du jour. Ce n’est pas une prévision : environ une fois sur trois, le prix en sort.', emW: 'Même principe à l’échéance de la semaine : la fourchette où le prix a environ 68 % de chances de se trouver à cette date, d’après la volatilité implicite des options.'},
       r1: ['Gamma positif', 'Les teneurs de marché se couvrent à contre-courant : le prix a tendance à osciller entre les murs.'],
       r2: ['Gamma négatif', 'Leur couverture va dans le sens du mouvement : les mouvements s’accélèrent et la volatilité augmente.'],
       r3: ['Call wall', 'Strike où le gamma des calls est élevé ou maximal : il freine souvent la hausse tant qu’il n’est pas franchi.'],
@@ -54,7 +54,7 @@ window.PleromaGex = (() => {
       curC: 'Dealers’ net gamma if price moved. Above zero they dampen moves, below zero they amplify them.',
       damp: 'Dampened', ampl: 'Amplified',
       strike: 'Strike', gCall: 'Call gamma', gPut: 'Put gamma', gNet: 'Net gamma', oi: 'Open interest calls / puts',
-      read: 'How to read the levels',
+      read: 'How to read the levels', hpL: 'What does this box mean?', hp: {ref: 'Price of the futures contract used for every calculation in this analysis, taken at the time shown. It is not a live price.', reg: 'Shows how market makers (dealers) hedge at the current price. Positive: they buy as price falls and sell as it rises, which tends to dampen moves. Negative: they do the opposite, which tends to amplify them.', flip: 'The price where dealer gamma changes sign. On one side of this level their hedging tends to dampen moves, on the other to amplify them. “None”: the regime does not flip anywhere in the range analysed.', cw: 'The strike with the largest call gamma. This level often acts as resistance: price tends to slow down there until it is broken.', pw: 'The strike with the largest put gamma. This level often acts as support, especially as expiry approaches.', pw2: 'The largest put gamma concentration below the current price: the next potential support if price falls.', net: 'Call gamma minus put gamma, for a 1% price move. Positive: dealer hedging tends to dampen moves. Negative: to amplify them. The further from zero, the stronger the effect.', gc: 'Sum of the gamma of all call options included, for a 1% price move. It is the positive part of net GEX.', gp: 'Sum of the gamma of all put options included, for a 1% price move. It is the negative part of net GEX.', emD: 'Range in which price has about a 68% chance of staying until the end of the session, based on the implied volatility of same-day options. It is not a forecast: about one time in three, price moves outside it.', emW: 'Same idea at this week’s expiry: the range where price has about a 68% chance of being on that date, based on option implied volatility.'},
       r1: ['Positive gamma', 'Market makers hedge against the move: price tends to oscillate between the walls.'],
       r2: ['Negative gamma', 'Their hedging follows the move: moves accelerate and volatility rises.'],
       r3: ['Call wall', 'Strike where call gamma is high or at its maximum: it often caps upside until it breaks.'],
@@ -75,7 +75,13 @@ window.PleromaGex = (() => {
 .gxp .tk b{font-weight:600}
 .gxp .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .gxp .t{border:1px solid rgba(148,70,224,.45);border-radius:14px;background:${C.panel};padding:14px 16px;box-shadow:0 0 0 1px rgba(148,70,224,.12),0 10px 34px -18px rgba(148,70,224,.6)}
-.gxp .t .l{font-size:12.5px;color:${C.mute}}
+.gxp .t{position:relative}
+.gxp .t .l{display:flex;align-items:center;gap:7px;font:600 13.5px Inter,sans-serif;letter-spacing:.01em;color:${C.vio2}}
+.gxp .t .l .hi{margin-left:auto;flex:none;width:19px;height:19px;border-radius:50%;border:1px solid rgba(176,124,240,.55);background:rgba(148,70,224,.14);color:${C.vio2};font:700 11px Georgia,serif;font-style:italic;display:inline-flex;align-items:center;justify-content:center;cursor:help;padding:0;transition:background .15s,color .15s,border-color .15s}
+.gxp .t .l .hi:hover,.gxp .t .l .hi:focus-visible,.gxp .t .l .hi.on{background:${C.vio};border-color:${C.vio};color:#fff;outline:none}
+.gxh{position:fixed;z-index:60;max-width:280px;padding:11px 13px;border-radius:12px;background:#1a1530;border:1px solid rgba(176,124,240,.5);box-shadow:0 14px 40px -10px rgba(0,0,0,.8),0 0 0 1px rgba(148,70,224,.15);color:#e8e8ec;font:400 13px/1.5 Inter,sans-serif;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.gxh.on{opacity:1;transform:none}
+.gxh b{display:block;color:${C.vio2};font-weight:600;margin-bottom:3px}
 .gxp .t .v{font:400 26px/1.2 Jost,Inter,sans-serif;margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gxp .t .d{font-size:12px;color:${C.dim};margin-top:2px}
 .gxp .t.up .v{color:${C.up}}.gxp .t.dn .v{color:${C.down}}.gxp .t.fl .v{color:${C.flip}}
@@ -169,11 +175,6 @@ window.PleromaGex = (() => {
       root._gxT = setTimeout(() => { if (root.isConnected) render(root, d0, lang, opt); }, 5 * 60000); }
     const w = E('div', 'gxp' + (locked ? ' lock' : '')); root.appendChild(w);
 
-    // lecture (en premier)
-    const c3 = E('section', 'cd'); w.appendChild(c3);
-    c3.appendChild(E('h3', '', t.read));
-    const rd = E('div', 'rd'); c3.appendChild(rd);
-    [t.r1, t.r2, t.r3, t.r4].forEach(([a, b]) => { const x = E('div'); x.appendChild(E('b', '', a)); x.appendChild(E('p', '', b)); rd.appendChild(x); });
     if (locked) { const bn = E('div', 'bn'), sp = E('span'); sp.innerHTML = LOCK; sp.appendChild(document.createTextNode(t.lkS)); bn.appendChild(sp); bn.appendChild(cta()); w.appendChild(bn); }
 
     const hd = E('div', 'hd'); w.appendChild(hd);
@@ -199,23 +200,38 @@ window.PleromaGex = (() => {
       if (map[p]) { const b = E('b', '', map[p][0]); b.style.color = map[p][1]; tk.appendChild(b); } else tk.appendChild(document.createTextNode(p));
     });
 
-    const tile = (grid, l, v, dsc, cls, auto) => { const x = E('div', 't' + (cls ? ' ' + cls : '')); const lb = E('div', 'l', l); if (auto && isLive) lb.appendChild(au()); x.appendChild(lb); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); grid.appendChild(x); return x; };
+    /* bulle d'aide : survol de la souris (ordinateur) ou toucher (téléphone) sur le petit « i » de chaque case */
+    const hb = E('div', 'gxh'); hb.setAttribute('role', 'tooltip'); w.appendChild(hb); let hOn = null;
+    const hHide = () => { hb.classList.remove('on'); if (hOn) hOn.classList.remove('on'); hOn = null; };
+    const hShow = (btn, title, txt) => { hb.textContent = ''; hb.appendChild(E('b', '', title)); hb.appendChild(document.createTextNode(txt)); hb.classList.add('on');
+      if (hOn && hOn !== btn) hOn.classList.remove('on'); hOn = btn; btn.classList.add('on');
+      const r = btn.getBoundingClientRect(), bw = Math.min(280, innerWidth - 20); hb.style.maxWidth = bw + 'px';
+      const hw = hb.offsetWidth, hh = hb.offsetHeight; let x = r.right - hw, y = r.bottom + 8;
+      if (x < 10) x = 10; if (x + hw > innerWidth - 10) x = innerWidth - 10 - hw; if (y + hh > innerHeight - 10) y = r.top - hh - 8;
+      hb.style.left = x + 'px'; hb.style.top = y + 'px'; };
+    if (!root._gxHelp) { root._gxHelp = 1; document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.hi')) { const b = document.querySelector('.gxh.on'); if (b) b.classList.remove('on'); document.querySelectorAll('.gxp .hi.on').forEach(x => x.classList.remove('on')); } }, true);
+      window.addEventListener('scroll', () => { const b = document.querySelector('.gxh.on'); if (b) b.classList.remove('on'); document.querySelectorAll('.gxp .hi.on').forEach(x => x.classList.remove('on')); }, {passive: true}); }
+    const tile = (grid, l, v, dsc, cls, auto, hk) => { const x = E('div', 't' + (cls ? ' ' + cls : '')); const lb = E('div', 'l', l); if (auto && isLive) lb.appendChild(au());
+      if (hk && t.hp && t.hp[hk] && !locked) { const hi = E('button', 'hi', 'i'); hi.type = 'button'; hi.setAttribute('aria-label', t.hpL);
+        hi.addEventListener('mouseenter', () => hShow(hi, l, t.hp[hk])); hi.addEventListener('mouseleave', hHide); hi.addEventListener('focus', () => hShow(hi, l, t.hp[hk])); hi.addEventListener('blur', hHide);
+        hi.addEventListener('click', e => { e.preventDefault(); if (hOn === hi && hb.classList.contains('on')) hHide(); else hShow(hi, l, t.hp[hk]); }); lb.appendChild(hi); }
+      x.appendChild(lb); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); grid.appendChild(x); return x; };
     const tw = E('div', 'tw'); w.appendChild(tw);
     const g1 = E('div', 'tl'); tw.appendChild(g1);
     const rAt = d.updAt || d.postedAt, rD = rAt ? new Date(rAt) : null, today = rD && rD.toDateString() === new Date().toDateString();
     const rTxt = !rD || isNaN(rD) ? t.refD : (today ? t.refU : t.refUD).replace('{h}', rD.toLocaleTimeString(loc, {hour: '2-digit', minute: '2-digit'})).replace('{d}', rD.toLocaleDateString(loc, {day: 'numeric', month: 'short'}));
-    tile(g1, t.ref, f(d.ref, Math.max(dec, 1)), rTxt);
-    tile(g1, t.reg, pos ? t.Pos : t.Neg, t.regD, pos ? 'up' : 'dn', 1);
-    tile(g1, t.flip, noFlip ? t.flipNo : f(d.flip), noFlip ? (pos ? t.flipNoP : t.flipNoN).replace('{z}', f(zP)) : d.flip == null ? t.flipNone : t.flipD, 'fl', 1);
-    tile(g1, t.cw, f(d.callWall), t.cwD, 'up');
-    tile(g1, t.pw, f(d.putWall), t.pwD, 'dn');
-    if (d.putWall2 != null) tile(g1, t.pw2, f(d.putWall2), t.pw2D, 'dn');
+    tile(g1, t.ref, f(d.ref, Math.max(dec, 1)), rTxt, '', 0, 'ref');
+    tile(g1, t.reg, pos ? t.Pos : t.Neg, t.regD, pos ? 'up' : 'dn', 1, 'reg');
+    tile(g1, t.flip, noFlip ? t.flipNo : f(d.flip), noFlip ? (pos ? t.flipNoP : t.flipNoN).replace('{z}', f(zP)) : d.flip == null ? t.flipNone : t.flipD, 'fl', 1, 'flip');
+    tile(g1, t.cw, f(d.callWall), t.cwD, 'up', 0, 'cw');
+    tile(g1, t.pw, f(d.putWall), t.pwD, 'dn', 0, 'pw');
+    if (d.putWall2 != null) tile(g1, t.pw2, f(d.putWall2), t.pw2D, 'dn', 0, 'pw2');
     const g2 = E('div', 'tl'); tw.appendChild(g2);
-    tile(g2, t.net, fi(d.gexNet), t.netD, d.gexNet >= 0 ? 'up' : 'dn', 1);
-    tile(g2, t.gc, fi(d.gexCall), t.gcD, 'up', 1);
-    tile(g2, t.gp, fi(d.gexPut), t.gpD, 'dn', 1);
-    tile(g2, t.emD, f(d.dayLow) + ' – ' + f(d.dayHigh), t.emDD);
-    if (d.weekLow != null) tile(g2, t.emW.replace('{n}', d.weekDte), f(d.weekLow) + ' – ' + f(d.weekHigh), t.emWD.replace('{c}', d.weekCode || ''));
+    tile(g2, t.net, fi(d.gexNet), t.netD, d.gexNet >= 0 ? 'up' : 'dn', 1, 'net');
+    tile(g2, t.gc, fi(d.gexCall), t.gcD, 'up', 1, 'gc');
+    tile(g2, t.gp, fi(d.gexPut), t.gpD, 'dn', 1, 'gp');
+    tile(g2, t.emD, f(d.dayLow) + ' – ' + f(d.dayHigh), t.emDD, '', 0, 'emD');
+    if (d.weekLow != null) tile(g2, t.emW.replace('{n}', d.weekDte), f(d.weekLow) + ' – ' + f(d.weekHigh), t.emWD.replace('{c}', d.weekCode || ''), '', 0, 'emW');
 
     // échelle des niveaux
     const c1 = E('section', 'cd'); w.appendChild(c1);
