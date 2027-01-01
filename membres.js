@@ -17,7 +17,7 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   cal:['Calendrier économique','Les annonces économiques importantes du mois, avec prévision et chiffre précédent.'],
   mana:['Analyse macroéconomique','L’essentiel de la semaine, le décryptage macro et le ton des banques centrales.'],
   notif:['Notifications','Choisissez vos alertes : analyses, résultats, gamma exposure, banques centrales et macro.'],
-  gxT:'Gamma exposure', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', tabBc:'Banques centrales', tabNews:'Actualité', cbLoad:'Chargement des banques centrales…', cbErr:'Les banques centrales n’ont pas pu se charger. Réessayez dans un instant.', roL:'Le sentiment de marché risk-on / risk-off, actualisé en temps réel toutes les 15 minutes.', roM:'Le <b>RORO Index</b> est calculé en continu par un modèle quantitatif qui combine plusieurs grands marchés pour mesurer l’appétit pour le risque, utile pour l’investissement.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  gxT:'Gamma exposure', gxLive:'En direct', gxM:'Le <b>Gamma Exposure</b> est calculé par nos algorithmes à partir des positions sur les options de chaque actif. Il repère les niveaux où les couvertures des teneurs de marché peuvent freiner ou accélérer le prix.', gxPick:'Sélectionnez l’actif que vous souhaitez analyser', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', tabBc:'Banques centrales', tabNews:'Actualité', cbLoad:'Chargement des banques centrales…', cbErr:'Les banques centrales n’ont pas pu se charger. Réessayez dans un instant.', roL:'Le sentiment de marché risk-on / risk-off, actualisé en temps réel toutes les 15 minutes.', roM:'Le <b>RORO Index</b> est calculé en continu par un modèle quantitatif qui combine plusieurs grands marchés pour mesurer l’appétit pour le risque, utile pour l’investissement.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
@@ -27,7 +27,7 @@ en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Ope
   cal:['Economic calendar','This month’s key economic releases, with forecast and previous figure.'],
   mana:['Macroeconomic analysis','The week in brief, our macro read and central bank stances.'],
   notif:['Notifications','Choose your alerts: analyses, results, gamma exposure, central banks and macro.'],
-  gxT:'Gamma exposure', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', tabBc:'Central banks', tabNews:'News', cbLoad:'Loading central banks…', cbErr:'Central banks could not load. Please try again shortly.', roL:'Risk-on / risk-off market sentiment, updated in real time every 15 minutes.', roM:'The <b>RORO Index</b> is calculated continuously by a quantitative model that combines several major markets to measure risk appetite, useful for investing.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  gxT:'Gamma exposure', gxLive:'Live', gxM:'<b>Gamma Exposure</b> is calculated by our algorithms from the options positioning of each asset. It highlights the levels where market makers’ hedging may slow down or accelerate price.', gxPick:'Select the asset you want to analyse', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', tabBc:'Central banks', tabNews:'News', cbLoad:'Loading central banks…', cbErr:'Central banks could not load. Please try again shortly.', roL:'Risk-on / risk-off market sentiment, updated in real time every 15 minutes.', roM:'The <b>RORO Index</b> is calculated continuously by a quantitative model that combines several major markets to measure risk appetite, useful for investing.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -86,6 +86,20 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 #mGex .gh p{color:var(--muted);margin:0}
 #mGex .mback{margin:-22px 0 18px}
 .gxa{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+#mGex .gh p.rom{margin-top:12px;max-width:820px;color:var(--text);font-size:15px;line-height:1.6;border-left:3px solid var(--violet);padding:4px 0 4px 14px}
+#mGex .gxpk{font:500 16px Inter,sans-serif;color:var(--text);margin:26px 0 14px}
+#mGex .gxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 10px}
+#mGex .gxg button{position:relative;display:flex;align-items:center;gap:16px;text-align:left;padding:20px;border-radius:18px;border:1px solid rgba(148,70,224,.4);background:radial-gradient(120% 140% at 0% 0%,rgba(148,70,224,.18),rgba(18,20,28,.9) 55%);color:var(--text);cursor:pointer;box-shadow:0 14px 40px -24px rgba(148,70,224,.8);transition:transform .15s,border-color .15s,box-shadow .15s}
+#mGex .gxg button:hover{transform:translateY(-2px);border-color:var(--violet);box-shadow:0 18px 44px -20px rgba(148,70,224,.95)}
+#mGex .gxg button.off{opacity:.55}
+#mGex .gxg .ic{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(148,70,224,.16);border:1px solid rgba(176,124,240,.35);color:var(--violet-2)}
+#mGex .gxg .ic svg{width:28px;height:28px}
+#mGex .gxg b{display:block;font:500 18px var(--display);margin:0 0 3px}
+#mGex .gxg small{display:block;color:var(--muted);font-size:12.5px}
+#mGex .gxg .go{margin-left:auto;color:var(--violet-2);font-size:18px}
+#mGex .gxa.stk{position:sticky;top:76px;z-index:20;margin:0 -12px 22px;padding:10px 12px;background:rgba(9,10,14,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:0 0 14px 14px}
+@media(max-width:820px){#mGex .gxg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#mGex .gxg{gap:10px}#mGex .gxg button{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}#mGex .gxg .go{display:none}#mGex .gxa.stk{top:64px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#mGex .gxa.stk::-webkit-scrollbar{display:none}#mGex .gxa.stk button{flex:none}}
 .gxa button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);border-radius:12px;padding:9px 16px;cursor:pointer;font:500 15px var(--sans);transition:border-color .2s,background .2s}
 .gxa button small{font:400 12px var(--sans);color:var(--muted)}
 .gxa button:hover{border-color:var(--violet)}
@@ -199,6 +213,14 @@ const FLAG = 'pleroma-m-ta';
 /* ---- Gamma exposure : visible par tous. Elite / privé : rendu complet (table gex_posts, protégée).
    Les autres : la liste publique (actif + date, fonction gex_list) et un rendu flouté construit sur des données de démonstration,
    pour que les vrais chiffres ne soient jamais envoyés à un non-abonné. ---- */
+/* icônes des actifs pour le premier choix */
+const GXI = {
+  NQ:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>',
+  ES:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V6M16 20v-8M22 20H2"/><path d="M4 8l6-4 6 6 5-5"/></svg>',
+  GC:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l3-7h12l3 7z"/><path d="M8 11l2-5h4l2 5"/><path d="M9 14.5h6"/></svg>',
+  CL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
+  EU:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4 10h9M4 14h9"/></svg>',
+  GU:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a3.5 3.5 0 0 0-7 .5V19"/><path d="M6 19h12"/><path d="M6 13h8"/></svg>'};
 const GXA = [['NQ','Nasdaq100 (NQ1)'],['ES','S&P500 (ES1)'],['GC','Gold (GC1)'],['CL','Crude Oil (CL1)'],['EU','EUR/USD (6E1)'],['GU','GBP/USD (6B1)']];
 let gxBox = null, gxPosts = null, gxList = null, gxSel = null, gxReq = null, gxLReq = null, gxData = 'idle';
 const GXC = 'pleroma-gex-v1', GXL = 'pleroma-gexl-v1';   /* caches locaux : affichage immédiat, puis mise à jour silencieuse */
@@ -253,29 +275,42 @@ function drawGex(){
   if(!gxBox) return;
   gxBox.textContent = '';
   const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); gxBox.appendChild(b);
-  const h = E('div','gh'); h.appendChild(E('h2','', M('gxT'))); h.appendChild(E('p','', M('gxL'))); gxBox.appendChild(h);
+  const h = E('div','gh'); { const h2 = E('h2','', M('gxT')), lv = E('span','lvb'); lv.appendChild(E('i')); lv.appendChild(document.createTextNode(M('gxLive'))); h2.appendChild(lv); h.appendChild(h2); }
+  { const pm = E('p','rom'); pm.innerHTML = M('gxM'); h.appendChild(pm); } gxBox.appendChild(h);
   const note = txt => gxBox.appendChild(E('div','gxm', txt));
   const real = (planKnown && !tool('gx')) ? [] : (gxPosts || []);   /* abonnement terminé : on n'utilise plus le cache */
   const pub = {}; (gxList || []).forEach(x => { pub[x.asset] = x; }); real.forEach(x => { pub[x.asset] = pub[x.asset] || x; });
   if(!gxList && !real.length && (gxLReq || gxReq)) return note(M('gxLoad'));
-  try{ const k = sessionStorage.getItem('pleroma-m-gex'); if(k && k !== '1' && !gxSel) gxSel = k; }catch(e){}
-  if(!gxSel || !GXA.some(a => a[0] === gxSel)) gxSel = (GXA.find(a => pub[a[0]]) || GXA[0])[0];
   const loc = L() === 'en' ? 'en-US' : 'fr-FR';
-  const bar = E('div','gxa'); gxBox.appendChild(bar);
+  const dTxt = k => pub[k] ? M('gxD').replace('{d}', new Date(pub[k].posted_at).toLocaleDateString(loc, {day:'numeric', month:'short'})) : M('gxSoon');
+  /* premier choix à chaque ouverture : 6 grandes cartes ; ensuite une barre simple qui suit l'écran */
+  if(!gxSel || !GXA.some(a => a[0] === gxSel)){
+    gxSel = null; gxBox.appendChild(E('p','gxpk', M('gxPick')));
+    const g = E('div','gxg'); gxBox.appendChild(g);
+    GXA.forEach(([k, lab]) => {
+      const x = E('button', pub[k] ? '' : 'off'); x.type = 'button';
+      const ic = E('span','ic'); ic.innerHTML = GXI[k] || ''; x.appendChild(ic);
+      const tx = E('span'); tx.appendChild(E('b','', lab)); tx.appendChild(E('small','', dTxt(k))); x.appendChild(tx); x.appendChild(E('span','go','→'));
+      x.addEventListener('click', () => { gxSel = k; drawGex(); const br = gxBox.querySelector('.gxa'); if(br) window.scrollTo({top: Math.max(0, br.getBoundingClientRect().top + scrollY - 90), behavior:'smooth'}); });
+      g.appendChild(x);
+    });
+    return;
+  }
+  const bar = E('div','gxa stk'); gxBox.appendChild(bar);
   GXA.forEach(([k, lab]) => {
     const x = E('button', (k === gxSel ? 'on' : '') + (pub[k] ? '' : ' off')); x.type = 'button';
     x.appendChild(document.createTextNode(lab));
-    x.appendChild(E('small','', pub[k] ? M('gxD').replace('{d}', new Date(pub[k].posted_at).toLocaleDateString(loc, {day:'numeric', month:'short'})) : M('gxSoon')));
-    x.addEventListener('click', () => { gxSel = k; try{ sessionStorage.setItem('pleroma-m-gex', k); }catch(e){} drawGex(); });
+    x.appendChild(E('small','', dTxt(k)));
+    x.addEventListener('click', () => { gxSel = k; drawGex(); });
     bar.appendChild(x);
   });
   const v = E('div'); gxBox.appendChild(v);
   const p = pub[gxSel], r = real.find(x => x.asset === gxSel);
   if(!p) return v.appendChild(E('div','gxm', M('gxNo')));
   if(!window.PleromaGex) return v.appendChild(E('div','gxm', M('gxLoad')));
-  if(r && r.data) return window.PleromaGex.render(v, Object.assign({}, r.data, {label:r.label, postedAt:r.posted_at}), L());
+  if(r && r.data) return window.PleromaGex.render(v, Object.assign({}, r.data, {label:r.label, postedAt:r.posted_at}), L(), {embed:true});
   if(token() && gxData === 'load' && !(planKnown && !tool('gx'))) return v.appendChild(E('div','gxm', M('gxLoad')));   /* abonné : on attend les vrais chiffres */
-  window.PleromaGex.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres'});
+  window.PleromaGex.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres', embed:true});
 }
 /* ---- Analyses macroéconomiques : onglet 1 = calendrier économique posté depuis l'outil (table econ_calendar, lisible par tous) ---- */
 let mcView = 'choice', mcBox = null, mcCal = null, mcErr = false, mcReq = null, mcSel = null;
@@ -441,7 +476,7 @@ async function loadRoro(){
 }
 function openRoro(){ roRange = 'y'; if(roCache.y){ roPts = roCache.y; roFor = 'y'; } page.classList.remove('hub','gx','mc','nt'); page.classList.add('ro'); try{ sessionStorage.setItem('pleroma-m-roro','1'); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); loadRoro(); }
 function openMac(){ mcView = 'choice'; page.classList.remove('hub','gx','ro','nt'); page.classList.add('mc'); try{ sessionStorage.setItem('pleroma-m-mac','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
-function openGex(){ page.classList.remove('hub','mc','ro','nt'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', gxSel || '1'); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); loadGex(); }
+function openGex(){ gxSel = null; page.classList.remove('hub','mc','ro','nt'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', '1'); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); loadGex(); }
 function openTA(){ page.classList.remove('hub','gx','mc','ro','nt'); try{ sessionStorage.removeItem('pleroma-m-not'); }catch(e){} try{ sessionStorage.setItem(FLAG,'1'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); }
 /* ---- Notifications : visible par tous, réglable par les membres (notif.js chargé à la demande) ---- */
 let ntBox = null;
@@ -490,7 +525,7 @@ if(page && wrap){
   else if(ta && location.hash === '#vip'){ page.classList.remove('hub'); loadPlan(); }
   else if(mc && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('mc'); loadPlan(); loadMac(); }
   else if(ro && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('ro'); loadPlan(); loadRoro(); }
-  else if(gx && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('gx'); loadPlan(); loadGex(); }
+  else if(gx && location.hash === '#vip'){ try{ const k = sessionStorage.getItem('pleroma-m-gex'); if(/^[A-Z]{2}$/.test(k || '')){ gxSel = k; sessionStorage.setItem('pleroma-m-gex','1'); } }catch(e){} page.classList.remove('hub'); page.classList.add('gx'); loadPlan(); loadGex(); }
   else show();
   /* langue du compte : utilisée pour les notifications ; sur un nouvel appareil, on reprend la dernière langue choisie */
   let lgSent = null;
