@@ -12,22 +12,22 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   up:'Passer à Elite', upT:'Inclus dans l’offre Elite', plan:'Votre formule : {p}', priv:'Accès privé',
   ta:['Analyses techniques','Zones de probabilité en cours et historique complet.'],
   macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
-  gex:['Gamma exposure','Positionnement des options et niveaux clés du marché.'],
+  gex:['Zones clés','Analyse personnelle quotidienne des niveaux à surveiller.'],
   roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
   cal:['Calendrier économique','Les annonces économiques importantes du mois, avec prévision et chiffre précédent.'],
   mana:['Analyse macroéconomique','L’essentiel de la semaine, le décryptage macro et le ton des banques centrales.'],
-  notif:['Notifications','Choisissez vos alertes : analyses, résultats, gamma exposure, banques centrales et macro.'],
-  gxT:'Gamma exposure', gxLive:'En direct', gxM:'Le <b>Gamma Exposure</b> est calculé par nos algorithmes à partir des positions sur les options de chaque actif. Il repère les niveaux où les couvertures des teneurs de marché peuvent freiner ou accélérer le prix.', gxPick:'Sélectionnez l’actif que vous souhaitez analyser', gxL:'Choisissez un actif pour voir son positionnement d’options et ses niveaux clés.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', tabBc:'Banques centrales', tabNews:'Actualité', cbLoad:'Chargement des banques centrales…', cbErr:'Les banques centrales n’ont pas pu se charger. Réessayez dans un instant.', roL:'Le sentiment de marché risk-on / risk-off, actualisé en temps réel toutes les 15 minutes.', roM:'Le <b>RORO Index</b> est calculé en continu par un modèle quantitatif qui combine plusieurs grands marchés pour mesurer l’appétit pour le risque, utile pour l’investissement.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  notif:['Notifications','Choisissez vos alertes : analyses, résultats, zones clés, banques centrales et macro.'],
+  gxT:'Zones clés', gxLive:'Analyse personnelle', gxM:'Les <b>Zones clés</b> sont une analyse personnelle rédigée chaque jour par notre analyste, à partir de plusieurs sources publiques et de sa propre analyse technique. Elles indiquent les niveaux qu’il juge intéressants à surveiller, sous forme de zones approximatives.', gxPick:'Sélectionnez l’actif que vous souhaitez analyser', gxL:'Choisissez un actif pour lire son analyse du jour.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', tabBc:'Banques centrales', tabNews:'Actualité', cbLoad:'Chargement des banques centrales…', cbErr:'Les banques centrales n’ont pas pu se charger. Réessayez dans un instant.', roL:'Le sentiment de marché risk-on / risk-off, actualisé en temps réel toutes les 15 minutes.', roM:'Le <b>RORO Index</b> est calculé en continu par un modèle quantitatif qui combine plusieurs grands marchés pour mesurer l’appétit pour le risque, utile pour l’investissement.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
   macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
-  gex:['Gamma exposure','Options positioning and key market levels.'],
+  gex:['Key zones','Daily personal analysis of the levels to watch.'],
   roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
   cal:['Economic calendar','This month’s key economic releases, with forecast and previous figure.'],
   mana:['Macroeconomic analysis','The week in brief, our macro read and central bank stances.'],
-  notif:['Notifications','Choose your alerts: analyses, results, gamma exposure, central banks and macro.'],
-  gxT:'Gamma exposure', gxLive:'Live', gxM:'<b>Gamma Exposure</b> is calculated by our algorithms from the options positioning of each asset. It highlights the levels where market makers’ hedging may slow down or accelerate price.', gxPick:'Select the asset you want to analyse', gxL:'Choose an asset to see its options positioning and key levels.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', tabBc:'Central banks', tabNews:'News', cbLoad:'Loading central banks…', cbErr:'Central banks could not load. Please try again shortly.', roL:'Risk-on / risk-off market sentiment, updated in real time every 15 minutes.', roM:'The <b>RORO Index</b> is calculated continuously by a quantitative model that combines several major markets to measure risk appetite, useful for investing.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  notif:['Notifications','Choose your alerts: analyses, results, key zones, central banks and macro.'],
+  gxT:'Key zones', gxLive:'Personal analysis', gxM:'<b>Key zones</b> are a personal analysis written every day by our analyst, based on several public sources and his own technical analysis. They show the levels he considers worth watching, as approximate zones.', gxPick:'Select the asset you want to analyse', gxL:'Choose an asset to read today’s analysis.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', tabBc:'Central banks', tabNews:'News', cbLoad:'Loading central banks…', cbErr:'Central banks could not load. Please try again shortly.', roL:'Risk-on / risk-off market sentiment, updated in real time every 15 minutes.', roM:'The <b>RORO Index</b> is calculated continuously by a quantitative model that combines several major markets to measure risk appetite, useful for investing.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -86,6 +86,7 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 #mGex .gh p{color:var(--muted);margin:0}
 #mGex .mback{margin:-22px 0 18px}
 .gxa{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+#mGex .gh h2 .zkp{display:inline-flex;align-items:center;vertical-align:middle;margin-left:14px;font:600 12px Inter,sans-serif;color:var(--violet-2);border:1px solid var(--violet);background:rgba(148,70,224,.14);border-radius:999px;padding:5px 11px;white-space:nowrap;letter-spacing:0}
 #mGex .gh p.rom{margin-top:12px;max-width:820px;color:var(--text);font-size:15px;line-height:1.6;border-left:3px solid var(--violet);padding:4px 0 4px 14px}
 #mGex .gxpk{font:500 16px Inter,sans-serif;color:var(--text);margin:26px 0 14px}
 #mGex .gxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 10px}
@@ -221,7 +222,7 @@ const GXI = {
   CL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
   EU:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4 10h9M4 14h9"/></svg>',
   GU:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a3.5 3.5 0 0 0-7 .5V19"/><path d="M6 19h12"/><path d="M6 13h8"/></svg>'};
-const GXA = [['NQ','Nasdaq100 (NQ1)'],['ES','S&P500 (ES1)'],['GC','Gold (GC1)'],['CL','Crude Oil (CL1)'],['EU','EUR/USD (6E1)'],['GU','GBP/USD (6B1)']];
+const GXA = [['NQ','Nasdaq100'],['ES','S&P500'],['GC','Gold'],['CL','Crude Oil'],['EU','EUR/USD'],['GU','GBP/USD']];
 let gxBox = null, gxPosts = null, gxList = null, gxSel = null, gxReq = null, gxLReq = null, gxData = 'idle';
 const GXC = 'pleroma-gex-v1', GXL = 'pleroma-gexl-v1';   /* caches locaux : affichage immédiat, puis mise à jour silencieuse */
 const uid = () => { const t = token(); return t && t.user ? t.user.id : null; };
@@ -261,21 +262,14 @@ async function loadGex(){
 }
 /* rendu de démonstration, uniquement pour l'aperçu flouté : formes réalistes, chiffres fictifs */
 function demo(){
-  const prof = [], curve = [];
-  for(let k = 900; k <= 1100; k += 5){
-    const c = Math.round(40 + 260 * Math.exp(-((k - 1060) ** 2) / 900) + 140 * Math.exp(-((k - 1010) ** 2) / 300) + 30 * Math.abs(Math.sin(k)));
-    const p = Math.round(30 + 240 * Math.exp(-((k - 980) ** 2) / 700) + 160 * Math.exp(-((k - 950) ** 2) / 300) + 30 * Math.abs(Math.cos(k)));
-    prof.push([k, c, p, c * 3, p * 3]);
-  }
-  for(let i = 0; i <= 120; i++){ const x = 920 + i * 160 / 120; curve.push([x, Math.round(900 * Math.tanh((x - 975) / 40) + 120)]); }
-  return {ref: 1000, dec: 0, flip: 975, regime: 'pos', gexNet: 1000, gexCall: 2500, gexPut: 1500, callWall: 1060, putWall: 980, putWall2: 950,
-    dayLow: 985, dayHigh: 1015, weekLow: 960, weekHigh: 1040, weekDte: 7, weekCode: '', profile: prof, curve};
+  return {dec: 0, zk: {reg: 'acc', flip: [1610, 1630], res: [1530, 1550], sup: [1490, 1510], sup2: [1465, 1485], amp: [30, 40], unit: 'pts',
+    com: 'Aperçu flouté : le commentaire rédigé du jour, les zones et l’amplitude envisagée sont réservés aux abonnés Elite.', who: '', conf: 'none'}};
 }
 function drawGex(){
   if(!gxBox) return;
   gxBox.textContent = '';
   const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); gxBox.appendChild(b);
-  const h = E('div','gh'); { const h2 = E('h2','', M('gxT')), lv = E('span','lvb'); lv.appendChild(E('i')); lv.appendChild(document.createTextNode(M('gxLive'))); h2.appendChild(lv); h.appendChild(h2); }
+  const h = E('div','gh'); { const h2 = E('h2','', M('gxT')); h2.appendChild(E('span','zkp', M('gxLive'))); h.appendChild(h2); }
   { const pm = E('p','rom'); pm.innerHTML = M('gxM'); h.appendChild(pm); } gxBox.appendChild(h);
   const note = txt => gxBox.appendChild(E('div','gxm', txt));
   const real = (planKnown && !tool('gx')) ? [] : (gxPosts || []);   /* abonnement terminé : on n'utilise plus le cache */
@@ -308,7 +302,8 @@ function drawGex(){
   const p = pub[gxSel], r = real.find(x => x.asset === gxSel);
   if(!p) return v.appendChild(E('div','gxm', M('gxNo')));
   if(!window.PleromaGex) return v.appendChild(E('div','gxm', M('gxLoad')));
-  if(r && r.data) return window.PleromaGex.render(v, Object.assign({}, r.data, {label:r.label, postedAt:r.posted_at}), L(), {embed:true});
+  if(r && r.data && r.data.zk) return window.PleromaGex.render(v, Object.assign({}, r.data, {label:r.label, postedAt:r.posted_at}), L(), {embed:true});
+  if(r) return v.appendChild(E('div','gxm', M('gxNo')));
   if(token() && gxData === 'load' && !(planKnown && !tool('gx'))) return v.appendChild(E('div','gxm', M('gxLoad')));   /* abonné : on attend les vrais chiffres */
   window.PleromaGex.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres', embed:true});
 }
