@@ -1,6 +1,6 @@
 /* ========= Petits ajouts d'affichage, sans toucher aux gros fichiers =========
    1) Pastilles vertes « Actualisé en direct » à côté des blocs mis à jour automatiquement
-      (Statistiques : chaque graphique ; RORO Index : Statistiques et Historique).
+      (Statistiques : chaque graphique).
    2) Analyses techniques : écran de choix avec 2 grandes cartes « En cours » et « Historique » (comme la macro). */
 {
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
@@ -51,7 +51,6 @@ function badge(h, key) {
 function badges() {
   document.querySelectorAll('#p-stats .panel h3').forEach(h => badge(h, 'live'));
   document.querySelectorAll('#tCount .l, #tAssets .l').forEach(h => { if (h.textContent.trim()) badge(h, 'live'); });
-  document.querySelectorAll('#mRoro .prk h3, #mRoro h3.prsh').forEach(h => badge(h, 'live'));
 }
 
 /* ---------- 2) Analyses techniques : écran de choix ---------- */
