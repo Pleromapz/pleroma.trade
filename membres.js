@@ -12,29 +12,29 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   up:'Passer à Elite', upT:'Inclus dans l’offre Elite', plan:'Votre formule : {p}', priv:'Accès privé',
   ta:['Analyses techniques','Zones de probabilité en cours et historique complet.'],
   macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
-  gex:['Zones clés','Les niveaux à surveiller chaque jour, relus et ajustés à la main.'],
+  zones:['Zones clés','Les niveaux à surveiller, issus de notre analyse technique personnelle.'],
   roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
   cal:['Calendrier économique','Les annonces économiques importantes du mois, avec prévision et chiffre précédent.'],
   mana:['Analyse macroéconomique','L’essentiel de la semaine, le décryptage macro et le ton des banques centrales.'],
   notif:['Notifications','Choisissez vos alertes : analyses, résultats, zones clés, banques centrales et macro.'],
-  gxT:'Zones clés', gxLive:'Relue et ajustée à la main', gxM:'Les <b>Zones clés</b> sont établies chaque jour par notre modèle propriétaire à partir du positionnement institutionnel sur chaque actif, puis relues et ajustées à la main avant publication. Elles indiquent des niveaux à surveiller, sous forme de zones approximatives.', gxPick:'Sélectionnez l’actif que vous souhaitez analyser', gxL:'Choisissez un actif pour lire son analyse du jour.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', tabBc:'Banques centrales', tabNews:'Actualité', cbLoad:'Chargement des banques centrales…', cbErr:'Les banques centrales n’ont pas pu se charger. Réessayez dans un instant.', roL:'Le sentiment de marché risk-on / risk-off, actualisé en temps réel toutes les 15 minutes.', roM:'Le <b>RORO Index</b> est calculé en continu par un modèle quantitatif qui combine plusieurs grands marchés pour mesurer l’appétit pour le risque, utile pour l’investissement.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  gxT:'Zones clés', gxLive:'Analyse personnelle', gxM:'Les <b>Zones clés</b> sont les niveaux et les zones que nous jugeons intéressants à surveiller sur chaque actif. Elles sont déterminées à la main, à partir de notre analyse technique personnelle.', gxPick:'Sélectionnez l’actif que vous souhaitez analyser', gxL:'Choisissez un actif pour lire son analyse du jour.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', tabBc:'Banques centrales', tabNews:'Actualité', cbLoad:'Chargement des banques centrales…', cbErr:'Les banques centrales n’ont pas pu se charger. Réessayez dans un instant.', roL:'Le sentiment de marché risk-on / risk-off, actualisé en temps réel toutes les 15 minutes.', roM:'Le <b>RORO Index</b> est calculé en continu par un modèle quantitatif qui combine plusieurs grands marchés pour mesurer l’appétit pour le risque, utile pour l’investissement.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
   macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
-  gex:['Key zones','The levels to watch each day, reviewed and adjusted by hand.'],
+  zones:['Key zones','The levels to watch, from our own technical analysis.'],
   roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
   cal:['Economic calendar','This month’s key economic releases, with forecast and previous figure.'],
   mana:['Macroeconomic analysis','The week in brief, our macro read and central bank stances.'],
   notif:['Notifications','Choose your alerts: analyses, results, key zones, central banks and macro.'],
-  gxT:'Key zones', gxLive:'Reviewed and adjusted by hand', gxM:'<b>Key zones</b> are produced every day by our proprietary model from institutional positioning on each asset, then reviewed and adjusted by hand before publication. They show levels worth watching, as approximate zones.', gxPick:'Select the asset you want to analyse', gxL:'Choose an asset to read today’s analysis.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', tabBc:'Central banks', tabNews:'News', cbLoad:'Loading central banks…', cbErr:'Central banks could not load. Please try again shortly.', roL:'Risk-on / risk-off market sentiment, updated in real time every 15 minutes.', roM:'The <b>RORO Index</b> is calculated continuously by a quantitative model that combines several major markets to measure risk appetite, useful for investing.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  gxT:'Key zones', gxLive:'Personal analysis', gxM:'<b>Key zones</b> are the levels and zones we consider worth watching on each asset. They are determined by hand, from our own technical analysis.', gxPick:'Select the asset you want to analyse', gxL:'Choose an asset to read today’s analysis.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', tabBc:'Central banks', tabNews:'News', cbLoad:'Loading central banks…', cbErr:'Central banks could not load. Please try again shortly.', roL:'Risk-on / risk-off market sentiment, updated in real time every 15 minutes.', roM:'The <b>RORO Index</b> is calculated continuously by a quantitative model that combines several major markets to measure risk appetite, useful for investing.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
 const IC = {
   ta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4v16M12 3v18M19 5v14"/><rect x="3.5" y="8" width="3" height="6" rx=".6" fill="currentColor"/><rect x="10.5" y="6" width="3" height="8" rx=".6"/><rect x="17.5" y="9" width="3" height="5" rx=".6" fill="currentColor"/></svg>',
   macro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>',
-  gex:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18"/><path d="M4 16c3 0 3.5-9 8-9s5 9 8 9"/><path d="M12 7v13" stroke-dasharray="2 2"/></svg>',
+  zones:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18"/><path d="M4 16c3 0 3.5-9 8-9s5 9 8 9"/><path d="M12 7v13" stroke-dasharray="2 2"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><rect x="7" y="12" width="3" height="2.5" rx=".5" fill="currentColor"/><rect x="14" y="15.5" width="3" height="2.5" rx=".5" fill="currentColor"/></svg>',
   roro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>'
 };
@@ -48,7 +48,7 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 #p-vip:not(.hub) #mHub{display:none}
 .rom b{color:var(--violet-2);font-weight:600}
 #p-vip.gx .head,#p-vip.gx .tuto-cta,#p-vip.gx #vipBox,#p-vip.gx #mHub,#p-vip.gx .wrap>.mback{display:none!important}
-#p-vip:not(.gx) #mGex{display:none}
+#p-vip:not(.gx) #mZones{display:none}
 #p-vip.mc .head,#p-vip.mc .tuto-cta,#p-vip.mc #vipBox,#p-vip.mc #mHub,#p-vip.mc .wrap>.mback{display:none!important}
 #p-vip:not(.mc) #mMac{display:none}
 .mtabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
@@ -81,26 +81,26 @@ const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 .mbh{font:300 clamp(26px,3.2vw,36px) var(--display);margin:44px 0 16px;color:var(--text)}
 .mgrid.two{grid-template-columns:repeat(2,1fr);max-width:820px;margin-top:8px}
 @media (max-width:560px){.mgrid.two{grid-template-columns:1fr}}
-#mGex .gh{margin:6px 0 22px}
-#mGex .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
-#mGex .gh p{color:var(--muted);margin:0}
-#mGex .mback{margin:-22px 0 18px}
+#mZones .gh{margin:6px 0 22px}
+#mZones .gh h2{font:300 clamp(30px,4vw,44px) var(--display);margin:0 0 6px}
+#mZones .gh p{color:var(--muted);margin:0}
+#mZones .mback{margin:-22px 0 18px}
 .gxa{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
-#mGex .gh h2 .zkp{display:inline-flex;align-items:center;vertical-align:middle;margin-left:14px;font:600 12px Inter,sans-serif;color:var(--violet-2);border:1px solid var(--violet);background:rgba(148,70,224,.14);border-radius:999px;padding:5px 11px;white-space:nowrap;letter-spacing:0}
-#mGex .gh p.rom{margin-top:12px;max-width:820px;color:var(--text);font-size:15px;line-height:1.6;border-left:3px solid var(--violet);padding:4px 0 4px 14px}
-#mGex .gxpk{font:500 16px Inter,sans-serif;color:var(--text);margin:26px 0 14px}
-#mGex .gxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 10px}
-#mGex .gxg button{position:relative;display:flex;align-items:center;gap:16px;text-align:left;padding:20px;border-radius:18px;border:1px solid rgba(148,70,224,.4);background:radial-gradient(120% 140% at 0% 0%,rgba(148,70,224,.18),rgba(18,20,28,.9) 55%);color:var(--text);cursor:pointer;box-shadow:0 14px 40px -24px rgba(148,70,224,.8);transition:transform .15s,border-color .15s,box-shadow .15s}
-#mGex .gxg button:hover{transform:translateY(-2px);border-color:var(--violet);box-shadow:0 18px 44px -20px rgba(148,70,224,.95)}
-#mGex .gxg button.off{opacity:.55}
-#mGex .gxg .ic{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(148,70,224,.16);border:1px solid rgba(176,124,240,.35);color:var(--violet-2)}
-#mGex .gxg .ic svg{width:28px;height:28px}
-#mGex .gxg b{display:block;font:500 18px var(--display);margin:0 0 3px}
-#mGex .gxg small{display:block;color:var(--muted);font-size:12.5px}
-#mGex .gxg .go{margin-left:auto;color:var(--violet-2);font-size:18px}
-#mGex .gxa.stk{position:sticky;top:76px;z-index:20;margin:0 -12px 22px;padding:10px 12px;background:rgba(9,10,14,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:0 0 14px 14px}
-@media(max-width:820px){#mGex .gxg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){#mGex .gxg{gap:10px}#mGex .gxg button{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}#mGex .gxg .go{display:none}#mGex .gxa.stk{top:64px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#mGex .gxa.stk::-webkit-scrollbar{display:none}#mGex .gxa.stk button{flex:none}}
+#mZones .gh h2 .zkp{display:inline-flex;align-items:center;vertical-align:middle;margin-left:14px;font:600 12px Inter,sans-serif;color:var(--violet-2);border:1px solid var(--violet);background:rgba(148,70,224,.14);border-radius:999px;padding:5px 11px;white-space:nowrap;letter-spacing:0}
+#mZones .gh p.rom{margin-top:12px;max-width:820px;color:var(--text);font-size:15px;line-height:1.6;border-left:3px solid var(--violet);padding:4px 0 4px 14px}
+#mZones .gxpk{font:500 16px Inter,sans-serif;color:var(--text);margin:26px 0 14px}
+#mZones .gxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 10px}
+#mZones .gxg button{position:relative;display:flex;align-items:center;gap:16px;text-align:left;padding:20px;border-radius:18px;border:1px solid rgba(148,70,224,.4);background:radial-gradient(120% 140% at 0% 0%,rgba(148,70,224,.18),rgba(18,20,28,.9) 55%);color:var(--text);cursor:pointer;box-shadow:0 14px 40px -24px rgba(148,70,224,.8);transition:transform .15s,border-color .15s,box-shadow .15s}
+#mZones .gxg button:hover{transform:translateY(-2px);border-color:var(--violet);box-shadow:0 18px 44px -20px rgba(148,70,224,.95)}
+#mZones .gxg button.off{opacity:.55}
+#mZones .gxg .ic{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(148,70,224,.16);border:1px solid rgba(176,124,240,.35);color:var(--violet-2)}
+#mZones .gxg .ic svg{width:28px;height:28px}
+#mZones .gxg b{display:block;font:500 18px var(--display);margin:0 0 3px}
+#mZones .gxg small{display:block;color:var(--muted);font-size:12.5px}
+#mZones .gxg .go{margin-left:auto;color:var(--violet-2);font-size:18px}
+#mZones .gxa.stk{position:sticky;top:76px;z-index:20;margin:0 -12px 22px;padding:10px 12px;background:rgba(9,10,14,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:0 0 14px 14px}
+@media(max-width:820px){#mZones .gxg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#mZones .gxg{gap:10px}#mZones .gxg button{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}#mZones .gxg .go{display:none}#mZones .gxa.stk{top:64px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#mZones .gxa.stk::-webkit-scrollbar{display:none}#mZones .gxa.stk button{flex:none}}
 .gxa button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);border-radius:12px;padding:9px 16px;cursor:pointer;font:500 15px var(--sans);transition:border-color .2s,background .2s}
 .gxa button small{font:400 12px var(--sans);color:var(--muted)}
 .gxa button:hover{border-color:var(--violet)}
@@ -158,7 +158,7 @@ async function loadPlan(retry){
   draw();
 }
 const full = () => plan === 'elite' || plan === 'private';
-/* accès à un outil : ta = analyses techniques, mc = macro, gx = gamma, ro = RORO */
+/* accès à un outil : ta = analyses techniques, mc = macro, gx = Zones clés, ro = RORO */
 const tool = k => full() || (plan === 'custom' && tools.includes(k)) || (plan === 'essential' && k === 'ta');
 
 function card(key, opts){
@@ -176,9 +176,9 @@ function card(key, opts){
   }
   return c;
 }
-function gexCard(){
-  const c = card('gex', {href:'#vip', onClick: e => { e.preventDefault(); openGex(); }});
-  ['pointerenter','touchstart','focus'].forEach(ev => c.addEventListener(ev, prefetchGex, {once:true, passive:true}));
+function zonesCard(){
+  const c = card('zones', {href:'#vip', onClick: e => { e.preventDefault(); openZones(); }});
+  ['pointerenter','touchstart','focus'].forEach(ev => c.addEventListener(ev, prefetchZones, {once:true, passive:true}));
   return c;
 }
 function roroCard(){
@@ -201,18 +201,18 @@ function draw(){
   if(plan) hub.appendChild(E('span','mp', M('plan').replace('{p}', plan === 'private' ? M('priv') : plan === 'elite' ? 'Elite' : 'Custom')));
   const g = E('div','mgrid'); hub.appendChild(g);
   g.appendChild(card('ta', {href:'#vip', main:true, onClick: e => { e.preventDefault(); openTA(); }}));
-  ['macro','gex','roro'].forEach(k => g.appendChild(k === 'gex' ? gexCard() : k === 'macro' ? macroCard() : roroCard()));
+  ['macro','zones','roro'].forEach(k => g.appendChild(k === 'zones' ? zonesCard() : k === 'macro' ? macroCard() : roroCard()));
   { const [nt, nd] = M('notif'), b = E('a','mnotb'); b.href = '#vip'; b.innerHTML = '<span class="ic">' + IC.notif + '</span>'; const tx = E('span','tx'); tx.appendChild(E('b','', nt)); tx.appendChild(E('span','d', nd)); b.appendChild(tx); b.appendChild(E('span','go', M('open') + ' →')); b.addEventListener('click', e => { e.preventDefault(); openNotif(); }); b.addEventListener('pointerenter', notifLib, {once:true}); hub.appendChild(b); }
   if(back) back.textContent = M('back');
-  if(page.classList.contains('gx')) drawGex();
+  if(page.classList.contains('gx')) drawZones();
   if(page.classList.contains('ro')) drawRoro();
   if(page.classList.contains('nt')) drawNotif();
   if(page.classList.contains('mc')) drawMac();
-  else (window.requestIdleCallback || setTimeout)(() => { prefetchGex(); prefetchMac(); if(tool('ro')) prefetchRoro(); });
+  else (window.requestIdleCallback || setTimeout)(() => { prefetchZones(); prefetchMac(); if(tool('ro')) prefetchRoro(); });
 }
 const FLAG = 'pleroma-m-ta';
-/* ---- Gamma exposure : visible par tous. Elite / privé : rendu complet (table gex_posts, protégée).
-   Les autres : la liste publique (actif + date, fonction gex_list) et un rendu flouté construit sur des données de démonstration,
+/* ---- Zones clés : visible par tous. Elite / privé : rendu complet (table zones_posts, protégée).
+   Les autres : la liste publique (actif + date, fonction zones_list) et un rendu flouté construit sur des données de démonstration,
    pour que les vrais chiffres ne soient jamais envoyés à un non-abonné. ---- */
 /* icônes des actifs pour le premier choix */
 const GXI = {
@@ -224,16 +224,16 @@ const GXI = {
   GU:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a3.5 3.5 0 0 0-7 .5V19"/><path d="M6 19h12"/><path d="M6 13h8"/></svg>'};
 const GXA = [['NQ','Nasdaq100'],['ES','S&P500'],['GC','Gold'],['CL','Crude Oil'],['EU','EUR/USD'],['GU','GBP/USD']];
 let gxBox = null, gxPosts = null, gxList = null, gxSel = null, gxReq = null, gxLReq = null, gxData = 'idle';
-const GXC = 'pleroma-gex-v1', GXL = 'pleroma-gexl-v1';   /* caches locaux : affichage immédiat, puis mise à jour silencieuse */
+const GXC = 'pleroma-zones-v1', GXL = 'pleroma-zonesl-v1';   /* caches locaux : affichage immédiat, puis mise à jour silencieuse */
 const uid = () => { const t = token(); return t && t.user ? t.user.id : null; };
 try{ const c = JSON.parse(localStorage.getItem(GXC) || 'null'); if(c && Array.isArray(c.p) && c.u && c.u === uid()) gxPosts = c.p; else localStorage.removeItem(GXC); }catch(e){}
 try{ const c = JSON.parse(localStorage.getItem(GXL) || 'null'); if(c && Array.isArray(c.l)) gxList = c.l; }catch(e){}
-function gexLib(){ return window.PleromaGex ? Promise.resolve() : (gexLib.p = gexLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'gex-view.js?v=' + PV('gex', 5); s.onload = ok; s.onerror = () => { gexLib.p = null; ko(); }; document.head.appendChild(s); })); }
+function zonesLib(){ return window.PleromaZones ? Promise.resolve() : (zonesLib.p = zonesLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'zones-view.js?v=' + PV('zones', 1); s.onload = ok; s.onerror = () => { zonesLib.p = null; ko(); }; document.head.appendChild(s); })); }
 const once30 = (set) => setTimeout(() => set(null), 30000);   /* une seule requête par 30 s */
 function fetchList(){
   if(gxLReq) return gxLReq;
   const t = token();
-  gxLReq = fetch(SB_URL + '/rest/v1/rpc/gex_list', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + (t ? t.access_token : SB_KEY), 'Content-Type':'application/json'}, body:'{}'})
+  gxLReq = fetch(SB_URL + '/rest/v1/rpc/zones_list', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + (t ? t.access_token : SB_KEY), 'Content-Type':'application/json'}, body:'{}'})
     .then(async r => { if(!r.ok) throw 0; gxList = await r.json(); try{ localStorage.setItem(GXL, JSON.stringify({l: gxList})); }catch(e){} })
     .catch(() => {}).finally(() => once30(v => { gxLReq = v; }));
   return gxLReq;
@@ -243,7 +243,7 @@ function fetchData(retry){
   if(!t){ gxPosts = null; gxData = 'none'; return Promise.resolve(); }
   if(gxReq) return gxReq;
   gxData = gxData === 'ok' ? 'ok' : 'load';
-  gxReq = fetch(SB_URL + '/rest/v1/gex_posts?select=asset,label,posted_at,data&order=label', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}})
+  gxReq = fetch(SB_URL + '/rest/v1/zones_posts?select=asset,label,posted_at,data&order=label', {headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token}})
     .then(async r => {
       if(r.status === 401 && !retry){ gxReq = null; await new Promise(z => setTimeout(z, 1200)); return fetchData(true); }
       if(!r.ok) throw 0;
@@ -253,19 +253,19 @@ function fetchData(retry){
     .catch(() => { gxData = gxPosts ? 'ok' : 'none'; }).finally(() => once30(v => { gxReq = v; }));
   return gxReq;
 }
-function prefetchGex(){ gexLib().catch(() => {}); fetchList(); fetchData(); }
-async function loadGex(){
-  gexLib().then(drawGex, () => {});
-  drawGex();
+function prefetchZones(){ zonesLib().catch(() => {}); fetchList(); fetchData(); }
+async function loadZones(){
+  zonesLib().then(drawZones, () => {});
+  drawZones();
   await Promise.all([fetchList(), fetchData()]);
-  drawGex();
+  drawZones();
 }
 /* rendu de démonstration, uniquement pour l'aperçu flouté : formes réalistes, chiffres fictifs */
 function demo(){
   return {dec: 0, zk: {reg: 'acc', flip: [1610, 1630], res: [1530, 1550], sup: [1490, 1510], sup2: [1465, 1485], amp: [30, 40], unit: 'pts',
     com: 'Aperçu flouté : le commentaire rédigé du jour, les zones et l’amplitude envisagée sont réservés aux abonnés Elite.', who: '', conf: 'none'}};
 }
-function drawGex(){
+function drawZones(){
   if(!gxBox) return;
   gxBox.textContent = '';
   const b = E('button','mback', M('back')); b.type = 'button'; b.addEventListener('click', openHub); gxBox.appendChild(b);
@@ -285,7 +285,7 @@ function drawGex(){
       const x = E('button', pub[k] ? '' : 'off'); x.type = 'button';
       const ic = E('span','ic'); ic.innerHTML = GXI[k] || ''; x.appendChild(ic);
       const tx = E('span'); tx.appendChild(E('b','', lab)); tx.appendChild(E('small','', dTxt(k))); x.appendChild(tx); x.appendChild(E('span','go','→'));
-      x.addEventListener('click', () => { gxSel = k; drawGex(); const br = gxBox.querySelector('.gxa'); if(br) window.scrollTo({top: Math.max(0, br.getBoundingClientRect().top + scrollY - 90), behavior:'smooth'}); });
+      x.addEventListener('click', () => { gxSel = k; drawZones(); const br = gxBox.querySelector('.gxa'); if(br) window.scrollTo({top: Math.max(0, br.getBoundingClientRect().top + scrollY - 90), behavior:'smooth'}); });
       g.appendChild(x);
     });
     return;
@@ -295,17 +295,17 @@ function drawGex(){
     const x = E('button', (k === gxSel ? 'on' : '') + (pub[k] ? '' : ' off')); x.type = 'button';
     x.appendChild(document.createTextNode(lab));
     x.appendChild(E('small','', dTxt(k)));
-    x.addEventListener('click', () => { gxSel = k; drawGex(); });
+    x.addEventListener('click', () => { gxSel = k; drawZones(); });
     bar.appendChild(x);
   });
   const v = E('div'); gxBox.appendChild(v);
   const p = pub[gxSel], r = real.find(x => x.asset === gxSel);
   if(!p) return v.appendChild(E('div','gxm', M('gxNo')));
-  if(!window.PleromaGex) return v.appendChild(E('div','gxm', M('gxLoad')));
-  if(r && r.data && r.data.zk) return window.PleromaGex.render(v, Object.assign({}, r.data, {label:r.label, postedAt:r.posted_at}), L(), {embed:true});
+  if(!window.PleromaZones) return v.appendChild(E('div','gxm', M('gxLoad')));
+  if(r && r.data && r.data.zk) return window.PleromaZones.render(v, Object.assign({}, r.data, {label:r.label, postedAt:r.posted_at}), L(), {embed:true});
   if(r) return v.appendChild(E('div','gxm', M('gxNo')));
   if(token() && gxData === 'load' && !(planKnown && !tool('gx'))) return v.appendChild(E('div','gxm', M('gxLoad')));   /* abonné : on attend les vrais chiffres */
-  window.PleromaGex.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres', embed:true});
+  window.PleromaZones.render(v, Object.assign(demo(), {label:p.label, postedAt:p.posted_at}), L(), {locked:true, href:'#offres', embed:true});
 }
 /* ---- Analyses macroéconomiques : onglet 1 = calendrier économique posté depuis l'outil (table econ_calendar, lisible par tous) ---- */
 let mcView = 'choice', mcBox = null, mcCal = null, mcErr = false, mcReq = null, mcSel = null;
@@ -469,22 +469,22 @@ async function loadRoro(){
   clearInterval(roTimer);
   roTimer = setInterval(() => { if(!page.classList.contains('ro') || document.hidden) return; fetchRoro().then(() => { if(page.classList.contains('ro')) drawRoro(); }); }, 60000);
 }
-function openRoro(){ roRange = 'y'; if(roCache.y){ roPts = roCache.y; roFor = 'y'; } page.classList.remove('hub','gx','mc','nt'); page.classList.add('ro'); try{ sessionStorage.setItem('pleroma-m-roro','1'); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); loadRoro(); }
-function openMac(){ mcView = 'choice'; page.classList.remove('hub','gx','ro','nt'); page.classList.add('mc'); try{ sessionStorage.setItem('pleroma-m-mac','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
-function openGex(){ gxSel = null; page.classList.remove('hub','mc','ro','nt'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-gex', '1'); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); loadGex(); }
+function openRoro(){ roRange = 'y'; if(roCache.y){ roPts = roCache.y; roFor = 'y'; } page.classList.remove('hub','gx','mc','nt'); page.classList.add('ro'); try{ sessionStorage.setItem('pleroma-m-roro','1'); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-zones'); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); loadRoro(); }
+function openMac(){ mcView = 'choice'; page.classList.remove('hub','gx','ro','nt'); page.classList.add('mc'); try{ sessionStorage.setItem('pleroma-m-mac','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem('pleroma-m-zones'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
+function openZones(){ gxSel = null; page.classList.remove('hub','mc','ro','nt'); page.classList.add('gx'); try{ sessionStorage.setItem('pleroma-m-zones', '1'); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); loadZones(); }
 function openTA(){ page.classList.remove('hub','gx','mc','ro','nt'); try{ sessionStorage.removeItem('pleroma-m-not'); }catch(e){} try{ sessionStorage.setItem(FLAG,'1'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); }
 /* ---- Notifications : visible par tous, réglable par les membres (notif.js chargé à la demande) ---- */
 let ntBox = null;
 function notifLib(){ return window.PleromaNotif ? Promise.resolve() : (notifLib.p = notifLib.p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'notif.js?v=' + PV('notif', 4); s.onload = ok; s.onerror = () => { notifLib.p = null; ko(); }; document.head.appendChild(s); })); }
 function drawNotif(){ if(!ntBox) return; notifLib().then(() => window.PleromaNotif.mount(ntBox, {url:SB_URL, key:SB_KEY, token, plan:() => plan, planKnown:() => planKnown, lang:L, back:openHub}), () => {}); }
-function openNotif(){ page.classList.remove('hub','gx','mc','ro'); page.classList.add('nt'); try{ sessionStorage.setItem('pleroma-m-not','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); drawNotif(); loadPlan(); }
-function openHub(){ page.classList.remove('gx','mc','ro','nt'); try{ sessionStorage.removeItem('pleroma-m-not'); }catch(e){} try{ sessionStorage.removeItem('pleroma-m-gex'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
+function openNotif(){ page.classList.remove('hub','gx','mc','ro'); page.classList.add('nt'); try{ sessionStorage.setItem('pleroma-m-not','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-zones'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); drawNotif(); loadPlan(); }
+function openHub(){ page.classList.remove('gx','mc','ro','nt'); try{ sessionStorage.removeItem('pleroma-m-not'); }catch(e){} try{ sessionStorage.removeItem('pleroma-m-zones'); sessionStorage.removeItem('pleroma-m-mac'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} page.classList.add('hub'); try{ sessionStorage.removeItem(FLAG); }catch(e){} draw(); window.scrollTo(0, 0); }
 
 if(page && wrap){
   hub = E('div'); hub.id = 'mHub';
   const head = wrap.querySelector('.head'); (head || wrap.firstChild).before(hub);
   back = E('button','mback', M('back')); back.type = 'button'; back.addEventListener('click', openHub);
-  gxBox = E('div'); gxBox.id = 'mGex'; hub.after(gxBox);
+  gxBox = E('div'); gxBox.id = 'mZones'; hub.after(gxBox);
   mcBox = E('div'); mcBox.id = 'mMac'; gxBox.after(mcBox);
   roBox = E('div'); roBox.id = 'mRoro'; mcBox.after(roBox);
   ntBox = E('div'); ntBox.id = 'mNot'; roBox.after(ntBox);
@@ -503,9 +503,9 @@ if(page && wrap){
   prefetchMac();   /* analyse macro et calendrier chargés dès l'ouverture du site : affichage immédiat au clic */
   /* au rechargement ou au retour de la connexion Google, on reste dans Analyses techniques si c'est là qu'on était */
   try{ const q = new URLSearchParams(location.search), o = q.get('ouvrir');
-    if(o){ ['pleroma-m-gex','pleroma-m-mac','pleroma-m-roro','pleroma-m-not',FLAG].forEach(k => sessionStorage.removeItem(k));
+    if(o){ ['pleroma-m-zones','pleroma-m-mac','pleroma-m-roro','pleroma-m-not',FLAG].forEach(k => sessionStorage.removeItem(k));
       if(o === 'ta') sessionStorage.setItem(FLAG,'1');
-      else if(/^gx-[A-Z]{2}$/.test(o)) sessionStorage.setItem('pleroma-m-gex', o.slice(3));
+      else if(/^gx-[A-Z]{2}$/.test(o)) sessionStorage.setItem('pleroma-m-zones', o.slice(3));
       else if(o === 'bc' || o === 'mc'){ sessionStorage.setItem('pleroma-m-mac','ana'); if(o === 'mc') anTab = 'news'; }
       else if(o === 'notif') sessionStorage.setItem('pleroma-m-not','1');
       else if(o === 'cal') sessionStorage.setItem('pleroma-m-mac','cal');
@@ -513,14 +513,14 @@ if(page && wrap){
       q.delete('ouvrir'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + '#vip'); } }catch(e){}
   let nt = false; try{ nt = sessionStorage.getItem('pleroma-m-not') === '1'; }catch(e){}
   let ta = false; try{ ta = sessionStorage.getItem(FLAG) === '1'; }catch(e){}
-  let gx = false; try{ gx = !!sessionStorage.getItem('pleroma-m-gex'); }catch(e){}
+  let gx = false; try{ gx = !!sessionStorage.getItem('pleroma-m-zones'); }catch(e){}
   let ro = false; try{ ro = !!sessionStorage.getItem('pleroma-m-roro'); }catch(e){}
   let mc = false; try{ const v = sessionStorage.getItem('pleroma-m-mac'); mc = !!v; if(v === 'cal' || v === 'ana') mcView = v; }catch(e){}
   if(nt && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('nt'); loadPlan(); drawNotif(); }
   else if(ta && location.hash === '#vip'){ page.classList.remove('hub'); loadPlan(); }
   else if(mc && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('mc'); loadPlan(); loadMac(); }
   else if(ro && location.hash === '#vip'){ page.classList.remove('hub'); page.classList.add('ro'); loadPlan(); loadRoro(); }
-  else if(gx && location.hash === '#vip'){ try{ const k = sessionStorage.getItem('pleroma-m-gex'); if(/^[A-Z]{2}$/.test(k || '')){ gxSel = k; sessionStorage.setItem('pleroma-m-gex','1'); } }catch(e){} page.classList.remove('hub'); page.classList.add('gx'); loadPlan(); loadGex(); }
+  else if(gx && location.hash === '#vip'){ try{ const k = sessionStorage.getItem('pleroma-m-zones'); if(/^[A-Z]{2}$/.test(k || '')){ gxSel = k; sessionStorage.setItem('pleroma-m-zones','1'); } }catch(e){} page.classList.remove('hub'); page.classList.add('gx'); loadPlan(); loadZones(); }
   else show();
   /* langue du compte : utilisée pour les notifications ; sur un nouvel appareil, on reprend la dernière langue choisie */
   let lgSent = null;
@@ -532,7 +532,7 @@ if(page && wrap){
     lgSync(); }
   if(window.MutationObserver) new MutationObserver(lgSync).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   setTimeout(lgInit, 1500);
-  window.addEventListener('storage', e => { if(e.key === TOKEN_KEY){ loadPlan(); fetchAna().then(() => { if(page.classList.contains('mc')) drawMac(); }); if(page.classList.contains('gx')) loadGex(); if(page.classList.contains('ro')) loadRoro(); } });
+  window.addEventListener('storage', e => { if(e.key === TOKEN_KEY){ loadPlan(); fetchAna().then(() => { if(page.classList.contains('mc')) drawMac(); }); if(page.classList.contains('gx')) loadZones(); if(page.classList.contains('ro')) loadRoro(); } });
 }
 /* compte, abonnement et souscription */
 { const cs = document.createElement('script'); cs.src = 'compte.js?v=' + PV('compte', 4); document.head.appendChild(cs); }

@@ -7,12 +7,12 @@
 const SB_URL = window.PLEROMA_URL;   /* adresse du projet, définie dans config.js */
 const SB_KEY = window.PLEROMA_KEY;   /* clé publique du projet, définie dans config.js */
 const TOKEN_KEY = window.PLEROMA_SESSION;   /* nom de la session enregistrée, défini dans config.js */
-const CGV_VERSION = 'v11-2026-12-29';
+const CGV_VERSION = 'v12-2027-01-02';
 const PLAN_NAME = {essential: 'Custom', elite: 'Elite', custom: 'Custom', private: 'Accès privé'};
 /* formules : Elite (tous les outils) ou Custom (outil par outil) ; prix mensuels TTC */
 const TOOLS = ['ta', 'mc', 'gx', 'ro'];
 const TOOL_P = {ta: 50, mc: 20, gx: 30, ro: 20}, ELITE_P = 99;
-const TOOL_N = {fr: {ta: 'Analyses techniques', mc: 'Analyse macroéconomique', gx: 'Gamma exposure', ro: 'RORO Index'}, en: {ta: 'Technical analyses', mc: 'Macroeconomic analysis', gx: 'Gamma exposure', ro: 'RORO Index'}};
+const TOOL_N = {fr: {ta: 'Analyses techniques', mc: 'Analyse macroéconomique', gx: 'Zones clés', ro: 'RORO Index'}, en: {ta: 'Technical analyses', mc: 'Macroeconomic analysis', gx: 'Key zones', ro: 'RORO Index'}};
 const priceOf = p => p === 'elite' ? ELITE_P : p === 'essential' ? 50 : null;
 /* même calcul que la base : réduction arrondie au centime, outil par outil */
 const combo = (plan, tools, pct, pt) => plan === 'elite' ? ELITE_P : (tools || []).reduce((x, k) => x + Math.round(TOOL_P[k] * (pct && (pt || []).includes(k) ? 100 - pct : 100)) / 100, 0);

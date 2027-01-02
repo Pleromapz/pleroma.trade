@@ -13,7 +13,7 @@ const T = {
 fr: {
   badge: 'Offre d’essai · jusqu’au 20 janvier 2027',
   title: 'Essayez Elite gratuitement pendant 7 jours ouvrés',
-  sub: 'Accédez à toute la formule Elite : analyses techniques, analyse macroéconomique, Gamma exposure et RORO Index.',
+  sub: 'Accédez à toute la formule Elite : analyses techniques, analyse macroéconomique, Zones clés et RORO Index.',
   pts: ['<b>7 jours ouvrés</b> : les week-ends ne sont pas décomptés', '<b>Aucune carte bancaire</b> demandée pour l’activer', '<b>Aucun prélèvement</b> à la fin de l’essai : vous choisissez ensuite vous-même votre formule', '<b>Une seule fois</b> par personne'],
   go: 'Activer mon essai gratuit', open: 'Ouvrir l’espace membre',
   active: 'Votre essai Elite est actif jusqu’au {d}.', used: 'Vous avez déjà utilisé votre essai gratuit.', subbed: 'Vous avez déjà un abonnement en cours.',
@@ -34,7 +34,7 @@ fr: {
 en: {
   badge: 'Trial offer · until 20 January 2027',
   title: 'Try Elite free for 7 business days',
-  sub: 'Get the full Elite plan: technical analyses, macroeconomic analysis, Gamma exposure and the RORO Index.',
+  sub: 'Get the full Elite plan: technical analyses, macroeconomic analysis, Key zones and the RORO Index.',
   pts: ['<b>7 business days</b>: weekends are not counted', '<b>No bank card</b> needed to activate it', '<b>No charge</b> when the trial ends: you then choose your plan yourself', '<b>Once</b> per person'],
   go: 'Activate my free trial', open: 'Open the member area',
   active: 'Your Elite trial is active until {d}.', used: 'You have already used your free trial.', subbed: 'You already have an active subscription.',
