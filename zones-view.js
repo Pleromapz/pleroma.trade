@@ -30,41 +30,46 @@ window.PleromaZones = (() => {
      d.zk = {reg:'acc'|'amo'|'neu', flip:[a,b], res:[a,b], sup:[a,b], sup2:[a,b], amp:[a,b], unit, com, who, conf:'none'|'may', at:ISO} */
   const ZT = {
     fr: {at: 'Analyse rédigée le {d} à {h} (heure de Paris)', reg: 'Lecture du régime', regD: 'comportement probable du marché selon notre lecture',
-      flipNo: 'Aucune pour l’instant', acc: 'Plutôt accélérateur', amo: 'Plutôt amortisseur', neu: 'Plutôt neutre',
-      flip: 'Zone de bascule', flipD: 'zone où le comportement pourrait changer', res: 'Résistance possible', resD: 'zone où le prix pourrait ralentir',
+      flipNo: 'Aucun pour l’instant', acc: 'Plutôt accélérateur', amo: 'Plutôt amortisseur', neu: 'Plutôt neutre',
+      flip: 'Niveau de bascule', flipD: 'zone où le comportement pourrait changer', res: 'Résistance possible', resD: 'zone où le prix pourrait ralentir',
       sup: 'Soutien possible', supD: 'zone où le prix pourrait ralentir à la baisse', sup2: 'Soutien secondaire', sup2D: 'si le premier soutien cède',
       amp: 'Amplitude envisagée', ampD: 'variation jugée plausible sur la séance', ampV: '≈ {a} à {b} {u}', pts: 'points', pips: 'pips',
       by: 'Rédigé par {w} · analyse non personnalisée', byNo: 'Analyse non personnalisée',
-      hp: {reg: 'Notre lecture de la façon dont le marché pourrait réagir pendant la séance : plutôt en accélérant les mouvements, ou plutôt en les freinant.', flip: 'La zone autour de laquelle, selon notre lecture, le comportement du marché pourrait changer.', res: 'Une zone où le prix pourrait ralentir ou marquer une pause à la hausse. Ce n’est qu’un repère.', sup: 'Une zone où le prix pourrait ralentir ou marquer une pause à la baisse. Ce n’est qu’un repère.', sup2: 'La zone suivante à surveiller si le premier soutien ne tient pas.', amp: 'L’ordre de grandeur de variation jugé plausible sur la séance. Le prix peut en sortir.'},
-      hpL: 'Que signifie ce repère ?', ill: 'Illustration : la courbe est décorative, elle ne montre ni le cours réel ni une prévision. Les écarts ne sont pas à l’échelle.', flL: 'Zone de bascule',
-      warnT: 'À lire avant d’utiliser cette analyse.', warn: 'Analyse à caractère purement informatif, établie par son auteur à partir de son analyse technique personnelle. Elle exprime une opinion à la date et à l’heure indiquées, peut être erronée et peut devenir obsolète à tout moment. Les zones sont approximatives. Elle ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier ; elle ne tient pas compte de votre situation. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi.',
+      hp: {reg: 'Notre lecture de la façon dont le marché pourrait réagir pendant la séance : plutôt en accélérant les mouvements, ou plutôt en les freinant.', flip: 'Le niveau de prix autour duquel, selon notre lecture, le comportement du marché pourrait changer.', res: 'Un niveau où le prix pourrait ralentir ou marquer une pause à la hausse. Ce n’est qu’un repère.', sup: 'Un niveau où le prix pourrait ralentir ou marquer une pause à la baisse. Ce n’est qu’un repère.', sup2: 'Le niveau suivant à surveiller si le premier soutien ne tient pas.', amp: 'L’ordre de grandeur de variation jugé plausible sur la séance. Le prix peut en sortir.'},
+      hpL: 'Que signifie ce repère ?', ill: 'Illustration : la courbe est décorative, elle ne montre ni le cours réel ni une prévision. Les écarts ne sont pas à l’échelle.', flL: 'Niveau de bascule',
+      warnT: 'À lire avant d’utiliser cette analyse.', warn: 'Analyse à caractère purement informatif, établie par son auteur à partir de son analyse technique personnelle. Elle exprime une opinion à la date et à l’heure indiquées, peut être erronée et peut devenir obsolète à tout moment. Les niveaux sont approximatifs. Elle ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier ; elle ne tient pas compte de votre situation. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi.',
       confT: 'Conflits d’intérêts :', confN: 'l’auteur ne détient pas de position sur l’instrument mentionné au moment de la rédaction.', confM: 'l’auteur peut détenir une position sur l’instrument mentionné au moment de la rédaction.', confE: 'Chacun reste seul responsable de ses décisions.',
       lkT: 'Analyse réservée à l’offre Elite', lkB: 'Débloquer avec Elite', lkS: 'Les zones et le commentaire de cette analyse sont réservés aux abonnés Elite.'},
     en: {at: 'Analysis written on {d} at {h} (Paris time)', reg: 'Regime reading', regD: 'likely market behaviour according to our reading',
       flipNo: 'None for now', acc: 'Rather accelerating', amo: 'Rather dampening', neu: 'Rather neutral',
-      flip: 'Pivot zone', flipD: 'zone where behaviour could change', res: 'Possible resistance', resD: 'zone where price could slow down',
+      flip: 'Pivot level', flipD: 'zone where behaviour could change', res: 'Possible resistance', resD: 'zone where price could slow down',
       sup: 'Possible support', supD: 'zone where price could slow its fall', sup2: 'Secondary support', sup2D: 'if the first support gives way',
       amp: 'Expected range', ampD: 'move considered plausible for the session', ampV: '≈ {a} to {b} {u}', pts: 'points', pips: 'pips',
       by: 'Written by {w} · non-personalised analysis', byNo: 'Non-personalised analysis',
-      hp: {reg: 'Our reading of how the market could behave during the session: rather accelerating moves, or rather slowing them down.', flip: 'The zone around which, in our reading, market behaviour could change.', res: 'A zone where price could slow down or pause on the way up. It is only a reference.', sup: 'A zone where price could slow down or pause on the way down. It is only a reference.', sup2: 'The next zone to watch if the first support does not hold.', amp: 'The order of magnitude of move considered plausible for the session. Price can go beyond it.'},
-      hpL: 'What does this marker mean?', ill: 'Illustration: the curve is decorative, it shows neither the real price nor a forecast. Distances are not to scale.', flL: 'Pivot zone',
-      warnT: 'Read before using this analysis.', warn: 'Analysis for information purposes only, prepared by its author from his own technical analysis. It expresses an opinion at the date and time shown, may be wrong and may become outdated at any time. Zones are approximate. It is neither investment advice, nor a personalised recommendation, nor an invitation to buy or sell any financial instrument; it does not take your situation into account. Trading futures and leveraged products carries a high risk of loss, which may exceed the capital invested.',
+      hp: {reg: 'Our reading of how the market could behave during the session: rather accelerating moves, or rather slowing them down.', flip: 'The price level around which, in our reading, market behaviour could change.', res: 'A level where price could slow down or pause on the way up. It is only a reference.', sup: 'A level where price could slow down or pause on the way down. It is only a reference.', sup2: 'The next level to watch if the first support does not hold.', amp: 'The order of magnitude of move considered plausible for the session. Price can go beyond it.'},
+      hpL: 'What does this marker mean?', ill: 'Illustration: the curve is decorative, it shows neither the real price nor a forecast. Distances are not to scale.', flL: 'Pivot level',
+      warnT: 'Read before using this analysis.', warn: 'Analysis for information purposes only, prepared by its author from his own technical analysis. It expresses an opinion at the date and time shown, may be wrong and may become outdated at any time. Levels are approximate. It is neither investment advice, nor a personalised recommendation, nor an invitation to buy or sell any financial instrument; it does not take your situation into account. Trading futures and leveraged products carries a high risk of loss, which may exceed the capital invested.',
       confT: 'Conflicts of interest:', confN: 'the author holds no position in the instrument mentioned at the time of writing.', confM: 'the author may hold a position in the instrument mentioned at the time of writing.', confE: 'Everyone remains solely responsible for their decisions.',
       lkT: 'Analysis reserved for the Elite plan', lkB: 'Unlock with Elite', lkS: 'The zones and comment of this analysis are reserved for Elite subscribers.'}
   };
   const zcss = `
 .gxp .zg{position:relative;border:1px solid rgba(148,70,224,.4);border-radius:16px;overflow:hidden;background:radial-gradient(120% 80% at 50% 50%,rgba(148,70,224,.16),transparent 70%),#0b0c13}
-.gxp .zg .top{display:flex;border-bottom:1px solid rgba(176,124,240,.22);background:rgba(18,20,28,.72)}
-.gxp .zg .top>div{flex:1;padding:13px 20px;min-width:0}
-.gxp .zg .top>div+div{border-left:1px solid rgba(176,124,240,.22)}
+.gxp .zg .zgt{display:flex;border-bottom:1px solid rgba(176,124,240,.22);background:rgba(18,20,28,.72)}
+.gxp .zg .zgt>div{flex:1;padding:13px 20px;min-width:0}
+.gxp .zg .zgt>div+div{border-left:1px solid rgba(176,124,240,.22)}
 .gxp .zg .n{display:flex;align-items:center;gap:8px;font:500 13.5px/1.3 Inter,sans-serif;color:#c9cad4}
-.gxp .zg .top .v{font:400 21px/1.25 Jost,Inter,sans-serif;margin-top:3px}
+.gxp .zg .zgt .v{font:400 21px/1.25 Jost,Inter,sans-serif;margin-top:3px}
 .gxp .zg .hi{flex:none;width:19px;height:19px;border-radius:50%;border:1px solid rgba(176,124,240,.55);background:rgba(20,16,36,.85);color:${C.vio2};font:italic 700 11px Georgia,serif;display:inline-flex;align-items:center;justify-content:center;cursor:help;padding:0;position:relative}
 .gxp .zg .hi:after{content:'';position:absolute;inset:-11px}
 .gxp .zg .hi:hover,.gxp .zg .hi:focus-visible,.gxp .zg .hi.on{background:${C.vio};border-color:${C.vio};color:#fff;outline:none}
 .gxp .zg .pl{position:relative}
 .gxp .zg .pl>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gxp .zg .b{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;border:0 solid;border-width:1px 0}
+.gxp .zg .b.ln{border:0}
+.gxp .zg .b.ln:before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--k);transform:translateY(-1px);filter:drop-shadow(0 0 6px var(--k))}
+.gxp .zg .b.ln.s2:before{border-top-style:dashed;opacity:.75}
+.gxp .zg .b.ln>*{position:relative}
+.gxp .zg .b.ln .n,.gxp .zg .b.ln .v{background:#0d0e16;border:1px solid var(--k)}
 .gxp .zg .b.s2{border-top-style:dashed;border-bottom-style:dashed}
 .gxp .zg .b .n{color:${C.text};font-size:15px;font-weight:600;background:rgba(11,12,19,.78);border-radius:999px;padding:5px 7px 5px 13px}
 .gxp .zg .b .v{font:500 24px/1 Jost,Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;background:rgba(11,12,19,.78);border-radius:10px;padding:7px 12px}
@@ -72,9 +77,10 @@ window.PleromaZones = (() => {
 .gxp .zg .cv{stroke-dasharray:1;stroke-dashoffset:1;animation:zgd 2.2s .15s ease-out forwards}
 .gxp .zg .ar{opacity:0;animation:zga 1s 1.2s forwards}
 @keyframes zgd{to{stroke-dashoffset:0}}@keyframes zga{to{opacity:1}}
+.gxp .zg.st .cv{animation:none;stroke-dashoffset:0}.gxp .zg.st .ar{animation:none;opacity:1}
 @media(prefers-reduced-motion:reduce){.gxp .zg .cv{animation:none;stroke-dashoffset:0}.gxp .zg .ar{animation:none;opacity:1}}
 .gxp.lock .zg .v{filter:blur(8px);user-select:none;pointer-events:none}
-@media(max-width:600px){.gxp .zg .top{flex-direction:column}.gxp .zg .top>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px}.gxp .zg .top>div+div{border-left:0;border-top:1px solid rgba(176,124,240,.16)}.gxp .zg .top .n{font-size:13px;white-space:nowrap}.gxp .zg .top .v{font-size:14.5px;margin:0;text-align:right}.gxp .zg .b{padding:0 12px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}.gxp .zg .b .n{font-size:13px;padding:0;background:none}.gxp .zg .b .v{font-size:21px;line-height:1.15;padding:0;background:none}.gxp .zg .ft{padding:10px 12px}}
+@media(max-width:600px){.gxp .zg .zgt{flex-direction:column}.gxp .zg .zgt>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px}.gxp .zg .zgt>div+div{border-left:0;border-top:1px solid rgba(176,124,240,.16)}.gxp .zg .zgt .n{font-size:13px;white-space:nowrap}.gxp .zg .zgt .v{font-size:14.5px;margin:0;text-align:right}.gxp .zg .b{padding:0 12px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}.gxp .zg .b .n{font-size:13px;padding:0;background:none}.gxp .zg .b .v{font-size:21px;line-height:1.15;padding:0;background:none}.gxp .zg .ft{padding:10px 12px}.gxp .zg .b.ln{flex-direction:row;align-items:center;justify-content:space-between;padding:0 8px}.gxp .zg .b.ln .n{font-size:12.5px;padding:4px 5px 4px 10px;gap:6px;white-space:nowrap}.gxp .zg .b.ln .v{font-size:18px;padding:5px 9px}}
 
 .gxp .zk{border:1px solid rgba(148,70,224,.45);border-radius:18px;background:${C.panel};padding:22px;display:grid;gap:18px;box-shadow:0 0 0 1px rgba(148,70,224,.12),0 18px 50px -24px rgba(148,70,224,.7)}
 .gxp .zk .zh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
@@ -132,11 +138,11 @@ window.PleromaZones = (() => {
     if (!root._gxHelp) { root._gxHelp = 1; document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.hi')) { const b = document.querySelector('.gxh.on'); if (b) b.classList.remove('on'); document.querySelectorAll('.gxp .hi.on').forEach(x => x.classList.remove('on')); } }, true);
       window.addEventListener('scroll', () => { const b = document.querySelector('.gxh.on'); if (b) b.classList.remove('on'); document.querySelectorAll('.gxp .hi.on').forEach(x => x.classList.remove('on')); }, {passive: true}); }
     /* graphique : décor + chiffres saisis, avec l'explication sur le « i » */
-    const g = E('div', 'zg'); c.appendChild(g);
+    const g = E('div', 'zg' + (opt && opt.still ? ' st' : '')); c.appendChild(g);
     const name = (k, l) => { const lb = E('div', 'n', l), hi = E('button', 'hi', 'i'); hi.type = 'button'; hi.setAttribute('aria-label', l + ' : ' + t.hpL);
       const sh = () => hShow(hi, l, t.hp[k]); hi.addEventListener('mouseenter', sh); hi.addEventListener('mouseleave', hHide); hi.addEventListener('focus', sh); hi.addEventListener('blur', hHide);
       hi.addEventListener('click', e => { e.preventDefault(); sh(); }); lb.appendChild(hi); return lb; };
-    const reg = z.reg === 'amo' ? 'amo' : z.reg === 'neu' ? 'neu' : 'acc', top = E('div', 'top'); g.appendChild(top);
+    const reg = z.reg === 'amo' ? 'amo' : z.reg === 'neu' ? 'neu' : 'acc', top = E('div', 'zgt'); g.appendChild(top);
     const head = (k, l, v, cc) => { const x = E('div'); x.appendChild(name(k, l)); const q = E('div', 'v', v); q.style.color = cc; x.appendChild(q); top.appendChild(x); };
     head('reg', t.reg, t[reg], reg === 'acc' ? C.down : reg === 'amo' ? C.up : C.text);
     const am = Array.isArray(z.amp) ? z.amp : [], u = t[z.unit === 'pips' ? 'pips' : 'pts'];
@@ -154,7 +160,7 @@ window.PleromaZones = (() => {
     const line = P.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(''), id = 'zg' + Math.random().toString(36).slice(2, 8);
     let gl = ''; for (let i = 1; i < 10; i++) gl += `<path d="M${i * 100} 0V${H}"/>`; for (let v = 50; v < H; v += 50) gl += `<path d="M0 ${v}H1000"/>`;
     pl.innerHTML = `<svg viewBox="0 0 1000 ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}a" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${C.vio}" stop-opacity=".15"/><stop offset=".3" stop-color="${C.vio2}"/><stop offset=".85" stop-color="#d9bfff"/><stop offset="1" stop-color="${C.vio2}" stop-opacity=".25"/></linearGradient><linearGradient id="${id}b" x1="0" x2="0" y1="${y0}" y2="${H}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${C.vio}" stop-opacity=".34"/><stop offset=".7" stop-color="${C.vio}" stop-opacity="0"/></linearGradient></defs><g stroke="#fff" stroke-opacity=".045" fill="none" vector-effect="non-scaling-stroke">${gl}</g><path class="ar" d="${line}L1000 ${H}L0 ${H}Z" fill="url(#${id}b)"/><path class="cv" pathLength="1" d="${line}" fill="none" stroke="${C.vio}" stroke-opacity=".3" stroke-width="9" stroke-linejoin="round"/><path class="cv" pathLength="1" d="${line}" fill="none" stroke="url(#${id}a)" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
-    bd.forEach(q => { const cc = col[q.k], b = E('div', 'b' + (q.k === 'sup2' ? ' s2' : '')), dim = q.k === 'sup2'; b.style.cssText = `top:${q.y}px;height:${BH}px;border-color:${cc}${dim ? '66' : '99'};background:linear-gradient(90deg,${cc}${dim ? '1c' : '38'},${cc}0d 50%,${cc}${dim ? '1c' : '38'})`;
+    bd.forEach(q => { const cc = col[q.k], one = q.hi === q.lo, b = E('div', 'b' + (one ? ' ln' : '') + (q.k === 'sup2' ? ' s2' : '')), dim = q.k === 'sup2'; b.style.cssText = one ? `--k:${cc};top:${q.y}px;height:${BH}px;background:linear-gradient(180deg,transparent,${cc}${dim ? '14' : '26'} 50%,transparent)` : `top:${q.y}px;height:${BH}px;border-color:${cc}${dim ? '66' : '99'};background:linear-gradient(90deg,${cc}${dim ? '1c' : '38'},${cc}0d 50%,${cc}${dim ? '1c' : '38'})`;
       b.appendChild(name(q.k, t[q.k])); const v = E('div', 'v', rg(z[q.k])); v.style.color = cc; b.appendChild(v); pl.appendChild(b); });
     g.appendChild(E('div', 'ft', t.ill));
     const zs = E('div', 'zs'); c.appendChild(zs);
