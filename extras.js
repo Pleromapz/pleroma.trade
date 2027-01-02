@@ -1,6 +1,6 @@
 /* ========= Petits ajouts d'affichage, sans toucher aux gros fichiers =========
    1) Pastilles vertes « Actualisé en direct » à côté des blocs mis à jour automatiquement
-      (Statistiques : chaque graphique ; RORO Index : Statistiques et Historique ; GEX : « Mis à jour tous les matins »).
+      (Statistiques : chaque graphique ; RORO Index : Statistiques et Historique).
    2) Analyses techniques : écran de choix avec 2 grandes cartes « En cours » et « Historique » (comme la macro). */
 {
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
@@ -19,9 +19,9 @@ const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e
 
 { const st = document.createElement('style'); st.textContent = `
 /* titres des outils en violet */
-#mRoro .gh h2,#mMac .gh h2,#mGex .gh h2,#mNot h2,#p-vip .head h2{color:var(--violet-2,#b07cf0)}
+#mRoro .gh h2,#mMac .gh h2,#mZones .gh h2,#mNot h2,#p-vip .head h2{color:var(--violet-2,#b07cf0)}
 /* plus de bouton « ← Accueil » : le premier bouton retour ne remonte plus sous un élément disparu */
-#p-vip .wrap>.mback,#mGex .mback,#mMac .mback,#mRoro .mback{margin-top:0}
+#p-vip .wrap>.mback,#mZones .mback,#mMac .mback,#mRoro .mback{margin-top:0}
 .lvb{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;margin-left:12px;font:600 12px Inter,sans-serif;letter-spacing:0;text-transform:none;color:#7CFFA0;border:1px solid rgba(124,255,160,.35);background:rgba(124,255,160,.07);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .lvb i{width:7px;height:7px;border-radius:50%;background:#7CFFA0;animation:lvbp 1.8s infinite;flex:none}
 .lvb.am i{animation:none}
@@ -52,8 +52,6 @@ function badges() {
   document.querySelectorAll('#p-stats .panel h3').forEach(h => badge(h, 'live'));
   document.querySelectorAll('#tCount .l, #tAssets .l').forEach(h => { if (h.textContent.trim()) badge(h, 'live'); });
   document.querySelectorAll('#mRoro .prk h3, #mRoro h3.prsh').forEach(h => badge(h, 'live'));
-  /* GEX : plus de pastille « Mis à jour tous les matins » (le rapport affiche sa propre pastille « En direct ») */
-  { const g = document.querySelector('#mGex .gh h2 .lvb[data-k="morning"]'); if (g) g.remove(); }
 }
 
 /* ---------- 2) Analyses techniques : écran de choix ---------- */
@@ -194,7 +192,7 @@ run();
     lockUntil = 0;
     return native.apply(window, arguments);
   };
-  /* changement d'écran dans l'espace membre (RORO, GEX, Macro, Analyses techniques…) */
+  /* changement d'écran dans l'espace membre (RORO, Zones clés, Macro, Analyses techniques…) */
   const vp = document.getElementById('p-vip');
   if (vp && window.MutationObserver) {
     const sig = () => ['hub', 'gx', 'mc', 'ro', 'nt', 'ta-choice', 'ta-in'].filter(c => vp.classList.contains(c)).join();
