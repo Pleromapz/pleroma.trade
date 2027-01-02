@@ -11,8 +11,7 @@
 .nh-mini .ln{fill:none;stroke:#c9a6f5;stroke-width:2}
 .nh-mini text{font:600 13px Inter,sans-serif;fill:#fff;text-anchor:middle}
 .nh-mini .bars rect{fill:rgba(255,143,168,.55)}.nh-mini .bars.r rect{fill:rgba(124,255,160,.55)}
-.nh-mini .flip{stroke:#5aa9e6;stroke-width:2;stroke-dasharray:4 4}
-.nh-mini .ft{font:500 11px var(--mono);fill:#5aa9e6;text-anchor:start}
+.nh-mini .mid{stroke:#5aa9e6;stroke-width:2;stroke-dasharray:4 4}
 .nh-mini .gl{fill:rgba(148,70,224,.12);stroke:#b07cf0;stroke-width:1.5}
 .nh-mini .gm{fill:none;stroke:rgba(176,124,240,.35);stroke-width:1}
 .nh-mini .pt{fill:#b07cf0}.nh-mini .pt.live{fill:#7CFFA0;filter:drop-shadow(0 0 5px #7CFFA0)}

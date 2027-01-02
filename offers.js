@@ -11,7 +11,7 @@ fr:{
   'lock':'Prix conservé tant que vous restez abonné',
   'month':' / mois',
   'cuD':'Choisissez uniquement les outils qui vous intéressent.',
-  'eliD':'Tous nos outils réunis : analyses, lecture macroéconomique, Gamma exposure et RORO Index.',
+  'eliD':'Tous nos outils réunis : analyses, lecture macroéconomique, Zones clés et RORO Index.',
   'sep':'Séparément', 'nTools':'{n} outil', 'nToolsP':'{n} outils',
   'nudge':'<b>Elite vous revient moins cher</b> et contient tous les outils pour 99 €/mois.', 'nudgeGo':'Passer à Elite',
   'pq':'Vous avez un code promo ?', 'pApply':'Appliquer', 'pPh':'CODE',
@@ -37,7 +37,7 @@ en:{
   'lock':'Price kept while you stay subscribed',
   'month':' / month',
   'cuD':'Pick only the tools you are interested in.',
-  'eliD':'All our tools together: analyses, macro reading, Gamma exposure and RORO Index.',
+  'eliD':'All our tools together: analyses, macro reading, Key zones and RORO Index.',
   'sep':'Separately', 'nTools':'{n} tool', 'nToolsP':'{n} tools',
   'nudge':'<b>Elite works out cheaper</b> and includes every tool for €99/month.', 'nudgeGo':'Switch to Elite',
   'pq':'Have a promo code?', 'pApply':'Apply', 'pPh':'CODE',
@@ -58,11 +58,11 @@ en:{
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const O = k => OT[L()][k];
-const TN = {fr:{ta:'Analyses techniques', mc:'Analyse macroéconomique', gx:'Gamma exposure', ro:'RORO Index'}, en:{ta:'Technical analyses', mc:'Macroeconomic analysis', gx:'Gamma exposure', ro:'RORO Index'}};
+const TN = {fr:{ta:'Analyses techniques', mc:'Analyse macroéconomique', gx:'Zones clés', ro:'RORO Index'}, en:{ta:'Technical analyses', mc:'Macroeconomic analysis', gx:'Key zones', ro:'RORO Index'}};
 const N = k => TN[L()][k];
 /* courte description de chaque outil dans la carte Elite */
-const TDS = {fr:{ta:'Zones de réaction probables, en direct.', mc:'Calendrier et banques centrales.', gx:'Exposition gamma des options.', ro:'Appétit pour le risque des marchés.'},
-  en:{ta:'Probable reaction zones, live.', mc:'Calendar and central banks.', gx:'Options gamma exposure.', ro:'Market risk appetite.'}};
+const TDS = {fr:{ta:'Zones de réaction probables, en direct.', mc:'Calendrier et banques centrales.', gx:'Niveaux à surveiller, par actif.', ro:'Appétit pour le risque des marchés.'},
+  en:{ta:'Probable reaction zones, live.', mc:'Calendar and central banks.', gx:'Levels to watch, per asset.', ro:'Market risk appetite.'}};
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>';
 const LOCKI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
