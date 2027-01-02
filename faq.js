@@ -18,7 +18,7 @@ fr: {
       ['Quand les analyses sont-elles publiées ?', 'Les zones sont publiées dans l’espace membre avant que le prix n’arrive dessus. Le rythme dépend des conditions de marché.'],
       ['Les zones remplacent-elles ma méthode de trading ?', 'Non. Elles sont pensées pour compléter votre méthode, quelle que soit votre stratégie (scalping, swing, price action…), en apportant un repère statistique supplémentaire avant de prendre position.'],
       ['Que sont les Zones clés ?', 'Ce sont les niveaux et les zones que nous jugeons intéressants à surveiller sur chaque actif. Elles viennent de notre analyse technique personnelle, faite à la main. Ce sont des repères : le prix peut les traverser sans réagir. Elles sont incluses dans la formule Elite.'],
-      ['Qu’est-ce que le RORO Index ?', 'Un indicateur propriétaire qui mesure le sentiment de marché, risk-on ou risk-off, actualisé en temps réel. Il est inclus dans la formule Elite.'],
+      ['Qu’est-ce que le RORO Index ?', 'Un indicateur propriétaire qui mesure le sentiment de marché, risk-on ou risk-off, à partir de données publiques. Il est mis à jour chaque jour de semaine et décrit l’ambiance des derniers jours : ce n’est pas une prévision. Il est inclus dans la formule Elite.'],
       ['Que contient l’analyse macroéconomique ?', 'Le suivi des principales banques centrales (taux, ton, prochaines réunions, déclarations récentes, vérifiés sur leurs sites officiels), l’actualité macro et le calendrier économique. Elle est incluse dans la formule Elite.']
     ]},
     {k: 'st', t: 'Statistiques et résultats', q: [
@@ -67,7 +67,7 @@ en: {
       ['When are analyses published?', 'Zones are posted in the member area before price reaches them. The pace depends on market conditions.'],
       ['Do the zones replace my trading method?', 'No. They are designed to complement your method, whatever your strategy (scalping, swing, price action…), by adding an extra statistical reference before you take a position.'],
       ['What are Key zones?', 'They are the levels and zones we consider worth watching on each asset. They come from our own technical analysis, done by hand. They are only references: price can go through them without reacting. They are included in the Elite plan.'],
-      ['What is the RORO Index?', 'A proprietary indicator measuring market sentiment, risk-on or risk-off, updated in real time. It is included in the Elite plan.'],
+      ['What is the RORO Index?', 'A proprietary indicator measuring market sentiment, risk-on or risk-off, based on public data. It is updated every weekday and describes the mood of the past few days: it is not a forecast. It is included in the Elite plan.'],
       ['What does the macroeconomic analysis include?', 'Tracking of the main central banks (rates, tone, next meetings, recent statements, checked on their official websites), macro news and the economic calendar. It is included in the Elite plan.']
     ]},
     {k: 'st', t: 'Statistics and results', q: [
