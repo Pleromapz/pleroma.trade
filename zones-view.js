@@ -27,15 +27,15 @@ window.PleromaZones = (() => {
   const E = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   /* d.zk : analyse rédigée à la main dans la tour de contrôle
-     d.zk = {reg:'acc'|'amo'|'neu', flip:[a,b], res:[a,b], sup:[a,b], sup2:[a,b], amp:[a,b], unit, com, who, conf:'none'|'may', at:ISO} */
+     d.zk = {reg:''|'acc'|'amo'|'neu', flip:[a,b], res:[a,b], res2, res3, sup:[a,b], sup2, sup3, amp:[a,b], unit, com, who, conf:'none'|'may', at:ISO} */
   const ZT = {
     fr: {at: 'Analyse rédigée le {d} à {h} (heure de Paris)', reg: 'Lecture du régime', regD: 'comportement probable du marché selon notre lecture',
       flipNo: 'Aucun pour l’instant', acc: 'Plutôt accélérateur', amo: 'Plutôt amortisseur', neu: 'Plutôt neutre',
       flip: 'Niveau de bascule', flipD: 'zone où le comportement pourrait changer', res: 'Résistance possible', resD: 'zone où le prix pourrait ralentir',
-      sup: 'Soutien possible', supD: 'zone où le prix pourrait ralentir à la baisse', sup2: 'Soutien secondaire', sup2D: 'si le premier soutien cède',
+      sup: 'Soutien possible', supD: 'zone où le prix pourrait ralentir à la baisse', 
       amp: 'Amplitude envisagée', ampD: 'variation jugée plausible sur la séance', ampV: '≈ {a} à {b} {u}', pts: 'points', pips: 'pips',
       by: 'Rédigé par {w} · analyse non personnalisée', byNo: 'Analyse non personnalisée',
-      hp: {reg: 'Notre lecture de la façon dont le marché pourrait réagir pendant la séance : plutôt en accélérant les mouvements, ou plutôt en les freinant.', flip: 'Le niveau de prix autour duquel, selon notre lecture, le comportement du marché pourrait changer.', res: 'Un niveau où le prix pourrait ralentir ou marquer une pause à la hausse. Ce n’est qu’un repère.', sup: 'Un niveau où le prix pourrait ralentir ou marquer une pause à la baisse. Ce n’est qu’un repère.', sup2: 'Le niveau suivant à surveiller si le premier soutien ne tient pas.', amp: 'L’ordre de grandeur de variation jugé plausible sur la séance. Le prix peut en sortir.'},
+      hp: {reg: 'Notre lecture de la façon dont le marché pourrait réagir pendant la séance : plutôt en accélérant les mouvements, ou plutôt en les freinant.', flip: 'Le niveau de prix autour duquel, selon notre lecture, le comportement du marché pourrait changer.', res: 'Un niveau où le prix pourrait ralentir ou marquer une pause à la hausse. Ce n’est qu’un repère.', sup: 'Un niveau où le prix pourrait ralentir ou marquer une pause à la baisse. Ce n’est qu’un repère.', amp: 'L’ordre de grandeur de variation jugé plausible sur la séance. Le prix peut en sortir.'},
       hpL: 'Que signifie ce repère ?', ill: 'Illustration : la courbe est décorative, elle ne montre ni le cours réel ni une prévision. Les écarts ne sont pas à l’échelle.', flL: 'Niveau de bascule',
       warnT: 'À lire avant d’utiliser cette analyse.', warn: 'Analyse à caractère purement informatif, établie par son auteur à partir de son analyse technique personnelle. Elle exprime une opinion à la date et à l’heure indiquées, peut être erronée et peut devenir obsolète à tout moment. Les niveaux sont approximatifs. Elle ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier ; elle ne tient pas compte de votre situation. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi.',
       confT: 'Conflits d’intérêts :', confN: 'l’auteur ne détient pas de position sur l’instrument mentionné au moment de la rédaction.', confM: 'l’auteur peut détenir une position sur l’instrument mentionné au moment de la rédaction.', confE: 'Chacun reste seul responsable de ses décisions.',
@@ -43,10 +43,10 @@ window.PleromaZones = (() => {
     en: {at: 'Analysis written on {d} at {h} (Paris time)', reg: 'Regime reading', regD: 'likely market behaviour according to our reading',
       flipNo: 'None for now', acc: 'Rather accelerating', amo: 'Rather dampening', neu: 'Rather neutral',
       flip: 'Pivot level', flipD: 'zone where behaviour could change', res: 'Possible resistance', resD: 'zone where price could slow down',
-      sup: 'Possible support', supD: 'zone where price could slow its fall', sup2: 'Secondary support', sup2D: 'if the first support gives way',
+      sup: 'Possible support', supD: 'zone where price could slow its fall', 
       amp: 'Expected range', ampD: 'move considered plausible for the session', ampV: '≈ {a} to {b} {u}', pts: 'points', pips: 'pips',
       by: 'Written by {w} · non-personalised analysis', byNo: 'Non-personalised analysis',
-      hp: {reg: 'Our reading of how the market could behave during the session: rather accelerating moves, or rather slowing them down.', flip: 'The price level around which, in our reading, market behaviour could change.', res: 'A level where price could slow down or pause on the way up. It is only a reference.', sup: 'A level where price could slow down or pause on the way down. It is only a reference.', sup2: 'The next level to watch if the first support does not hold.', amp: 'The order of magnitude of move considered plausible for the session. Price can go beyond it.'},
+      hp: {reg: 'Our reading of how the market could behave during the session: rather accelerating moves, or rather slowing them down.', flip: 'The price level around which, in our reading, market behaviour could change.', res: 'A level where price could slow down or pause on the way up. It is only a reference.', sup: 'A level where price could slow down or pause on the way down. It is only a reference.', amp: 'The order of magnitude of move considered plausible for the session. Price can go beyond it.'},
       hpL: 'What does this marker mean?', ill: 'Illustration: the curve is decorative, it shows neither the real price nor a forecast. Distances are not to scale.', flL: 'Pivot level',
       warnT: 'Read before using this analysis.', warn: 'Analysis for information purposes only, prepared by its author from his own technical analysis. It expresses an opinion at the date and time shown, may be wrong and may become outdated at any time. Levels are approximate. It is neither investment advice, nor a personalised recommendation, nor an invitation to buy or sell any financial instrument; it does not take your situation into account. Trading futures and leveraged products carries a high risk of loss, which may exceed the capital invested.',
       confT: 'Conflicts of interest:', confN: 'the author holds no position in the instrument mentioned at the time of writing.', confM: 'the author may hold a position in the instrument mentioned at the time of writing.', confE: 'Everyone remains solely responsible for their decisions.',
@@ -114,10 +114,10 @@ window.PleromaZones = (() => {
     if (at) { const dt = new Date(at), o = {timeZone: 'Europe/Paris'};
       zh.appendChild(E('span', '', t.at.replace('{d}', dt.toLocaleDateString(loc, {...o, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})).replace('{h}', dt.toLocaleTimeString(loc, {...o, hour: '2-digit', minute: '2-digit'}).replace(':', en ? ':' : ' h ')))); }
     /* commentaire : **gras**, et les zones citées prennent la couleur de leur case */
-    const col = {flip: C.flip, res: C.up, sup: C.down, sup2: C.down}, zones = [];
-    ['flip', 'res', 'sup', 'sup2'].forEach(k => { const a = z[k]; if (Array.isArray(a) && a[0] !== '' && a[0] != null) zones.push([+a[0], +(a[1] === '' || a[1] == null ? a[0] : a[1]), col[k]]); });
+    const KS = ['res', 'res2', 'res3', 'flip', 'sup', 'sup2', 'sup3'], kind = k => k.replace(/\d$/, ''), col = {}, zones = []; KS.forEach(k => { col[k] = {flip: C.flip, res: C.up, sup: C.down}[kind(k)]; });
+    KS.forEach(k => { const a = z[k]; if (Array.isArray(a) && a[0] !== '' && a[0] != null) zones.push([+a[0], +(a[1] === '' || a[1] == null ? a[0] : a[1]), col[k]]); });
     const num = s => +String(s).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.');
-    const zc = E('p', 'zc'); c.appendChild(zc);
+    const zc = E('p', 'zc'); if (String(z.com || '').trim()) c.appendChild(zc);
     String(z.com || '').split(/(\*\*[^*]+\*\*)/).forEach(part => {
       if (/^\*\*[^*]+\*\*$/.test(part)) { zc.appendChild(E('b', '', part.slice(2, -2))); return; }
       const re = /\d[\d\s\u00a0\u202f]*(?:[.,]\d+)?(?:\s*[–-]\s*\d[\d\s\u00a0\u202f]*(?:[.,]\d+)?)?/g; let last = 0, m;
@@ -142,16 +142,20 @@ window.PleromaZones = (() => {
     const name = (k, l) => { const lb = E('div', 'n', l), hi = E('button', 'hi', 'i'); hi.type = 'button'; hi.setAttribute('aria-label', l + ' : ' + t.hpL);
       const sh = () => hShow(hi, l, t.hp[k]); hi.addEventListener('mouseenter', sh); hi.addEventListener('mouseleave', hHide); hi.addEventListener('focus', sh); hi.addEventListener('blur', hHide);
       hi.addEventListener('click', e => { e.preventDefault(); sh(); }); lb.appendChild(hi); return lb; };
-    const reg = z.reg === 'amo' ? 'amo' : z.reg === 'neu' ? 'neu' : 'acc', top = E('div', 'zgt'); g.appendChild(top);
+    const reg = ['acc', 'amo', 'neu'].includes(z.reg) ? z.reg : '', top = E('div', 'zgt'); g.appendChild(top);
     const head = (k, l, v, cc) => { const x = E('div'); x.appendChild(name(k, l)); const q = E('div', 'v', v); q.style.color = cc; x.appendChild(q); top.appendChild(x); };
-    head('reg', t.reg, t[reg], reg === 'acc' ? C.down : reg === 'amo' ? C.up : C.text);
+    if (reg) head('reg', t.reg, t[reg], reg === 'acc' ? C.down : reg === 'amo' ? C.up : C.text);
     const am = Array.isArray(z.amp) ? z.amp : [], u = t[z.unit === 'pips' ? 'pips' : 'pts'];
     if (am[0] != null && am[0] !== '') head('amp', t.amp, am[1] != null && am[1] !== '' && +am[1] !== +am[0] ? t.ampV.replace('{a}', am[0]).replace('{b}', am[1]).replace('{u}', u) : '≈ ' + am[0] + ' ' + u, C.text);
     if (rg(z.flip) === '—') head('flip', t.flL, t.flipNo, C.flip);
     /* bandes : ordre des prix respecté, écarts arrondis pour rester lisibles */
-    const BH = (root.clientWidth || 900) < 600 ? 68 : 54, bd = ['res', 'flip', 'sup', 'sup2'].filter(k => rg(z[k]) !== '—').map(k => { const a = +z[k][0], b = z[k][1] == null || z[k][1] === '' ? a : +z[k][1]; return {k, hi: Math.max(a, b), lo: Math.min(a, b)}; }).sort((a, b) => b.hi + b.lo - a.hi - a.lo);
-    const gaps = bd.slice(1).map((q, i) => Math.max(0, bd[i].lo - q.hi)), gm = Math.max(1, ...gaps);
-    let y = 34; bd.forEach((q, i) => { if (i) y += 22 + (bd.length < 3 ? 190 : 128) * gaps[i - 1] / gm; q.y = y; y += BH; }); const H = Math.max(bd.length ? y + 34 : 0, 300);
+    const has = k => rg(z[k]) !== '—', numb = k => { const g3 = KS.filter(x => kind(x) === kind(k) && has(x)); return g3.length > 1 ? ' ' + (/\d$/.test(k) ? k.slice(-1) : '1') : ''; };
+    const bd = KS.filter(has).map(k => { const a = +z[k][0], b = z[k][1] == null || z[k][1] === '' ? a : +z[k][1]; return {k, hi: Math.max(a, b), lo: Math.min(a, b)}; }).sort((a, b) => b.hi + b.lo - a.hi - a.lo);
+    /* chaque niveau a sa propre hauteur réservée : même deux prix voisins ou identiques ne se chevauchent pas */
+    const BH = bd.some(q => q.hi !== q.lo) ? ((root.clientWidth || 900) < 600 ? 68 : 54) : 46, MIN = 8;
+    const gaps = bd.slice(1).map((q, i) => Math.max(0, bd[i].lo - q.hi)), gs = gaps.reduce((a, v) => a + v, 0) || 1, free = gaps.length ? Math.max(200, 300 - 20 * gaps.length) : 0;
+    let y = 30; bd.forEach((q, i) => { if (i) y += MIN + free * gaps[i - 1] / gs; q.y = y; y += BH; }); const H = Math.max(bd.length ? y + 30 : 0, 300);
+    if (!bd.length && !reg && (am[0] == null || am[0] === '')) g.style.display = 'none'; /* rien à montrer : seul le commentaire s'affiche */
     const pl = E('div', 'pl'); pl.style.height = H + 'px'; g.appendChild(pl);
     /* la courbe décorative passe dans le plus grand espace libre ; sa forme illustre seulement la lecture du régime */
     let y0 = 40, y1 = H - 40; if (bd.length > 1) { const i = gaps.indexOf(Math.max(...gaps)); y0 = bd[i].y + BH * .55; y1 = bd[i + 1].y + BH * .45; }
@@ -160,8 +164,8 @@ window.PleromaZones = (() => {
     const line = P.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(''), id = 'zg' + Math.random().toString(36).slice(2, 8);
     let gl = ''; for (let i = 1; i < 10; i++) gl += `<path d="M${i * 100} 0V${H}"/>`; for (let v = 50; v < H; v += 50) gl += `<path d="M0 ${v}H1000"/>`;
     pl.innerHTML = `<svg viewBox="0 0 1000 ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}a" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${C.vio}" stop-opacity=".15"/><stop offset=".3" stop-color="${C.vio2}"/><stop offset=".85" stop-color="#d9bfff"/><stop offset="1" stop-color="${C.vio2}" stop-opacity=".25"/></linearGradient><linearGradient id="${id}b" x1="0" x2="0" y1="${y0}" y2="${H}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${C.vio}" stop-opacity=".34"/><stop offset=".7" stop-color="${C.vio}" stop-opacity="0"/></linearGradient></defs><g stroke="#fff" stroke-opacity=".045" fill="none" vector-effect="non-scaling-stroke">${gl}</g><path class="ar" d="${line}L1000 ${H}L0 ${H}Z" fill="url(#${id}b)"/><path class="cv" pathLength="1" d="${line}" fill="none" stroke="${C.vio}" stroke-opacity=".3" stroke-width="9" stroke-linejoin="round"/><path class="cv" pathLength="1" d="${line}" fill="none" stroke="url(#${id}a)" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
-    bd.forEach(q => { const cc = col[q.k], one = q.hi === q.lo, b = E('div', 'b' + (one ? ' ln' : '') + (q.k === 'sup2' ? ' s2' : '')), dim = q.k === 'sup2'; b.style.cssText = one ? `--k:${cc};top:${q.y}px;height:${BH}px;background:linear-gradient(180deg,transparent,${cc}${dim ? '14' : '26'} 50%,transparent)` : `top:${q.y}px;height:${BH}px;border-color:${cc}${dim ? '66' : '99'};background:linear-gradient(90deg,${cc}${dim ? '1c' : '38'},${cc}0d 50%,${cc}${dim ? '1c' : '38'})`;
-      b.appendChild(name(q.k, t[q.k])); const v = E('div', 'v', rg(z[q.k])); v.style.color = cc; b.appendChild(v); pl.appendChild(b); });
+    bd.forEach(q => { const cc = col[q.k], one = q.hi === q.lo, b = E('div', 'b' + (one ? ' ln' : '') ), dim = false; b.style.cssText = one ? `--k:${cc};top:${q.y}px;height:${BH}px;background:linear-gradient(180deg,transparent,${cc}${dim ? '14' : '26'} 50%,transparent)` : `top:${q.y}px;height:${BH}px;border-color:${cc}${dim ? '66' : '99'};background:linear-gradient(90deg,${cc}${dim ? '1c' : '38'},${cc}0d 50%,${cc}${dim ? '1c' : '38'})`;
+      b.appendChild(name(kind(q.k), t[kind(q.k)] + numb(q.k))); const v = E('div', 'v', rg(z[q.k])); v.style.color = cc; b.appendChild(v); pl.appendChild(b); });
     g.appendChild(E('div', 'ft', t.ill));
     const zs = E('div', 'zs'); c.appendChild(zs);
     zs.appendChild(document.createTextNode('✍ '));
