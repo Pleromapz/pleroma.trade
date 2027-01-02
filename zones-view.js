@@ -15,6 +15,7 @@ window.PleromaZones = (() => {
 .gxh{position:fixed;z-index:60;max-width:280px;padding:11px 13px;border-radius:12px;background:#1a1530;border:1px solid rgba(176,124,240,.5);box-shadow:0 14px 40px -10px rgba(0,0,0,.8),0 0 0 1px rgba(148,70,224,.15);color:#e8e8ec;font:400 13px/1.5 Inter,sans-serif;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
 .gxh.on{opacity:1;transform:none}
 .gxh b{display:block;color:${C.vio2};font-weight:600;margin-bottom:3px}
+.gxh strong{font-weight:700;color:#fff}.gxh b:not(:first-child){margin-top:9px}
 .gxp .t .v{font:400 26px/1.2 Jost,Inter,sans-serif;margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gxp .t .d{font-size:12px;color:${C.dim};margin-top:2px}
 .gxp .t.up .v{color:${C.up}}.gxp .t.dn .v{color:${C.down}}.gxp .t.fl .v{color:${C.flip}}
@@ -27,27 +28,27 @@ window.PleromaZones = (() => {
   const E = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   /* d.zk : analyse rédigée à la main dans la tour de contrôle
-     d.zk = {reg:''|'acc'|'amo'|'neu', flip:[a,b], res:[a,b], res2, res3, sup:[a,b], sup2, sup3, amp:[a,b], unit, who, conf:'none'|'may', at:ISO} */
+     d.zk = {reg:''|'acc' (expansion)|'amo' (compression), flip:[a,b], res:[a,b], res2, res3, sup:[a,b], sup2, sup3, amp:[a,b], unit, who, conf:'none'|'may', at:ISO} */
   const ZT = {
     fr: {at: 'Analyse rédigée le {d} à {h} (heure de Paris)', reg: 'Lecture du régime', regD: 'comportement probable du marché selon notre lecture',
-      flipNo: 'Aucun pour l’instant', acc: 'Plutôt accélérateur', amo: 'Plutôt amortisseur', neu: 'Plutôt neutre',
-      flip: 'Niveau de bascule', flipD: 'zone où le comportement pourrait changer', res: 'Résistance possible', resD: 'zone où le prix pourrait ralentir',
-      sup: 'Soutien possible', supD: 'zone où le prix pourrait ralentir à la baisse', 
+      flipNo: 'Aucun pour l’instant', acc: 'Plutôt en expansion', amo: 'Plutôt en compression',
+      flip: 'Niveau de transition', flipD: 'zone où le comportement pourrait changer', res: 'Contrainte supérieure', resD: 'zone où le prix pourrait ralentir',
+      sup: 'Contrainte inférieure', supD: 'zone où le prix pourrait ralentir à la baisse', 
       amp: 'Amplitude envisagée', ampD: 'variation jugée plausible sur la séance', ampV: '≈ {a} à {b} {u}', pts: 'points', pips: 'pips',
       by: 'Rédigé par {w} · analyse non personnalisée', byNo: 'Analyse non personnalisée',
-      hp: {reg: 'Notre lecture de la façon dont le marché pourrait réagir pendant la séance : plutôt en accélérant les mouvements, ou plutôt en les freinant.', flip: 'Le niveau de prix autour duquel, selon notre lecture, le comportement du marché pourrait changer.', res: 'Un niveau où le prix pourrait ralentir ou marquer une pause à la hausse. Ce n’est qu’un repère.', sup: 'Un niveau où le prix pourrait ralentir ou marquer une pause à la baisse. Ce n’est qu’un repère.', amp: 'L’ordre de grandeur de variation jugé plausible sur la séance. Le prix peut en sortir.'},
-      hpL: 'Que signifie ce repère ?', ill: 'Illustration : la courbe est décorative, elle ne montre ni le cours réel ni une prévision. Les écarts ne sont pas à l’échelle.', flL: 'Niveau de bascule',
+      hp: {acc: 'Les niveaux de contraintes servent à **accélérer** le mouvement.', amo: 'Les niveaux de contraintes **freinent** le mouvement.', flip: 'Le niveau de prix autour duquel, selon notre lecture, le régime du marché pourrait changer. **Au-dessus** du niveau de transition, régime en **compression**, et **en dessous** du niveau, régime en **expansion**.', res: 'Niveau de contrainte institutionnelle **au-dessus** du prix qui représente une **concentration de liquidité**.', sup: 'Niveau de contrainte institutionnelle **en dessous** du prix qui représente une **concentration de liquidité**.', amp: 'L’ordre de grandeur de variation jugé plausible sur la séance. Le prix peut en sortir.'},
+      hpL: 'Que signifie ce repère ?', ill: 'Illustration : la courbe est décorative, elle ne montre ni le cours réel ni une prévision. Les écarts ne sont pas à l’échelle.', flL: 'Niveau de transition',
       warnT: 'À lire avant d’utiliser cette analyse.', warn: 'Analyse à caractère purement informatif, établie par son auteur à partir de son analyse technique personnelle. Elle exprime une opinion à la date et à l’heure indiquées, peut être erronée et peut devenir obsolète à tout moment. Les niveaux sont approximatifs. Elle ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier ; elle ne tient pas compte de votre situation. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi.',
       confT: 'Conflits d’intérêts :', confN: 'l’auteur ne détient pas de position sur l’instrument mentionné au moment de la rédaction.', confM: 'l’auteur peut détenir une position sur l’instrument mentionné au moment de la rédaction.', confE: 'Chacun reste seul responsable de ses décisions.',
       lkT: 'Analyse réservée à l’offre Elite', lkB: 'Débloquer avec Elite', lkS: 'Les niveaux de cette analyse sont réservés aux abonnés Elite.'},
     en: {at: 'Analysis written on {d} at {h} (Paris time)', reg: 'Regime reading', regD: 'likely market behaviour according to our reading',
-      flipNo: 'None for now', acc: 'Rather accelerating', amo: 'Rather dampening', neu: 'Rather neutral',
-      flip: 'Pivot level', flipD: 'zone where behaviour could change', res: 'Possible resistance', resD: 'zone where price could slow down',
-      sup: 'Possible support', supD: 'zone where price could slow its fall', 
+      flipNo: 'None for now', acc: 'Rather expanding', amo: 'Rather compressing',
+      flip: 'Transition level', flipD: 'zone where behaviour could change', res: 'Upper constraint', resD: 'zone where price could slow down',
+      sup: 'Lower constraint', supD: 'zone where price could slow its fall', 
       amp: 'Expected range', ampD: 'move considered plausible for the session', ampV: '≈ {a} to {b} {u}', pts: 'points', pips: 'pips',
       by: 'Written by {w} · non-personalised analysis', byNo: 'Non-personalised analysis',
-      hp: {reg: 'Our reading of how the market could behave during the session: rather accelerating moves, or rather slowing them down.', flip: 'The price level around which, in our reading, market behaviour could change.', res: 'A level where price could slow down or pause on the way up. It is only a reference.', sup: 'A level where price could slow down or pause on the way down. It is only a reference.', amp: 'The order of magnitude of move considered plausible for the session. Price can go beyond it.'},
-      hpL: 'What does this marker mean?', ill: 'Illustration: the curve is decorative, it shows neither the real price nor a forecast. Distances are not to scale.', flL: 'Pivot level',
+      hp: {acc: 'Constraint levels serve to **accelerate** the move.', amo: 'Constraint levels **slow down** the move.', flip: 'The price level around which, in our reading, the market regime could change. **Above** the transition level, **compression** regime, and **below** it, **expansion** regime.', res: 'Institutional constraint level **above** the price, representing a **concentration of liquidity**.', sup: 'Institutional constraint level **below** the price, representing a **concentration of liquidity**.', amp: 'The order of magnitude of move considered plausible for the session. Price can go beyond it.'},
+      hpL: 'What does this marker mean?', ill: 'Illustration: the curve is decorative, it shows neither the real price nor a forecast. Distances are not to scale.', flL: 'Transition level',
       warnT: 'Read before using this analysis.', warn: 'Analysis for information purposes only, prepared by its author from his own technical analysis. It expresses an opinion at the date and time shown, may be wrong and may become outdated at any time. Levels are approximate. It is neither investment advice, nor a personalised recommendation, nor an invitation to buy or sell any financial instrument; it does not take your situation into account. Trading futures and leveraged products carries a high risk of loss, which may exceed the capital invested.',
       confT: 'Conflicts of interest:', confN: 'the author holds no position in the instrument mentioned at the time of writing.', confM: 'the author may hold a position in the instrument mentioned at the time of writing.', confE: 'Everyone remains solely responsible for their decisions.',
       lkT: 'Analysis reserved for the Elite plan', lkB: 'Unlock with Elite', lkS: 'The levels of this analysis are reserved for Elite subscribers.'}
@@ -115,7 +116,7 @@ window.PleromaZones = (() => {
     /* bulles d'aide */
     const hb = E('div', 'gxh'); hb.setAttribute('role', 'tooltip'); w.appendChild(hb); let hOn = null;
     const hHide = () => { hb.classList.remove('on'); if (hOn) hOn.classList.remove('on'); hOn = null; };
-    const hShow = (btn, title, txt) => { hb.textContent = ''; hb.appendChild(E('b', '', title)); hb.appendChild(document.createTextNode(txt)); hb.classList.add('on');
+    const hShow = (btn, title, txt) => { hb.textContent = ''; [].concat(title).forEach((h, i) => { hb.appendChild(E('b', '', h)); String([].concat(txt)[i]).split(/\*\*/).forEach((q, n) => hb.appendChild(n % 2 ? E('strong', '', q) : document.createTextNode(q))); }); hb.classList.add('on');
       if (hOn && hOn !== btn) hOn.classList.remove('on'); hOn = btn; btn.classList.add('on');
       const r = btn.getBoundingClientRect(), bw = Math.min(280, innerWidth - 20); hb.style.maxWidth = bw + 'px';
       const hw = hb.offsetWidth, hh = hb.offsetHeight; let x = r.right - hw, y = r.bottom + 8;
@@ -126,9 +127,9 @@ window.PleromaZones = (() => {
     /* graphique : décor + chiffres saisis, avec l'explication sur le « i » */
     const g = E('div', 'zg' + (opt && opt.still ? ' st' : '')); c.appendChild(g);
     const name = (k, l) => { const lb = E('div', 'n', l), hi = E('button', 'hi', 'i'); hi.type = 'button'; hi.setAttribute('aria-label', l + ' : ' + t.hpL);
-      const sh = () => hShow(hi, l, t.hp[k]); hi.addEventListener('mouseenter', sh); hi.addEventListener('mouseleave', hHide); hi.addEventListener('focus', sh); hi.addEventListener('blur', hHide);
+      const rk = k === 'reg' ? (locked ? ['acc', 'amo'] : [z.reg]) : 0, sh = () => hShow(hi, rk ? rk.map(x => t[x]) : l, rk ? rk.map(x => t.hp[x]) : t.hp[k]); hi.addEventListener('mouseenter', sh); hi.addEventListener('mouseleave', hHide); hi.addEventListener('focus', sh); hi.addEventListener('blur', hHide);
       hi.addEventListener('click', e => { e.preventDefault(); sh(); }); lb.appendChild(hi); return lb; };
-    const reg = ['acc', 'amo', 'neu'].includes(z.reg) ? z.reg : '', top = E('div', 'zgt'); g.appendChild(top);
+    const reg = ['acc', 'amo'].includes(z.reg) ? z.reg : '', top = E('div', 'zgt'); g.appendChild(top);
     const head = (k, l, v, cc) => { const x = E('div'); x.appendChild(name(k, l)); const q = E('div', 'v', v); q.style.color = cc; x.appendChild(q); top.appendChild(x); };
     if (reg) head('reg', t.reg, t[reg], reg === 'acc' ? C.down : reg === 'amo' ? C.up : C.text);
     const am = Array.isArray(z.amp) ? z.amp : [], u = t[z.unit === 'pips' ? 'pips' : 'pts'];
