@@ -12,7 +12,7 @@ fr: {
   navT: 'Sommaire',
   axes: [
     {k: 'X', id: 'm-valeur', name: 'Valeur', short: 'Où l’actif est cher ou bon marché, selon l’offre et la demande.'},
-    {k: 'Y', id: 'm-contrainte', name: 'Contrainte', short: 'Les niveaux où le prix est susceptible de ralentir ou de réagir.'},
+    {k: 'Y', id: 'm-contrainte', name: 'Contrainte', short: 'Les niveaux où les institutionnels sont susceptibles de se repositionner.'},
     {k: 'Z', id: 'm-flux', name: 'Flux', short: 'L’information et le courant des ordres, qui peuvent orienter le prix.'},
     {k: 't', id: 'm-liquidite', name: 'Liquidité', short: 'L’argent disponible, qui rend un marché plus sûr à trader.'}
   ],
@@ -35,8 +35,20 @@ fr: {
       'Ce sont eux qui reçoivent en partie l’argent créé par les banques centrales. Ils sont amenés à le placer sur les marchés pour que cette liquidité existe vraiment, pour que le billet imprimé entre dans l’économie mondiale et prenne enfin une valeur concrète.',
       'Ils sont donc amenés à placer de l’argent en permanence, souvent avec des contraintes de temps. Quand des milliards sont à injecter, cela se fait généralement dans une fenêtre précise, sans attendre la prochaine crise dans deux ans. Pour y parvenir, ils s’appuient généralement sur des modèles très techniques de positionnement et de gestion du risque, afin de garder une exposition contrôlée, voire nulle.'
     ],
-    box: {t: 'Ce que fait Pleroma', d: 'Nos <b>Zones clés</b> repèrent à la main, par analyse technique, les niveaux où le prix est susceptible de ralentir, de réagir ou de changer de rythme.', b: 'Voir les Zones clés'},
-    end: 'Ces niveaux restent des <b>repères</b> : ce sont des estimations, pas des valeurs exactes, et personne ne détient la vérité à leur sujet. Tout reste une question de probabilités. Le scénario le plus favorable, c’est quand la contrainte va dans le même sens que la valeur.'
+    dh: {t: 'Le delta hedging', p: [
+      'Pour s’exposer aux marchés, ils utilisent notamment des <b>options</b> : des instruments financiers qui donnent le droit, sans obligation, d’acheter ou de vendre un actif à un certain prix jusqu’à une certaine date. La valeur d’une option dépend d’un actif sous-jacent : devise, indice, matière première…',
+      'Pour réduire ou annuler leur exposition, ils peuvent se couvrir avec les <b>contrats futures</b> du même sous-jacent. Par exemple, en vendant des calls, ils peuvent prendre la position inverse sur les futures. D’un côté une exposition, de l’autre son contraire : le résultat tend vers zéro.',
+      'Mais cette exposition change à chaque mouvement du prix. Ils sont donc amenés à ajuster leurs positions en permanence, et ces ajustements peuvent faire apparaître des <b>niveaux stratégiques</b> : des niveaux de contrainte théoriques, que l’on peut estimer grâce au <b>GEX</b>, l’exposition gamma.'
+    ]},
+    regimes: [
+      {c: 'long', t: 'Long gamma', d: 'Les dealers ont tendance à acheter les baisses et vendre les hausses. Cela a tendance à <b>freiner</b> les mouvements : le marché est plus susceptible de rester dans une fourchette.'},
+      {c: 'short', t: 'Short gamma', d: 'Les dealers ont tendance à vendre les baisses et acheter les hausses. Cela a tendance à <b>amplifier</b> les mouvements : les tendances sont susceptibles de s’étirer davantage.'}
+    ],
+    lv: [
+      {t: 'Gamma flip', d: 'Le niveau estimé où les dealers sont susceptibles de changer de comportement, parce qu’ils anticipent un possible changement de régime de marché à cet endroit. Autour de ce niveau, le marché est susceptible de passer de long à short gamma, ou l’inverse : leur positionnement donne alors des indications sur les mouvements probables.'},
+      {t: 'Call wall et put wall', d: 'Les prix d’exercice (strikes) estimés comme les plus importants pour les dealers. Ils sont susceptibles d’agir comme des plafonds ou des planchers.'}
+    ],
+    end: 'Ces niveaux restent <b>théoriques</b> : ce sont des estimations, pas des valeurs exactes, et personne ne détient la vérité à leur sujet. Ils indiquent seulement des zones où les institutionnels sont susceptibles de se repositionner. Tout reste une question de probabilités. Le scénario le plus favorable, c’est quand la contrainte va dans le même sens que la valeur.'
   },
   flux: {
     k: 'Z', t: 'Flux', s: 'L’information et le courant des ordres',
@@ -68,10 +80,10 @@ fr: {
   statsB: 'Accéder aux statistiques',
   legal: {t: 'Avertissement et mentions légales', p: [
     '<b>Une vision propre à Pleroma.</b> Cette page présente la lecture des marchés développée par Pleroma : une grille d’analyse, des modèles et des analogies (dont la comparaison avec les dimensions de l’univers) que nous avons construits. Elle ne constitue ni une vérité absolue, ni une description scientifique, complète ou officielle du fonctionnement des marchés financiers. D’autres approches existent et peuvent aboutir à des conclusions différentes.',
-    '<b>Des explications simplifiées.</b> Les descriptions du rôle des banques centrales, des institutionnels, des market makers, du flux et de la liquidité sont volontairement simplifiées à des fins pédagogiques. Elles reflètent notre compréhension et notre interprétation, et ne prétendent pas décrire précisément les pratiques réelles de chaque acteur.',
+    '<b>Des explications simplifiées.</b> Les descriptions du rôle des banques centrales, des institutionnels, des market makers, des options, du delta hedging, du GEX, du flux et de la liquidité sont volontairement simplifiées à des fins pédagogiques. Elles reflètent notre compréhension et notre interprétation, et ne prétendent pas décrire précisément les pratiques réelles de chaque acteur.',
     '<b>Aucun conseil en investissement.</b> Les contenus de Pleroma (zones, niveaux, analyses macroéconomiques, statistiques et tout autre outil) sont fournis à titre informatif et éducatif uniquement. Ils ne constituent ni un conseil en investissement, ni une recommandation personnalisée, ni une sollicitation à acheter ou vendre un instrument financier, ni un service de gestion de portefeuille. Pleroma n’est ni un prestataire de services d’investissement agréé, ni un conseiller en investissements financiers.',
     '<b>Pas de garantie de résultat.</b> Les performances et statistiques passées ne préjugent pas des performances futures. Aucune zone, aucun niveau et aucune analyse ne garantit un résultat. Nos algorithmes et nos modèles reposent uniquement sur des probabilités.',
-    '<b>Risque de perte.</b> Le trading d’instruments financiers, en particulier avec effet de levier (futures, CFD, forex, cryptoactifs), comporte un risque élevé de perte en capital, qui peut, selon les produits, dépasser la somme investie. Ne tradez qu’avec des sommes que vous pouvez vous permettre de perdre et, si nécessaire, demandez l’avis d’un professionnel agréé.',
+    '<b>Risque de perte.</b> Le trading d’instruments financiers, en particulier avec effet de levier (futures, options, CFD, forex, cryptoactifs), comporte un risque élevé de perte en capital, qui peut, selon les produits, dépasser la somme investie. Ne tradez qu’avec des sommes que vous pouvez vous permettre de perdre et, si nécessaire, demandez l’avis d’un professionnel agréé.',
     '<b>Votre responsabilité.</b> Chaque utilisateur reste seul responsable de ses décisions de trading et d’investissement et de leurs conséquences. Pleroma ne saurait être tenu responsable des pertes ou dommages, directs ou indirects, résultant de l’utilisation des informations publiées sur ce site, sur le Discord ou sur nos autres supports.'
   ], links: [['mentions-legales.html', 'Mentions légales'], ['cgv.html', 'Conditions générales de vente']]},
 },
@@ -82,7 +94,7 @@ en: {
   navT: 'Contents',
   axes: [
     {k: 'X', id: 'm-valeur', name: 'Value', short: 'Where an asset is expensive or cheap, driven by supply and demand.'},
-    {k: 'Y', id: 'm-contrainte', name: 'Constraint', short: 'The levels where price is likely to slow down or react.'},
+    {k: 'Y', id: 'm-contrainte', name: 'Constraint', short: 'The levels where institutions are likely to reposition.'},
     {k: 'Z', id: 'm-flux', name: 'Flow', short: 'Information and the current of orders, which can steer price.'},
     {k: 't', id: 'm-liquidite', name: 'Liquidity', short: 'The money available, which makes a market safer to trade.'}
   ],
@@ -105,8 +117,20 @@ en: {
       'They are the ones who receive part of the money created by central banks. They tend to put it to work in the markets so that this liquidity really exists, so that printed money enters the world economy and finally takes on a concrete value.',
       'So they are led to place money constantly, often under time constraints. When billions are to be injected, it generally happens within a set window, rather than waiting for the next crisis two years away. To do it, they generally rely on highly technical positioning and risk-management models to keep their exposure controlled, or even neutral.'
     ],
-    box: {t: 'What Pleroma does', d: 'Our <b>Key zones</b> identify by hand, through technical analysis, the levels where price is likely to slow down, react or change pace.', b: 'See Key zones'},
-    end: 'These levels remain <b>references</b>: they are estimates, not exact values, and nobody holds the truth about them. It is all a matter of probabilities. The most favourable scenario is when constraint moves in the same direction as value.'
+    dh: {t: 'Delta hedging', p: [
+      'To gain market exposure, they use, among other things, <b>options</b>: financial instruments that give the right, without the obligation, to buy or sell an asset at a set price until a set date. An option’s value depends on an underlying asset: a currency, an index, a commodity…',
+      'To reduce or cancel their exposure, they can hedge with <b>futures contracts</b> on the same underlying. For example, when selling calls, they can take the opposite position in futures. Exposure on one side, its opposite on the other: the result tends towards zero.',
+      'But that exposure changes with every price move. They are led to adjust their positions constantly, and these adjustments can create <b>strategic levels</b>: theoretical constraint levels that can be estimated with <b>GEX</b>, gamma exposure.'
+    ]},
+    regimes: [
+      {c: 'long', t: 'Long gamma', d: 'Dealers tend to buy dips and sell rallies. This tends to <b>slow</b> moves down: the market is more likely to stay in a range.'},
+      {c: 'short', t: 'Short gamma', d: 'Dealers tend to sell dips and buy rallies. This tends to <b>amplify</b> moves: trends are likely to stretch further.'}
+    ],
+    lv: [
+      {t: 'Gamma flip', d: 'The estimated level where dealers are likely to change behaviour, because they anticipate a possible regime shift there. Around it, the market is likely to move from long to short gamma or the reverse, and their positioning then gives clues about probable moves.'},
+      {t: 'Call wall and put wall', d: 'The strikes estimated to matter most to dealers. They are likely to act as ceilings or floors.'}
+    ],
+    end: 'These levels remain <b>theoretical</b>: they are estimates, not exact values, and nobody holds the truth about them. They only point to areas where institutions are likely to reposition. It is all a matter of probabilities. The most favourable scenario is when constraint moves in the same direction as value.'
   },
   flux: {
     k: 'Z', t: 'Flow', s: 'Information and the current of orders',
@@ -138,10 +162,10 @@ en: {
   statsB: 'Access the statistics',
   legal: {t: 'Disclaimer and legal notice', p: [
     '<b>A view specific to Pleroma.</b> This page presents the market reading developed by Pleroma: an analytical framework, models and analogies (including the comparison with the dimensions of the universe) that we have built. It is neither an absolute truth nor a scientific, complete or official description of how financial markets work. Other approaches exist and may lead to different conclusions.',
-    '<b>Simplified explanations.</b> The descriptions of the role of central banks, institutions, market makers, flow and liquidity are deliberately simplified for educational purposes. They reflect our understanding and interpretation and do not claim to describe precisely the actual practices of each participant.',
+    '<b>Simplified explanations.</b> The descriptions of the role of central banks, institutions, market makers, options, delta hedging, GEX, flow and liquidity are deliberately simplified for educational purposes. They reflect our understanding and interpretation and do not claim to describe precisely the actual practices of each participant.',
     '<b>No investment advice.</b> Pleroma content (zones, levels, macroeconomic analysis, statistics and any other tool) is provided for information and educational purposes only. It is not investment advice, a personal recommendation, a solicitation to buy or sell any financial instrument, or a portfolio management service. Pleroma is neither an authorised investment service provider nor a financial investment adviser.',
     '<b>No guaranteed results.</b> Past performance and statistics are not indicative of future results. No zone, level or analysis guarantees an outcome. Our algorithms and models are based solely on probabilities.',
-    '<b>Risk of loss.</b> Trading financial instruments, especially with leverage (futures, CFDs, forex, crypto-assets), carries a high risk of capital loss which, depending on the product, can exceed the amount invested. Only trade with money you can afford to lose and, if needed, seek advice from an authorised professional.',
+    '<b>Risk of loss.</b> Trading financial instruments, especially with leverage (futures, options, CFDs, forex, crypto-assets), carries a high risk of capital loss which, depending on the product, can exceed the amount invested. Only trade with money you can afford to lose and, if needed, seek advice from an authorised professional.',
     '<b>Your responsibility.</b> Each user remains solely responsible for their trading and investment decisions and their consequences. Pleroma cannot be held liable for any loss or damage, direct or indirect, arising from the use of information published on this site, on Discord or on our other channels.'
   ], links: [['mentions-legales.html', 'Legal notice'], ['cgv.html', 'Terms and conditions of sale']]},
 }};
@@ -194,7 +218,16 @@ const css = `
 #p-methode .mx-box.warn{border-color:rgba(245,194,122,.5);background:radial-gradient(120% 140% at 0 0,rgba(245,194,122,.1),transparent 60%),var(--bg2)}
 #p-methode .mx-box.warn strong,#p-methode .mx-box.warn strong svg{color:#f5c27a}
 #p-methode .mx-box a{color:#d9c4f7;font-weight:600}
-#p-methode .mx-box a.mx-gb{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#fff;text-decoration:none}
+#p-methode .mx-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#p-methode .mx-reg{border:1px solid var(--line2);border-radius:14px;padding:16px 18px;background:var(--bg2);display:grid;gap:6px}
+#p-methode .mx-reg strong{font:600 16px Inter,sans-serif;display:flex;align-items:center;gap:8px}
+#p-methode .mx-reg.long strong{color:#7cffa0}#p-methode .mx-reg.short strong{color:#ff8fa8}
+#p-methode .mx-reg strong i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+#p-methode .mx-reg p{margin:0;color:#c9c9d3;font-size:15px;line-height:1.65}
+#p-methode .mx-lv{display:grid;gap:10px}
+#p-methode .mx-lv div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;border-left:3px solid var(--violet);padding:4px 0 4px 14px}
+#p-methode .mx-lv strong{font:600 15.5px Inter,sans-serif;color:#d9c4f7;grid-column:1/-1}
+#p-methode .mx-lv p{grid-column:1/-1;margin:0;color:#c9c9d3;font-size:15px;line-height:1.65}
 #p-methode .mx-quote{font:300 clamp(19px,1.6vw,23px)/1.55 var(--display);color:#ecebf2;border-left:3px solid var(--violet);padding:4px 0 4px 18px;margin:6px 0}
 #p-methode .mx-syn{border:1px solid rgba(148,70,224,.75);box-shadow:0 0 0 1px rgba(148,70,224,.25),0 0 34px -6px rgba(148,70,224,.55),0 18px 50px -20px rgba(148,70,224,.7);border-radius:18px;padding:clamp(20px,3vw,34px);background:radial-gradient(80% 120% at 100% 0,rgba(148,70,224,.14),transparent 60%),var(--bg2);display:grid;gap:18px}
 #p-methode .mx-syn h3{font:300 clamp(28px,3.2vw,40px)/1.1 var(--display);color:#b98cf5;margin:0}
@@ -221,7 +254,8 @@ const css = `
 #p-methode .mx-legal .ll{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px}
 #p-methode .mx-legal .ll a{color:#b98cf5}
 @media (max-width:1000px){#p-methode .mx-axes,#p-methode .mx-steps{grid-template-columns:1fr 1fr}#p-methode .mx-sec{grid-template-columns:1fr}#p-methode .mx-side{position:static;grid-template-columns:auto 1fr;align-items:center;column-gap:16px}#p-methode .mx-side .mx-k{grid-row:span 3}}
-@media (max-width:760px){#p-methode .mx-hero{grid-template-columns:1fr}#p-methode .mx-viz{max-width:320px}@media (max-width:520px){#p-methode .mx-axes,#p-methode .mx-steps{grid-template-columns:1fr}#p-methode .mx-nav{margin:0 -18px 24px;padding:8px 18px;gap:7px;flex-wrap:wrap}#p-methode .mx-nav a{font-size:13.5px;padding:8px 10px;flex:1 1 auto;text-align:center}}
+@media (max-width:760px){#p-methode .mx-hero{grid-template-columns:1fr}#p-methode .mx-viz{max-width:320px}#p-methode .mx-two{grid-template-columns:1fr}#p-methode .mx-row{grid-template-columns:70px 1fr}#p-methode .mx-row p{grid-column:1/-1}}
+@media (max-width:520px){#p-methode .mx-axes,#p-methode .mx-steps{grid-template-columns:1fr}#p-methode .mx-nav{margin:0 -18px 24px;padding:8px 18px;gap:7px;flex-wrap:wrap}#p-methode .mx-nav a{font-size:13.5px;padding:8px 10px;flex:1 1 auto;text-align:center}}
 @media (prefers-reduced-motion:reduce){#p-methode .mx-viz *{animation:none!important}}`;
 
 const IC = {
@@ -314,7 +348,9 @@ function render() {
   /* Y · contrainte */
   const k = c.contrainte; b = sec('m-contrainte', k);
   k.p.forEach(t => b.appendChild(E('p', '', t)));
-  b.appendChild(box('', 'star', k.box.t, k.box.d + `<br><a href="#vip" data-open="zones" class="btn primary mx-gb">${k.box.b} →</a>`));
+  b.appendChild(E('h4', '', k.dh.t)); k.dh.p.forEach(t => b.appendChild(E('p', '', t)));
+  const two = E('div', 'mx-two'); k.regimes.forEach(r => two.appendChild(E('div', 'mx-reg ' + r.c, `<strong><i></i>${r.t}</strong><p>${r.d}</p>`))); b.appendChild(two);
+  const lv = E('div', 'mx-lv'); k.lv.forEach(x => lv.appendChild(E('div', '', `<strong>${x.t}</strong><p>${x.d}</p>`))); b.appendChild(lv);
   b.appendChild(E('p', 'mx-quote', k.end));
 
   /* Z · flux */
@@ -340,11 +376,6 @@ function render() {
 
   /* liens internes : défilement vers la section, sans changer de page */
   mx.querySelectorAll('[data-to]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.dataset.to); if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'}); }));
-  /* lien vers les Zones clés : ouvre directement l'outil dans l'espace membre */
-  mx.querySelectorAll('a[data-open="zones"]').forEach(a => a.addEventListener('click', e => { e.preventDefault();
-    try { sessionStorage.setItem('pleroma-m-zones', '1'); } catch (x) {}
-    location.hash = '#vip';
-    setTimeout(() => { const card = [...document.querySelectorAll('#mHub .mcard')].find(x => /zones clés|key zones/i.test(x.textContent)); if (card) card.click(); }, 80); }));
   /* sommaire : met en évidence la section en cours de lecture */
   if (window.IntersectionObserver) { const links = [...nav.querySelectorAll('a')];
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(l => { const on = l.dataset.to === en.target.id; l.classList.toggle('on', on); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: l.offsetLeft - nav.clientWidth / 2 + l.offsetWidth / 2, behavior: 'smooth'}); }); }), {rootMargin: '-40% 0px -55% 0px'});
