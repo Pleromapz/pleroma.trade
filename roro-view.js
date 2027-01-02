@@ -3,21 +3,40 @@
    points = [{ts, score, score_w}] triés par date. */
 window.PleromaRoro = (() => {
   const T = {
-    fr: {now: 'RORO Index actuel', upd: 'Mis à jour le {d}', curve: 'Historique', dyn: 'Score dynamique', wk: 'RORO Index', live: 'En direct · actualisé toutes les 15 minutes',
-      eu: 'Euphorie excessive', onx: 'Risk-on extrême', on: 'Risk-on', lon: 'Léger risk-on', neu: 'Neutre', loff: 'Léger risk-off', off: 'Risk-off', offx: 'Risk-off extrême', pa: 'Panique',
-      onD: 'Favorable aux actions', offD: 'Rotation vers les actifs défensifs', empty: 'Les premières données arriveront dès la prochaine mise à jour.',
+    fr: {now: 'RORO Index du jour', upd: 'Dernière mise à jour : {d}', curve: 'Historique', wk: 'RORO Index', live: 'Mis à jour du lundi au vendredi, vers 17 h 30',
+      eu: 'Euphorie', on: 'Risk-on', lon: 'Léger risk-on', neu: 'Neutre', loff: 'Léger risk-off', off: 'Risk-off', pa: 'Panique',
+      empty: 'Les premières données arriveront dès la prochaine mise à jour.',
       r: {m: '1 mois', q: '3 mois', h: '6 mois', y: '1 an', a: 'Tout'},
-      why: ['Pourquoi l’euphorie excessive est à +1,75 et la panique à −2 ?', 'En général, les marchés baissent plus fort et plus vite qu’ils ne montent : l’indice descend donc plus souvent et plus loin dans le négatif qu’il ne grimpe dans le positif. Les deux seuils extrêmes ne sont pas symétriques pour en tenir compte : la panique est placée plus loin que l’euphorie, afin que chacun de ces niveaux ne soit atteint que dans des situations exceptionnelles.'],
+      why: ['Pourquoi l’euphorie est à +1,5 et la panique à −2,25 ?', 'Sur l’historique, le score descend plus loin dans le négatif qu’il ne monte dans le positif, car les marchés chutent en général plus vite qu’ils ne montent. Les deux seuils sont donc décalés, pour que la panique et l’euphorie restent rares toutes les deux.'],
       lkT: 'Courbe réservée à l’offre Elite', lkB: 'Débloquer avec Elite',
-      st: {t: 'Statistiques', s: 'Fréquence de chaque niveau sur les clôtures journalières depuis {y}, et temps de retour en zone neutre (entre −1 et +1) après l’avoir atteint.', d: 'des jours', ep: '{n} fois', ep1: '1 fois', back: 'retour en zone neutre en {d} j en moyenne', back1: 'retour en zone neutre en 1 j en moyenne', none: 'jamais atteint', mk: 'Extrême atteint'}},
-    en: {now: 'Current RORO Index', upd: 'Updated {d}', curve: 'History', dyn: 'Live score', wk: 'RORO Index', live: 'Live · updated every 15 minutes',
-      eu: 'Excessive euphoria', onx: 'Extreme risk-on', on: 'Risk-on', lon: 'Mild risk-on', neu: 'Neutral', loff: 'Mild risk-off', off: 'Risk-off', offx: 'Extreme risk-off', pa: 'Panic',
-      onD: 'Supportive for equities', offD: 'Rotation into defensive assets', empty: 'The first data will arrive with the next update.',
+      ex: {t: 'Le RORO Index pendant de grands événements', s: 'Quand la tension est devenue visible sur les marchés, et quand le score est passé en risk-off.',
+        h: ['Événement', 'Tension visible sur les marchés', 'RORO Pleroma : passage en risk-off', 'RORO Pleroma : score le plus bas'],
+        n: 'Exemples choisis par Pleroma. Ces scores ont été recalculés après coup avec la méthode actuelle : ils n’étaient pas publiés à ces dates. « Tension visible » : premier jour où l’indicateur de tension de l’OFR (Trésor américain) a bondi d’au moins 0,85 point. Le score réagit parfois avant, parfois après. Il passe aussi en risk-off environ 15 fois par an, le plus souvent sans événement majeur : ce n’est pas une prévision.'},
+      jr: {t: 'Derniers passages en panique ou en euphorie', s: 'Liste mise à jour automatiquement.', in: 'depuis le {a}', rg: 'du {a} au {b}', one: 'le {a}', pk: 'score extrême {v}'},
+      mt: 'À lire avant d’utiliser cet indice.', m: 'Le RORO Index est calculé une fois par jour par un modèle développé par Pleroma, à partir de données publiques. Il décrit le sentiment de marché des derniers jours, selon les données publiées au moment du calcul. Il ne prédit pas l’évolution des prix, peut être erroné et peut devenir obsolète à tout moment. Il est fourni à titre informatif : il ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi. Chacun reste seul responsable de ses décisions.',
+      srT: 'Sources :', sr: 'Source: ECB statistics (taux de change de référence de l’euro) ; Office of Financial Research, OFR Financial Stress Index. Calculs et interprétation : Pleroma. Ces institutions n’ont ni vérifié ni approuvé cet indice.',
+      st: {t: 'Statistiques', s: 'Fréquence de chaque niveau depuis {y}, et temps de retour en zone neutre (entre −0,5 et +0,5). Historique recalculé avec la méthode actuelle jusqu’au 31 décembre 2026, puis enregistré chaque jour.', d: 'des jours', ep: '{n} fois', ep1: '1 fois', back: 'retour en zone neutre en {d} jours de marché en moyenne', back1: 'retour en zone neutre en 1 jour en moyenne', none: 'jamais atteint', mk: 'Extrême atteint'}},
+    en: {now: 'Today’s RORO Index', upd: 'Last update: {d}', curve: 'History', wk: 'RORO Index', live: 'Updated Monday to Friday, around 5:30 pm Paris time',
+      eu: 'Euphoria', on: 'Risk-on', lon: 'Mild risk-on', neu: 'Neutral', loff: 'Mild risk-off', off: 'Risk-off', pa: 'Panic',
+      empty: 'The first data will arrive with the next update.',
       r: {m: '1 mo', q: '3 mo', h: '6 mo', y: '1 yr', a: 'All'},
-      why: ['Why is excessive euphoria at +1.75 and panic at −2?', 'Markets usually fall harder and faster than they rise, so the index drops more often and further into negative territory than it climbs into positive territory. The two extreme thresholds are not symmetrical to reflect this: panic sits further out than euphoria, so that each level is only reached in exceptional situations.'],
+      why: ['Why is euphoria at +1.5 and panic at −2.25?', 'Over its history, the score falls further into negative territory than it climbs into positive territory, because markets usually drop faster than they rise. The two thresholds are therefore offset, so that both panic and euphoria remain rare.'],
       lkT: 'Chart reserved for the Elite plan', lkB: 'Unlock with Elite',
-      st: {t: 'Statistics', s: 'How often each level was reached on daily closes since {y}, and how long the index took to return to the neutral zone (between −1 and +1) afterwards.', d: 'of days', ep: '{n} times', ep1: 'once', back: 'back to neutral in {d} days on average', back1: 'back to neutral in 1 day on average', none: 'never reached', mk: 'Extreme reached'}}
+      ex: {t: 'The RORO Index during major events', s: 'When stress became visible in markets, and when the score moved to risk-off.',
+        h: ['Event', 'Stress visible in markets', 'Pleroma RORO: move to risk-off', 'Pleroma RORO: lowest score'],
+        n: 'Examples chosen by Pleroma. These scores were recalculated afterwards with the current method: they were not published on those dates. “Stress visible”: first day on which the OFR (US Treasury) stress indicator jumped by at least 0.85 points. The score sometimes reacts before, sometimes after. It also moves to risk-off about 15 times a year, mostly without a major event: this is not a forecast.'},
+      jr: {t: 'Latest panic or euphoria readings', s: 'This list updates automatically.', in: 'since {a}', rg: 'from {a} to {b}', one: 'on {a}', pk: 'extreme score {v}'},
+      mt: 'Read before using this index.', m: 'The RORO Index is calculated once a day by a model developed by Pleroma, using public data. It describes market sentiment over the past few days, based on the data published at the time of calculation. It does not predict prices, may be wrong and may become outdated at any time. It is provided for information only: it is neither investment advice, nor a personalised recommendation, nor an invitation to buy or sell any financial instrument. Trading futures and leveraged products carries a high risk of loss, which may exceed the capital invested. Everyone remains solely responsible for their decisions.',
+      srT: 'Sources:', sr: 'Source: ECB statistics (euro reference exchange rates); Office of Financial Research, OFR Financial Stress Index. Calculations and interpretation: Pleroma. These institutions have neither reviewed nor endorsed this index.',
+      st: {t: 'Statistics', s: 'How often each level has been reached since {y}, and how long the score took to return to neutral (between −0.5 and +0.5). History recalculated with the current method up to 31 December 2026, then recorded every day.', d: 'of days', ep: '{n} times', ep1: 'once', back: 'back to neutral in {d} market days on average', back1: 'back to neutral in 1 day on average', none: 'never reached', mk: 'Extreme reached'}}
   };
+  /* exemples : dates vérifiées sur l'historique recalculé. [fr, en, tension visible, passage en risk-off, score ce jour-là, score le plus bas, date] */
+  const EX = [
+    ['Droits de douane américains, 2 avril 2025', 'US tariffs, 2 April 2025', '2025-04-03', '2025-04-01', -1.04, -2.75, '2025-04-10'],
+    ['Chute des marchés mondiaux, 5 août 2024', 'Global market sell-off, 5 August 2024', '2024-08-02', '2024-07-19', -1.15, -2.70, '2024-08-08'],
+    ['Faillite de Silicon Valley Bank, 10 mars 2023', 'Silicon Valley Bank failure, 10 March 2023', '2023-03-13', '2023-03-14', -2.26, -2.59, '2023-03-15'],
+    ['Covid-19 en Europe, 21 février 2020', 'Covid-19 in Europe, 21 February 2020', '2020-02-24', '2020-02-24', -1.54, -2.90, '2020-03-12'],
+    ['Vote du Brexit, 23 juin 2016', 'Brexit vote, 23 June 2016', '2016-06-24', '2016-06-28', -1.86, -2.74, '2016-06-29']];
   const C = {panel: '#12141c', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', vio: '#9446e0', vio2: '#b07cf0', on: '#5b8cff', off: '#f0566c', neu: '#8a8d99'};
   const css = `
 .pro{color:${C.text};font-family:Inter,system-ui,sans-serif;display:grid;gap:18px}
@@ -68,13 +87,28 @@ window.PleromaRoro = (() => {
 .pro .prlk b svg{width:16px;height:16px;color:${C.vio2}}
 .pro .prlk a{display:inline-flex;align-items:center;gap:8px;background:${C.vio};color:#fff;font-weight:600;font-size:14px;padding:11px 18px;border-radius:10px;text-decoration:none;box-shadow:0 6px 22px rgba(148,70,224,.45)}
 .pro .prlk a:hover{background:#a35bf0}
+.pro .prlive i{animation:none}
+.pro .prex{display:grid;border:1px solid ${C.line2};border-radius:12px;overflow:hidden}
+.pro .prex .hd,.pro .prex .rw{display:grid;grid-template-columns:1.5fr 1.1fr 1.1fr 1.1fr;gap:14px;padding:14px 18px;align-items:center}
+.pro .prex .hd{background:#0d0f15;color:${C.vio2};font:600 13px Inter,sans-serif}
+.pro .prex .rw{border-top:1px solid ${C.line2};font-size:14.5px}
+.pro .prex .rw>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pro .prex .rw b{font-weight:600;font-variant-numeric:tabular-nums}.pro .prex .rw>div:not(.ev) b{font:400 22px/1.1 Jost,Inter,sans-serif}
+.pro .prex .ev span,.pro .prex b+span{color:${C.mute};font-size:12.5px}
+.pro .prnt{color:${C.mute};font-size:12.5px;line-height:1.55;margin:12px 0 0;max-width:110ch}
+.pro .prjr{display:grid;gap:8px}
+.pro .prjr>div{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;border:1px solid ${C.line2};border-radius:10px;background:#0d0f15;padding:11px 16px;font-size:14px}
+.pro .prjr .pk{color:${C.mute};font-variant-numeric:tabular-nums}
+.pro .prmt{border:1px solid ${C.line2};border-radius:12px;background:#0f1118;padding:14px 16px;color:#b9bbc6;font-size:12.5px;line-height:1.6}
+.pro .prmt b{color:${C.text}}
+@media(max-width:700px){.pro .prex .hd{display:none}.pro .prex .rw{grid-template-columns:1fr;gap:10px}.pro .prex .rw>div:not(.ev){display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}.pro .prex .rw>div:not(.ev):before{content:attr(data-l);color:${C.mute};font-size:12.5px;grid-row:1/3}.pro .prex .rw>div:not(.ev) *{justify-self:end}.pro .prjr>div{grid-template-columns:auto 1fr}.pro .prjr .pk{grid-column:1/-1}}
 .pro .pre{color:${C.mute};padding:18px;border:1px solid ${C.line2};border-radius:12px;background:${C.panel}}`;
   const E = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const NS = 'http://www.w3.org/2000/svg';
   const S = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
   /* mêmes paliers que l'indicateur */
-  const zone = s => s >= 1.75 ? 'eu' : s >= 1.5 ? 'onx' : s >= 1 ? 'on' : s >= 0.5 ? 'lon' : s >= -0.5 ? 'neu' : s > -1 ? 'loff' : s > -1.5 ? 'off' : s > -2 ? 'offx' : 'pa';
-  const LV = [[1.75, 'eu'], [1.5, 'onx'], [1, 'on'], [-1, 'off'], [-1.5, 'offx'], [-2, 'pa']];
+  const zone = s => s >= 1.5 ? 'eu' : s >= 1 ? 'on' : s >= 0.5 ? 'lon' : s > -0.5 ? 'neu' : s > -1 ? 'loff' : s > -2.25 ? 'off' : 'pa';
+  const LV = [[1.5, 'eu'], [1, 'on'], [0.5, 'lon'], [-0.5, 'loff'], [-1, 'off'], [-2.25, 'pa']];
   const col = s => s > 0 ? C.on : s < 0 ? C.off : C.neu;
   const fmtN = (v, L) => (v > 0 ? '+' : '') + v.toLocaleString(L === 'en' ? 'en-US' : 'fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
@@ -110,12 +144,20 @@ window.PleromaRoro = (() => {
     a.appendChild(E('div', 'prl', t.now));
     const v = E('div', 'prv', fmtN(s, L)); v.style.color = col(s); a.appendChild(v);
     const tag = E('div', 'prt', t[z]); tag.style.background = col(s) + '22'; tag.style.color = col(s); tag.style.border = '1px solid ' + col(s) + '66';
-    if (s >= 1 || s <= -1) tag.appendChild(E('small', '', s > 0 ? t.onD : t.offD));
     a.appendChild(tag);
     const b = E('div'); h.appendChild(b);
     const g = E('div', 'prg'); const dot = E('i'); dot.style.left = (Math.max(-3, Math.min(3, s)) + 3) / 6 * 100 + '%'; g.appendChild(dot); b.appendChild(g);
     const sc = E('div', 'prs'); ['-3', t.off, '0', t.on, '+3'].forEach(x => sc.appendChild(E('span', '', x))); b.appendChild(sc);
-    if (!locked) c1.appendChild(E('div', 'pru', t.upd.replace('{d}', new Date(last.ts).toLocaleString(loc, {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}))));
+    if (!locked) c1.appendChild(E('div', 'pru', t.upd.replace('{d}', new Date(last.ts).toLocaleDateString(loc, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}))));
+    /* exemples pendant de grands événements */
+    { const cx = E('div', 'prc'), dt = d => new Date(d + 'T12:00:00Z').toLocaleDateString(loc, {day: 'numeric', month: 'long', year: 'numeric'}); w.appendChild(cx);
+      cx.appendChild(E('h3', 'prsh', t.ex.t)); cx.appendChild(E('p', 'prss', t.ex.s));
+      const tb = E('div', 'prex'); cx.appendChild(tb);
+      const hd = E('div', 'hd'); t.ex.h.forEach(x => hd.appendChild(E('span', '', x))); tb.appendChild(hd);
+      EX.forEach(x => { const rw = E('div', 'rw'), cell = (l, v, sc) => { const c = E('div'); c.dataset.l = l; if (sc != null) { const b = E('b', '', fmtN(sc, L)); b.style.color = C.off; c.appendChild(b); } c.appendChild(E('span', '', v)); rw.appendChild(c); };
+        const nm = (L === 'en' ? x[1] : x[0]), k = nm.lastIndexOf(', '), c0 = E('div', 'ev'); c0.appendChild(E('b', '', nm.slice(0, k))); c0.appendChild(E('span', '', nm.slice(k + 2))); rw.appendChild(c0);
+        cell(t.ex.h[1], dt(x[2])); cell(t.ex.h[2], dt(x[3]), x[4]); cell(t.ex.h[3], dt(x[6]), x[5]); tb.appendChild(rw); });
+      cx.appendChild(E('p', 'prnt', t.ex.n)); }
     /* 2) courbe */
     const c2 = E('div', 'prc'); w.appendChild(c2);
     const k = E('div', 'prk'); k.appendChild(E('h3', '', t.curve)); c2.appendChild(k);
@@ -134,12 +176,12 @@ window.PleromaRoro = (() => {
     const gap = W < 600 ? 36 : 90, t1 = tL + (tL - t0) * gap / Math.max(1, W - pl - pr - gap);
     const X = ts => pl + (Date.parse(ts) - t0) / (t1 - t0) * (W - pl - pr);
     /* échelle resserrée (±2,5) pour bien lire les niveaux, élargie seulement si une valeur dépasse */
-    const YM = Math.max(2.5, Math.ceil(Math.max(...P.map(p => Math.max(Math.abs(+p.score || 0), Math.abs(+p.score_w || 0)))) * 2) / 2);
+    const YM = Math.max(3, Math.ceil(Math.max(...P.map(p => Math.max(Math.abs(+p.score || 0), Math.abs(+p.score_w || 0)))) * 2) / 2);
     const Y = val => pt + (YM - Math.max(-YM, Math.min(YM, val))) / (2 * YM) * (H - pt - pb);
     /* bandes de plus en plus marquées vers les extrêmes */
-    [[1, 1.5, .05], [1.5, 1.75, .09], [1.75, YM, .15]].forEach(([lo, hi, op]) => svg.appendChild(S('rect', {x: pl, y: Y(hi), width: W - pl - pr, height: Y(lo) - Y(hi), fill: C.on, opacity: op})));
-    [[1, 1.5, .05], [1.5, 2, .09], [2, YM, .15]].forEach(([lo, hi, op]) => svg.appendChild(S('rect', {x: pl, y: Y(-lo), width: W - pl - pr, height: Y(-hi) - Y(-lo), fill: C.off, opacity: op})));
-    [-YM, -2, -1.5, -1, 0, 1, 1.5, 1.75, YM].filter((y, i, a) => a.indexOf(y) === i).forEach(y => {
+    [[0.5, 1, .03], [1, 1.5, .07], [1.5, YM, .15]].forEach(([lo, hi, op]) => svg.appendChild(S('rect', {x: pl, y: Y(hi), width: W - pl - pr, height: Y(lo) - Y(hi), fill: C.on, opacity: op})));
+    [[0.5, 1, .03], [1, 2.25, .07], [2.25, YM, .15]].forEach(([lo, hi, op]) => svg.appendChild(S('rect', {x: pl, y: Y(-lo), width: W - pl - pr, height: Y(-hi) - Y(-lo), fill: C.off, opacity: op})));
+    [-YM, -2.25, -1, -0.5, 0, 0.5, 1, 1.5, YM].filter((y, i, a) => a.indexOf(y) === i).forEach(y => {
       const lvl = LV.find(l => l[0] === y);
       svg.appendChild(S('line', {x1: pl, x2: W - pr, y1: Y(y), y2: Y(y), stroke: y === 0 ? '#555a6c' : lvl ? (y > 0 ? C.on : C.off) : '#1f2230', 'stroke-opacity': lvl ? .55 : 1, 'stroke-dasharray': y === 0 || lvl ? '5 5' : ''}));
       const tx = S('text', {x: pl - 8, y: Y(y) + 4, 'text-anchor': 'end', fill: lvl ? (y > 0 ? C.on : C.off) : C.mute, 'font-size': 11}); tx.textContent = (y > 0 ? '+' : '') + String(y).replace('.', L === 'en' ? '.' : ','); svg.appendChild(tx);
@@ -158,7 +200,7 @@ window.PleromaRoro = (() => {
     }
     gC.appendChild(S('path', {d: path('score', true), fill: 'none', stroke: C.vio2, 'stroke-width': 2.2}));
     /* repère à chaque entrée dans un extrême (Euphorie excessive / Panique) */
-    let inX = 0; P.forEach(p => { const val = +p.score, xz = val >= 1.75 ? 1 : val <= -2 ? -1 : 0;
+    let inX = 0; P.forEach(p => { const val = +p.score, xz = val >= 1.5 ? 1 : val <= -2.25 ? -1 : 0;
       if (xz && xz !== inX) { const m = S('circle', {cx: X(p.ts), cy: Y(val), r: 5.5, fill: xz > 0 ? C.on : C.off, stroke: '#fff', 'stroke-width': 1.5}); const ti = S('title', {}); ti.textContent = t.st.mk + ' : ' + t[xz > 0 ? 'eu' : 'pa']; m.appendChild(ti); gC.appendChild(m); }
       inX = xz; });
     if (pr <= 40) LV.forEach(([v, k]) => { const sp = E('span', '', (v > 0 ? '+' : '') + String(v).replace('.', L === 'en' ? '.' : ',') + ' ' + t[k]); sp.style.color = v > 0 ? C.on : C.off; lvTxt.appendChild(sp); });
@@ -172,9 +214,9 @@ window.PleromaRoro = (() => {
       const pct = x => x.toLocaleString(loc, {maximumFractionDigits: 1}) + ' %';
       /* phrase avec le chiffre isolé (flouté dans l'aperçu verrouillé) */
       const sent = (tpl, key, val) => { const d = E('div', 'prse'), [a, b] = tpl.split(key); d.appendChild(document.createTextNode(a)); d.appendChild(E('span', 'bl', val)); d.appendChild(document.createTextNode(b || '')); return d; };
-      /* même ordre en haut et en bas : +1 face à −1, +1,5 face à −1,5, +1,75 face à −2 */
-      [[1, 'on'], [1.5, 'onx'], [1.75, 'eu'], [-1, 'off'], [-1.5, 'offx'], [-2, 'pa']].forEach(([lv, key]) => {
-        const beyond = x => lv > 0 ? x >= lv : x <= lv, out = x => lv > 0 ? x > 1 : x < -1;
+      /* même ordre en haut et en bas */
+      [[0.5, 'lon'], [1, 'on'], [1.5, 'eu'], [-0.5, 'loff'], [-1, 'off'], [-2.25, 'pa']].forEach(([lv, key]) => {
+        const beyond = x => lv > 0 ? x >= lv : x <= lv, out = x => lv > 0 ? x >= 0.5 : x <= -0.5;
         const n = D.filter(r => beyond(r[1])).length;
         let eps = 0, waits = [];
         for (let i = 0; i < D.length; i++) if (beyond(D[i][1]) && !(i && beyond(D[i - 1][1]))) { eps++; let j = i; while (j < D.length && out(D[j][1])) j++; if (j < D.length) waits.push(j - i); }
@@ -183,9 +225,17 @@ window.PleromaRoro = (() => {
         const big = E('div', 'prsv', pct(100 * n / D.length)); box.appendChild(big); box.appendChild(E('div', 'prsd', t.st.d));
         if (!eps) box.appendChild(E('div', 'prse', t.st.none));
         else { box.appendChild(eps === 1 && !locked ? E('div', 'prse', t.st.ep1) : sent(t.st.ep, '{n}', String(eps)));
-          if (waits.length && Math.abs(lv) > 1) { const avg = Math.round(waits.reduce((a, b) => a + b, 0) / waits.length * 10) / 10; box.appendChild(avg <= 1 && !locked ? E('div', 'prse', t.st.back1) : sent(t.st.back, '{d}', avg.toLocaleString(loc))); } }
+          if (waits.length) { const avg = Math.round(waits.reduce((a, b) => a + b, 0) / waits.length * 10) / 10; box.appendChild(avg <= 1 && !locked ? E('div', 'prse', t.st.back1) : sent(t.st.back, '{d}', avg.toLocaleString(loc))); } }
         grid.appendChild(box); });
+      /* derniers extrêmes, détectés automatiquement */
+      if (!locked) { const ev = []; let cu = null;
+        D.forEach(([d, v]) => { const x = v >= 1.5 ? 1 : v <= -2.25 ? -1 : 0; if (cu && x === cu.x) { cu.b = d; if (Math.abs(v) > Math.abs(cu.v)) cu.v = v; cu.open = true; } else { if (cu) cu.open = false; cu = x ? {x, a: d, b: d, v, open: true} : null; if (cu) ev.push(cu); } });
+        if (ev.length) { const cj = E('div', 'prc'), df = d => new Date(d + 'T12:00:00Z').toLocaleDateString(loc, {day: 'numeric', month: 'short', year: 'numeric'}); w.appendChild(cj);
+          cj.appendChild(E('h3', 'prsh', t.jr.t)); cj.appendChild(E('p', 'prss', t.jr.s)); const ul = E('div', 'prjr'); cj.appendChild(ul);
+          ev.slice(-6).reverse().forEach(x => { const rw = E('div'), b = E('b', '', t[x.x > 0 ? 'eu' : 'pa']); b.style.color = x.x > 0 ? C.on : C.off; rw.appendChild(b);
+            const now = x === cu; rw.appendChild(E('span', '', now ? t.jr.in.replace('{a}', df(x.a)) : x.a === x.b ? t.jr.one.replace('{a}', df(x.a)) : t.jr.rg.replace('{a}', df(x.a)).replace('{b}', df(x.b)))); rw.appendChild(E('span', 'pk', t.jr.pk.replace('{v}', fmtN(x.v, L)))); ul.appendChild(rw); }); } }
     }
+    { const nt = E('div', 'prmt'); nt.appendChild(E('b', '', t.mt)); nt.appendChild(document.createTextNode(' ' + t.m + ' ')); nt.appendChild(E('b', '', t.srT)); nt.appendChild(document.createTextNode(' ' + t.sr)); w.appendChild(nt); }
     const cur = S('circle', {r: 4, fill: '#fff', stroke: C.vio, 'stroke-width': 2, cx: X(last.ts), cy: Y(s)}); gC.appendChild(cur);
     if (locked) return;
     /* info au survol */
@@ -195,7 +245,7 @@ window.PleromaRoro = (() => {
       let best = P[0], bd = 1e9; P.forEach(p => { const dd = Math.abs(X(p.ts) - x); if (dd < bd) { bd = dd; best = p; } });
       const bx = X(best.ts); vl.setAttribute('x1', bx); vl.setAttribute('x2', bx); vl.setAttribute('display', '');
       tip.style.display = 'block'; tip.style.left = bx / W * 100 + '%'; const bv = +best.score; tip.style.top = Y(bv) / H * 100 + '%';
-      tip.textContent = new Date(best.ts).toLocaleString(loc, t1 - t0 > 200 * 864e5 ? {day: 'numeric', month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) + ' · ' + fmtN(bv, L); };
+      tip.textContent = new Date(best.ts).toLocaleString(loc, t1 - t0 > 200 * 864e5 ? {day: 'numeric', month: 'short', year: 'numeric'} : {weekday: 'short', day: 'numeric', month: 'short'}) + ' · ' + fmtN(bv, L); };
     const out = () => { tip.style.display = 'none'; vl.setAttribute('display', 'none'); };
     svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, {passive: true}); svg.addEventListener('mouseleave', out); svg.addEventListener('touchend', out);
   }

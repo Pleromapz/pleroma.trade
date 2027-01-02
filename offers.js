@@ -28,7 +28,7 @@ fr:{
   'tileStats':'Activité, marchés suivis et amplitudes.',
   'tileCom':'Réseaux sociaux et équipe.',
   'faq1':'Connectez-vous avec Google, puis choisissez une formule : Custom, avec les outils de votre choix, ou Elite, avec tous les outils. L’historique complet est consultable dès la connexion.',
-  'faq4':'Un indicateur propriétaire qui mesure le sentiment de marché (risk-on / risk-off) en temps réel. Il est inclus dans Elite, et disponible seul dans l’offre Custom.'
+  'faq4':'Un indicateur propriétaire qui mesure le sentiment de marché (risk-on / risk-off), mis à jour chaque jour de semaine. Il est inclus dans Elite, et disponible seul dans l’offre Custom.'
 },
 en:{
   'lead':'Build your plan tool by tool, or get everything with Elite.',
@@ -54,7 +54,7 @@ en:{
   'tileStats':'Activity, markets covered and ranges.',
   'tileCom':'Socials and team.',
   'faq1':'Sign in with Google, then pick a plan: Custom, with the tools of your choice, or Elite, with every tool. The full history is available as soon as you sign in.',
-  'faq4':'A proprietary indicator measuring market sentiment (risk-on / risk-off) in real time. It is included in Elite, and available on its own in the Custom plan.'
+  'faq4':'A proprietary indicator measuring market sentiment (risk-on / risk-off), updated every weekday. It is included in Elite, and available on its own in the Custom plan.'
 }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const O = k => OT[L()][k];
