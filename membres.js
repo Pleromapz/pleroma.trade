@@ -13,21 +13,21 @@ fr:{ eyebrow:'Membre', title:'Espace membre', lead:'Choisissez votre espace.', o
   ta:['Analyses techniques','Zones de probabilité en cours et historique complet.'],
   macro:['Analyses macroéconomiques','Calendrier, données clés et lecture des marchés.'],
   zones:['Zones clés','Les niveaux à surveiller, issus de notre analyse technique personnelle.'],
-  roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off en temps réel.'],
+  roro:['RORO Index Indicator','Sentiment de marché risk-on / risk-off, mis à jour chaque jour.'],
   cal:['Calendrier économique','Les annonces économiques importantes du mois, avec prévision et chiffre précédent.'],
   mana:['Analyse macroéconomique','L’essentiel de la semaine, le décryptage macro et le ton des banques centrales.'],
   notif:['Notifications','Choisissez vos alertes : analyses, résultats, zones clés, banques centrales et macro.'],
-  gxT:'Zones clés', gxLive:'Analyse personnelle', gxM:'Les <b>Zones clés</b> sont les niveaux et les zones que nous jugeons intéressants à surveiller sur chaque actif. Elles sont déterminées à la main, à partir de notre analyse technique personnelle.', gxPick:'Sélectionnez l’actif que vous souhaitez analyser', gxL:'Choisissez un actif pour lire son analyse du jour.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', tabBc:'Banques centrales', tabNews:'Actualité', cbLoad:'Chargement des banques centrales…', cbErr:'Les banques centrales n’ont pas pu se charger. Réessayez dans un instant.', roL:'Le sentiment de marché risk-on / risk-off, actualisé en temps réel toutes les 15 minutes.', roM:'Le <b>RORO Index</b> est calculé en continu par un modèle quantitatif qui combine plusieurs grands marchés pour mesurer l’appétit pour le risque, utile pour l’investissement.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
+  gxT:'Zones clés', gxLive:'Analyse personnelle', gxM:'Les <b>Zones clés</b> sont les niveaux et les zones que nous jugeons intéressants à surveiller sur chaque actif. Elles sont déterminées à la main, à partir de notre analyse technique personnelle.', gxPick:'Sélectionnez l’actif que vous souhaitez analyser', gxL:'Choisissez un actif pour lire son analyse du jour.', gxNone:'Aucun rendu publié pour le moment.', gxLoad:'Chargement…', gxErr:'Impossible de charger les rendus. Réessayez dans un instant.', gxD:'mis à jour le {d}', mcT:'Analyses macroéconomiques', mcL:'Les publications économiques qui font bouger les marchés ce mois-ci.', mcBack:'← Analyses macroéconomiques', mcLoad:'Chargement du calendrier…', mcErr:'Le calendrier n’a pas pu se charger. Réessayez dans un instant.', mcNone:'Le calendrier du mois sera publié ici très bientôt.', anNone:'La prochaine analyse sera publiée ici très bientôt.', tabBc:'Banques centrales', tabNews:'Actualité', cbLoad:'Chargement des banques centrales…', cbErr:'Les banques centrales n’ont pas pu se charger. Réessayez dans un instant.', roL:'Le sentiment de marché risk-on / risk-off, mis à jour chaque jour de semaine.', roM:'Le <b>RORO Index</b> est calculé chaque jour par un modèle quantitatif développé par Pleroma. Il combine plusieurs données publiques (tension sur les actions, le crédit et la volatilité, grandes devises) pour mesurer l’appétit pour le risque des derniers jours.', gxSoon:'à venir', gxNo:'Pas encore d’analyse publiée pour cet actif. Elle apparaîtra ici dès sa mise en ligne.' },
 en:{ eyebrow:'Member', title:'Member area', lead:'Choose your space.', open:'Open', soon:'Coming soon', back:'← Member area',
   up:'Upgrade to Elite', upT:'Included in the Elite plan', plan:'Your plan: {p}', priv:'Private access',
   ta:['Technical analyses','Open probability zones and the full history.'],
   macro:['Macroeconomic analyses','Calendar, key data and market reading.'],
   zones:['Key zones','The levels to watch, from our own technical analysis.'],
-  roro:['RORO Index Indicator','Real-time risk-on / risk-off market sentiment.'],
+  roro:['RORO Index Indicator','Risk-on / risk-off market sentiment, updated daily.'],
   cal:['Economic calendar','This month’s key economic releases, with forecast and previous figure.'],
   mana:['Macroeconomic analysis','The week in brief, our macro read and central bank stances.'],
   notif:['Notifications','Choose your alerts: analyses, results, key zones, central banks and macro.'],
-  gxT:'Key zones', gxLive:'Personal analysis', gxM:'<b>Key zones</b> are the levels and zones we consider worth watching on each asset. They are determined by hand, from our own technical analysis.', gxPick:'Select the asset you want to analyse', gxL:'Choose an asset to read today’s analysis.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', tabBc:'Central banks', tabNews:'News', cbLoad:'Loading central banks…', cbErr:'Central banks could not load. Please try again shortly.', roL:'Risk-on / risk-off market sentiment, updated in real time every 15 minutes.', roM:'The <b>RORO Index</b> is calculated continuously by a quantitative model that combines several major markets to measure risk appetite, useful for investing.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
+  gxT:'Key zones', gxLive:'Personal analysis', gxM:'<b>Key zones</b> are the levels and zones we consider worth watching on each asset. They are determined by hand, from our own technical analysis.', gxPick:'Select the asset you want to analyse', gxL:'Choose an asset to read today’s analysis.', gxNone:'Nothing published yet.', gxLoad:'Loading…', gxErr:'Could not load the reports. Please try again shortly.', gxD:'updated {d}', mcT:'Macroeconomic analyses', mcL:'The economic releases that move markets this month.', mcBack:'← Macroeconomic analyses', mcLoad:'Loading the calendar…', mcErr:'The calendar could not load. Please try again shortly.', mcNone:'This month’s calendar will be published here very soon.', anNone:'The next analysis will be published here very soon.', tabBc:'Central banks', tabNews:'News', cbLoad:'Loading central banks…', cbErr:'Central banks could not load. Please try again shortly.', roL:'Risk-on / risk-off market sentiment, updated every weekday.', roM:'The <b>RORO Index</b> is calculated every day by a quantitative model developed by Pleroma. It combines several public data sets (stress in equities, credit and volatility, major currencies) to measure risk appetite over the past few days.', gxSoon:'coming soon', gxNo:'No analysis published for this asset yet. It will appear here as soon as it is online.' }};
 const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
 const M = k => MT[L()][k];
 const E = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
@@ -422,11 +422,11 @@ async function loadMac(){
   drawMac();
   await fetchCal(); if(page.classList.contains('mc')) drawMac();
 }
-/* ---- RORO Index : Elite / privé. Points reçus de l'indicateur (table roro_points, protégée) ---- */
+/* ---- RORO Index : Elite / privé. Un score par jour de semaine, calculé par la base (table roro_points, protégée) ---- */
 let roDaily = null, roBox = null, roPts = null, roErr = false, roReq = null, roRange = 'y', roTimer = null, roFor = null;
 const RO_DAYS = {m: 31, q: 92, h: 183, y: 366, a: 0};
 /* cache local (par compte) : la page s'affiche tout de suite avec les dernières données, puis se met à jour */
-const ROC = 'pleroma-roro-v1';
+const ROC = 'pleroma-roro-v2';
 let roCache = {};
 try{ const c = JSON.parse(localStorage.getItem(ROC) || 'null'); if(c && c.u && c.u === uid()){ roCache = c.s || {}; roDaily = c.d || null; roPts = roCache.y || null; if(roPts) roFor = 'y'; } else localStorage.removeItem(ROC); }catch(e){}
 const roSave = () => { try{ localStorage.setItem(ROC, JSON.stringify({u: uid(), s: roCache, d: roDaily})); }catch(e){} };
@@ -438,7 +438,7 @@ function fetchRoro(){
   if(roReq && roReq.rg === roRange) return roReq;
   if(!fetchRoro.d){ fetchRoro.d = 1; fetch(SB_URL + '/rest/v1/rpc/roro_daily', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token, 'Content-Type':'application/json'}, body:'{}'})
     .then(r => r.ok ? r.json() : null).then(d => { if(Array.isArray(d)){ roDaily = d; roSave(); if(page.classList.contains('ro')) drawRoro(); } }).catch(() => { fetchRoro.d = 0; }); }
-  /* courbe adaptée à la période : détail en 15 min sur les périodes courtes, historique journalier sur « Tout » */
+  /* courbe adaptée à la période : un point par jour */
   const rg = roRange, d = RO_DAYS[rg] || 0, from = d ? new Date(Date.now() - (d + 3) * 864e5).toISOString() : null;
   roReq = fetch(SB_URL + '/rest/v1/rpc/roro_series', {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + t.access_token, 'Content-Type':'application/json'}, body: JSON.stringify({p_from: from})})
     .then(async r => { if(!r.ok) throw 0; const j = await r.json(); roCache[rg] = j; roSave(); if(roRange === rg){ roPts = j; roFor = rg; } roErr = false; })
@@ -467,7 +467,7 @@ async function loadRoro(){
   drawRoro();
   await fetchRoro(); if(page.classList.contains('ro')) drawRoro();
   clearInterval(roTimer);
-  roTimer = setInterval(() => { if(!page.classList.contains('ro') || document.hidden) return; fetchRoro().then(() => { if(page.classList.contains('ro')) drawRoro(); }); }, 60000);
+  roTimer = setInterval(() => { if(!page.classList.contains('ro') || document.hidden) return; fetchRoro().then(() => { if(page.classList.contains('ro')) drawRoro(); }); }, 600000);
 }
 function openRoro(){ roRange = 'y'; if(roCache.y){ roPts = roCache.y; roFor = 'y'; } page.classList.remove('hub','gx','mc','nt'); page.classList.add('ro'); try{ sessionStorage.setItem('pleroma-m-roro','1'); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-zones'); sessionStorage.removeItem('pleroma-m-mac'); }catch(e){} window.scrollTo(0, 0); loadRoro(); }
 function openMac(){ mcView = 'choice'; page.classList.remove('hub','gx','ro','nt'); page.classList.add('mc'); try{ sessionStorage.setItem('pleroma-m-mac','1'); sessionStorage.removeItem(FLAG); sessionStorage.removeItem('pleroma-m-not'); sessionStorage.removeItem('pleroma-m-zones'); sessionStorage.removeItem('pleroma-m-roro'); }catch(e){} window.scrollTo(0, 0); loadMac(); }
