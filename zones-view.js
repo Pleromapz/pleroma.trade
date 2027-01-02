@@ -36,7 +36,7 @@ window.PleromaZones = (() => {
       amp: 'Amplitude envisagée', ampD: 'variation jugée plausible sur la séance', ampV: '≈ {a} à {b} {u}', pts: 'points', pips: 'pips',
       by: 'Rédigé par {w} · analyse non personnalisée', byNo: 'Analyse non personnalisée',
       hp: {reg: 'Notre lecture de la façon dont le marché pourrait réagir pendant la séance : plutôt en accélérant les mouvements, ou plutôt en les freinant.', flip: 'La zone autour de laquelle, selon notre lecture, le comportement du marché pourrait changer.', res: 'Une zone où le prix pourrait ralentir ou marquer une pause à la hausse. Ce n’est qu’un repère.', sup: 'Une zone où le prix pourrait ralentir ou marquer une pause à la baisse. Ce n’est qu’un repère.', sup2: 'La zone suivante à surveiller si le premier soutien ne tient pas.', amp: 'L’ordre de grandeur de variation jugé plausible sur la séance. Le prix peut en sortir.'},
-      hpL: 'Que signifie cette case ?',
+      hpL: 'Que signifie ce repère ?', ill: 'Illustration : la courbe est décorative, elle ne montre ni le cours réel ni une prévision. Les écarts ne sont pas à l’échelle.', flL: 'Zone de bascule',
       warnT: 'À lire avant d’utiliser cette analyse.', warn: 'Analyse à caractère purement informatif, établie par son auteur à partir de son analyse technique personnelle. Elle exprime une opinion à la date et à l’heure indiquées, peut être erronée et peut devenir obsolète à tout moment. Les zones sont approximatives. Elle ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier ; elle ne tient pas compte de votre situation. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi.',
       confT: 'Conflits d’intérêts :', confN: 'l’auteur ne détient pas de position sur l’instrument mentionné au moment de la rédaction.', confM: 'l’auteur peut détenir une position sur l’instrument mentionné au moment de la rédaction.', confE: 'Chacun reste seul responsable de ses décisions.',
       lkT: 'Analyse réservée à l’offre Elite', lkB: 'Débloquer avec Elite', lkS: 'Les zones et le commentaire de cette analyse sont réservés aux abonnés Elite.'},
@@ -47,12 +47,35 @@ window.PleromaZones = (() => {
       amp: 'Expected range', ampD: 'move considered plausible for the session', ampV: '≈ {a} to {b} {u}', pts: 'points', pips: 'pips',
       by: 'Written by {w} · non-personalised analysis', byNo: 'Non-personalised analysis',
       hp: {reg: 'Our reading of how the market could behave during the session: rather accelerating moves, or rather slowing them down.', flip: 'The zone around which, in our reading, market behaviour could change.', res: 'A zone where price could slow down or pause on the way up. It is only a reference.', sup: 'A zone where price could slow down or pause on the way down. It is only a reference.', sup2: 'The next zone to watch if the first support does not hold.', amp: 'The order of magnitude of move considered plausible for the session. Price can go beyond it.'},
-      hpL: 'What does this box mean?',
+      hpL: 'What does this marker mean?', ill: 'Illustration: the curve is decorative, it shows neither the real price nor a forecast. Distances are not to scale.', flL: 'Pivot zone',
       warnT: 'Read before using this analysis.', warn: 'Analysis for information purposes only, prepared by its author from his own technical analysis. It expresses an opinion at the date and time shown, may be wrong and may become outdated at any time. Zones are approximate. It is neither investment advice, nor a personalised recommendation, nor an invitation to buy or sell any financial instrument; it does not take your situation into account. Trading futures and leveraged products carries a high risk of loss, which may exceed the capital invested.',
       confT: 'Conflicts of interest:', confN: 'the author holds no position in the instrument mentioned at the time of writing.', confM: 'the author may hold a position in the instrument mentioned at the time of writing.', confE: 'Everyone remains solely responsible for their decisions.',
       lkT: 'Analysis reserved for the Elite plan', lkB: 'Unlock with Elite', lkS: 'The zones and comment of this analysis are reserved for Elite subscribers.'}
   };
   const zcss = `
+.gxp .zg{position:relative;border:1px solid rgba(148,70,224,.4);border-radius:16px;overflow:hidden;background:radial-gradient(120% 80% at 50% 50%,rgba(148,70,224,.16),transparent 70%),#0b0c13}
+.gxp .zg .top{display:flex;border-bottom:1px solid rgba(176,124,240,.22);background:rgba(18,20,28,.72)}
+.gxp .zg .top>div{flex:1;padding:13px 20px;min-width:0}
+.gxp .zg .top>div+div{border-left:1px solid rgba(176,124,240,.22)}
+.gxp .zg .n{display:flex;align-items:center;gap:8px;font:500 13.5px/1.3 Inter,sans-serif;color:#c9cad4}
+.gxp .zg .top .v{font:400 21px/1.25 Jost,Inter,sans-serif;margin-top:3px}
+.gxp .zg .hi{flex:none;width:19px;height:19px;border-radius:50%;border:1px solid rgba(176,124,240,.55);background:rgba(20,16,36,.85);color:${C.vio2};font:italic 700 11px Georgia,serif;display:inline-flex;align-items:center;justify-content:center;cursor:help;padding:0;position:relative}
+.gxp .zg .hi:after{content:'';position:absolute;inset:-11px}
+.gxp .zg .hi:hover,.gxp .zg .hi:focus-visible,.gxp .zg .hi.on{background:${C.vio};border-color:${C.vio};color:#fff;outline:none}
+.gxp .zg .pl{position:relative}
+.gxp .zg .pl>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gxp .zg .b{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;border:0 solid;border-width:1px 0}
+.gxp .zg .b.s2{border-top-style:dashed;border-bottom-style:dashed}
+.gxp .zg .b .n{color:${C.text};font-size:15px;font-weight:600;background:rgba(11,12,19,.78);border-radius:999px;padding:5px 7px 5px 13px}
+.gxp .zg .b .v{font:500 24px/1 Jost,Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;background:rgba(11,12,19,.78);border-radius:10px;padding:7px 12px}
+.gxp .zg .ft{padding:10px 20px;border-top:1px solid rgba(176,124,240,.16);font-size:12px;color:${C.mute}}
+.gxp .zg .cv{stroke-dasharray:1;stroke-dashoffset:1;animation:zgd 2.2s .15s ease-out forwards}
+.gxp .zg .ar{opacity:0;animation:zga 1s 1.2s forwards}
+@keyframes zgd{to{stroke-dashoffset:0}}@keyframes zga{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.gxp .zg .cv{animation:none;stroke-dashoffset:0}.gxp .zg .ar{animation:none;opacity:1}}
+.gxp.lock .zg .v{filter:blur(8px);user-select:none;pointer-events:none}
+@media(max-width:600px){.gxp .zg .top{flex-direction:column}.gxp .zg .top>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px}.gxp .zg .top>div+div{border-left:0;border-top:1px solid rgba(176,124,240,.16)}.gxp .zg .top .n{font-size:13px;white-space:nowrap}.gxp .zg .top .v{font-size:14.5px;margin:0;text-align:right}.gxp .zg .b{padding:0 12px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}.gxp .zg .b .n{font-size:13px;padding:0;background:none}.gxp .zg .b .v{font-size:21px;line-height:1.15;padding:0;background:none}.gxp .zg .ft{padding:10px 12px}}
+
 .gxp .zk{border:1px solid rgba(148,70,224,.45);border-radius:18px;background:${C.panel};padding:22px;display:grid;gap:18px;box-shadow:0 0 0 1px rgba(148,70,224,.12),0 18px 50px -24px rgba(148,70,224,.7)}
 .gxp .zk .zh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
 .gxp .zk .zh h2{font:300 clamp(26px,3.2vw,34px)/1.1 Jost,Inter,sans-serif;margin:0}
@@ -108,19 +131,32 @@ window.PleromaZones = (() => {
       hb.style.left = x + 'px'; hb.style.top = y + 'px'; };
     if (!root._gxHelp) { root._gxHelp = 1; document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.hi')) { const b = document.querySelector('.gxh.on'); if (b) b.classList.remove('on'); document.querySelectorAll('.gxp .hi.on').forEach(x => x.classList.remove('on')); } }, true);
       window.addEventListener('scroll', () => { const b = document.querySelector('.gxh.on'); if (b) b.classList.remove('on'); document.querySelectorAll('.gxp .hi.on').forEach(x => x.classList.remove('on')); }, {passive: true}); }
-    const g = E('div', 'tl'); c.appendChild(g);
-    const tile = (k, l, v, dsc, cls) => { const x = E('div', 't' + (cls ? ' ' + cls : '')), lb = E('div', 'l', l), hi = E('button', 'hi', 'i'); hi.type = 'button'; hi.setAttribute('aria-label', t.hpL);
-      hi.addEventListener('mouseenter', () => hShow(hi, l, t.hp[k])); hi.addEventListener('mouseleave', hHide); hi.addEventListener('focus', () => hShow(hi, l, t.hp[k])); hi.addEventListener('blur', hHide);
-      hi.addEventListener('click', e => { e.preventDefault(); if (hOn === hi && hb.classList.contains('on')) hHide(); else hShow(hi, l, t.hp[k]); }); lb.appendChild(hi);
-      x.appendChild(lb); x.appendChild(E('div', 'v', v)); x.appendChild(E('div', 'd', dsc)); g.appendChild(x); };
-    const reg = z.reg === 'amo' ? 'amo' : z.reg === 'neu' ? 'neu' : 'acc';
-    tile('reg', t.reg, t[reg], t.regD, reg === 'acc' ? 'dn' : reg === 'amo' ? 'up' : 'wh');
-    tile('flip', t.flip, rg(z.flip) === '—' ? t.flipNo : rg(z.flip), t.flipD, 'fl');
-    tile('res', t.res, rg(z.res), t.resD, 'up');
-    tile('sup', t.sup, rg(z.sup), t.supD, 'dn');
-    tile('sup2', t.sup2, rg(z.sup2), t.sup2D, 'dn');
+    /* graphique : décor + chiffres saisis, avec l'explication sur le « i » */
+    const g = E('div', 'zg'); c.appendChild(g);
+    const name = (k, l) => { const lb = E('div', 'n', l), hi = E('button', 'hi', 'i'); hi.type = 'button'; hi.setAttribute('aria-label', l + ' : ' + t.hpL);
+      const sh = () => hShow(hi, l, t.hp[k]); hi.addEventListener('mouseenter', sh); hi.addEventListener('mouseleave', hHide); hi.addEventListener('focus', sh); hi.addEventListener('blur', hHide);
+      hi.addEventListener('click', e => { e.preventDefault(); sh(); }); lb.appendChild(hi); return lb; };
+    const reg = z.reg === 'amo' ? 'amo' : z.reg === 'neu' ? 'neu' : 'acc', top = E('div', 'top'); g.appendChild(top);
+    const head = (k, l, v, cc) => { const x = E('div'); x.appendChild(name(k, l)); const q = E('div', 'v', v); q.style.color = cc; x.appendChild(q); top.appendChild(x); };
+    head('reg', t.reg, t[reg], reg === 'acc' ? C.down : reg === 'amo' ? C.up : C.text);
     const am = Array.isArray(z.amp) ? z.amp : [], u = t[z.unit === 'pips' ? 'pips' : 'pts'];
-    tile('amp', t.amp, am[0] != null && am[0] !== '' ? (am[1] != null && am[1] !== '' && +am[1] !== +am[0] ? t.ampV.replace('{a}', am[0]).replace('{b}', am[1]).replace('{u}', u) : '≈ ' + am[0] + ' ' + u) : '—', t.ampD, 'wh');
+    if (am[0] != null && am[0] !== '') head('amp', t.amp, am[1] != null && am[1] !== '' && +am[1] !== +am[0] ? t.ampV.replace('{a}', am[0]).replace('{b}', am[1]).replace('{u}', u) : '≈ ' + am[0] + ' ' + u, C.text);
+    if (rg(z.flip) === '—') head('flip', t.flL, t.flipNo, C.flip);
+    /* bandes : ordre des prix respecté, écarts arrondis pour rester lisibles */
+    const BH = (root.clientWidth || 900) < 600 ? 68 : 54, bd = ['res', 'flip', 'sup', 'sup2'].filter(k => rg(z[k]) !== '—').map(k => { const a = +z[k][0], b = z[k][1] == null || z[k][1] === '' ? a : +z[k][1]; return {k, hi: Math.max(a, b), lo: Math.min(a, b)}; }).sort((a, b) => b.hi + b.lo - a.hi - a.lo);
+    const gaps = bd.slice(1).map((q, i) => Math.max(0, bd[i].lo - q.hi)), gm = Math.max(1, ...gaps);
+    let y = 34; bd.forEach((q, i) => { if (i) y += 22 + (bd.length < 3 ? 190 : 128) * gaps[i - 1] / gm; q.y = y; y += BH; }); const H = Math.max(bd.length ? y + 34 : 0, 300);
+    const pl = E('div', 'pl'); pl.style.height = H + 'px'; g.appendChild(pl);
+    /* la courbe décorative passe dans le plus grand espace libre ; sa forme illustre seulement la lecture du régime */
+    let y0 = 40, y1 = H - 40; if (bd.length > 1) { const i = gaps.indexOf(Math.max(...gaps)); y0 = bd[i].y + BH * .55; y1 = bd[i + 1].y + BH * .45; }
+    const mid = (y0 + y1) / 2, am2 = (y1 - y0) / 2, P = []; for (let i = 0; i <= 150; i++) { const x = i / 150, en2 = reg === 'acc' ? .18 + .82 * x * x : reg === 'amo' ? .2 + .8 * (1 - x) * (1 - x) : .55;
+      P.push([x * 1000, mid + am2 * en2 * (.74 * Math.sin(x * 31 + .6) + .17 * Math.sin(x * 73 + 1) + .09 * Math.sin(x * 149))]); }
+    const line = P.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(''), id = 'zg' + Math.random().toString(36).slice(2, 8);
+    let gl = ''; for (let i = 1; i < 10; i++) gl += `<path d="M${i * 100} 0V${H}"/>`; for (let v = 50; v < H; v += 50) gl += `<path d="M0 ${v}H1000"/>`;
+    pl.innerHTML = `<svg viewBox="0 0 1000 ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}a" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${C.vio}" stop-opacity=".15"/><stop offset=".3" stop-color="${C.vio2}"/><stop offset=".85" stop-color="#d9bfff"/><stop offset="1" stop-color="${C.vio2}" stop-opacity=".25"/></linearGradient><linearGradient id="${id}b" x1="0" x2="0" y1="${y0}" y2="${H}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${C.vio}" stop-opacity=".34"/><stop offset=".7" stop-color="${C.vio}" stop-opacity="0"/></linearGradient></defs><g stroke="#fff" stroke-opacity=".045" fill="none" vector-effect="non-scaling-stroke">${gl}</g><path class="ar" d="${line}L1000 ${H}L0 ${H}Z" fill="url(#${id}b)"/><path class="cv" pathLength="1" d="${line}" fill="none" stroke="${C.vio}" stroke-opacity=".3" stroke-width="9" stroke-linejoin="round"/><path class="cv" pathLength="1" d="${line}" fill="none" stroke="url(#${id}a)" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
+    bd.forEach(q => { const cc = col[q.k], b = E('div', 'b' + (q.k === 'sup2' ? ' s2' : '')), dim = q.k === 'sup2'; b.style.cssText = `top:${q.y}px;height:${BH}px;border-color:${cc}${dim ? '66' : '99'};background:linear-gradient(90deg,${cc}${dim ? '1c' : '38'},${cc}0d 50%,${cc}${dim ? '1c' : '38'})`;
+      b.appendChild(name(q.k, t[q.k])); const v = E('div', 'v', rg(z[q.k])); v.style.color = cc; b.appendChild(v); pl.appendChild(b); });
+    g.appendChild(E('div', 'ft', t.ill));
     const zs = E('div', 'zs'); c.appendChild(zs);
     zs.appendChild(document.createTextNode('✍ '));
     if (z.who) { const parts = t.by.split('{w}'); zs.appendChild(document.createTextNode(parts[0])); zs.appendChild(E('b', '', z.who)); zs.appendChild(document.createTextNode(parts[1])); }

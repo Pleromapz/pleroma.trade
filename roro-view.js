@@ -11,7 +11,10 @@ window.PleromaRoro = (() => {
       lkT: 'Courbe réservée à l’offre Elite', lkB: 'Débloquer avec Elite',
       ex: {t: 'Le RORO Index pendant de grands événements', s: 'Quand la tension est devenue visible sur les marchés, et quand le score est passé en risk-off.',
         h: ['Événement', 'Tension visible sur les marchés', 'RORO Pleroma : passage en risk-off', 'RORO Pleroma : score le plus bas'],
-        n: 'Exemples choisis par Pleroma. Ces scores ont été recalculés après coup avec la méthode actuelle : ils n’étaient pas publiés à ces dates. « Tension visible » : premier jour où l’indicateur de tension de l’OFR (Trésor américain) a bondi d’au moins 0,85 point. Le score réagit parfois avant, parfois après. Il passe aussi en risk-off environ 15 fois par an, le plus souvent sans événement majeur : ce n’est pas une prévision.'},
+        n: 'Exemples choisis par Pleroma. Ces scores ont été recalculés après coup avec la méthode actuelle : ils n’étaient pas publiés à ces dates. « Tension visible » : premier jour où l’indicateur de tension de l’OFR (Trésor américain) a bondi d’au moins 0,85 point. Le score réagit parfois avant, parfois après. Il passe aussi en risk-off environ 15 fois par an, le plus souvent sans événement majeur : ce n’est pas une prévision.',
+        tab: ['Montée des tensions', 'Retour au calme'], s2: 'Quand l’apaisement est devenu visible sur les marchés, et quand le score est passé en risk-on.',
+        h2: ['Événement', 'Apaisement visible sur les marchés', 'RORO Pleroma : passage en risk-on', 'RORO Pleroma : score le plus haut'],
+        n2: 'Exemples choisis par Pleroma. Ces scores ont été recalculés après coup avec la méthode actuelle : ils n’étaient pas publiés à ces dates. « Apaisement visible » : premier jour où l’indicateur de tension de l’OFR (Trésor américain) a reculé d’au moins 0,5 point. Sur ces exemples, le score est passé en risk-on après l’apaisement, avec 2 à 8 jours d’écart. Il passe aussi en risk-on environ 9 fois par an, le plus souvent sans événement majeur : ce n’est pas une prévision.'},
       jr: {t: 'Derniers passages en panique ou en euphorie', s: 'Liste mise à jour automatiquement.', in: 'depuis le {a}', rg: 'du {a} au {b}', one: 'le {a}', pk: 'score extrême {v}'},
       mt: 'À lire avant d’utiliser cet indice.', m: 'Le RORO Index est calculé une fois par jour par un modèle développé par Pleroma, à partir de données publiques. Il décrit le sentiment de marché des derniers jours, selon les données publiées au moment du calcul. Il ne prédit pas l’évolution des prix, peut être erroné et peut devenir obsolète à tout moment. Il est fourni à titre informatif : il ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi. Chacun reste seul responsable de ses décisions.',
       srT: 'Sources :', sr: 'Source: ECB statistics (taux de change de référence de l’euro) ; Office of Financial Research, OFR Financial Stress Index. Calculs et interprétation : Pleroma. Ces institutions n’ont ni vérifié ni approuvé cet indice.',
@@ -24,7 +27,10 @@ window.PleromaRoro = (() => {
       lkT: 'Chart reserved for the Elite plan', lkB: 'Unlock with Elite',
       ex: {t: 'The RORO Index during major events', s: 'When stress became visible in markets, and when the score moved to risk-off.',
         h: ['Event', 'Stress visible in markets', 'Pleroma RORO: move to risk-off', 'Pleroma RORO: lowest score'],
-        n: 'Examples chosen by Pleroma. These scores were recalculated afterwards with the current method: they were not published on those dates. “Stress visible”: first day on which the OFR (US Treasury) stress indicator jumped by at least 0.85 points. The score sometimes reacts before, sometimes after. It also moves to risk-off about 15 times a year, mostly without a major event: this is not a forecast.'},
+        n: 'Examples chosen by Pleroma. These scores were recalculated afterwards with the current method: they were not published on those dates. “Stress visible”: first day on which the OFR (US Treasury) stress indicator jumped by at least 0.85 points. The score sometimes reacts before, sometimes after. It also moves to risk-off about 15 times a year, mostly without a major event: this is not a forecast.',
+        tab: ['Rising stress', 'Return to calm'], s2: 'When relief became visible in markets, and when the score moved to risk-on.',
+        h2: ['Event', 'Relief visible in markets', 'Pleroma RORO: move to risk-on', 'Pleroma RORO: highest score'],
+        n2: 'Examples chosen by Pleroma. These scores were recalculated afterwards with the current method: they were not published on those dates. “Relief visible”: first day on which the OFR (US Treasury) stress indicator fell by at least 0.5 points. In these examples, the score moved to risk-on after the relief, 2 to 8 days later. It also moves to risk-on about 9 times a year, mostly without a major event: this is not a forecast.'},
       jr: {t: 'Latest panic or euphoria readings', s: 'This list updates automatically.', in: 'since {a}', rg: 'from {a} to {b}', one: 'on {a}', pk: 'extreme score {v}'},
       mt: 'Read before using this index.', m: 'The RORO Index is calculated once a day by a model developed by Pleroma, using public data. It describes market sentiment over the past few days, based on the data published at the time of calculation. It does not predict prices, may be wrong and may become outdated at any time. It is provided for information only: it is neither investment advice, nor a personalised recommendation, nor an invitation to buy or sell any financial instrument. Trading futures and leveraged products carries a high risk of loss, which may exceed the capital invested. Everyone remains solely responsible for their decisions.',
       srT: 'Sources:', sr: 'Source: ECB statistics (euro reference exchange rates); Office of Financial Research, OFR Financial Stress Index. Calculations and interpretation: Pleroma. These institutions have neither reviewed nor endorsed this index.',
@@ -37,6 +43,13 @@ window.PleromaRoro = (() => {
     ['Faillite de Silicon Valley Bank, 10 mars 2023', 'Silicon Valley Bank failure, 10 March 2023', '2023-03-13', '2023-03-14', -2.26, -2.59, '2023-03-15'],
     ['Covid-19 en Europe, 21 février 2020', 'Covid-19 in Europe, 21 February 2020', '2020-02-24', '2020-02-24', -1.54, -2.90, '2020-03-12'],
     ['Vote du Brexit, 23 juin 2016', 'Brexit vote, 23 June 2016', '2016-06-24', '2016-06-28', -1.86, -2.74, '2016-06-29']];
+  /* retours vers le risk-on : premier jour où l'indicateur de l'OFR a reculé d'au moins 0,5 point */
+  const EXN = [
+    ['Pause sur les droits de douane américains, 9 avril 2025', 'Pause on US tariffs, 9 April 2025', '2025-04-10', '2025-04-16', 1.53, 1.53, '2025-04-16'],
+    ['Rachat de Credit Suisse par UBS, 19 mars 2023', 'UBS takeover of Credit Suisse, 19 March 2023', '2023-03-21', '2023-03-29', 1.28, 2.01, '2023-04-04'],
+    ['Élection américaine puis annonce d’un vaccin, 3 et 9 novembre 2020', 'US election, then vaccine news, 3 and 9 November 2020', '2020-11-04', '2020-11-06', 1.88, 2.85, '2020-11-11'],
+    ['Soutien massif de la Fed, 23 mars 2020', 'Massive Fed support, 23 March 2020', '2020-03-24', '2020-03-26', 1.29, 2.08, '2020-03-30'],
+    ['Présidentielle française, 1er tour, 23 avril 2017', 'French presidential election, first round, 23 April 2017', '2017-04-24', '2017-04-26', 1.19, 2.22, '2017-04-27']];
   const C = {panel: '#12141c', line2: '#2a2e3e', text: '#e8e8ec', mute: '#8a8d99', vio: '#9446e0', vio2: '#b07cf0', on: '#5b8cff', off: '#f0566c', neu: '#8a8d99'};
   const css = `
 .pro{color:${C.text};font-family:Inter,system-ui,sans-serif;display:grid;gap:18px}
@@ -151,13 +164,16 @@ window.PleromaRoro = (() => {
     if (!locked) c1.appendChild(E('div', 'pru', t.upd.replace('{d}', new Date(last.ts).toLocaleDateString(loc, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}))));
     /* exemples pendant de grands événements */
     { const cx = E('div', 'prc'), dt = d => new Date(d + 'T12:00:00Z').toLocaleDateString(loc, {day: 'numeric', month: 'long', year: 'numeric'}); w.appendChild(cx);
-      cx.appendChild(E('h3', 'prsh', t.ex.t)); cx.appendChild(E('p', 'prss', t.ex.s));
-      const tb = E('div', 'prex'); cx.appendChild(tb);
-      const hd = E('div', 'hd'); t.ex.h.forEach(x => hd.appendChild(E('span', '', x))); tb.appendChild(hd);
-      EX.forEach(x => { const rw = E('div', 'rw'), cell = (l, v, sc) => { const c = E('div'); c.dataset.l = l; if (sc != null) { const b = E('b', '', fmtN(sc, L)); b.style.color = C.off; c.appendChild(b); } c.appendChild(E('span', '', v)); rw.appendChild(c); };
-        const nm = (L === 'en' ? x[1] : x[0]), k = nm.lastIndexOf(', '), c0 = E('div', 'ev'); c0.appendChild(E('b', '', nm.slice(0, k))); c0.appendChild(E('span', '', nm.slice(k + 2))); rw.appendChild(c0);
-        cell(t.ex.h[1], dt(x[2])); cell(t.ex.h[2], dt(x[3]), x[4]); cell(t.ex.h[3], dt(x[6]), x[5]); tb.appendChild(rw); });
-      cx.appendChild(E('p', 'prnt', t.ex.n)); }
+      const kx = E('div', 'prk'), bx = E('div', 'prb'), box = E('div'); kx.style.marginBottom = '6px'; kx.appendChild(E('h3', '', t.ex.t)); kx.appendChild(bx); cx.appendChild(kx); cx.appendChild(box);
+      const draw = on => { root._exOn = on; box.textContent = ''; [...bx.children].forEach((q, i) => { q.classList.toggle('on', !!i === on); q.setAttribute('aria-pressed', String(!!i === on)); });
+        const hh = on ? t.ex.h2 : t.ex.h; box.appendChild(E('p', 'prss', on ? t.ex.s2 : t.ex.s));
+        const tb = E('div', 'prex'); box.appendChild(tb); const hd = E('div', 'hd'); hh.forEach(x => hd.appendChild(E('span', '', x))); tb.appendChild(hd);
+        (on ? EXN : EX).forEach(x => { const rw = E('div', 'rw'), cell = (l, v, sc) => { const c = E('div'); c.dataset.l = l; if (sc != null) { const b = E('b', '', fmtN(sc, L)); b.style.color = on ? C.on : C.off; c.appendChild(b); } c.appendChild(E('span', '', v)); rw.appendChild(c); };
+          const nm = (L === 'en' ? x[1] : x[0]), k = nm.lastIndexOf(', '), c0 = E('div', 'ev'); c0.appendChild(E('b', '', nm.slice(0, k))); c0.appendChild(E('span', '', nm.slice(k + 2))); rw.appendChild(c0);
+          cell(hh[1], dt(x[2])); cell(hh[2], dt(x[3]), x[4]); cell(hh[3], dt(x[6]), x[5]); tb.appendChild(rw); });
+        box.appendChild(E('p', 'prnt', on ? t.ex.n2 : t.ex.n)); };
+      t.ex.tab.forEach((n, i) => { const q = E('button', '', n); q.type = 'button'; q.addEventListener('click', () => draw(!!i)); bx.appendChild(q); });
+      draw(!!root._exOn); }
     /* 2) courbe */
     const c2 = E('div', 'prc'); w.appendChild(c2);
     const k = E('div', 'prk'); k.appendChild(E('h3', '', t.curve)); c2.appendChild(k);
