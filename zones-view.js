@@ -27,7 +27,7 @@ window.PleromaZones = (() => {
   const E = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   /* d.zk : analyse rédigée à la main dans la tour de contrôle
-     d.zk = {reg:''|'acc'|'amo'|'neu', flip:[a,b], res:[a,b], res2, res3, sup:[a,b], sup2, sup3, amp:[a,b], unit, com, who, conf:'none'|'may', at:ISO} */
+     d.zk = {reg:''|'acc'|'amo'|'neu', flip:[a,b], res:[a,b], res2, res3, sup:[a,b], sup2, sup3, amp:[a,b], unit, who, conf:'none'|'may', at:ISO} */
   const ZT = {
     fr: {at: 'Analyse rédigée le {d} à {h} (heure de Paris)', reg: 'Lecture du régime', regD: 'comportement probable du marché selon notre lecture',
       flipNo: 'Aucun pour l’instant', acc: 'Plutôt accélérateur', amo: 'Plutôt amortisseur', neu: 'Plutôt neutre',
@@ -39,7 +39,7 @@ window.PleromaZones = (() => {
       hpL: 'Que signifie ce repère ?', ill: 'Illustration : la courbe est décorative, elle ne montre ni le cours réel ni une prévision. Les écarts ne sont pas à l’échelle.', flL: 'Niveau de bascule',
       warnT: 'À lire avant d’utiliser cette analyse.', warn: 'Analyse à caractère purement informatif, établie par son auteur à partir de son analyse technique personnelle. Elle exprime une opinion à la date et à l’heure indiquées, peut être erronée et peut devenir obsolète à tout moment. Les niveaux sont approximatifs. Elle ne constitue ni un conseil en investissement, ni une recommandation personnalisée, ni une incitation à acheter ou à vendre un instrument financier ; elle ne tient pas compte de votre situation. Le trading de contrats à terme et de produits à effet de levier comporte un risque élevé de perte, pouvant dépasser le capital investi.',
       confT: 'Conflits d’intérêts :', confN: 'l’auteur ne détient pas de position sur l’instrument mentionné au moment de la rédaction.', confM: 'l’auteur peut détenir une position sur l’instrument mentionné au moment de la rédaction.', confE: 'Chacun reste seul responsable de ses décisions.',
-      lkT: 'Analyse réservée à l’offre Elite', lkB: 'Débloquer avec Elite', lkS: 'Les zones et le commentaire de cette analyse sont réservés aux abonnés Elite.'},
+      lkT: 'Analyse réservée à l’offre Elite', lkB: 'Débloquer avec Elite', lkS: 'Les niveaux de cette analyse sont réservés aux abonnés Elite.'},
     en: {at: 'Analysis written on {d} at {h} (Paris time)', reg: 'Regime reading', regD: 'likely market behaviour according to our reading',
       flipNo: 'None for now', acc: 'Rather accelerating', amo: 'Rather dampening', neu: 'Rather neutral',
       flip: 'Pivot level', flipD: 'zone where behaviour could change', res: 'Possible resistance', resD: 'zone where price could slow down',
@@ -50,7 +50,7 @@ window.PleromaZones = (() => {
       hpL: 'What does this marker mean?', ill: 'Illustration: the curve is decorative, it shows neither the real price nor a forecast. Distances are not to scale.', flL: 'Pivot level',
       warnT: 'Read before using this analysis.', warn: 'Analysis for information purposes only, prepared by its author from his own technical analysis. It expresses an opinion at the date and time shown, may be wrong and may become outdated at any time. Levels are approximate. It is neither investment advice, nor a personalised recommendation, nor an invitation to buy or sell any financial instrument; it does not take your situation into account. Trading futures and leveraged products carries a high risk of loss, which may exceed the capital invested.',
       confT: 'Conflicts of interest:', confN: 'the author holds no position in the instrument mentioned at the time of writing.', confM: 'the author may hold a position in the instrument mentioned at the time of writing.', confE: 'Everyone remains solely responsible for their decisions.',
-      lkT: 'Analysis reserved for the Elite plan', lkB: 'Unlock with Elite', lkS: 'The zones and comment of this analysis are reserved for Elite subscribers.'}
+      lkT: 'Analysis reserved for the Elite plan', lkB: 'Unlock with Elite', lkS: 'The levels of this analysis are reserved for Elite subscribers.'}
   };
   const zcss = `
 .gxp .zg{position:relative;border:1px solid rgba(148,70,224,.4);border-radius:16px;overflow:hidden;background:radial-gradient(120% 80% at 50% 50%,rgba(148,70,224,.16),transparent 70%),#0b0c13}
@@ -86,8 +86,6 @@ window.PleromaZones = (() => {
 .gxp .zk .zh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
 .gxp .zk .zh h2{font:300 clamp(26px,3.2vw,34px)/1.1 Jost,Inter,sans-serif;margin:0}
 .gxp .zk .zh span{color:${C.mute};font-size:12.5px}
-.gxp .zk .zc{margin:0;font-size:16px;line-height:1.65;white-space:pre-line;border:0;background:none;padding:0;box-shadow:none}
-.gxp .zk .zc b{font-weight:600}
 .gxp .zk .tl{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gxp .zk .t .v{font-size:24px}
 .gxp .zk .t.wh .v{color:${C.text}}
@@ -95,8 +93,8 @@ window.PleromaZones = (() => {
 .gxp .zk .zs b{color:${C.text};font-weight:600}
 .gxp .zk .zw{border:1px solid ${C.line2};border-radius:12px;background:#0f1118;padding:14px 16px;color:#b9bbc6;font-size:12.5px;line-height:1.6}
 .gxp .zk .zw b{color:${C.text}}
-.gxp.lock .zk .t .v,.gxp.lock .zk .zc{filter:blur(8px);user-select:none;pointer-events:none}
-@media(max-width:760px){.gxp .zk{padding:16px}.gxp .zk .tl{grid-template-columns:1fr 1fr}.gxp .zk .t .v{font-size:19px;white-space:normal}.gxp .zk .t .d{display:block;font-size:11.5px}.gxp .zk .zc{font-size:15px}}
+.gxp.lock .zk .t .v{filter:blur(8px);user-select:none;pointer-events:none}
+@media(max-width:760px){.gxp .zk{padding:16px}.gxp .zk .tl{grid-template-columns:1fr 1fr}.gxp .zk .t .v{font-size:19px;white-space:normal}.gxp .zk .t .d{display:block;font-size:11.5px}}
 @media(max-width:380px){.gxp .zk .tl{grid-template-columns:1fr}}`;
   function render(root, d, lang, opt) {
     const en = lang === 'en', t = ZT[en ? 'en' : 'fr'], z = d.zk || {}, locked = !!(opt && opt.locked), href = (opt && opt.href) || '#offres';
@@ -113,19 +111,7 @@ window.PleromaZones = (() => {
     const at = z.at || d.postedAt;
     if (at) { const dt = new Date(at), o = {timeZone: 'Europe/Paris'};
       zh.appendChild(E('span', '', t.at.replace('{d}', dt.toLocaleDateString(loc, {...o, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})).replace('{h}', dt.toLocaleTimeString(loc, {...o, hour: '2-digit', minute: '2-digit'}).replace(':', en ? ':' : ' h ')))); }
-    /* commentaire : **gras**, et les zones citées prennent la couleur de leur case */
-    const KS = ['res', 'res2', 'res3', 'flip', 'sup', 'sup2', 'sup3'], kind = k => k.replace(/\d$/, ''), col = {}, zones = []; KS.forEach(k => { col[k] = {flip: C.flip, res: C.up, sup: C.down}[kind(k)]; });
-    KS.forEach(k => { const a = z[k]; if (Array.isArray(a) && a[0] !== '' && a[0] != null) zones.push([+a[0], +(a[1] === '' || a[1] == null ? a[0] : a[1]), col[k]]); });
-    const num = s => +String(s).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.');
-    const zc = E('p', 'zc'); if (String(z.com || '').trim()) c.appendChild(zc);
-    String(z.com || '').split(/(\*\*[^*]+\*\*)/).forEach(part => {
-      if (/^\*\*[^*]+\*\*$/.test(part)) { zc.appendChild(E('b', '', part.slice(2, -2))); return; }
-      const re = /\d[\d\s\u00a0\u202f]*(?:[.,]\d+)?(?:\s*[–-]\s*\d[\d\s\u00a0\u202f]*(?:[.,]\d+)?)?/g; let last = 0, m;
-      while ((m = re.exec(part))) { const txt = m[0].replace(/\s+$/, ''), ends = txt.split(/\s*[–-]\s*/).map(num); const a = ends[0], b = ends.length > 1 ? ends[1] : a;
-        const hit = zones.find(q => Math.abs(q[0] - a) < 1e-9 && Math.abs(q[1] - b) < 1e-9 || ends.length === 1 && (Math.abs(q[0] - a) < 1e-9 || Math.abs(q[1] - a) < 1e-9));
-        if (!hit) continue; zc.appendChild(document.createTextNode(part.slice(last, m.index))); const s = E('b', '', txt); s.style.color = hit[2]; zc.appendChild(s); last = m.index + txt.length; }
-      zc.appendChild(document.createTextNode(part.slice(last)));
-    });
+    const KS = ['res', 'res2', 'res3', 'flip', 'sup', 'sup2', 'sup3'], kind = k => k.replace(/\d$/, ''), col = {}; KS.forEach(k => { col[k] = {flip: C.flip, res: C.up, sup: C.down}[kind(k)]; });
     /* bulles d'aide */
     const hb = E('div', 'gxh'); hb.setAttribute('role', 'tooltip'); w.appendChild(hb); let hOn = null;
     const hHide = () => { hb.classList.remove('on'); if (hOn) hOn.classList.remove('on'); hOn = null; };
@@ -155,7 +141,7 @@ window.PleromaZones = (() => {
     const BH = bd.some(q => q.hi !== q.lo) ? ((root.clientWidth || 900) < 600 ? 68 : 54) : 46, MIN = 8;
     const gaps = bd.slice(1).map((q, i) => Math.max(0, bd[i].lo - q.hi)), gs = gaps.reduce((a, v) => a + v, 0) || 1, free = gaps.length ? Math.max(200, 300 - 20 * gaps.length) : 0;
     let y = 30; bd.forEach((q, i) => { if (i) y += MIN + free * gaps[i - 1] / gs; q.y = y; y += BH; }); const H = Math.max(bd.length ? y + 30 : 0, 300);
-    if (!bd.length && !reg && (am[0] == null || am[0] === '')) g.style.display = 'none'; /* rien à montrer : seul le commentaire s'affiche */
+    if (!bd.length && !reg && (am[0] == null || am[0] === '')) g.style.display = 'none'; /* rien à montrer */
     const pl = E('div', 'pl'); pl.style.height = H + 'px'; g.appendChild(pl);
     /* la courbe décorative passe dans le plus grand espace libre ; sa forme illustre seulement la lecture du régime */
     let y0 = 40, y1 = H - 40; if (bd.length > 1) { const i = gaps.indexOf(Math.max(...gaps)); y0 = bd[i].y + BH * .55; y1 = bd[i + 1].y + BH * .45; }
