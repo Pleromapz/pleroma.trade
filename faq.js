@@ -11,13 +11,13 @@ fr: {
   more: 'Vous ne trouvez pas votre réponse ? Écrivez-nous à <a href="mailto:pleroma.pz@gmail.com">pleroma.pz@gmail.com</a>.',
   cats: [
     {k: 'pl', t: 'Pleroma et nos analyses', q: [
-      ['Qu’est-ce que Pleroma ?', 'Pleroma propose des outils d’analyse des marchés financiers : des zones statistiques construites par nos algorithmes propriétaires, le Gamma exposure (GEX), une lecture macroéconomique et le RORO Index. Notre approche est présentée en détail sur la page <a href="#methode">Vision</a>.'],
+      ['Qu’est-ce que Pleroma ?', 'Pleroma propose des outils d’analyse des marchés financiers : des zones statistiques construites par nos algorithmes propriétaires, les Zones clés, une lecture macroéconomique et le RORO Index. Notre approche est présentée en détail sur la page <a href="#methode">Vision</a>.'],
       ['Qu’est-ce qu’une zone statistique ?', 'C’est une zone de prix où une réaction est jugée probable, exprimée sous la forme d’une distribution normale : la zone couvre environ 68 % des réactions attendues (±1σ), l’extension environ 95 % (±2σ) et la limite environ 99,7 % (±3σ). Ce sont des probabilités, jamais des certitudes. La page <a href="#stats">Statistiques</a> explique ce choix.'],
       ['Comment lire un visuel Pleroma ?', 'Un tuto de 2 minutes est disponible dans l’espace membre, rubrique « Comment lire nos visuels ? ». Il détaille chaque élément : actif, sens, objectif, zone, extension, limite et prix exacts. <a href="#tuto">Ouvrir le tuto</a>.'],
       ['Quels marchés analysez-vous ?', 'Principalement des contrats futures : les indices Nasdaq et S&P 500, l’or, le pétrole, l’EUR/USD et le GBP/USD. La liste est susceptible d’évoluer.'],
       ['Quand les analyses sont-elles publiées ?', 'Les zones sont publiées dans l’espace membre avant que le prix n’arrive dessus. Le rythme dépend des conditions de marché.'],
       ['Les zones remplacent-elles ma méthode de trading ?', 'Non. Elles sont pensées pour compléter votre méthode, quelle que soit votre stratégie (scalping, swing, price action…), en apportant un repère statistique supplémentaire avant de prendre position.'],
-      ['Qu’est-ce que le Gamma exposure (GEX) ?', 'Le GEX estime l’exposition gamma des dealers sur les options. Il fait ressortir des niveaux théoriques, comme le gamma flip, le call wall et le put wall, où les grands acteurs sont susceptibles de se repositionner. Nous utilisons un GEX multi-échéances. Il est inclus dans la formule Elite.'],
+      ['Que sont les Zones clés ?', 'Ce sont les niveaux et les zones que nous jugeons intéressants à surveiller sur chaque actif. Elles viennent de notre analyse technique personnelle, faite à la main. Ce sont des repères : le prix peut les traverser sans réagir. Elles sont incluses dans la formule Elite.'],
       ['Qu’est-ce que le RORO Index ?', 'Un indicateur propriétaire qui mesure le sentiment de marché, risk-on ou risk-off, actualisé en temps réel. Il est inclus dans la formule Elite.'],
       ['Que contient l’analyse macroéconomique ?', 'Le suivi des principales banques centrales (taux, ton, prochaines réunions, déclarations récentes, vérifiés sur leurs sites officiels), l’actualité macro et le calendrier économique. Elle est incluse dans la formule Elite.']
     ]},
@@ -28,8 +28,8 @@ fr: {
       ['Les résultats passés garantissent-ils les résultats futurs ?', 'Non. Les performances et statistiques passées ne préjugent pas des performances futures. Nos outils reposent uniquement sur des probabilités.']
     ]},
     {k: 'ab', t: 'Abonnements et prix', q: [
-      ['Quelles sont les formules ?', 'Deux formules mensuelles. <b>Custom</b> : vous choisissez uniquement les outils qui vous intéressent, parmi les analyses techniques, l’analyse macroéconomique, le Gamma exposure et le RORO Index. <b>Elite</b> : tous les outils réunis. Le détail est sur la page <a href="#offres">Offres</a>.'],
-      ['Combien coûtent les abonnements ?', 'Custom : 50 € par mois pour les analyses techniques, 20 € pour l’analyse macroéconomique, 30 € pour le Gamma exposure et 20 € pour le RORO Index, à additionner selon vos choix. Elite, avec tous les outils : 99 € par mois. Les prix sont indiqués toutes taxes comprises.'],
+      ['Quelles sont les formules ?', 'Deux formules mensuelles. <b>Custom</b> : vous choisissez uniquement les outils qui vous intéressent, parmi les analyses techniques, l’analyse macroéconomique, les Zones clés et le RORO Index. <b>Elite</b> : tous les outils réunis. Le détail est sur la page <a href="#offres">Offres</a>.'],
+      ['Combien coûtent les abonnements ?', 'Custom : 50 € par mois pour les analyses techniques, 20 € pour l’analyse macroéconomique, 30 € pour les Zones clés et 20 € pour le RORO Index, à additionner selon vos choix. Elite, avec tous les outils : 99 € par mois. Les prix sont indiqués toutes taxes comprises.'],
       ['Comment fonctionnent les codes promo ?', 'Un code promo s’applique à la souscription de l’offre Custom, sur 1 à 3 outils de votre choix. Il s’utilise une seule fois par compte, et la réduction est conservée tant que votre abonnement reste actif. Si vous retirez un outil, il perd définitivement sa réduction.'],
       ['Mon prix peut-il changer ?', 'Vous conservez votre prix de souscription, même si les tarifs changent, tant que votre abonnement reste actif sans interruption. Si l’abonnement prend fin, une nouvelle souscription se fait au tarif alors affiché.'],
       ['Faut-il un abonnement pour voir l’historique ?', 'Non. L’historique complet des analyses est consultable gratuitement avec un compte. L’abonnement donne accès aux analyses en cours et aux outils de votre formule.'],
@@ -60,13 +60,13 @@ en: {
   more: 'Can’t find your answer? Email us at <a href="mailto:pleroma.pz@gmail.com">pleroma.pz@gmail.com</a>.',
   cats: [
     {k: 'pl', t: 'Pleroma and our analyses', q: [
-      ['What is Pleroma?', 'Pleroma provides tools to analyse financial markets: statistical zones built by our proprietary algorithms, Gamma exposure (GEX), a macroeconomic reading and the RORO Index. Our approach is explained in detail on the <a href="#methode">Vision</a> page.'],
+      ['What is Pleroma?', 'Pleroma provides tools to analyse financial markets: statistical zones built by our proprietary algorithms, Key zones, a macroeconomic reading and the RORO Index. Our approach is explained in detail on the <a href="#methode">Vision</a> page.'],
       ['What is a statistical zone?', 'A price area where a reaction is considered likely, expressed as a normal distribution: the zone covers about 68% of expected reactions (±1σ), the extension about 95% (±2σ) and the limit about 99.7% (±3σ). These are probabilities, never certainties. The <a href="#stats">Statistics</a> page explains this choice.'],
       ['How do I read a Pleroma chart?', 'A 2-minute guide is available in the member area, under “How to read our charts”. It covers each element: asset, direction, target, zone, extension, limit and exact prices. <a href="#tuto">Open the guide</a>.'],
       ['Which markets do you cover?', 'Mainly futures contracts: the Nasdaq and S&P 500 indices, gold, crude oil, EUR/USD and GBP/USD. The list is likely to change over time.'],
       ['When are analyses published?', 'Zones are posted in the member area before price reaches them. The pace depends on market conditions.'],
       ['Do the zones replace my trading method?', 'No. They are designed to complement your method, whatever your strategy (scalping, swing, price action…), by adding an extra statistical reference before you take a position.'],
-      ['What is Gamma exposure (GEX)?', 'GEX estimates dealers’ gamma exposure on options. It highlights theoretical levels, such as the gamma flip, call wall and put wall, where large players are likely to reposition. We use a multi-expiry GEX. It is included in the Elite plan.'],
+      ['What are Key zones?', 'They are the levels and zones we consider worth watching on each asset. They come from our own technical analysis, done by hand. They are only references: price can go through them without reacting. They are included in the Elite plan.'],
       ['What is the RORO Index?', 'A proprietary indicator measuring market sentiment, risk-on or risk-off, updated in real time. It is included in the Elite plan.'],
       ['What does the macroeconomic analysis include?', 'Tracking of the main central banks (rates, tone, next meetings, recent statements, checked on their official websites), macro news and the economic calendar. It is included in the Elite plan.']
     ]},
@@ -77,8 +77,8 @@ en: {
       ['Do past results guarantee future results?', 'No. Past performance and statistics are not indicative of future results. Our tools are based solely on probabilities.']
     ]},
     {k: 'ab', t: 'Plans and pricing', q: [
-      ['What plans are there?', 'Two monthly plans. <b>Custom</b>: you pick only the tools you are interested in, among the technical analyses, the macroeconomic analysis, Gamma exposure and the RORO Index. <b>Elite</b>: every tool together. Details are on the <a href="#offres">Plans</a> page.'],
-      ['How much do the plans cost?', 'Custom: €50 per month for the technical analyses, €20 for the macroeconomic analysis, €30 for Gamma exposure and €20 for the RORO Index, added up according to your choice. Elite, with every tool: €99 per month. Prices include tax.'],
+      ['What plans are there?', 'Two monthly plans. <b>Custom</b>: you pick only the tools you are interested in, among the technical analyses, the macroeconomic analysis, Key zones and the RORO Index. <b>Elite</b>: every tool together. Details are on the <a href="#offres">Plans</a> page.'],
+      ['How much do the plans cost?', 'Custom: €50 per month for the technical analyses, €20 for the macroeconomic analysis, €30 for Key zones and €20 for the RORO Index, added up according to your choice. Elite, with every tool: €99 per month. Prices include tax.'],
       ['How do promo codes work?', 'A promo code applies when subscribing to the Custom plan, on 1 to 3 tools of your choice. It can be used once per account, and the discount is kept as long as your subscription stays active. If you remove a tool, it permanently loses its discount.'],
       ['Can my price change?', 'You keep your subscription price, even if prices change, as long as your subscription stays active without interruption. If it ends, a new subscription is at the price shown at that time.'],
       ['Do I need a subscription to see the history?', 'No. The full history of analyses is free to browse with an account. A subscription gives access to open analyses and to the tools in your plan.'],
